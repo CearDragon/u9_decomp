@@ -2,8 +2,8 @@
 #   linux/u9linux  Linux loader (OpenGL, SDL2 sound, mods)      linux/u9mods  tool for makers of mods
 #   windows/glide2x.dll  renderer and mods, beside u9.exe        windows/u9mods.exe
 B  = out/bin
-MODS = mods/mods.c mods/tables.c mods/texts.c mods/dialogue.c
-MH = mods/mods.h out/gen/schema.inc
+MODS = mods/mods.c mods/tables.c mods/texts.c mods/dialogue.c mods/football.c
+MH = mods/mods.h mods/football_draw.h out/gen/schema.inc
 IM = imgui imgui_draw imgui_tables imgui_widgets imgui_impl_opengl2
 CF = -O2 -fno-exceptions -fno-rtti -fno-threadsafe-statics -w -DIMGUI_DISABLE_DEMO_WINDOWS -DIMGUI_DISABLE_DEBUG_TOOLS -DIMGUI_DISABLE_WIN32_FUNCTIONS -Iimgui
 L  = /usr/lib/i386-linux-gnu
@@ -15,7 +15,10 @@ MO = $(patsubst mods/%.c,out/o/m_%.o,$(MODS))
 
 all: linux windows
 linux: $(B)/linux/u9linux $(B)/linux/u9mods
-windows: $(B)/windows/glide2x.dll $(B)/windows/u9mods.exe
+windows: $(B)/windows/glide2x.dll $(B)/windows/u9mods.exe $(B)/windows/u9patch.exe
+$(B)/windows/u9patch.exe: patch/u9patch.c patch/apply.h | dirs
+	i686-w64-mingw32-gcc -Os -s -Wall -static-libgcc -mwindows -o $@ $<
+out/o/main.o: patch/apply.h
 $(B)/linux/u9linux: $(LO) $(MO) | dirs
 	ld $(LL) -o $@ $^ $(addprefix $(L)/,libc.so.6 libm.so.6 libSDL2-2.0.so.0 libGL.so.1 libgcc_s.so.1 ld-linux.so.2)
 $(B)/linux/u9mods: out/o/u9mods.o out/o/m_dialogue_extract.o out/o/crt.o $(MO) | dirs

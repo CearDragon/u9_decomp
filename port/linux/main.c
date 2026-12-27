@@ -1,6 +1,7 @@
 /* main.c: loads the game's program (the player's own u9.exe, or the clang build made from it) at its address in a 32-bit Linux process and starts it.
-   u9linux [program] [arguments]; run it in the folder of the game. U9_LOG=1: messages; U9_TRACE=1: every call to Windows; U9_WINDOW=1: not full screen */
+   u9linux [program] [arguments]; run it in the folder of the game. The program can be u9_clang.patch: then our changes are put on u9.exe in memory (patch/apply.h). U9_LOG=1: messages; U9_TRACE=1: every call to Windows; U9_WINDOW=1: not full screen */
 #include "u9linux.h"
+#include "../patch/apply.h"
 #include <signal.h>
 #include <ucontext.h>
 #include <fcntl.h>
@@ -45,7 +46,9 @@ int main(int argc,char **argv)
     const char *name=argc>1?argv[1]:"u9.exe"; int fd=open(name,O_RDONLY),i,ns; u8 *f,*pe,*sec; u32 size=0,imp,*d; struct sigaction sa; void *(*entry)(void);
     sim_start(argv); logging=getenv("U9_LOG")!=0; trace=getenv("U9_TRACE")!=0; setvbuf(stderr,0,_IOLBF,0);
     if(fd<0){ fprintf(stderr,"u9linux: %s not found. Start this program in the folder of the game.\n",name); return 1; }
-    size=lseek(fd,0,SEEK_END); f=mmap(0,size,PROT_READ,MAP_PRIVATE,fd,0); if(f==MAP_FAILED||f[0]!='M'||f[1]!='Z'){ fprintf(stderr,"u9linux: %s is not a program\n",name); return 1; }
+    size=lseek(fd,0,SEEK_END); f=mmap(0,size,PROT_READ,MAP_PRIVATE,fd,0);
+    if(f!=MAP_FAILED&&u9p_is_patch(f,size)){ int g=open("u9.exe",O_RDONLY); u32 n=g<0?0:lseek(g,0,SEEK_END); u8 *q=n?mmap(0,n,PROT_READ,MAP_PRIVATE,g,0):MAP_FAILED; const char *e=q==MAP_FAILED?"u9.exe not found. Start this program in the folder of the game.":u9p_apply(q,n,f,size,&f,&size); if(e){ fprintf(stderr,"u9linux: %s\n",e); return 1; } }
+    if(f==MAP_FAILED||f[0]!='M'||f[1]!='Z'){ fprintf(stderr,"u9linux: %s is not a program\n",name); return 1; }
     pe=f+*(u32*)(f+60); ns=*(u16*)(pe+6); image_size=*(u32*)(pe+24+56); image=mmap((void*)*(u32*)(pe+24+28),image_size,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE,-1,0);
     if(image==MAP_FAILED){ perror("u9linux: the address of the program is taken"); return 1; }
     memcpy(image,f,*(u32*)(pe+24+60)); sec=pe+24+*(u16*)(pe+20); for(i=0;i<ns;i++,sec+=40) { u32 raw=*(u32*)(sec+16),v=(*(u32*)(sec+8)+4095)&~4095u; memcpy(image+*(u32*)(sec+12),f+*(u32*)(sec+20),!v||raw<v?raw:v); }                     /* whole pages, as Windows does: the GOG edition has code behind the end of .text */

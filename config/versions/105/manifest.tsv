@@ -45050,3 +45050,4 @@ bss	s105_ADPvt	0072FEF0	4	??_7AvatarDeathProcess@@6B@
 stub	OnHit5_GoblinGrunt	004B8E80	0	?OnHit@GoblinGrunt@@QAEXHHHHH@Z
 stub	OnHit5_AI_Mage	004B8E80	0	?OnHit@AI_Mage@@QAEXHHHHH@Z
 stub	OnHit5_AI_Humanoid	004B8E80	0	?OnHit@AI_Humanoid@@QAEXHHHHH@Z
+stub	args_sit2060	00402060	0	?RestoreIdleAnimation_402060_4@@YIXPAX@Z

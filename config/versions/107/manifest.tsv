@@ -45200,3 +45200,4 @@ bss	vft	007457E8	52	??_7Ship@@6B@
 bss	cur_4e3800	00909D88	8	?g_cur_4E3800@@3PAUCnt_4E3800@@A
 bss	s107_S_78F6FC	0077F604	4	?s_78F6FC_51D250@@3PADA
 bss	a3l_g_ver	00905750	4	?g_ver_91AAC8@@3PADA
+stub	args_sit2060	00402060	0	?RestoreIdleAnimation_402060_4@@YIXPAX@Z

@@ -17,3 +17,4 @@ text	src/render/directx7/DirectX7Rasterizer_599210.cpp	b75df16ac122	error or deb
 text	src/sound/SoundManager_53A160.cpp	96df78506781	error or debug message of the program, no text of the story
 text	src/usecode/Usecode_6389A0.cpp	0e104a2ecc8a	three short messages, literals of the program that the match needs; no conversation
 text	src/usecode/Usecode_63B2A0.cpp	6efe6c69d82b	error or debug message of the program, no text of the story
+bytes	port/patch/apply.h	48c07e571597	the 64 constants of the SHA-256 standard

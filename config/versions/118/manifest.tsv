@@ -45607,3 +45607,4 @@ bss	lit118_78C8E0	0078C8E0	4	??_C@_w118_78C8E0@
 stub	imp_ddcreateex118	005C4238	0	_DirectDrawCreateEx@16
 bss	lit118_0079C4C8	0079C4C8	37	??_C@_0CF@v118@Unable?5to?5initialize?5Direct3D?5De@_0079C4C8
 bss	lit118_0079C548	0079C548	37	??_C@_0CF@v118b@Unable?5to?5initialize?5Direct3D?5De@_0079C548
+stub	args_sit2060	00402060	0	?RestoreIdleAnimation_402060_4@@YIXPAX@Z

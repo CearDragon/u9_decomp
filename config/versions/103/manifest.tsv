@@ -45045,3 +45045,4 @@ stub	Make_5936E0	0058DA00	0	?CreateTextureSurface@C5936E0@@QAEPAUBObj@@HHPAX@Z
 stub	Make_5938C0	0058DA00	0	?CreateTextureSurface@C5938C0@@QAEPAHHHPAX@Z
 stub	auto_00593f80	0058DA00	0	?CreateTextureSurface@Class_590D70@@QAEPAUBObj_590D70@@HHPAX@Z
 func	r103_4ABD70	004ABD70	306	?Arrows_GetQuiverCount@@YIHXZ
+stub	args_sit2060	00402060	0	?RestoreIdleAnimation_402060_4@@YIXPAX@Z

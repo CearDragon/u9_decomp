@@ -11,7 +11,7 @@ char *mods_read(const char *path);                                            /*
 void mods_write(void *at,const void *from,int n);                             /* writes into the program, also into protected memory */
 void *mods_hook(uint32_t address,void *to,int copied);                        /* leads the function at `address` to `to` (jmp); copied > 0: number of whole instruction bytes (>= 5, no relative jumps in them) kept in a trampoline, which is returned */
 /* the parts */
-void tables_start(void); void texts_start(void); void dialogue_start(void);
+void tables_start(void); void texts_start(void); void dialogue_start(void); void football_start(void);
 /* extracting (mods/extracted/...) */
 int tables_extract(const char *folder); int texts_extract(const char *folder,const uint8_t *exe,long size); int dialogue_extract(const char *folder);
 #endif

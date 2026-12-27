@@ -69,7 +69,7 @@ void mods_start(uint8_t *image)
 {
     static int once; int n; if(once++) return; mods_image=image; order(&n); if(!n) return;                           /* without mods the game stays as it is */
     if(memcmp(image+0x1458A0,"\x8b\xc2\x8b\x15",4)&&image[0x1458A0]!=0xE9){ mods_log("this u9.exe is not version 1.19f; no mod is loaded"); return; }
-    tables_start(); texts_start(); dialogue_start(); if(!mods_dry){ FILE *f; if(!problems&&(f=fopen("mods/log.txt","w"))){ fprintf(f,"%d mods, no problems\n",n); fclose(f); } }
+    tables_start(); texts_start(); dialogue_start(); football_start(); if(!mods_dry){ FILE *f; if(!problems&&(f=fopen("mods/log.txt","w"))){ fprintf(f,"%d mods, no problems\n",n); fclose(f); } }
 }
 int mods_problems(void){ return problems; }
 __attribute__((weak)) void dialogue_start(void){}

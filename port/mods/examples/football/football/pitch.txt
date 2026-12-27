@@ -1,0 +1,28 @@
+# The football pitch in Britannia. Every line may be left out; then the number shown here counts.
+# Lengths: 128 = the height of the Avatar.
+map         = 9         # Britannia
+x           = 43904     # the middle of the pitch
+y           = 73216
+length      = 2048
+width       = 1280
+level       = 1         # 1: the ground is made level, in memory only; 0: it stays as it is
+bank        = 6         # over how many cells of 128 it goes back to the old height
+goal_width  = 320
+goal_height = 168
+goal_depth  = 112
+key         = 35        # Windows number of the key that takes you there and back: 35 = End
+
+# The ball
+ball        = 13        # radius
+gravity     = 700
+bounce      = 0.62      # 0 = dead, 1 = for ever
+grip        = 0.55      # friction on the grass
+rolling     = 70        # how much speed a rolling ball loses in a second
+drag        = 0.00019   # air
+curl        = 0.006     # how much a spinning ball turns off its way
+
+# The kick
+kick        = 800       # a click
+kick_hard   = 1700      # the button held for a second
+kick_lift   = 17        # degrees above the ground
+reach       = 130       # how near the ball must be

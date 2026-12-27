@@ -22,6 +22,20 @@ Where the work stands: [STATE.md](STATE.md).
 
 Needed: clang 21, gcc with 32-bit support, mingw-w64, 32-bit SDL2.
 
+## The patch for players
+
+`u9_clang.exe` contains the game, so only the difference to the player's own `u9.exe` can be passed on:
+
+    python port/patch/make_patch.py GOG/u9.exe port/out/u9_clang.exe u9_clang.patch
+
+| System | How the player uses it |
+|---|---|
+| Windows | `u9patch.exe` and `u9_clang.patch` into the folder of the game, double click: writes `u9_clang.exe`. `/quiet`: no windows, exit code 0 = done |
+| Linux | `./u9linux u9_clang.patch` in the folder of the game: changes are made in memory, no file is written |
+| both | `python3 u9patch.py`: the same as the Windows program, short enough to read first |
+
+Only for the unchanged `u9.exe` of GOG (SHA-256 in the patch); everything else is refused. The code is `patch/apply.h`, used by the first two. Tested 2026-12-27: result identical by all three ways, wrong and damaged files refused; `u9patch.exe` only in Wine.
+
 ## The clang build
 
 Called "hybrid" until 2026-12-27 (`u9_hybrid.exe`, `hybrid.py`); older commits and notes use that name.

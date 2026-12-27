@@ -67,6 +67,9 @@ A conversation is always replaced as a whole. Copy its extracted file to `mods/m
 - Prices and goods of shops: they are in `static/BOOKS-EN.FLX`. People's names and values: `runtime/NPC.FLX`. Maps, models, pictures and sounds are files of their own as well.
 - How creatures think and what scripts on the maps do.
 
+## An example with a program
+[examples/football](examples/football/README.md): a football pitch in Britannia with a ball that can be kicked. It shows what is possible with a little C beside the text files: new things in the world, their own physics, a key, mouse clicks.
+
 ## For programmers
 [DESIGN.md](DESIGN.md): how it works, and the format of `schema/*.txt`, which describes the tables. A new table needs only a new description there; no code. A mod can bring its own in `mods/<mod>/schema/`.
 `dialogue/` holds the courses of the conversations without a word of text, only addresses; `u9mods` fills them from the player's program. `make -C port` builds everything, `make -f dialogue.mk test` compares all conversations with the machine code.

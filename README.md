@@ -32,6 +32,11 @@ Needed: clang, gcc with 32-bit support, mingw-w64, 32-bit SDL2, the `u9.exe` of 
     python port/u9clang.py        # port/out/u9_clang.exe
 
 `u9_clang.exe` contains the game's own program: do not pass it on. Ctrl+F11 in the game opens the menu with the corrected faults, keys, cheats and settings.
+For players there is a patch that works on their own `u9.exe`: [port/README.md](port/README.md#the-patch-for-players).
+
+## Mods
+
+Tables, texts and conversations can be changed with text files: [port/mods/README.md](port/mods/README.md). An example with a program of its own: [football in Britannia](port/mods/examples/football/README.md).
 
 Not tried yet: real Windows (only Wine), many graphics cards.
 
