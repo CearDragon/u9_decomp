@@ -56,6 +56,11 @@ A conversation is always replaced as a whole. Copy its extracted file to `mods/m
 - Several mods: all folders in alphabetical order, the later one wins. For another order, or to switch some off, write the names of the folders into `mods/load.txt`, one a line.
 - `mods/extracted` is never read as a mod.
 
+## Saved games
+With mods the game saves into a folder of its own, `savegame_NAME` (several mods: `savegame_NAME+NAME`), so a mod cannot spoil the saved games of the plain game, and the other way round. The line `saved games:` in `mods/log.txt` says which folder it is.
+- To go on with an old game, copy its file `u9gameN.sav` from `savegame` into the new folder and load it with the journal.
+- A mod that is harmless for saved games, for example a translation, can say so: `mods/NAME/mod.txt` with the line `saves = shared`. Its name is then left out; if all mods say so, the usual folder is used.
+
 ## Good to know
 - Texts may contain the letters of Western Europe (Windows-1252). Save files as UTF-8.
 - Most tables are read again and again, so a change also works in old saved games. Where that is different, the extracted file says so.

@@ -1,7 +1,7 @@
 #include "conversation/ReplyList_754A00.h"
 #include "conversation/ReplyList_6159B0.h"
 
-// 6161F0 ReplyList::AddReply: Appends an answer the player can choose, with the state number the script gets for it; returns the list for chaining.
+// 6161F0 ReplyList::AddReply: Puts an answer the player can choose at the front of the list, so the last one added is shown first, with the state number the script gets for it; returns the list for chaining.
 Menu_S7c *Menu_S7c::AddReply(int a)
 {
     ReplyNode *p = new ReplyNode(a);

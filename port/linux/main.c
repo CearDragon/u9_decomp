@@ -7,7 +7,7 @@
 #include <fcntl.h>
 #include <sys/syscall.h>
 #include <asm/ldt.h>
-u8 *image; u32 image_size; int trace; static int logging; static u32 tls_size,tls_raw,tls_zero; static u8 *tls_data; static int fs_entry=-1; void add_arg(const char *); void mods_start(uint8_t *);
+u8 *image; u32 image_size; int trace; static int logging; static u32 tls_size,tls_raw,tls_zero; static u8 *tls_data; static int fs_entry=-1; void cover_start(void); void cover_thread(void); void add_arg(const char *); void mods_start(uint8_t *);
 void logf_(const char *f,...){ va_list v; if(!logging) return; va_start(v,f); vfprintf(stderr,f,v); va_end(v); }
 /* every thread needs what Windows keeps behind the FS register: the list of exception handlers, the bounds of the stack, thread-local data */
 void enter_thread(void)
@@ -16,6 +16,7 @@ void enter_thread(void)
     memcpy(mine,tls_data,tls_raw); slots[0]=mine; t[0]=~0u; t[1]=(u32)__builtin_frame_address(0)+0x1000; t[2]=t[1]-0x80000; t[6]=(u32)t; t[11]=(u32)slots; t[12]=(u32)calloc(1,4096);
     memset(&d,0,sizeof d); pthread_mutex_lock(&m); d.entry_number=fs_entry; d.base_addr=(u32)t; d.limit=0xfffff; d.seg_32bit=1; d.limit_in_pages=1; d.useable=1; if(syscall(SYS_set_thread_area,&d)){ perror("set_thread_area"); _exit(1); } fs_entry=d.entry_number; pthread_mutex_unlock(&m);
     __asm__ volatile("movw %w0,%%fs"::"r"(d.entry_number*8+3)); __asm__ volatile("fldcw %0"::"m"(cw));                /* 53 bits, as Windows sets it */
+    cover_thread();
 }
 static const Export *const all[]={k32,u32x,misc,snd,0};
 void *resolve(const char *dll,const char *name)
@@ -44,7 +45,7 @@ static void *(*begin_)(void); static void begin(void){ enter_thread(); begin_();
 int main(int argc,char **argv)
 {
     const char *name=argc>1?argv[1]:"u9.exe"; int fd=open(name,O_RDONLY),i,ns; u8 *f,*pe,*sec; u32 size=0,imp,*d; struct sigaction sa; void *(*entry)(void);
-    sim_start(argv); logging=getenv("U9_LOG")!=0; trace=getenv("U9_TRACE")!=0; setvbuf(stderr,0,_IOLBF,0);
+    { extern char **program_args; program_args=argv; } sim_start(argv); logging=getenv("U9_LOG")!=0; trace=getenv("U9_TRACE")!=0; setvbuf(stderr,0,_IOLBF,0);
     if(fd<0){ fprintf(stderr,"u9linux: %s not found. Start this program in the folder of the game.\n",name); return 1; }
     size=lseek(fd,0,SEEK_END); f=mmap(0,size,PROT_READ,MAP_PRIVATE,fd,0);
     if(f!=MAP_FAILED&&u9p_is_patch(f,size)){ int g=open("u9.exe",O_RDONLY); u32 n=g<0?0:lseek(g,0,SEEK_END); u8 *q=n?mmap(0,n,PROT_READ,MAP_PRIVATE,g,0):MAP_FAILED; const char *e=q==MAP_FAILED?"u9.exe not found. Start this program in the folder of the game.":u9p_apply(q,n,f,size,&f,&size); if(e){ fprintf(stderr,"u9linux: %s\n",e); return 1; } }
@@ -60,6 +61,7 @@ int main(int argc,char **argv)
     { extern int screen_w,screen_h; u32 W (*gi)(const char*,const char*,int,const char*)=resolve("kernel32.dll","GetPrivateProfileIntA"); screen_w=gi("Game","GameScreenWidth",640,"options.ini"); screen_h=gi("Game","GameScreenHeight",480,"options.ini"); logf_("screen %dx%d\n",screen_w,screen_h); }
     mods_start(image); entry=(void*)(image+*(u32*)(pe+24+16));
     if(sim){ sim_writes(); sim_fill(); }
+    cover_start();
     /* the stack of the main thread, below the program as on Windows, for two reasons. The game reads variables that it never set: what lies there are often stack addresses, and as a float 0x0019F000 is as good as 0, but 0x607FF000 is 7e19 and 0xFFFFC000 no number (the camera that circles the Avatar at Full Heal: 547D60). And in a repeatable run the length of the environment must not move the stack. */
     { static ucontext_t u; u8 *st=mmap((void*)STACK_AT,STACK_SIZE,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE,-1,0); if(st==(u8*)STACK_AT){ begin_=entry; getcontext(&u); u.uc_stack.ss_sp=st; u.uc_stack.ss_size=STACK_SIZE; u.uc_link=0; makecontext(&u,begin,0); setcontext(&u); } if(sim){ perror("sim: stack"); return 1; } logf_("no low stack\n"); }
     enter_thread(); entry(); return 0;

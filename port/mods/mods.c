@@ -9,6 +9,7 @@
 #include <windows.h>
 #else
 #include <sys/mman.h>
+#include <sys/stat.h>
 #include <strings.h>
 #endif
 uint8_t *mods_image; int mods_dry;                             /* dry: only checking or extracting, outside the game: nothing is called or hooked */
@@ -65,11 +66,29 @@ void *mods_hook(uint32_t a,void *to,int copied)
     }
     r=(int32_t)((uint8_t*)to-(p+5)); memcpy(j+1,&r,4); mods_write(p,j,5); return t;
 }
+/* saved games of their own: savegame_NAME instead of savegame, for several mods savegame_NAME+NAME. A mod that only changes words may say "saves = shared" in mods/NAME/mod.txt; if all do, the usual folder stays */
+int mods_fresh; static char saves[200]="savegame";
+static int shared(const char *n){ char p[600],*b,*l,k[20],v[20]; int r=0; snprintf(p,sizeof p,"mods/%s/mod.txt",n); if(!(b=mods_read(p))) return 0; for(l=strtok(b,"\n");l;l=strtok(0,"\n")) if(sscanf(l," %19[a-z] = %19[a-z]",k,v)==2&&!strcmp(k,"saves")) r=!strcmp(v,"shared"); free(b); return r; }
+static void saves_start(void)
+{
+    int n,i,k=8; char **o=order(&n),p[300]; const char *q; uint32_t a; FILE *f; for(i=0;i<n;i++) if(folder(o[i])&&!shared(o[i])){
+        if(k+strlen(o[i])>60){ mods_log("too many mods for the name of the folder of saved games: %s is left out of it",o[i]); continue; }
+        saves[k]=k==8?'_':'+'; for(k++,q=o[i];*q;q++) saves[k++]=isalnum((uint8_t)*q)||strchr("-_.",*q)?*q:'_'; saves[k]=0; }
+    if(k>8){
+#ifdef _WIN32
+        CreateDirectoryA(saves,0);
+#else
+        mkdir(saves,0755);
+#endif
+        a=(uint32_t)(uintptr_t)saves; mods_write(mods_image+0x386848,&a,4); }                                        /* 786848: where the game keeps the name of the folder */
+    snprintf(p,sizeof p,"%s/start.dat",saves); if((f=fopen(p,"rb"))) fclose(f); else mods_fresh=1;
+}
 void mods_start(uint8_t *image)
 {
     static int once; int n; if(once++) return; mods_image=image; order(&n); if(!n) return;                           /* without mods the game stays as it is */
     if(memcmp(image+0x1458A0,"\x8b\xc2\x8b\x15",4)&&image[0x1458A0]!=0xE9){ mods_log("this u9.exe is not version 1.19f; no mod is loaded"); return; }
-    tables_start(); texts_start(); dialogue_start(); football_start(); if(!mods_dry){ FILE *f; if(!problems&&(f=fopen("mods/log.txt","w"))){ fprintf(f,"%d mods, no problems\n",n); fclose(f); } }
+    if(!mods_dry) saves_start();
+    tables_start(); texts_start(); dialogue_start(); football_start(); if(!mods_dry){ FILE *f; if(!problems&&(f=fopen("mods/log.txt","w"))){ fprintf(f,"%d mods, no problems\nsaved games: %s\n",n,saves); fclose(f); } }
 }
 int mods_problems(void){ return problems; }
 __attribute__((weak)) void dialogue_start(void){}

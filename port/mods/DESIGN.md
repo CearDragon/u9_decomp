@@ -11,6 +11,7 @@ tables are overwritten, functions that ask for a text or run a conversation are 
       <mod>/tables/*.txt    only the rows and columns that change
       <mod>/texts/*.txt     only the lines that change
       <mod>/dialogue/*.txt  whole conversations
+      <mod>/mod.txt         `saves = shared`: this mod needs no saved games of its own (see README.md, Saved games)
       <mod>/schema/*.txt    descriptions of further tables, in the format below
 Missing file, row or column: the value of the program stays. A mistake is reported in `mods/log.txt` with file and line, and that line is left out; the game never stops because of a mod.
 

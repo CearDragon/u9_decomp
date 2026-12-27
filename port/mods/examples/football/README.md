@@ -19,6 +19,10 @@ The game's files and `u9.exe` stay as they are.
 
 A goal counts on the score board, with a fanfare; after four seconds the ball lies in the middle again, also when it has been far outside for three seconds.
 
+## Saved games and the first start
+The mod has saved games of its own, in the folder `savegame_football` beside `savegame`; yours are neither read nor changed. The first time there are none: then you stand on the pitch at once, dressed, at ten in the morning, instead of waking up on Earth. End takes you to the bedroom, where the story begins.
+To play football in a game of yours, copy its `u9gameN.sav` from `savegame` to `savegame_football` and load it with the journal.
+
 ## Good to know
 - **Before you take the mod away, press End to go back, and save.** The ground under the pitch is made level, but only in memory. Without the mod the old hills are there again, up to 356 units (nearly three times the Avatar's height) above the pitch, and an Avatar saved on the pitch stands under them.
 - Nothing of the mod is written into saved games: ball and score begin anew each time.

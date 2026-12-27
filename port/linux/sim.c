@@ -2,7 +2,7 @@
    Clock: moves U9_SIM_STEP ms (33) at the end of each picture, and by what the game asks to wait; nothing really waits.
    Threads: one runs at a time. They change only where one waits, and at the end of a picture, where the others work until they have nothing left to do.
    Memory: always at the same addresses. No drawing (U9_SIM_DRAW=1: with a window), no sound (the buffers still run by the clock). Mouse and keys of the desktop are not read.
-   FILE, one line each, frames counted from the first picture:   FRAME key VK 1|0     FRAME move DX DY     FRAME button 0|1|2 1|0     FRAME end     FRAME step MS (another length of the frame from here on)
+   FILE, one line each, frames counted from the first picture:   FRAME key VK 1|0     FRAME move DX DY     FRAME to X Y (the pointer, on the screen of the game)     FRAME button 0|1|2 1|0     FRAME shot N (picture into N.ppm beside U9_SIM_OUT, only with U9_SIM_DRAW=1)     FRAME end     FRAME talkend N (from here on: when no conversation has been going on for N pictures, do the rest of U9_TEST at once and end; needs U9_SIM_EVENTS)     FRAME step MS (another length of the frame from here on)
    U9_SIM_OUT=FILE: one line a picture: number, clock, seed of the random numbers, length of the frame for the game, picture (all that was drawn), sound (what plays, where) and, every U9_SIM_FULL pictures (30), all variables of the program.
    U9_SIM_DUMP=FRAME: these variables into FILE.mem, to find what differs. U9_SIM_EVENTS=FILE: what happens in the game (simlog.c).
    U9_SIM_WRITES=FILE: every fwrite of the game: stream, bytes and the return addresses into the program: which function writes which part of a saved game.
@@ -54,6 +54,13 @@ static void end(void)
 {
     struct timespec t; double s; clock_gettime(CLOCK_MONOTONIC,&t); s=t.tv_sec-t0.tv_sec+(t.tv_nsec-t0.tv_nsec)/1e9; fprintf(stderr,"sim: %u pictures, %.1f s of the game in %.1f s\n",frame,(vt-600000)/1000.,s); if(out) fclose(out); if(wlog) fclose(wlog); sim_events_close(); fflush(0); _exit(0);
 }
+void glReadPixels(int,int,int,int,u32,u32,void*); void glPixelStorei(u32,int); extern int screen_w,screen_h;
+static void shot(int n)
+{
+    char b[1100],*e; FILE *f; int y; u8 *p; if(!sim_draw||!outname) return; snprintf(b,1000,"%s",outname); e=strrchr(b,'/'); sprintf(e?e+1:b,"%d.ppm",n); if(!(f=fopen(b,"wb"))) return;
+    p=malloc(screen_w*screen_h*3); glPixelStorei(0xd05,1); glReadPixels(0,0,screen_w,screen_h,0x1907,0x1401,p); fprintf(f,"P6 %d %d 255\n",screen_w,screen_h); for(y=screen_h;y--;) fwrite(p+y*screen_w*3,3,screen_w,f); fclose(f); free(p);
+}
+extern int sim_talks,test_hurry; static int quiet,still;
 void sim_frame(void)                                                                              /* at the end of each picture */
 {
     u32 p,pic=sim_hash,snd_; char *e; int n; if(!frame) clock_gettime(CLOCK_MONOTONIC,&t0);
@@ -61,9 +68,9 @@ void sim_frame(void)                                                            
     sim_hash=2166136261u; sim_sound(step); snd_=sim_hash;
     if(out){ fprintf(out,"%u %u %08x %u %08x %08x",frame,vt-600000,seed(),*(u32*)0x83d3a0,pic,snd_); if(full&&frame%full==0){ sim_hash=2166136261u; hash((void*)0x77f000,0x1336000-0x77f000); fprintf(out," %08x",sim_hash); } fputc('\n',out); }
     if(frame==dump&&outname){ char b[1100]; FILE *f; snprintf(b,sizeof b,"%s.mem",outname); if((f=fopen(b,"wb"))){ fwrite((void*)0x77f000,1,0x1336000-0x77f000,f); fclose(f); } }
-    sim_events(frame); if(round_) rounding(); sim_hash=2166136261u; frame++; vt+=step; spins=0;
+    sim_events(frame); if(quiet){ still=sim_talks?0:still+1; if(still==quiet) test_hurry=1; if(still==quiet+10) end(); } if(round_) rounding(); sim_hash=2166136261u; frame++; vt+=step; spins=0;
     while(script&&*script){ char w[16]=""; int a=0,b=0; u32 f=strtoul(script,&e,10); if(e!=script&&f>frame) break; n=e==script?0:sscanf(e," %15s %i %i",w,&a,&b); script=strchr(script,'\n'); if(script) script++;
-        if(n<1) continue; if(!strcmp(w,"end")) end(); else if(!strcmp(w,"key")) sim_key(a,b); else if(!strcmp(w,"move")) sim_move(a,b); else if(!strcmp(w,"button")) sim_button(a,b); else if(!strcmp(w,"step")){ if(a>0) step=a; } else fprintf(stderr,"sim: not understood: %s\n",w); }
+        if(n<1) continue; if(!strcmp(w,"end")) end(); else if(!strcmp(w,"key")) sim_key(a,b); else if(!strcmp(w,"move")) sim_move(a,b); else if(!strcmp(w,"talkend")) quiet=a; else if(!strcmp(w,"to")) sim_to(a,b); else if(!strcmp(w,"shot")) shot(a); else if(!strcmp(w,"button")) sim_button(a,b); else if(!strcmp(w,"step")){ if(a>0) step=a; } else fprintf(stderr,"sim: not understood: %s\n",w); }
 }
 void sim_start(char **argv)
 {

@@ -7,6 +7,11 @@ __declspec(dllimport) int __stdcall ReadFile(void *, void *, unsigned, unsigned 
 __declspec(dllimport) int __stdcall WriteFile(void *, const void *, unsigned, unsigned *, void *);
 __declspec(dllimport) int __stdcall CloseHandle(void *);
 unsigned __cdecl strlen(const char *);
+__declspec(dllimport) void *__stdcall LoadLibraryA(const char *);
+__declspec(dllimport) void *__stdcall GetProcAddress(void *, const char *);
+__declspec(dllimport) char *__stdcall GetCommandLineA();
+__declspec(dllimport) unsigned __stdcall GetModuleFileNameA(void *, char *, unsigned);
+__declspec(dllimport) void __stdcall ExitProcess(unsigned);
 }
 static unsigned char on[FIX_COUNT + 1];
 static int ready;
@@ -35,5 +40,19 @@ extern "C" void __cdecl u9_fixes_start()
         say(on[i] ? "on   " : "off  "); say(u9_groups[u9_fixes[i].group]); say(gap); say(u9_fixes[i].name); say("  ("); say(u9_fixes[i].ur); say(")\r\n");
     }
     if (lg != (void *)-1) CloseHandle(lg);
+}
+// starts the program again, the same way it was started, and ends this one; comes back only if that fails. once: the event by which the game sees a second copy of itself
+extern "C" void __cdecl u9_restart(void **once)
+{
+    static char name[600], line[2048]; unsigned info[17], proc[4], i;
+    typedef int (__stdcall *Create)(const char *, char *, void *, void *, int, unsigned, void *, const char *, void *, void *);
+    Create create = (Create)GetProcAddress(LoadLibraryA("kernel32.dll"), "CreateProcessA");
+    const char *c = GetCommandLineA();
+    if (!create || !GetModuleFileNameA(0, name, sizeof name - 1) || strlen(c) >= sizeof line) return;
+    for (i = 0; (line[i] = c[i]) != 0; i++) {}
+    for (i = 0; i < 17; i++) info[i] = 0;
+    info[0] = sizeof info;
+    if (*once) { CloseHandle(*once); *once = 0; }
+    if (create(name, line, 0, 0, 0, 0, 0, 0, info, proc)) ExitProcess(0);
 }
 extern "C" int __cdecl u9_fixed(int i) { if (!ready) u9_fixes_start(); return on[i]; }

@@ -5,6 +5,8 @@
 #include <sys/stat.h>
 #include <sys/uio.h>
 #include <malloc.h>
+#include <signal.h>
+char **program_args; void SDL_Quit(void); extern int sim_draw;
 __thread u32 last_error; int screen_w=1024,screen_h=768;
 #define HOME_DRIVE "C:\\U9"
 /* ---------------------------------------------------------------- paths */
@@ -192,6 +194,12 @@ static void *W LoadLibraryA(const char *n){ static char *k[32]; int i; char b[10
 static int W FreeLibrary(void *h){ return 1; }
 static void *W GetProcAddress(void *h,const char *n){ void *p=h==image||!h?0:resolve(h,n); if(!p) logf_("no function %s in %s\n",(u32)n<65536?"(ordinal)":n,h==image?"u9.exe":(char*)h); return p; }
 static void W ExitProcess(u32 c){ logf_("exit %u\n",c); if(sim){ fprintf(stderr,"sim: the program ended by itself\n"); sim_events_close(); } fflush(0); _exit(c); } static int W TerminateProcess(void *p,u32 c){ ExitProcess(c); return 1; } static void W FatalAppExitA(u32 a,const char *m){ fprintf(stderr,"fatal: %s\n",m); _exit(3); }
+/* only the program itself can be started, again: it takes the place of this one. In tests U9_TEST_AFTER and U9_SIM_AFTER are the scripts from then on */
+static int W CreateProcessA(const char *n,char *l,void *a,void *b,int c,u32 d,void *e,const char *f,void *g,void *h)
+{
+    char *t; int i; sigset_t s; if(!strcasestr(n,"u9.exe")){ last_error=2; return 0; } logf_("start again\n"); if((t=getenv("U9_TEST"))){ t=getenv("U9_TEST_AFTER"); if(t) setenv("U9_TEST",t,1); else unsetenv("U9_TEST"); } if((t=getenv("U9_SIM_AFTER"))) setenv("U9_SIM",t,1);
+    if(sim) sim_events_close(); fflush(0); if(!sim||sim_draw) SDL_Quit(); for(i=3;i<1024;i++) fcntl(i,F_SETFD,FD_CLOEXEC); sigemptyset(&s); sigprocmask(SIG_SETMASK,&s,0); execv("/proc/self/exe",program_args); perror("u9linux: start again"); last_error=2; return 0;
+}
 static void W OutputDebugStringA(const char *s){ logf_("debug: %s",s); } static u32 W SetErrorMode(u32 m){ return 0; } static int W SetConsoleCtrlHandler(void *f,int a){ return 1; }
 static void *W SetUnhandledExceptionFilter(void *f){ return 0; } static i32 W UnhandledExceptionFilter(void *p){ return 0; }
 static void W RaiseException(u32 c,u32 f,u32 n,u32 *a){ fprintf(stderr,"u9linux: the program raises exception %08x from %p\n",c,__builtin_return_address(0)); _exit(3); }
@@ -207,5 +215,5 @@ E(HeapCreate)E(HeapDestroy)E(HeapAlloc)E(HeapReAlloc)E(HeapFree)E(HeapSize)E(Vir
 E(CreateFileA)E(ReadFile)E(WriteFile)E(SetFilePointer)E(SetEndOfFile)E(GetFileSize)E(FlushFileBuffers)E(GetFileType)E(LockFile)E(UnlockFile)E(GetFileTime)E(FileTimeToLocalFileTime)E(FileTimeToSystemTime)E(GetSystemTime)E(GetTimeZoneInformation)E(GetFileAttributesA)E(SetFileAttributesA)E(DeleteFileA)E(MoveFileA)E(CreateDirectoryA)E(GetCurrentDirectoryA)E(GetFullPathNameA)E(GetModuleFileNameA)E(FindFirstFileA)E(FindNextFileA)E(FindClose)E(CloseHandle)E(CreateFileMappingA)E(MapViewOfFile)E(MapViewOfFileEx)E(UnmapViewOfFile)E(FlushViewOfFile)E(GetLogicalDrives)E(GetDriveTypeA)E(GetVolumeInformationA)E(DeviceIoControl)
 E(GetPrivateProfileStringA)E(GetPrivateProfileIntA)E(GetPrivateProfileSectionA)E(WritePrivateProfileStringA)
 E(GetACP)E(GetOEMCP)E(IsValidCodePage)E(IsValidLocale)E(GetUserDefaultLCID)E(EnumSystemLocalesA)E(GetCPInfo)E(MultiByteToWideChar)E(WideCharToMultiByte)E(LCMapStringA)E(LCMapStringW)E(GetStringTypeA)E(GetStringTypeW)E(CompareStringA)E(CompareStringW)E(GetLocaleInfoA)E(GetLocaleInfoW)E(GetDateFormatA)E(lstrcpyA)E(lstrlenA)E(lstrcmpiA)E(FormatMessageA)
-E(GetVersion)E(GetVersionExA)E(GetSystemInfo)E(GetStartupInfoA)E(GetCommandLineA)E(GetEnvironmentStrings)E(GetEnvironmentStringsW)E(FreeEnvironmentStringsA)E(FreeEnvironmentStringsW)E(SetEnvironmentVariableA)E(GetStdHandle)E(SetStdHandle)E(SetHandleCount)E(GetModuleHandleA)E(LoadLibraryA)E(FreeLibrary)E(GetProcAddress)E(ExitProcess)E(TerminateProcess)E(FatalAppExitA)E(OutputDebugStringA)E(SetErrorMode)E(SetConsoleCtrlHandler)E(SetUnhandledExceptionFilter)E(UnhandledExceptionFilter)E(RaiseException)E(RtlUnwind)E(FindResourceA)E(LoadResource)E(FreeResource)
+E(GetVersion)E(GetVersionExA)E(GetSystemInfo)E(GetStartupInfoA)E(GetCommandLineA)E(GetEnvironmentStrings)E(GetEnvironmentStringsW)E(FreeEnvironmentStringsA)E(FreeEnvironmentStringsW)E(SetEnvironmentVariableA)E(GetStdHandle)E(SetStdHandle)E(SetHandleCount)E(GetModuleHandleA)E(LoadLibraryA)E(FreeLibrary)E(GetProcAddress)E(CreateProcessA)E(ExitProcess)E(TerminateProcess)E(FatalAppExitA)E(OutputDebugStringA)E(SetErrorMode)E(SetConsoleCtrlHandler)E(SetUnhandledExceptionFilter)E(UnhandledExceptionFilter)E(RaiseException)E(RtlUnwind)E(FindResourceA)E(LoadResource)E(FreeResource)
 {"winmm.dll","timeGetTime",GetTickCount},{0,0,0}};

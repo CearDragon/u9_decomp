@@ -37,8 +37,8 @@ static float clampf(float a,float lo,float hi){ return a<lo?lo:a>hi?hi:a; }
 static struct { const char *name; float v; } set[]={
     {"map",9},{"x",43904},{"y",73216},{"length",2048},{"width",1280},{"level",1},{"bank",6},{"goal_width",320},{"goal_height",168},{"goal_depth",112},
     {"ball",13},{"gravity",700},{"bounce",.62f},{"grip",.55f},{"rolling",70},{"drag",.00019f},{"curl",.006f},
-    {"kick",800},{"kick_hard",1700},{"kick_lift",17},{"reach",130},{"key",0x23} };
-enum { MAP,X,Y,LENGTH,WIDTH,LEVEL,BANK,GW,GH,GD,BALL,GRAVITY,BOUNCE,GRIP,ROLLING,DRAG,CURL,KICK,HARD,LIFT,REACH,KEY,SETTINGS };
+    {"kick",800},{"kick_hard",1700},{"kick_lift",17},{"reach",130},{"key",0x23},{"start",1},{"clothes",1} };
+enum { MAP,X,Y,LENGTH,WIDTH,LEVEL,BANK,GW,GH,GD,BALL,GRAVITY,BOUNCE,GRIP,ROLLING,DRAG,CURL,KICK,HARD,LIFT,REACH,KEY,START,CLOTHES,SETTINGS };
 #define S(i) set[i].v
 static int found;
 static void read_settings(const char *path,const char *mod)
@@ -76,6 +76,18 @@ static int own_page(void *at)
 #endif
     have[owned++]=p; return 1;
 }
+#ifdef _WIN32
+/* Windows lets nobody write into a view that was opened for reading only. So the game's files are opened as private copies: what is written stays in memory, the file is not touched */
+static LPVOID (WINAPI *view_)(HANDLE,DWORD,DWORD,DWORD,SIZE_T,LPVOID);
+static LPVOID WINAPI view_at(HANDLE h,DWORD acc,DWORD hi,DWORD lo,SIZE_T n,LPVOID at){ LPVOID p=acc==FILE_MAP_READ?view_(h,FILE_MAP_COPY,hi,lo,n,at):0; return p?p:view_(h,acc,hi,lo,n,at); }
+static LPVOID WINAPI view(HANDLE h,DWORD acc,DWORD hi,DWORD lo,SIZE_T n){ return view_at(h,acc,hi,lo,n,0); }
+static void private_views(void)
+{
+    uint8_t *m=(uint8_t*)0x400000; IMAGE_NT_HEADERS *h=(void*)(m+((IMAGE_DOS_HEADER*)m)->e_lfanew); IMAGE_IMPORT_DESCRIPTOR *d=(void*)(m+h->OptionalHeader.DataDirectory[1].VirtualAddress); void *a=(void*)view,*b=(void*)view_at;
+    view_=(void*)GetProcAddress(GetModuleHandleA("kernel32.dll"),"MapViewOfFileEx"); if(!view_) return;
+    for(;d->Name;d++){ uint32_t *n=(uint32_t*)(m+(d->OriginalFirstThunk?d->OriginalFirstThunk:d->FirstThunk)); void **t=(void**)(m+d->FirstThunk); if(d->OriginalFirstThunk) for(;*n;n++,t++) if(!(*n>>31)){ const char *s=(char*)m+*n+2; if(!strcmp(s,"MapViewOfFile")) mods_write(t,&a,4); if(!strcmp(s,"MapViewOfFileEx")) mods_write(t,&b,4); } }
+}
+#endif
 static uint32_t *cell(uint32_t m,int x,int y){ return ((THIS uint32_t*(*)(uint32_t,int,int))0x4e0820)(m,x,y); }
 static void level(uint32_t m)
 {
@@ -183,9 +195,10 @@ static void play(void)
 static THIS void (*effects_)(uint32_t); static THIS int (*mouse_)(uint32_t,uint32_t*); static THIS int (*key_)(uint32_t,uint32_t*); static THIS int (*load_)(uint32_t,int);
 static THIS int load(uint32_t m,int a){ int r=load_(m,a); if(r&&S(LEVEL)&&P(m,0x20)==(uint32_t)S(MAP)) level(m); return r; }
 static int to_goal;                                                                  /* pictures until the view is turned to the goal, after the key */
+static void begin(void);
 static THIS void effects(uint32_t cam)
 {
-    V m; effects_(cam); if(!world()||!map()||cam!=camera()||P(map(),0x20)!=(uint32_t)S(MAP)||!G(0x98f31c)||!where(0,&m)||fabsf(m.x-cx())>5000||fabsf(m.y-cy())>5000){ here=0; return; }
+    V m; effects_(cam); if(mods_fresh&&S(START)) begin(); if(!world()||!map()||cam!=camera()||P(map(),0x20)!=(uint32_t)S(MAP)||!G(0x98f31c)||!where(0,&m)||fabsf(m.x-cx())>5000||fabsf(m.y-cy())>5000){ here=0; return; }
     if(!here){ here=1; build(); kickoff(); held=wind=-1; }
     if(to_goal&&!--to_goal){ float *y=(float*)(P(world(),0xc0)+0x44); if(trace) fprintf(trace,"yaw %g\n",*y); *y=1.5708f; } play(); draw(P(cam,4));
 }
@@ -203,15 +216,25 @@ static void go(int n,V p)
     float at[3]={p.x,p.y,p.z},q[4]={0,0,0,1}; uint32_t m=((FAST uint32_t(*)(int))0x4df250)(n); if(!m) return; here=0;
     ((THIS void(*)(uint32_t,uint32_t,uint32_t,int,float*,float*,int))0x49ed20)(world(),m,0,0,at,q,P(map(),0x20)==(uint32_t)n);
 }
+static void kick_off_here(void){ uint32_t k=((FAST uint32_t(*)(int))0x4df250)((int)S(MAP)),*c; if(!k) return; c=cell(k,(int)(S(X)+110)/128,(int)S(Y)/128); go((int)S(MAP),v3(S(X)+110,S(Y)+15,c?((*c&0xfff)<<2)+20.f:0)); to_goal=3; }
 static THIS int key(uint32_t w,uint32_t *m)
 {
     V p; if(m[0]!=0x20000||m[3]!=(uint32_t)S(KEY)||(m[5]&0x1fec)!=0x20||paused()||!world()||!map()||!where(0,&p)) return key_(w,m);
     if(here&&home.on){ home.on=0; go(home.map,home.at); return 1; } home.on=1; home.map=P(map(),0x20); home.at=p;
-    { uint32_t k=((FAST uint32_t(*)(int))0x4df250)((int)S(MAP)),*c; if(!k) return 1; c=cell(k,(int)(S(X)+110)/128,(int)S(Y)/128); go((int)S(MAP),v3(S(X)+110,S(Y)+15,c?((*c&0xfff)<<2)+20.f:0)); to_goal=3; }
-    return 1;
+    kick_off_here(); return 1;
+}
+/* the first start with this mod: not the house on Earth and its story, but the pitch, dressed and with the interface */
+static void begin(void)
+{
+    static int n; int i; V p; uint32_t w; static const int part[7]={5,6,9,8,7,0,1}; if(!world()||!map()||!where(0,&p)) return; n++;
+    if(n==20){ home.on=1; home.map=P(map(),0x20); home.at=p; if((w=G(0x83d3b0))) P(w,0xa8)=10*540000; kick_off_here(); }        /* at ten in the morning */
+    if(n==60){ ((FAST char(*)(int))0x5b7220)((int)S(CLOTHES)); w=((THIS uint32_t(*)(uint32_t))0x5c3fa0)(G(0x13259c4)); if(w&&(w=P(w,0xd8))) for(i=0;i<7;i++) ((THIS void(*)(uint32_t,int,int))0x5ae490)(w,part[i],1); w=P(G(0x98f324),0); if(w&&P(w,0x10)) ((THIS int(*)(uint32_t,int))0x559000)(P(w,0x10),0xac); mods_fresh=0; }          /* animation AC: stands; until now the Avatar lies as in bed */
 }
 void football_start(void)
 {
     char *n; if(!mods_each("football",read_settings)||!found) return; if((n=getenv("U9_FOOTBALL"))) trace=fopen(n,"w");
+#ifdef _WIN32
+    if(S(LEVEL)) private_views();
+#endif
     load_=mods_hook(0x4df8d0,load,7); effects_=mods_hook(0x55fae0,effects,10); mouse_=mods_hook(0x498780,mouse,6); key_=mods_hook(0x49a6a0,key,7);
 }

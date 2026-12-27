@@ -78,6 +78,7 @@ static void pump(void)
 /* the same from the script of sim.c */
 void sim_key(int v,int d){ int alt=(keys[0x12]&0x80)&&v!=0x12; v&=255; if(d) latch[v]=1,keys[v]^=1,keys[v]|=0x80; else keys[v]&=0x7f; post(mainwin(),d?(alt?0x104:0x100):(alt?0x105:0x101),v,keylp(v,d,0)); if(d&&(v==27||v==13||v==8||v==9||v==32||v>='0'&&v<='9')) post(mainwin(),0x102,v,keylp(v,1,0)); else if(d&&v>='A'&&v<='Z'&&!alt&&!(keys[0x11]&0x80)) post(mainwin(),0x102,keys[0x10]&0x80?v:v+32,keylp(v,1,0)); }
 void sim_move(int dx,int dy){ mx=within(mx+dx,screen_w); my=within(my+dy,screen_h); moved(capture?capture:top); }
+void sim_to(int x,int y){ sim_move(x-mx,y-my); }
 void sim_button(int b,int d){ static const u8 V[]={1,2,4}; if((u32)b>2) return; if(d) keys[V[b]]|=0x80,latch[V[b]]=1; else keys[V[b]]&=0x7f; post(capture?capture:top,0x201+b*3+!d,mk(),my<<16|mx); }
 /* the menu over the game (glide/overlay.cpp): takes the input itself; the game still hears the end of keys and buttons that it saw begin */
 static int ovx,ovy; unsigned overlay_ms(void){ return ticks(); }

@@ -8,7 +8,7 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <SDL2/SDL.h>
-static char *text,*at; static u32 last,start; static int state;
+static char *text,*at; static u32 last,start; static int state; int test_hurry;
 static u32 value(char *s)
 {
     char *q; if(*s=='$') return last+(s[1]=='+'?strtoul(s+2,0,16):0); if(*s=='"'){ char *e=strrchr(++s,'"'); if(e) *e=0; return (u32)strdup(s); }
@@ -28,7 +28,7 @@ void test_step(void)
     if(!state){ FILE *f; long n; char *p=getenv("U9_TEST"); state=-1; if(!p||!(f=fopen(p,"r"))) return; fseek(f,0,SEEK_END); n=ftell(f); rewind(f); at=text=calloc(n+2,1); fread(text,1,n,f); fclose(f); mmap((void*)0x10000000,4096,3,0x32,-1,0); start=sim?ticks():SDL_GetTicks(); state=1; }
     for(;;){
         char *e,*w[24],*s; int n=0,i,k=0; u32 a[24],c=0,d=0; while(*at=='\n'||*at==' ') at++; if(!*at){ state=-1; return; } e=strchr(at,'\n'); if(*at=='#'){ at=e?e+1:at+strlen(at); continue; }
-        if((sim?ticks():SDL_GetTicks())-start<(u32)(atof(at)*1000)) return;
+        if(!test_hurry&&(sim?ticks():SDL_GetTicks())-start<(u32)(atof(at)*1000)) return;
         if(e) *e=0; fprintf(stderr,"test: %s\n",at); s=at; at=e?e+1:at+strlen(at);
         while(*s&&n<24){ while(*s==' ') s++; if(!*s) break; w[n++]=s; if(*s=='"') for(s++;*s&&*s!='"';s++); while(*s&&*s!=' ') s++; if(*s) *s++=0; }
         if(n<3&&!(n==2)) continue;

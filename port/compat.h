@@ -8,6 +8,7 @@
 #include "fixes.h"
 extern "C" int __cdecl u9_fixed(int);
 extern "C" void __cdecl u9_fixes_start();
+extern "C" void __cdecl u9_restart(void **once);
 extern "C" int u9_menu_closed;
 #define FIXED(x) u9_fixed(x)
 /* the last type number that the test "is this process a spell" takes. 0x98 BlowItems, 0x99 FadeArmorProcess and 0x9a FireRingWatcher are helpers of spells: their tables end at slot 050, those of spells at 060 */

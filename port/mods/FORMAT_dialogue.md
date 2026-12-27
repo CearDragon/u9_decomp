@@ -108,7 +108,7 @@ lecture 45, listen 46, negate 53, negate_a 54, negate_b 55, negate_c 56, nod 57,
         reply "What about the bridge?" -> 6
     ask
 
-- They are shown in the order of the file; at most 32. The gesture is made by the Avatar when the reply is chosen.
+- **They are shown in the opposite order of the file: the reply written last stands at the top and is key 1.** So write the farewell first. At most 32. The gesture is made by the Avatar when the reply is chosen.
 - **Two replies shown together need different texts.** The game finds the chosen one by its text, so the second of two equal ones leads where the first one leads.
 - `question Mira: "What shall it be?"` sets the line above the replies.
 - `ask` is `show replies` and waiting together. `more reply` begins a new group; it only keeps the program's exact order of work, a mod does not need it.
@@ -179,8 +179,8 @@ the real date of the player's calendar instead of the day in the game.
 
 Notes
 - Flags go from 0 to 1023. The game's own names are in the extracted `names.txt`; to write them instead of the numbers, copy that file into the `dialogue` folder of your mod. Before you use a free number, look there and in the other files.
-- `give P item I quality K` creates one item; `give P amount N of item I` is for things that are counted, such as gold. The quality is the link number of the object; 0 for ordinary things.
-- `run trigger` starts a script of the map (a door, a scene). `buying list` and `selling list` are the numbers of price lists. `fight P against Q` begins when the conversation ends.
+- `give P item I quality K` creates one item; `give P amount N of item I` is for things that are counted: gold (item 908) for the Avatar always works; anything else, and gold for other persons, only grows a stack that the person already has, otherwise nothing happens. Then use `give P item I quality K` first. The quality is the link number of the object; 0 for ordinary things.
+- `run trigger` starts a script of the map (a door, a scene). An object with link number 0 does not run its script, unless its type is below 512; give things on maps of your own a link number. `buying list` and `selling list` are the numbers of price lists. `fight P against Q` begins when the conversation ends.
 - The lines with `shot` and `last line` belong to the spoken line directly before them. `special function` numbers are those of the program's scripts.
 
 ## Names for numbers

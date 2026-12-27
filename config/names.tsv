@@ -7311,7 +7311,7 @@ address	class	name	confidence	comment
 615EB0	-	Text_GetNpcText	H	Looks up a line with the prefix "<name of the NPC> : ", sets speaker and gesture; returns the text line.
 615FC0	-	Text_LookUp	H	Joins prefix and key, looks the id and the translated text up in the text file and returns a new text line; without a translation the key itself is the text.
 616120	-	MiscText_Get	H	Reads record idx of misctext.flx and returns a new text line with it; the second argument is the English text that is used if the record is missing.
-6161F0	ReplyList	AddReply	H	Appends an answer the player can choose, with the state number the script gets for it; returns the list for chaining.
+6161F0	ReplyList	AddReply	H	Puts an answer the player can choose at the front of the list, so the last one added is shown first, with the state number the script gets for it; returns the list for chaining.
 616280	ReplyList	SetReplyText	H	Sets the text line of the answer added last; returns the list for chaining.
 6162A0	ReplyList	Clear	H	Deletes all answers; inlined copy, unused.
 6162F0	ReplyList	BuildArrays	H	Fills the arrays of text pointers and text lines for the answer menu from the list.

@@ -22,6 +22,10 @@ Where the work stands: [STATE.md](STATE.md).
 
 Needed: clang 21, gcc with 32-bit support, mingw-w64, 32-bit SDL2.
 
+## Which functions the tests use
+
+`cover.py` keeps a tally of the game's functions that our tests enter: `sim/coverage.tsv` (every function with the parts that use it) and `sim/COVERAGE.md` (areas, classes never used, functions next to used ones). `alltests.sh` adds to it at every run. For a new test: `cover.py next`, `cover.py show AI_Dragon`, then `cover.py run PART` or `cover.py add PART DIR`. Entered does not mean that the result was checked.
+
 ## The patch for players
 
 `u9_clang.exe` contains the game, so only the difference to the player's own `u9.exe` can be passed on:

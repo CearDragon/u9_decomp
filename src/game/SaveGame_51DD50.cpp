@@ -88,6 +88,15 @@ void Saver_51D250::LoadFromSlot(int num) {
             }
         }
         if (!err && go) {
+#ifdef U9_MODERN
+            if (num == 0 && FIXED(FIX_NEW_GAME)) {   // fault of the original: if the Avatar is on Earth the map is not loaded anew, and what was taken from the house stays away; the records of the people stay too
+                extern void *g_ae7ca8_553960j;
+                remove_51D250(PATH_51D250(g_save_51D250, s_78F88C_51D250));
+                remove_51D250(PATH_51D250(g_save_51D250, s_78F898_51D250));
+                remove_51D250(PATH_51D250(g_save_51D250, s_78F8A8_51D250));
+                u9_restart(&g_ae7ca8_553960j);
+            }
+#endif
             Avatar_WearArmorSet(0);
             Slot_51D250 a, b;
             a.set(g_av_51D250->Avatar_GetObject());

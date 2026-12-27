@@ -5,7 +5,7 @@
 # FXG = playable game folder with a save in slot 7 (Avatar's bedroom), FXO = folder for the runs. Needs xvfb-run, port/out/u9_clang.exe and port/out/bin/linux/u9linux
 export FXG=${FXG:-~/.cache/u9run/game_lx} FXO=${FXO:-~/.cache/u9run/fx}; H=$(dirname "$(readlink -f "$0")"); J=${J:-4}; [ -n "$X" ] && export X=$(readlink -f "$X"); mkdir -p "$FXO"; cd "$FXO" || exit 1
 AV='4F1D90 ecx=*98F31C'; SLOT='poke 100000DC $'; VENOM="13 $AV\n13 4C3910 ecx=0x10000200 \$\n13 $SLOT\n13 62D0B0 ecx=0x10000000"; LOAD='51DD30 ecx=*AD126C'
-declare -A C S
+declare -A C S A
 C[venom]="13 $LOAD 5\n17 $AV\n17 576FD0 ecx=\$ edx=0xd2\n17 show *98F31C+C4\n44 show *98F31C+C4\n44 show *98F31C+34"; S[venom]=46                 # load a game saved with venom; it must end by itself
 C[venomany]="$VENOM\n15 $LOAD 7\n19 show *98F31C+C4"; S[venomany]=21                                                                              # load another game while venom works
 C[marker]="13 4F9020 ecx=*98F324 0\n14 show *98F324+1024\n15 $LOAD 7\n19 show *98F324+1024\n19 $LOAD 7\n23 show *98F324+1024"; S[marker]=25       # load twice with a locked target
@@ -36,19 +36,20 @@ C[fade]="13 poke 10000654 0\n13 413810 ecx=0x10000654 edx=4956 [6190,9997,2080] 
 C[fade]+="\n14 4DF250 ecx=9\n14 49ED20 ecx=*850228 \$ 0 0 (69095.0,55044.0,2343.0) (0.0,0.0,0.0,1.0) 0\n17 4DF250 ecx=14\n17 49ED20 ecx=*850228 \$ 0 0 (6190.0,9997.0,2100.0) (0.0,0.0,0.0,1.0) 0\n19 show *10000640+14"; S[fade]=20      # a thing vanishes with a sound; leave the map half a second later, come back: it must be hidden
 PAN="\n%s 5C3FA0 ecx=*13259C4\n%s poke 10000660 \$\n%s show *10000660+D8+18"; FLY="13 714E80 0x120\n13 poke 10000670 \$\n13 546FD0 ecx=*10000670 *850228+BC 6300 9900 2300 1.0 0.1 0.0 0 4000 1 0\n14 51D250 ecx=*AD126C 4 \"cam\" \"x\""
 C[camera]="$FLY\n18 $LOAD 4${PAN//\%s/20.4}${PAN//\%s/26}"; S[camera]=27; C[oldcamera]="13 $LOAD 4${PAN//\%s/15.2}${PAN//\%s/22}"; S[oldcamera]=23      # save during a flight of the camera and load: state of the interface during the flight and after it; oldcamera: the save was made without the fix. New memory is filled with 205 (only with SIM=1)
+SHIRT='4C2090 ecx=0x10000500 [6228,9328,1980] 300 4957 7'; C[newgame]="13 $SHIRT\n13 poke 10000640 \$\n13 show *10000640\n13 4C3910 ecx=0x10000200 *10000640\n13 poke 10000654 \$\n13 4C4210 ecx=0x10000654\n14 $SHIRT\n14 show \$\n15 $LOAD 0\n19 $SHIRT\n19 show \$"; S[newgame]=21; A[newgame]="8 $SHIRT\n8 show \$"      # take the shirt away, then New Game: is it there again? A = the calls after the program has started itself again
 prep() { # case, folder
     mkdir -p $2/savegame; case $1 in
     venom) cp set_venom/savegame/u9game5.sav $2/savegame/;; poison) cp set_poison/savegame/u9game6.sav $2/savegame/;; oldcamera) cp set_camera/savegame/u9game4.sav $2/savegame/;; esac
     case $1 in poison|nosave) [ -d $2/static ] || { mkdir $2/static; for f in "$FXG"/static/*; do case $f in */fixed.*) cp "$f" $2/static/;; *) ln -s "$(readlink -f "$f")" $2/static/;; esac; done; }; chmod 444 $2/static/fixed.*; rm -f $2/savegame/u9game4.*;; esac
     case $1 in nosave) echo old > $2/savegame/u9game4.sav; rm -f $2/savegame/nonfixed.*; mkdir $2/savegame/nonfixed.14;; esac        # a folder of this name: the file cannot be written
 }
-L=(${*:-venom venomany marker poison nosave talk shield intel target invul kimberly block drown hound gust ring armor fade ${SIM:+falling camera oldcamera}})
+L=(${*:-venom venomany marker poison nosave talk shield intel target invul kimberly block drown hound gust ring armor fade ${SIM:+falling camera oldcamera newgame}})
 case " ${L[*]} " in *" venom "*|*" poison "*) rm -rf set_venom set_poison
 printf '%b\n' "$VENOM\n15 51D250 ecx=*AD126C 5 \"venom\" \"x\"" > set_venom.calls; printf '%b\n' "13 4F9850 ecx=*98F324 *98F324+0 5\n15 51D250 ecx=*AD126C 6 \"poison\" \"x\"" > set_poison.calls
 "$H/fixtest_run.sh" set_venom 18 "" & "$H/fixtest_run.sh" set_poison 18 "" & wait;;
 esac
 case " ${L[*]} " in *" oldcamera "*) rm -rf set_camera; printf '%b\n' "$FLY" > set_camera.calls; U9_SIM_FILL=205 "$H/fixtest_run.sh" set_camera 16 "all = off";; esac
-for c in "${L[@]}"; do for m in off on ${SIM:+orig}; do [ $c$m = talkorig ] && continue; rm -rf ${c}_$m; prep $c ${c}_$m; printf '%b\n' "${C[$c]}" > ${c}_$m.calls; [ $c = falling ] && echo "410 2" > ${c}_$m.step; echo ${c}_$m ${S[$c]} "all = ${m/orig/off}"; done; done | xargs -P $J -d '\n' -I{} bash -c 'set -- {}; x=; case $1 in *_orig) x=u9.exe;; talk_*) unset SIM;; esac; case $1 in camera_*|oldcamera_*) export U9_SIM_FILL=205;; esac; "$0" $1 $2 "$3 $4 $5" $x' "$H/fixtest_run.sh"
+for c in "${L[@]}"; do for m in off on ${SIM:+orig}; do [ $c$m = talkorig ] && continue; rm -rf ${c}_$m; prep $c ${c}_$m; printf '%b\n' "${C[$c]}" > ${c}_$m.calls; [ -n "${A[$c]}" ] && printf '%b\n' "${A[$c]}" > ${c}_$m.after; [ $c = falling ] && echo "410 2" > ${c}_$m.step; echo ${c}_$m ${S[$c]} "all = ${m/orig/off}"; done; done | xargs -P $J -d '\n' -I{} bash -c 'set -- {}; x=; case $1 in *_orig) x=u9.exe;; talk_*) unset SIM;; esac; case $1 in camera_*|oldcamera_*) export U9_SIM_FILL=205;; esac; "$0" $1 $2 "$3 $4 $5" $x' "$H/fixtest_run.sh"
 bad=0; shows() { grep -A1 "show" $1.log | sed -n 's/^test: = \([0-9a-f]*\) .*/\1/p' | tr '\n' ' '; }; crash() { grep -q "signal" $1.log && echo crash || echo runs; }
 want() { if [ "$2" = "$3" ]; then echo "ok    $1: $2"; else echo "WRONG $1: $2, expected $3"; bad=1; fi; }
 for c in "${L[@]}"; do case $c in
@@ -71,7 +72,9 @@ falling) for m in off on; do set -- $(shows falling_$m); want "falling $m: lies 
 ring|armor) dead() { grep -q "dying prematurely" $1.log && echo yes || echo no; }; want "$c off: a destructor of another class runs" "$(dead ${c}_off)" yes; want "$c on" "$(dead ${c}_on)" no;;
 fade) set -- $(shows fade_on); want "fade on: the thing is hidden after coming back" "$([ $((0x${1:-0}&0x40100)) = $((0x40100)) ] && echo yes || echo no)" yes;;
 camera|oldcamera) want "$c off: interface in the flight and after it" "$(shows ${c}_off)" "2 cdcdcdcd "; want "$c on" "$(shows ${c}_on)" "2 0 ";;
+newgame) again() { grep -q "start again" $1.log && echo yes || echo no; }; there() { shows $1 | awk '{print $NF=="0"?"no":"yes"}'; }
+  want "New Game off: the shirt is there again" "$(there newgame_off)" no; want "New Game on" "$(there newgame_on)" yes; want "New Game on: the program has started again" "$(again newgame_on)" yes;;
 hound) for m in off on; do set -- $(shows hound_$m); want "ice hound $m: pause over after 5 s" "$([ $((0x${1:-0})) -gt 190000 ] && [ $((0x${1:-0})) -lt 200000 ] && echo no || echo yes)" $([ $m = on ] && echo no || echo yes); done;;
-esac; [ -n "$SIM" ] && [ $c != talk ] && { v() { case $c in marker|poison) ;; *) shows $1;; esac; }     # marker: an address; poison: without the fix the time comes from an unset variable (0 in the clang build, rubbish in the original: the edge is there at once)
+esac; [ -n "$SIM" ] && [ $c != talk ] && { v() { case $c in newgame) there $1;; marker|poison) ;; *) shows $1;; esac; }     # marker: an address; poison: without the fix the time comes from an unset variable (0 in the clang build, rubbish in the original: the edge is there at once)
     want "$c: the original does the same as off" "$(crash ${c}_orig) $(v ${c}_orig)" "$(crash ${c}_off) $(v ${c}_off)"; }
 done; exit $bad

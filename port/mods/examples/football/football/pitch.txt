@@ -11,6 +11,8 @@ goal_width  = 320
 goal_height = 168
 goal_depth  = 112
 key         = 35        # Windows number of the key that takes you there and back: 35 = End
+start       = 1         # 1: without a saved game the mod begins on the pitch, at ten in the morning; 0: in the house on Earth, as always
+clothes     = 1         # .. and dressed in this set of armor (1 = leather)
 
 # The ball
 ball        = 13        # radius
