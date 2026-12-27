@@ -1,0 +1,89 @@
+# conversation of Nimrond as a state machine with 12 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Nimrond
+program 6EE190
+person Nimrond = 138
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        Nimrond aside [herald]: @8186C8
+        end
+    Nimrond aside [herald]: @8186AC
+    end
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        go 9
+    Nimrond [introduce]: @818660
+    go 4
+
+step 4              # from 1, 8, 15
+    reply @818608 -> 7
+    reply [worry] @818630 -> 5
+    reply [shrug] @818648 -> 6
+    if flag 19 ({F19}) and not flag 20 ({F20})
+        reply @818450 -> 8
+    ask
+
+step 5              # from 4, 6
+    Nimrond [lecture]: @818584
+    Nimrond [nod]: @818548
+    reply @818608 -> 7
+    reply [shrug] @818648 -> 6
+    if flag 19 ({F19}) and not flag 20 ({F20})
+        reply @818450 -> 8
+    ask
+
+step 6              # from 4, 5
+    Nimrond [shrug]: @8184BC
+    Nimrond [insist]: @818494
+    reply @818608 -> 7
+    reply [worry] @818630 -> 5
+    reply [nod_c] @818478 -> 14
+    if flag 19 ({F19}) and not flag 20 ({F20})
+        reply @818450 -> 8
+    ask
+
+step 14             # from 6
+    Nimrond [worry]: @8183CC
+    Nimrond [insist_a]: @818358
+    Nimrond [anger]: @818308
+    journal once 588: @818208
+    reply @818608 -> 7
+    reply [insist_a] @8181E4 -> 15
+    if flag 19 ({F19}) and not flag 20 ({F20})
+        reply @818450 -> 8
+    ask
+
+step 15             # from 14
+    Nimrond [negate_a]: @818164
+    Nimrond [shrug]: @818118
+    Avatar [nod_c]: @8180EC
+    Nimrond [nod]: @8180A4
+    go 4
+
+step 8              # from 4, 5, 6, 14
+    Nimrond [negate_a]: @818018
+    Nimrond [sigh]: @817FC4
+    journal once 589: @817F24
+    set flag 115 ({F115})
+    go 4
+
+step 9              # from 1
+    Nimrond [greet]: @817E8C
+    Nimrond [pleased_b]: @817E4C
+    reply @817DD8 -> 12
+    reply [nod] @817E08 -> 10
+    reply @817E18 -> 11
+    ask
+
+step 10, 11         # from 9
+    go 13
+
+step 13             # from 10
+    Nimrond: @817D74
+    Nimrond [herald]: @8186AC
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 7, 12          # from 4, 5, 6, 9, 14
+    end

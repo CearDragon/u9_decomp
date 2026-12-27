@@ -1,0 +1,106 @@
+# conversation of SirEris as a state machine with 14 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation SirEris
+program 6A4F60
+person SirEris = 63
+
+step 2              # started by the game
+    if flag 179 ({F179})
+        SirEris aside: @7E57C4
+    end
+
+step 1              # spoken to
+    if flag 179 ({F179})
+        if not flag 109 ({F109}) or not flag 108 ({F108}) or not flag 96 ({F96})
+            go 4
+        end
+    same as step 4
+
+step 4              # from 1
+    set flag 109 ({F109})
+    SirEris [sarcasm]: @7E5778
+    reply @7E56F4 -> 12
+    reply @7E5718 -> 13
+    reply @7E5740 -> 7
+    ask
+
+step 13             # from 4, 14, 15
+    SirEris [negate_a]: @7E5688
+    SirEris [insist_a]: @7E561C
+    SirEris [anger]: @7E5580
+    reply @7E548C -> 6
+    reply @7E56F4 -> 12
+    reply @7E5540 -> 8
+    reply @7E5740 -> 7
+    ask
+
+step 12             # from 4, 7, 8, 13, 14, 15, 17
+    SirEris [insist_c]: @7E54E8
+    reply @7E548C -> 6
+    reply @7E54C8 -> 14
+    reply @7E5718 -> 17
+    ask
+
+step 17             # from 12
+    SirEris [negate_a]: @7E5688
+    SirEris [insist_a]: @7E561C
+    SirEris [anger]: @7E5580
+    reply @7E548C -> 6
+    reply @7E56F4 -> 12
+    reply @7E54C8 -> 14
+    reply @7E5540 -> 8
+    reply @7E5740 -> 7
+    ask
+
+step 14             # from 12, 17
+    SirEris [shrug]: @7E53F4
+    SirEris: @7E53C4
+    reply @7E548C -> 6
+    reply @7E56F4 -> 12
+    reply @7E5718 -> 13
+    reply @7E53AC -> 15
+    ask
+
+step 16             # started by the game
+    SirEris: @7E5320
+    reply @7E548C -> 6
+    reply @7E5540 -> 8
+    reply @7E5740 -> 7
+    ask
+
+step 15             # from 14
+    SirEris [lecture]: @7E52A0
+    SirEris [insist_a]: @7E5248
+    reply @7E548C -> 6
+    reply @7E56F4 -> 12
+    reply @7E5718 -> 13
+    ask
+
+step 7              # from 4, 8, 13, 16, 17
+    SirEris [anger]: @7E51A8
+    SirEris [plead]: @7E5168
+    reply @7E548C -> 6
+    reply @7E56F4 -> 12
+    reply @7E5540 -> 8
+    ask
+
+step 8              # from 7, 13, 16, 17
+    SirEris [plead]: @7E50CC
+    SirEris [insist_b]: @7E5068
+    SirEris [accuse]: @7E4FD4
+    reply @7E548C -> 6
+    reply @7E56F4 -> 12
+    reply @7E5740 -> 7
+    ask
+
+step 100            # started by the game
+    if flag 109 ({F109}) and flag 108 ({F108}) and flag 96 ({F96})
+        SirEris aside everywhere: @7E4FC8
+    end
+
+step 101            # started by the game
+    if flag 109 ({F109}) and flag 108 ({F108}) and flag 96 ({F96})
+        SirEris aside everywhere [proffer]: @7E4F38
+    end
+
+step 6              # from 7, 8, 12, 13, 14, 15, 16, 17
+    end

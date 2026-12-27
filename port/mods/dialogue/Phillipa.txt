@@ -1,0 +1,36 @@
+# conversation of Phillipa as a state machine with 5 states; heals, trades. Out of your own copy of the game: do not publish this file.
+conversation Phillipa
+program 6BFB10
+person Phillipa = 72
+
+step 100            # started by the game
+    Phillipa aside: @7F7668
+    end
+
+step 1              # spoken to
+    Phillipa [greet]: @7F761C
+    reply [negate_a] @7F75BC -> 6
+    reply [nod] @7F75DC -> 4
+    reply [nod] @7F7600 -> 5
+    ask
+
+step 4              # from 1
+    open buying list 179
+    go 7
+
+step 5              # from 1
+    Phillipa [nod_a]: @7F7594
+    if Avatar wounded
+        heal Avatar by 255
+        Avatar: @7C6B1C
+        end
+    Phillipa [negate_a]: @7F7558
+    end
+
+step 6              # from 1
+    Phillipa: @7C4924
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 7              # from 4
+    end

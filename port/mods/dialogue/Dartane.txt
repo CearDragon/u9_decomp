@@ -1,0 +1,42 @@
+# conversation of Dartane as a state machine with 7 states; may fight, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Dartane
+program 66BBC0
+person Dartane = 248
+
+step 1              # spoken to
+    if flag 733
+        go 8
+    end
+
+step 2              # started by the game
+    if flag 733
+        go 8
+    Dartane [gusto]: @7B490C
+    reply [negate_a] @7B48AC -> 4
+    reply [boast] @7B48E4 -> 5
+    ask
+
+step 5              # from 2
+    Dartane [boast]: @7B4850
+    reply [nod_c] @7B47E8 -> 6
+    reply [apology] @7B481C -> 7
+    ask
+
+step 4              # from 2
+    Dartane [gusto]: @7B4748
+    reply [nod_c] @7B47E8 -> 6
+    reply [apology] @7B481C -> 7
+    ask
+
+step 7              # from 4, 5
+    Dartane [boast]: @7B46B8
+    go 8
+
+step 8              # from 1, 2, 6, 7
+    set flag 733
+    fight Dartane against Avatar
+    end
+
+step 6              # from 4, 5
+    Dartane [gusto]: @7B4604
+    go 8

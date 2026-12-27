@@ -1,0 +1,170 @@
+#pragma once
+struct Slot_57EF00 {
+    int v;
+    Slot_57EF00(const Slot_57EF00 &);   // 0x408870
+    void release(int);                  // 0x4C3B90
+    ~Slot_57EF00() { release(v); v = 0; }
+};
+struct V3_57EF00 {
+    float x, y, z;
+    void Assign(const V3_57EF00 *);                       // 0x5B37D0
+    void init3(int, int, int);                          // 0x5B35B0
+    V3_57EF00 *Times(V3_57EF00 *out, float f);          // 0x5B3900
+    V3_57EF00 *Plus(V3_57EF00 *out, V3_57EF00 *o);       // 0x5B3840
+};
+struct Hm_57EF00 {
+    int m[12];
+    Hm_57EF00();                                        // 0x4E1D50
+    void SetIdentity();
+    void Rotate(int, float);
+    // fields read at +4, +0x14, +0x24
+};
+struct R_57EF00 { float a; V3_57EF00 p; float f; int g; V3_57EF00 q; int h; short s0, s1; };
+struct Res_57EF00 { float t; char pad[0x14]; short s; short s2; };
+struct ResB_57EF00 { float t; char pad[0x14]; };
+struct Mgr_57EF00 { V3_57EF00 *k(V3_57EF00 *out, V3_57EF00 *in); };   // 0x4E16F0
+struct Sys_57EF00 { char pad[0x64]; Mgr_57EF00 *mgr; };
+extern Sys_57EF00 *g_sys_57EF00;
+class UAMovementCon_57EF00;
+typedef void (__fastcall *Cb_57EF00)(unsigned short, unsigned short, Slot_57EF00, int, int, int);
+class UAMovementCon_57EF00 {
+public:
+    virtual ~UAMovementCon_57EF00();
+    virtual void s004();
+    virtual void s008();
+    virtual void s00C();
+    virtual void s010();
+    virtual void s014();
+    virtual void s018();
+    virtual void s01C();
+    virtual void s020();
+    virtual void s024();
+    virtual void s028();
+    virtual void s02C();
+    virtual void s030();
+    virtual void s034();
+    virtual void s038();
+    virtual void s03C();
+    virtual void s040();
+    virtual void s044();
+    virtual void s048();
+    virtual void s04C();
+    virtual void s050();
+    virtual void s054();
+    virtual void s058();
+    virtual void s05C();
+    virtual void s060();
+    virtual void s064();
+    virtual void s068();
+    virtual void s06C();
+    virtual void s070();
+    virtual void s074();
+    virtual void s078();
+    virtual void s07C();
+    virtual void s080();
+    virtual void s084();
+    virtual void s088();
+    virtual void s08C();
+    virtual void s090();
+    virtual void s094();
+    virtual void s098();
+    virtual void s09C();
+    virtual void s0A0();
+    virtual void s0A4();
+    virtual void s0A8();
+    virtual void s0AC();
+    virtual void s0B0();
+    virtual void s0B4();
+    virtual void s0B8();
+    virtual void s0BC();
+    virtual void s0C0();
+    virtual void s0C4();
+    virtual void s0C8();
+    virtual void s0CC();
+    virtual void s0D0();
+    virtual void s0D4();
+    virtual void s0D8();
+    virtual void s0DC();
+    virtual void s0E0();
+    virtual void s0E4();
+    virtual void s0E8();
+    virtual void s0EC();
+    virtual void s0F0();
+    virtual void s0F4();
+    virtual void s0F8();
+    virtual void s0FC();
+    virtual void s100();
+    virtual void s104();
+    virtual void s108();
+    virtual void s10C();
+    virtual void s110();
+    virtual void s114();
+    virtual void s118();
+    virtual void s11C();
+    virtual void s120();
+    virtual void s124();
+    virtual void s128();
+    virtual void s12C();
+    virtual void s130();
+    virtual void s134();
+    virtual void s138();
+    virtual void s13C();
+    virtual void s140();
+    virtual void s144();
+    virtual void s148();
+    virtual void s14C();
+    virtual void s150();
+    virtual void s154();
+    virtual void s158();
+    virtual void s15C();
+    virtual void s160();
+    virtual void s164();
+    virtual void s168();
+    virtual void s16C();
+    virtual void s170();
+    virtual void s174();
+    virtual int vf178(V3_57EF00 *a, V3_57EF00 *b, float *c, R_57EF00 *d, int *e);
+    virtual void s17C();
+    virtual void vf180(void *a, V3_57EF00 *b);
+    virtual void vf184(V3_57EF00 *a, float *b);
+    virtual void s188();
+    virtual void s18C();
+    virtual void s190();
+    virtual void s194();
+    virtual void s198();
+    virtual void s19C();
+    virtual void s1A0();
+    virtual void s1A4();
+    virtual void s1A8();
+    virtual void s1AC();
+    virtual void s1B0();
+    virtual void s1B4();
+    virtual void s1B8();
+    virtual void vf1BC(V3_57EF00 *a, V3_57EF00 *b);
+    char pad04[0xd8-4];
+    unsigned f_d8;
+    unsigned f_dc;
+    char pad_e0x[0xfc-0xe0];
+    Slot_57EF00 slot_fc;
+    char pad_100[0x144-0x100];
+    unsigned short m144;
+    unsigned short m146, m148;
+    char pad_14a[0x160-0x14a];
+    V3_57EF00 f160;
+    V3_57EF00 f16c;
+    char pad_178[0x19c-0x178];
+    float f19c;
+    char pad_1a0[0x1b4-0x1a0];
+    int f1b4;
+    char pad_1b8[0x1f8-0x1b8];
+    float f1f8;
+    char pad_1fc[0x204-0x1fc];
+    float f204, f208;
+    char pad_20c[0x238-0x20c];
+    float f238;
+    char pad_23c[0x628-0x23c];
+    Cb_57EF00 cb628; int m62c;
+    int m630, m634;
+    float f638;
+    void ExecuteClimb();
+};

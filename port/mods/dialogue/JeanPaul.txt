@@ -1,0 +1,68 @@
+# conversation of JeanPaul as a state machine with 9 states; changes the maximum mana, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation JeanPaul
+program 69DC30
+person JeanPaul = 230
+
+step 2              # started by the game
+    if flag 330 ({F330})
+        if not flag 449 ({F449})
+            JeanPaul aside: @7DF0E4
+            end
+        end
+    if not flag 449 ({F449})
+        JeanPaul aside: @7DF0AC
+        end
+    end
+
+step 1              # spoken to
+    if not flag 449 ({F449})
+        if flag 330 ({F330})
+            go 4
+        go 5
+    go 9
+
+step 100            # started by the game
+    if not flag 449 ({F449})
+        if flag 330 ({F330})
+            go 4
+        go 5
+    go 9
+
+step 5              # from 1, 100
+    JeanPaul [plead]: @7DF088
+    reply [apology] @7DF000 -> 6
+    reply [shrug] @7DF024 -> 7
+    reply [nod] @7DF054 -> 8
+    ask
+
+step 7              # from 4, 5
+    JeanPaul [negate_a]: @7DEF9C
+    JeanPaul [shrug]: @7DEF50
+    JeanPaul [insist]: @7DEECC
+    JeanPaul [plead]: @7DEE64
+    reply [apology] @7DF000 -> 6
+    reply [nod] @7DF054 -> 8
+    ask
+
+step 6              # from 4, 5, 7
+    JeanPaul [anger]: @7DEE38
+    set flag 330 ({F330})
+    end
+
+step 8              # from 4, 5, 7
+    JeanPaul [nod_b]: @7DEDE0
+    JeanPaul: @7DED78
+    change mana of Avatar for good by 1
+    set flag 449 ({F449})
+    end
+
+step 4              # from 1, 100
+    JeanPaul [plead]: @7DED38
+    reply [apology] @7DF000 -> 6
+    reply [shrug] @7DF024 -> 7
+    reply [nod] @7DF054 -> 8
+    ask
+
+step 9              # from 1, 100
+    JeanPaul: @7DED10
+    end

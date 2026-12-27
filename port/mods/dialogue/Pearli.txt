@@ -1,0 +1,31 @@
+# conversation of Pearli as a state machine with 5 states. Out of your own copy of the game: do not publish this file.
+conversation Pearli
+program 6DA5C0
+person Pearli = 338
+
+step 100            # started by the game
+    if flag 59 ({F59})
+        Pearli aside: @80AEF8
+        end
+    if flag 164 ({F164})
+        go 8
+    go 9
+
+step 9              # from 100
+    Pearli: @80AEB8
+    reply @80AE98 -> 5
+    reply @80AEB0 -> 4
+    ask
+
+step 4              # from 9
+    Pearli: @80AE7C
+    end
+
+step 5              # from 9
+    Pearli: @80AE70
+    end
+
+step 8              # from 100
+    Pearli aside: @80AE54
+    Pearli aside: @80AE30
+    end

@@ -1,0 +1,113 @@
+# conversation of Harrison as a state machine with 18 states; may fight, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Harrison
+program 69F0B0
+person Harrison = 232
+
+step 100            # started by the game
+    Harrison aside [accuse]: @7E02A0
+    end
+
+step 1              # spoken to
+    if flag 736
+        go 18
+    if flag 195 ({F195})
+        if not flag 249 ({F249})
+            go 10
+        Harrison [sigh]: @7E0218
+        Harrison [sulk]: @7E01B4
+        Harrison [apology]: @7E0120
+        end
+    if not flag 410 ({F410})
+        go 9
+    Harrison [accuse]: @7E0104
+    end
+
+step 9              # from 1
+    set flag 410 ({F410})
+    Harrison [point]: @7E00F0
+    reply @7E0098 -> 17
+    reply [worry] @7E00BC -> 4
+    reply [shrug] @7E00E4 -> 5
+    ask
+
+step 17             # from 9
+    Harrison [anger]: @7E0028
+    end
+
+step 5              # from 9
+    Harrison [accuse]: @7DFFEC
+    reply @7DFF68 -> 7
+    reply [anger] @7DFF8C -> 18
+    reply @7DFFCC -> 6
+    ask
+
+step 18             # from 1, 4, 5, 6
+    set flag 736
+    fight Harrison against Avatar
+    end
+
+step 6              # from 5
+    Harrison [admonish]: @7DFF50
+    Harrison [anger]: @7DFF1C
+    reply [anger] @7DFEC4 -> 7
+    reply [anger] @7DFF8C -> 18
+    reply @7DFEF4 -> 8
+    ask
+
+step 8              # from 4, 6
+    Harrison [anger]: @7DFE68
+    end
+
+step 7              # from 4, 5, 6
+    Harrison [anger]: @7DFE58
+    end
+
+step 4              # from 9
+    Harrison [accuse]: @7DFDF8
+    reply @7DFDAC -> 7
+    reply [anger] @7DFF8C -> 18
+    reply @7DFDD0 -> 8
+    ask
+
+step 10             # from 1
+    Harrison [point]: @7DFCEC
+    reply @7DFC58 -> 19
+    reply [negate_a] @7DFC70 -> 11
+    reply [insist_a] @7DFCAC -> 12
+    ask
+
+step 11             # from 10
+    Harrison [worry]: @7DFC30
+    reply @7DFC58 -> 19
+    reply [insist_a] @7DFB8C -> 13
+    reply [negate_a] @7DFBCC -> 14
+    ask
+
+step 13             # from 11
+    Harrison [shrug]: @7DFB74
+    Harrison [anger]: @7DFB0C
+    end
+
+step 14             # from 11
+    Harrison: @7DFA8C
+    end
+
+step 12             # from 10
+    Harrison [worry]: @7DFA40
+    reply [negate_a] @7DFA04 -> 16
+    reply [worry] @7DFA24 -> 15
+    ask
+
+step 16             # from 12
+    Harrison [insist_c]: @7DF978
+    Harrison [insist_a]: @7DF93C
+    end
+
+step 15             # from 12
+    Harrison [shrug]: @7DF910
+    Harrison [lecture]: @7DF88C
+    Harrison [insist_a]: @7DF820
+    end
+
+step 19             # from 10, 11
+    end

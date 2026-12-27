@@ -1,0 +1,19 @@
+# RULE	PATH	FINGERPRINT	reason. Looked at on 2026-12-27; an exception ends when the file changes.
+bytes	port/imgui/imgui.cpp	d2ee24419821	Dear ImGui, MIT: the usual table of the CRC-32
+bytes	port/imgui/imgui_draw.cpp	e28c0eaf130c	Dear ImGui, MIT: its own font ProggyClean, also used by the settings program of nGlide
+bytes	port/linux/pl_mpeg.h	c09b54e76d07	pl_mpeg, MIT: tables of the MPEG-1 standard
+bytes	stubs/stub_O11e.cpp	9dcd0ad18232	table that chooses how a triangle is cut; numbers of the program, needed for the match
+bytes	stubs/stub_data_combat.cpp	bbc23edb9f30	tables of numbers of the program (weapons, armour), initialised data of the source, needed for the match; no asset file
+private	LICENSE.md	434dc6ad85ec	name of the holder of the copyright, on purpose
+private	port/imgui/imgui.cpp	c1be13bb86da	Dear ImGui: its author's example path, nobody of ours
+text	include/game/SaveGame_51EFA0.h	f8c5dd97b3af	error or debug message of the program, no text of the story
+text	src/ai/AI_WingedGargoyle_4A3340.cpp	56ff75683603	error or debug message of the program, no text of the story
+text	src/input/CommandLogCameraItems.cpp	2e5e099389be	error or debug message of the program, no text of the story
+text	src/input/KeyParseName.cpp	02c206a1355d	error or debug message of the program, no text of the story
+text	src/movie/MovieWindow_5848F0.cpp	21e3e6140a66	error or debug message of the program, no text of the story
+text	src/render/directx6/DirectXRasterizer.cpp	ad61bbe2ae96	error texts of Microsoft's DirectX samples, compiled into the program; needed for the match
+text	src/render/directx6/Direct_58C060.cpp	2d4aa87cd725	error texts of Microsoft's DirectX samples, compiled into the program; needed for the match
+text	src/render/directx7/DirectX7Rasterizer_599210.cpp	b75df16ac122	error or debug message of the program, no text of the story
+text	src/sound/SoundManager_53A160.cpp	96df78506781	error or debug message of the program, no text of the story
+text	src/usecode/Usecode_6389A0.cpp	0e104a2ecc8a	three short messages, literals of the program that the match needs; no conversation
+text	src/usecode/Usecode_63B2A0.cpp	6efe6c69d82b	error or debug message of the program, no text of the story

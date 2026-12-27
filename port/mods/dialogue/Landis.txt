@@ -1,0 +1,17 @@
+# conversation of Landis as a state machine with 3 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Landis
+program 6B5C80
+person Landis = 311
+
+step 4              # from 2
+    fight Landis against Avatar
+    end
+
+step 2              # started by the game
+    if flag 287 ({F287})
+        Landis [anger]: @7F140C
+        go 4
+    end
+
+step 1              # spoken to
+    end

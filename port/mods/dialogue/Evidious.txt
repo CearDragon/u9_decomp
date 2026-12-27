@@ -1,0 +1,99 @@
+# conversation of Evidious as a state machine with 10 states; sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Evidious
+program 7029B0
+person Evidious = 286
+
+step 2              # started by the game
+    if not flag 12 ({F12})
+        Evidious aside [chant]: @82A0EC
+        end
+    if flag 11 ({F11})
+        Evidious aside [chant]: @82A0C8
+        end
+    Evidious aside [anger]: @82A0AC
+    end
+
+step 1              # spoken to
+    if not flag 12 ({F12})
+        Evidious [greet]: @82A080
+        Evidious [excited]: @829FFC
+        Evidious [worry]: @829FC0
+        Evidious: @829F50
+        Evidious [6]: @829EFC
+        set flag 409 ({F409})
+        end
+    if flag 11 ({F11})
+        Evidious [apology]: @829E98
+        Evidious [sulk]: @829E6C
+        Evidious [chant]: @829E3C
+        end
+    go 4
+
+step 4              # from 1
+    Evidious: @829E10
+    Evidious: @829D98
+    if not flag 409 ({F409})
+        Evidious: @829D60
+        set flag 409 ({F409})
+    reply [wave] @7D8D64 -> 5
+    reply [shrug] @829CE8 -> 6
+    reply [insist_a] @829D0C -> 7
+    ask
+
+step 5              # from 4, 6, 7
+    Evidious: @829CD4
+    end
+
+step 7              # from 4, 6
+    Evidious: @829C34
+    Evidious: @829BA0
+    reply [wave] @7D8D64 -> 5
+    reply [shrug] @829CE8 -> 6
+    ask
+
+step 6              # from 4, 7
+    Evidious: @829B2C
+    Evidious: @829A90
+    Evidious: @829A00
+    Evidious: @8299AC
+    Evidious: @829940
+    Evidious: @8298A0
+    Evidious: @829878
+    reply [wave] @7D8D64 -> 5
+    reply [insist_a] @829D0C -> 7
+    reply [negate_a] @82981C -> 8
+    ask
+
+step 8              # from 6
+    Evidious: @8297D4
+    Evidious: @82977C
+    Avatar: @8296FC
+    Avatar: @8296AC
+    Evidious: @8296A4
+    Avatar: @829638
+    Evidious: @8295B4
+    Evidious: @829560
+    Avatar: @82953C
+    go 10
+
+step 9              # started by the game
+    Evidious: @829520
+    go 11
+
+step 11             # from 9
+    set flag 481
+    run trigger 1 of Evidious
+    end
+
+step 10             # from 8
+    Evidious: @829514
+    Avatar: @8294A4
+    Evidious: @7C09E8
+    Avatar: @829438
+    Avatar: @8293C8
+    Evidious: @8293A8
+    Avatar: @829390
+    Evidious: @829328
+    set flag 11 ({F11})
+    journal: @829294
+    end

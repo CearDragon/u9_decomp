@@ -1,0 +1,38 @@
+# conversation of GenericMiner as a state machine with 5 states. Out of your own copy of the game: do not publish this file.
+conversation GenericMiner
+program 68B890
+person GenericMiner = 254
+
+step 1              # spoken to
+    if flag 232 ({F232})
+        GenericMiner: @7D28D4
+        GenericMiner: @7D2868
+        end
+    go 4
+
+step 4              # from 1
+    GenericMiner: @7D283C
+    reply @7B3E24 -> 5
+    reply @7D2800 -> 6
+    reply @7D2814 -> 7
+    ask
+
+step 8              # started by the game
+    GenericMiner: @7D27F0
+    end
+
+step 7              # from 4, 6
+    GenericMiner: @7D2748
+    reply @7B3E24 -> 5
+    reply @7D2800 -> 6
+    ask
+
+step 6              # from 4, 7
+    GenericMiner: @7D26AC
+    reply @7B3E24 -> 5
+    reply @7D2814 -> 7
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 5              # from 4, 6, 7
+    end

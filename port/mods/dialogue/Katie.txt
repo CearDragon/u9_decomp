@@ -1,0 +1,99 @@
+# conversation of Katie as a state machine with 12 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Katie
+program 6DDFF0
+person Montego = 336
+person Katie = 337
+
+step 1              # spoken to
+    if flag 452 ({F452})
+        Katie [greet]: @80DB60
+        Katie: @80DAEC
+        end
+    if flag 472 ({F472})
+        Katie [nod_c]: @80DA68
+        Katie: @80D9F0
+        end
+    if not Montego dead and not flag 514
+        if flag 149 ({F149})
+            go 4
+        go 5
+    Katie: @80D9E0
+    end
+
+step 5              # from 1
+    Katie: @80D9C0
+    Montego [admonish]: @80D948
+    reply [nod] @80D900 -> 6
+    reply [accuse] @80D914 -> 7
+    ask
+
+step 6              # from 5
+    Montego [nod_b]: @80D8B4
+    set flag 149 ({F149})
+    go 4
+
+step 7              # from 5
+    Montego: @80D88C
+    Avatar [nod]: @80D838
+    Montego [accuse]: @80D7A8
+    end
+
+step 4              # from 1, 6
+    Katie [sigh]: @80D748
+    Katie [shrug]: @80D6F0
+    reply [shrug] @80D680 -> 8
+    reply [nod_c] @80D6B0 -> 9
+    reply @80D6D4 -> 10
+    ask
+
+step 10             # from 4
+    Katie [nod]: @80D5B8
+    reply [negate_a] @80D1A4 -> 11
+    reply [shrug] @80D680 -> 8
+    reply [nod_c] @80D6B0 -> 9
+    ask
+
+step 11             # from 8, 9, 10, 12, 13
+    Katie [plead]: @80D598
+    Montego [anger]: @80D4E8
+    end
+
+step 8              # from 4, 9, 10, 12, 13
+    Katie [sigh]: @80D498
+    reply [negate_a] @80D1A4 -> 11
+    reply [nod_c] @80D6B0 -> 9
+    reply @80D45C -> 12
+    ask
+
+step 9              # from 4, 8, 10, 12
+    Katie [lecture]: @80D3D0
+    Katie [worry]: @80D380
+    journal once 597: @80D1F8
+    reply [negate_a] @80D1A4 -> 11
+    reply [shrug] @80D680 -> 8
+    reply @80D1D0 -> 13
+    ask
+
+step 13             # from 9
+    Katie [conspire]: @80D150
+    Avatar: @80D138
+    Katie [shrug]: @80D0F4
+    Katie [plead]: @80D0C4
+    reply [negate_a] @80D1A4 -> 11
+    reply [shrug] @80D680 -> 8
+    reply [nod] @80D094 -> 14
+    ask
+
+step 14             # from 13
+    Katie: @80D038
+    set flag 148 ({F148})
+    end
+
+step 12             # from 8
+    Katie [shrug]: @80D004
+    Avatar: @80D138
+    Katie [negate_a]: @80D0F4
+    reply [negate_a] @80D1A4 -> 11
+    reply [shrug] @80D680 -> 8
+    reply [nod_c] @80D6B0 -> 9
+    ask

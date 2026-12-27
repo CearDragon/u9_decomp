@@ -1,0 +1,166 @@
+# conversation of Algar as a state machine with 20 states; takes Gold, sets 8 story flags. Out of your own copy of the game: do not publish this file.
+conversation Algar
+program 6D4CF0
+person Algar = 30
+
+step 26             # started by the game
+    Algar aside: @8079C8
+    end
+
+step 1              # spoken to
+    if not flag 236 ({F236})
+        if flag 454 ({F454})
+            go 18
+        go 17
+    Algar [accuse]: @8079A4
+    end
+
+step 17             # from 1
+    Algar [insist_a]: @807938
+    Algar [boast]: @8078EC
+    reply [nod] @8078CC -> 23
+    reply [shrug] @8078DC -> 19
+    ask
+
+step 23             # from 17
+    Algar: @8078AC
+    journal once 611: @807840
+    if Avatar amount of item 908 ({I908}) >= 20
+        go 20
+    Avatar [negate_a]: @8077C8
+    Algar [insist_a]: @80778C
+    end
+
+step 18             # from 1
+    Algar [shrug]: @8077F8
+    if Avatar amount of item 908 ({I908}) < 20
+        Avatar [negate_a]: @8077C8
+        Algar [insist_a]: @80778C
+        end
+    reply [nod] @807740 -> 20
+    reply [negate_a] @807760 -> 21
+    ask
+
+step 19             # from 17
+    Algar [insist_a]: @8076F0
+    if Avatar amount of item 908 ({I908}) < 20
+        Avatar [negate_a]: @8077C8
+        Algar [insist_a]: @80778C
+        end
+    reply [nod] @807740 -> 20
+    reply [negate_a] @807760 -> 21
+    ask
+
+step 20             # from 18, 19, 23
+    Algar [shrug]: @8076D0
+    go 14
+
+step 21             # from 18, 19
+    Algar [shrug]: @8076AC
+    set flag 454 ({F454})
+    end
+
+step 14             # from 12, 20
+    if flag 22 ({F22}) and flag 243 ({F243}) and flag 244 ({F244}) and flag 245 ({F245}) and flag 246 ({F246}) and flag 247 ({F247}) and flag 248 ({F248})
+        Algar: @807674
+        end
+    reply @7B22A0 -> 11
+    reply @80761C -> 24
+    reply @807648 -> 25
+    ask
+
+step 25             # from 14, 24
+    if Avatar amount of item 908 ({I908}) < 20
+        Algar: @8075FC
+        Avatar [negate_a]: @8075EC
+        Algar [anger]: @8075B0
+        end
+    Algar: @807590
+    reply @7B22A0 -> 11
+    if not flag 22 ({F22}) or not flag 243 ({F243}) or not flag 244 ({F244}) or not flag 245 ({F245})
+        reply @80761C -> 24
+    if not flag 242 ({F242})
+        reply @807560 -> 4
+    if not flag 243 ({F243})
+        reply @80753C -> 5
+    if not flag 244 ({F244})
+        reply @80751C -> 6
+    if not flag 245 ({F245})
+        reply @8074F8 -> 7
+    ask
+
+step 24             # from 14, 25
+    if Avatar amount of item 908 ({I908}) < 20
+        Algar: @8075FC
+        Avatar: @8075EC
+        Algar: @8075B0
+        end
+    Algar: @8074D4
+    reply @7B22A0 -> 11
+    if not flag 246 ({F246}) or not flag 247 ({F247}) or not flag 248 ({F248})
+        reply @807648 -> 25
+    if not flag 246 ({F246})
+        reply @8074A8 -> 8
+    if not flag 247 ({F247}) and flag 458 ({F458})
+        reply @807478 -> 9
+    if not flag 248 ({F248})
+        reply @807454 -> 10
+    ask
+
+step 4              # from 25
+    Algar [nod_a]: @8073EC
+    set flag 242 ({F242})
+    journal: @8073C4
+    go 15
+
+step 5              # from 25
+    Algar: @807378
+    Algar [insist_a]: @807304
+    set flag 243 ({F243})
+    go 15
+
+step 6              # from 25
+    Algar [nod_b]: @80729C
+    set flag 244 ({F244})
+    journal: @807200
+    go 15
+
+step 7              # from 25
+    Algar [insist_a]: @80716C
+    set flag 245 ({F245})
+    journal: @807128
+    go 15
+
+step 8              # from 24
+    Algar [nod_c]: @80709C
+    set flag 246 ({F246})
+    journal: @807074
+    go 15
+
+step 9              # from 24
+    Algar: @806FF0
+    Algar [shrug]: @806FA0
+    set flag 247 ({F247})
+    journal: @806F40
+    go 15
+
+step 10             # from 24
+    Algar [nod]: @806EC4
+    set flag 248 ({F248})
+    go 15
+
+step 15             # from 4, 5, 6, 7, 8, 9, 10
+    Algar: @806EAC
+    go 12
+
+step 12             # from 15
+    Avatar: @806E9C
+    gesture Avatar take
+    gesture Algar give
+    take from Avatar amount 20 of item 908 ({I908})
+    give Algar amount 20 of item 908 ({I908})
+    go 14
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 11             # from 14, 24, 25
+    end

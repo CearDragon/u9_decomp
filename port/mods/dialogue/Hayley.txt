@@ -1,0 +1,137 @@
+# conversation of Hayley as a state machine with 17 states; takes Serpentwyne, changes the maximum mana, trades. Out of your own copy of the game: do not publish this file.
+conversation Hayley
+program 6B99A0
+person Hayley = 246
+
+step 100            # started by the game
+    if flag 2 ({F2})
+        Hayley aside [boast]: @7F4448
+        end
+    Hayley aside: @7F441C
+    Hayley aside [apology]: @7F43A8
+    end
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        if flag 12 ({F12})
+            go 9
+        go 5
+    go 4
+
+step 4              # from 1
+    Hayley: @7F4370
+    Hayley [negate]: @7F431C
+    Hayley: @7F42D4
+    journal once 682: @7F4234
+    reply [bow] @7B22A0 -> 6
+    reply [nod_c] @7F4218 -> 8
+    if Avatar amount of item 3130 ({I3130}) > 0
+        reply @7F3FEC -> 10
+    ask
+
+step 6              # from 4, 10, 18
+    Hayley [apology]: @7F41E0
+    end
+
+step 8              # from 4, 10, 18
+    run trigger 1 of Hayley
+    go 18
+
+step 10             # from 4, 18
+    Hayley: @7F41CC
+    Avatar [take]: @7F41AC
+    gesture Hayley give
+    Hayley: @7F4188
+    take from Avatar amount 1 of item 3130 ({I3130})
+    give Hayley amount 1 of item 3130 ({I3130})
+    change mana of Avatar for good by 1
+    reply [bow] @7B22A0 -> 6
+    reply [nod_c] @7F4218 -> 8
+    ask
+
+step 5              # from 1
+    Hayley [excited]: @7F412C
+    Hayley [greet]: @7F40F0
+    Hayley [excited]: @7F409C
+    Hayley: @7F4038
+    go 7
+
+step 7              # from 5
+    open buying list 199
+    go 18
+
+step 18             # from 7, 8
+    Hayley: @7F4018
+    reply [bow] @7B22A0 -> 6
+    reply [nod_c] @7F4218 -> 8
+    if Avatar amount of item 3130 ({I3130}) > 0 and flag 2 ({F2})
+        reply @7F3FEC -> 10
+    ask
+
+step 9              # from 1
+    Hayley [greet]: @7F3FB0
+    reply [bow] @7F3F44 -> 12
+    reply @7F3F54 -> 11
+    reply [nod] @7F3F70 -> 13
+    reply [shrug] @7F3F94 -> 14
+    ask
+
+step 12             # from 9, 11, 13, 14, 15, 16, 17
+    Hayley: @7F3F38
+    end
+
+step 13             # from 9, 11, 14, 15, 16, 17
+    Hayley: @7F3F14
+    open buying list 199
+    Hayley: @7EC0F8
+    reply [bow] @7F3F44 -> 12
+    reply @7F3F54 -> 11
+    reply [shrug] @7F3F94 -> 14
+    ask
+
+step 14             # from 9, 11, 13, 15, 16, 17
+    Hayley: @7EC4E8
+    open buying list 199
+    Hayley: @7EC0F8
+    reply [bow] @7F3F44 -> 12
+    reply @7F3F54 -> 11
+    reply [nod] @7F3F70 -> 13
+    ask
+
+step 11             # from 9, 13, 14
+    Hayley [nod]: @7F3E84
+    reply [bow] @7F3F44 -> 12
+    reply [shrug] @7F3F70 -> 13
+    reply [shrug] @7F3F94 -> 14
+    reply [nod_c] @7F3E60 -> 15
+    ask
+
+step 15             # from 11
+    Hayley [negate_a]: @7F3DB4
+    Hayley [shrug]: @7F3D50
+    journal once 683: @7F3BDC
+    reply [bow] @7F3F44 -> 12
+    reply [shrug] @7F3F70 -> 13
+    reply [shrug] @7F3F94 -> 14
+    reply @7F3B98 -> 17
+    reply @7F3BB8 -> 16
+    ask
+
+step 17             # from 15, 16
+    Hayley [lecture]: @7F3B0C
+    reply [bow] @7F3F44 -> 12
+    reply [shrug] @7F3F70 -> 13
+    reply [shrug] @7F3F94 -> 14
+    reply @7F3BB8 -> 16
+    ask
+
+step 16             # from 15, 17
+    Hayley [nod]: @7F3AA4
+    Hayley [worry]: @7F3A08
+    Hayley [shrug]: @7F39D8
+    journal once 684: @7F3958
+    reply [bow] @7F3F44 -> 12
+    reply [shrug] @7F3F70 -> 13
+    reply [shrug] @7F3F94 -> 14
+    reply @7F3B98 -> 17
+    ask

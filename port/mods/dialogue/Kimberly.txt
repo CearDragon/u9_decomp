@@ -1,0 +1,287 @@
+# conversation of Kimberly as a state machine with 36 states; takes Cathedral Funds, changes the maximum mana, sets 6 story flags. Out of your own copy of the game: do not publish this file.
+conversation Kimberly
+program 6F7890
+person Kimberly = 88
+
+step 2              # started by the game
+    if not flag 59 ({F59})
+        Kimberly aside: @821C24
+        end
+    end
+
+step 1              # spoken to
+    if not flag 59 ({F59})
+        if not flag 60 ({F60})
+            set flag 60 ({F60})
+            go 4
+        go 24
+    if not flag 12 ({F12})
+        go 25
+    if not flag 7 ({F7})
+        if flag 438 ({F438})
+            go 27
+        go 26
+    if not flag 439 ({F439})
+        if flag 440 ({F440})
+            go 29
+        go 28
+    go 30
+
+step 4              # from 1
+    Kimberly [greet]: @821BEC
+    reply [bow] @82107C -> 5
+    reply [nod_c] @821BAC -> 6
+    reply @821BD0 -> 7
+    ask
+
+step 24             # from 1
+    Kimberly: @821B4C
+    Kimberly [worry]: @821ACC
+    reply [nod] @821A60 -> 19
+    reply [nod_c] @821A90 -> 18
+    ask
+
+step 25             # from 1
+    Kimberly: @821A08
+    Kimberly [lecture]: @8219BC
+    if flag 61 ({F61})
+        set flag 61 ({F61})
+        Kimberly [take]: @821944
+        Avatar [give]: @82192C
+        give Avatar amount 2 of item 906
+        end
+    end
+
+step 26             # from 1
+    Kimberly: @8218DC
+    reply @821884 -> 31
+    reply [nod] @8218A4 -> 32
+    reply [shrug] @8218C0 -> 33
+    ask
+
+step 28             # from 1
+    Kimberly: @821854
+    if not flag 441 ({F441}) and not Avatar has item 5211 ({I5211})
+        Avatar [negate_a]: @821834
+        Kimberly: @82180C
+        end
+    go 34
+
+step 27             # from 1
+    Kimberly: @8217BC
+    reply [nod] @821768 -> 35
+    reply [negate_a] @82178C -> 36
+    ask
+
+step 29             # from 1
+    Kimberly [greet]: @821710
+    if Avatar has item 5211 ({I5211})
+        Avatar: @8216FC
+        gesture Avatar take
+        gesture Kimberly give
+        take from Avatar item 5211 ({I5211})
+        give Kimberly item 5211 ({I5211}) quality 0
+        Kimberly: @8216C4
+        set flag 439 ({F439})
+        change mana of Avatar for good by 1
+        end
+    Avatar [negate_a]: @7ADB60
+    Kimberly [bow_b]: @821648
+    end
+
+step 30             # from 1
+    Kimberly [nod_b]: @821608
+    end
+
+step 34             # from 28
+    if Avatar has item 5211 ({I5211})
+        Avatar: @8215E4
+        gesture Avatar take
+        gesture Kimberly give
+        take from Avatar item 5211 ({I5211})
+        give Kimberly item 5211 ({I5211}) quality 0
+        Kimberly: @8216C4
+        set flag 439 ({F439})
+        change mana of Avatar for good by 1
+        end
+    Avatar: @82157C
+    Kimberly [bow_b]: @821648
+    set flag 440 ({F440})
+    end
+
+step 31             # from 26, 32, 38
+    Kimberly: @7F5C68
+    end
+
+step 32             # from 26, 33
+    Kimberly [lecture]: @82151C
+    Kimberly [shrug]: @821490
+    journal once 572: @8213F8
+    reply @821884 -> 31
+    reply [worry] @8213B8 -> 37
+    reply [insist_a] @8213D8 -> 38
+    ask
+
+step 33             # from 26
+    Kimberly [nod]: @821344
+    go 32
+
+step 38             # from 32
+    Kimberly [negate_a]: @82129C
+    reply @821884 -> 31
+    reply [worry] @8213B8 -> 37
+    ask
+
+step 37             # from 32, 38
+    Kimberly [insist_a]: @8211F8
+    reply [nod] @8211AC -> 35
+    reply [negate_a] @8211CC -> 36
+    ask
+
+step 35             # from 27, 37
+    Kimberly [bow_b]: @821160
+    set flag 7 ({F7})
+    end
+
+step 36             # from 27, 37
+    Kimberly [sigh]: @821118
+    set flag 438 ({F438})
+    end
+
+step 6              # from 4
+    Kimberly [admonish]: @8210B8
+    reply @82107C -> 5
+    reply [introduce] @7C67EC -> 22
+    reply [shrug] @8210A0 -> 23
+    reply @821BD0 -> 7
+    ask
+
+step 22             # from 6, 23
+    Kimberly [nod]: @820FEC
+    reply @82107C -> 5
+    reply @821BD0 -> 7
+    ask
+
+step 23             # from 6
+    Kimberly [negate_a]: @820F44
+    Avatar: @820F28
+    go 22
+
+step 7              # from 4, 6, 22
+    Kimberly [sarcasm]: @820EF4
+    go 8
+
+step 8              # from 7
+    reply @82107C -> 5
+    reply [accuse] @820E94 -> 9
+    reply @820ED4 -> 10
+    ask
+
+step 9              # from 8
+    go 10
+
+step 10             # from 8, 9
+    Kimberly [worry]: @820E34
+    Kimberly: @820DF0
+    Kimberly [nod]: @820D70
+    Kimberly [negate_a]: @820CD4
+    journal once 573: @820BE0
+    reply @820910 -> 19
+    reply [nod_c] @820B94 -> 11
+    reply [worry] @820BB0 -> 12
+    ask
+
+step 11             # from 10
+    Kimberly [negate_b]: @820B0C
+    Kimberly: @820ABC
+    Kimberly [lecture]: @820A20
+    Kimberly [shrug]: @8209B4
+    reply @820910 -> 19
+    reply [shrug] @820934 -> 39
+    reply @820968 -> 20
+    reply [worry] @820990 -> 21
+    ask
+
+step 12             # from 10
+    Kimberly [negate_b]: @820890
+    Kimberly: @820ABC
+    Kimberly [lecture]: @820A20
+    Kimberly [shrug]: @8209B4
+    reply @820910 -> 19
+    reply [shrug] @820934 -> 39
+    reply @820968 -> 20
+    reply [worry] @820990 -> 21
+    ask
+
+step 19             # from 10, 11, 12, 20, 21, 24
+    Kimberly: @7C4924
+    end
+
+step 20             # from 11, 12, 21, 39
+    Kimberly [lecture]: @820820
+    Kimberly [shrug]: @820728
+    reply @820910 -> 19
+    reply [shrug] @820934 -> 39
+    reply [worry] @820990 -> 21
+    ask
+
+step 21             # from 11, 12, 20, 39
+    Kimberly: @8206CC
+    Kimberly [worry]: @820638
+    reply @820910 -> 19
+    reply [shrug] @820934 -> 39
+    reply @820968 -> 20
+    ask
+
+step 13             # from 18
+    reply @8205B0 -> 14
+    reply @8205EC -> 15
+    reply [nod_c] @820614 -> 16
+    reply [shrug] @820934 -> 17
+    ask
+
+step 15             # from 13, 16, 17
+    Kimberly [lecture]: @82053C
+    Kimberly: @8204F4
+    reply @8205B0 -> 14
+    reply [nod_c] @820614 -> 16
+    reply [shrug] @820934 -> 17
+    ask
+
+step 16             # from 13, 15, 17
+    Kimberly [excited]: @8204C8
+    Kimberly [lecture]: @820438
+    Kimberly [insist_c]: @820390
+    Kimberly [lecture]: @820320
+    reply @8205B0 -> 14
+    reply @8205EC -> 15
+    reply [shrug] @820934 -> 17
+    ask
+
+step 17             # from 13, 15, 16
+    Kimberly [negate]: @8202E4
+    Kimberly: @82027C
+    Kimberly: @820204
+    journal once 574: @8201A8
+    reply @8205B0 -> 14
+    reply @8205EC -> 15
+    reply [nod_c] @820614 -> 16
+    ask
+
+step 39             # from 11, 12, 20, 21
+    Kimberly [negate]: @8202E4
+    Kimberly: @82027C
+    Kimberly [insist_a]: @820204
+    reply @82107C -> 5
+    reply @820968 -> 20
+    reply [worry] @820990 -> 21
+    ask
+
+step 18             # from 24
+    Kimberly [nod]: @820148
+    Kimberly: @820100
+    go 13
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 5, 14          # from 4, 6, 8, 13, 15, 16, 17, 22 ..
+    end

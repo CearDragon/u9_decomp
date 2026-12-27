@@ -1,0 +1,432 @@
+# conversation of Batista as a state machine with 51 states; takes Mage Shield, gives Writ of Honesty, sets 6 story flags. Out of your own copy of the game: do not publish this file.
+conversation Batista
+program 6C7920
+person Batista = 290
+
+step 100            # started by the game
+    if not flag 46 ({F46})
+        Batista aside [greet]: @7FEE7C
+        end
+    if flag 47 ({F47})
+        Batista aside [excited]: @7CAD38
+        end
+    Batista aside [greet]: @7FEE68
+    end
+
+step 1              # spoken to
+    if flag 46 ({F46})
+        if flag 47 ({F47})
+            if flag 381 ({F381})
+                if flag 49 ({F49})
+                    go 50
+                Batista: @7FEE40
+                end
+            if Avatar amount of item 4936 ({I4936})
+                go 4
+            Batista [insist_a]: @7FEDD0
+            end
+        if flag 408 ({F408})
+            Batista: @7FEDA0
+            go 5
+        Batista: @7B6A30
+        go 6
+    set flag 46 ({F46})
+    Batista [flirt]: @7DDFCC
+    go 6
+
+step 6              # from 1
+    reply @7B3E24 -> 9
+    reply @7FED7C -> 10
+    if not flag 70 ({F70})
+        reply @7FED54 -> 11
+    ask
+
+step 11             # from 6
+    Batista [flirt]: @7FED1C
+    set flag 70 ({F70})
+    reply [shrug] @7FED7C -> 10
+    reply [nod_c] @7B85E0 -> 12
+    reply [sarcasm] @7FECF4 -> 13
+    ask
+
+step 13             # from 11
+    Batista [flirt]: @7FECB4
+    Batista: @7FEC48
+    Batista [insist_a]: @7FEC14
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FED7C -> 10
+    ask
+
+step 12             # from 11
+    Batista: @7FEBC0
+    Batista [flirt]: @7FEB70
+    Batista: @7FEB54
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FED7C -> 10
+    reply @7FEB28 -> 14
+    ask
+
+step 14             # from 12
+    Batista [flirt]: @7FEAE8
+    Batista [lecture]: @7FEAAC
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FED7C -> 10
+    reply [nod_c] @7FEA78 -> 15
+    ask
+
+step 15             # from 14
+    Batista [nod]: @7FEA24
+    Batista [boast]: @7FE9B8
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FED7C -> 10
+    if flag 72 ({F72})
+        reply [shrug] @7FE980 -> 16
+    else
+        reply @7FC010 -> 17
+    ask
+
+step 16             # from 15
+    Batista [anger]: @7FE920
+    reply [wave] @7FE8B0 -> 18
+    reply @7FE8CC -> 19
+    reply [insist_a] @7FE900 -> 20
+    ask
+
+step 19             # from 16, 20
+    Batista [insist_c]: @7FE83C
+    Batista [anger]: @7FE7F8
+    Batista [flirt]: @7FE7D4
+    set flag 71 ({F71})
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FED7C -> 10
+    reply [worry] @7FE7B0 -> 21
+    ask
+
+step 20             # from 16
+    Batista [insist_c]: @7FE77C
+    Batista [anger]: @7FE700
+    reply @7FE8B0 -> 18
+    reply @7FE8CC -> 19
+    ask
+
+step 18             # from 16, 20
+    Batista [accuse]: @7FE6B8
+    end
+
+step 17             # from 15
+    Batista [negate]: @7FE660
+    Batista: @7FE624
+    Batista [anger]: @7FE5CC
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FED7C -> 10
+    reply @7FE5B4 -> 22
+    ask
+
+step 22             # from 17
+    Batista [gusto]: @7FE530
+    Batista [flirt]: @7FE4F0
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FED7C -> 10
+    reply [worry] @7FE7B0 -> 21
+    ask
+
+step 21             # from 19, 22
+    Batista: @7FE48C
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FED7C -> 10
+    reply [nod_c] @7FE428 -> 23
+    reply [negate_a] @7FE45C -> 24
+    ask
+
+step 23             # from 21
+    Batista [flirt]: @7FE400
+    Avatar [nod_c]: @7FE3C8
+    Avatar [lecture]: @7FE344
+    Batista: @7FE2B4
+    end
+
+step 24             # from 21
+    Batista [flirt]: @7FE214
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FED7C -> 10
+    ask
+
+step 10             # from 6, 11, 12, 13, 14, 15, 17, 19 ..
+    Batista [flirt]: @7FE1E8
+    if flag 70 ({F70})
+        reply @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [nod_c] @7FE178 -> 27
+    reply [nod_a] @7FE1A8 -> 25
+    reply [shrug] @7FE1D0 -> 26
+    ask
+
+step 25             # from 10, 26, 27
+    Batista [flirt]: @7FE0EC
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FE1D0 -> 26
+    reply [nod_c] @7FE178 -> 27
+    reply @7AEDA0 -> 28
+    ask
+
+step 28             # from 25
+    if flag 217 ({F217})
+        Batista [rubhands]: @7FE064
+        Batista [nod]: @7FDFD4
+        go 52
+    Batista [rubhands]: @7FDF4C
+    Batista [nod]: @7FDFD4
+    go 52
+
+step 52             # from 28
+    run trigger 2 of Batista
+    go 53
+
+step 53             # from 52
+    journal once 660: @7FDE5C
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [shrug] @7FE1D0 -> 26
+    reply [nod_c] @7FE178 -> 27
+    reply [negate_a] @7FDE0C -> 31
+    reply [nod] @7FDE30 -> 30
+    ask
+
+step 30             # from 53
+    Batista [flirt]: @7FDD98
+    Batista: @7FDD30
+    set flag 47 ({F47})
+    end
+
+step 31             # from 53
+    Batista: @7FDCC8
+    set flag 408 ({F408})
+    end
+
+step 26             # from 10, 25, 27, 53
+    Batista [laugh]: @7FDC7C
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [nod_c] @7FE178 -> 27
+    reply [nod_a] @7FE1A8 -> 25
+    ask
+
+step 27             # from 10, 25, 26, 53
+    Batista: @7FDC50
+    Batista [flirt]: @7FDBD8
+    if flag 70 ({F70})
+        reply [wave] @7FEB40 -> 7
+    else
+        reply @7B3E24 -> 9
+    reply [nod_a] @7FE1A8 -> 25
+    reply [shrug] @7FE1D0 -> 26
+    ask
+
+step 7              # from 9, 10, 12, 13, 14, 15, 17, 19 ..
+    Batista: @7BD14C
+    end
+
+step 9              # from 6, 10, 12, 13, 14, 15, 17, 19 ..
+    go 7
+
+step 5              # from 1
+    reply [nod] @7FDB78 -> 32
+    reply [negate_a] @7FDBA8 -> 33
+    ask
+
+step 32             # from 5
+    Batista [flirt]: @7FDB04
+    set flag 47 ({F47})
+    end
+
+step 33             # from 5
+    Batista: @7FDAD8
+    end
+
+step 4              # from 1
+    Batista [excited]: @7FDA70
+    Batista [flirt]: @7FDA20
+    reply [insist_a] @7FD9DC -> 34
+    if not flag 217 ({F217})
+        reply [accuse] @7FD8BC -> 36
+    else
+        reply [nod] @7FD880 -> 37
+    ask
+
+step 34             # from 4, 46, 49
+    Batista: @7FD94C
+    Batista [negate_a]: @7FD91C
+    reply [insist_b] @7FD8FC -> 39
+    if not flag 217 ({F217})
+        reply [accuse] @7FD8BC -> 36
+    else
+        reply [nod] @7FD880 -> 37
+    ask
+
+step 39             # from 34
+    Batista: @7FD850
+    end
+
+step 37             # from 4, 34
+    Batista [shrug]: @7FD834
+    Avatar: @7FD80C
+    Batista [nod]: @7FD7C8
+    gesture Avatar take
+    gesture Batista give
+    take from Avatar item 4936 ({I4936})
+    give Batista item 4936 ({I4936}) quality 0
+    take from Batista item 4938 ({I4938})
+    give Avatar item 4938 ({I4938}) quality 0
+    set flag 381 ({F381})
+    Avatar: @7FD7B4
+    go 38
+
+step 40             # started by the game
+    Batista: @7FD754
+    end
+
+step 41             # started by the game
+    Batista: @7FD6F4
+    end
+
+step 38             # from 37
+    Batista [nod_c]: @7FD668
+    reply [nod_b] @7FD628 -> 42
+    reply @7FD644 -> 43
+    ask
+
+step 43             # from 38
+    Batista: @7FD604
+    Avatar [accuse]: @7FD5DC
+    Batista [shrug]: @7FD564
+    Batista [insist_c]: @7FD4FC
+    Batista [lecture]: @7FD460
+    Batista: @7FD438
+    Batista: @7FD414
+    end
+
+step 42             # from 38
+    Batista: @7FD394
+    Batista [insist]: @7FD338
+    reply @7FD2C4 -> 45
+    reply [negate_a] @7FD2FC -> 47
+    ask
+
+step 48             # started by the game
+    Batista: @7FD2B4
+    end
+
+step 45             # from 42
+    Batista [shrug]: @7FD564
+    Batista [insist_c]: @7FD4FC
+    Batista [lecture]: @7FD460
+    Batista: @7FD438
+    Batista: @7FD414
+    end
+
+step 47             # from 42
+    Batista: @7FD268
+    Batista [shrug]: @7FD564
+    Batista [insist_c]: @7FD4FC
+    Batista [lecture]: @7FD460
+    Batista: @7FD438
+    Batista: @7FD244
+    end
+
+step 36             # from 4, 34
+    Batista [anger]: @7FD21C
+    Avatar [insist_a]: @7FD1D8
+    Batista [shrug]: @7FD140
+    Batista: @7FD0E0
+    Batista [insist_c]: @7FD4FC
+    Batista [lecture]: @7FD460
+    reply @7FD2C4 -> 44
+    reply [shrug] @7FD098 -> 49
+    reply [negate_a] @7FD2FC -> 46
+    ask
+
+step 44             # from 36
+    Batista: @7FD040
+    reply [shrug] @7FD098 -> 49
+    reply [negate_a] @7FD2FC -> 46
+    ask
+
+step 46             # from 36, 44
+    Batista: @7FCFC0
+    Batista [sigh]: @7FCF34
+    reply [nod] @7FCF08 -> 51
+    reply [insist_a] @7FD9DC -> 34
+    ask
+
+step 49             # from 36, 44
+    Batista: @7FCEE0
+    Batista: @7FCF34
+    reply [nod] @7FCF08 -> 51
+    reply [insist_a] @7FD9DC -> 34
+    ask
+
+step 8              # started by the game
+    run trigger 1 of Batista
+    end
+
+step 51             # from 46, 49
+    gesture Avatar take
+    gesture Batista give
+    Batista: @7FCE80
+    take from Avatar item 4936 ({I4936})
+    give Batista item 4936 ({I4936}) quality 0
+    take from Batista item 4938 ({I4938})
+    give Avatar item 4938 ({I4938}) quality 0
+    set flag 381 ({F381})
+    end
+
+step 35             # started by the game
+    gesture Avatar take
+    gesture Batista give
+    Batista: @7FCE14
+    take from Avatar item 4936 ({I4936})
+    give Batista item 4936 ({I4936}) quality 0
+    take from Batista item 4938 ({I4938})
+    give Avatar item 4938 ({I4938}) quality 0
+    set flag 381 ({F381})
+    end
+
+step 50             # from 1
+    Batista [apology 1500]: @7FCD80
+    Batista [shrug]: @7FCCDC
+    end

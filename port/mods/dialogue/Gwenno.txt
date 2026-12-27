@@ -1,0 +1,145 @@
+# conversation of Gwenno as a state machine with 18 states; changes the maximum mana, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Gwenno
+program 6FF880
+person Gwenno = 82
+
+step 2              # started by the game
+    if not flag 3 ({F3})
+        if not flag 473 ({F473})
+            Gwenno aside: @827958
+            end
+        end
+    if not flag 474 ({F474})
+        Gwenno aside: @7D2A54
+        end
+    if not flag 222 ({F222})
+        Gwenno aside: @82791C
+    else
+        Gwenno aside: @827870
+        Avatar aside: @82780C
+        Gwenno aside: @8277A8
+    end
+
+step 1              # spoken to
+    if not flag 3 ({F3})
+        go 4
+    if not flag 12 ({F12})
+        if flag 216 ({F216})
+            go 6
+        go 5
+    go 7
+
+step 4              # from 1
+    Gwenno [greet]: @827748
+    reply [bow] @827480 -> 8
+    reply [shrug] @8276EC -> 10
+    reply [sigh] @8276FC -> 11
+    ask
+
+step 10             # from 4
+    Gwenno [worry]: @827668
+    Gwenno [sigh]: @8275C8
+    Gwenno [plead]: @827594
+    journal once 566: @8274EC
+    reply [bow] @827480 -> 8
+    reply [nod_a] @827494 -> 12
+    reply @8274C0 -> 13
+    reply [sigh] @8276FC -> 11
+    ask
+
+step 12             # from 10, 11, 13
+    Gwenno [shrug]: @8273D8
+    Gwenno [lecture]: @827360
+    journal once 567: @8272E8
+    reply [bow] @827480 -> 8
+    reply @8274C0 -> 13
+    reply [sigh] @8276FC -> 11
+    ask
+
+step 13             # from 10, 11, 12
+    Gwenno [negate_a]: @827260
+    Gwenno [insist_b]: @827208
+    reply [bow] @827480 -> 8
+    reply [nod_a] @827494 -> 12
+    reply [sigh] @8276FC -> 11
+    ask
+
+step 11             # from 4, 10, 12, 13
+    Gwenno [nod]: @8271E0
+    reply [bow] @827480 -> 8
+    reply [nod_a] @827494 -> 12
+    reply @8274C0 -> 13
+    ask
+
+step 8              # from 4, 7, 10, 11, 12, 13
+    Gwenno: @7BD14C
+    end
+
+step 5              # from 1
+    Gwenno [pleased]: @82713C
+    Gwenno: @8270DC
+    end
+
+step 6              # from 1
+    Gwenno [plead]: @8270A0
+    reply [worry] @827050 -> 14
+    reply [negate_a] @82707C -> 15
+    ask
+
+step 15             # from 6
+    Gwenno [worry]: @826FE8
+    Gwenno [nod_a]: @826F58
+    change mana of Avatar for good by -1
+    end
+
+step 14             # from 6
+    Gwenno [insist_c]: @826F08
+    Avatar: @826EB0
+    Gwenno: @826E7C
+    reply [apology] @826E1C -> 9
+    reply [negate_a] @826E38 -> 16
+    reply [shrug] @826E50 -> 17
+    ask
+
+step 16             # from 14
+    Gwenno [negate_a]: @826DE8
+    Avatar [plead]: @826D64
+    Gwenno [cringe]: @826D38
+    Avatar [apology]: @826D20
+    Gwenno [anger]: @826CD8
+    set flag 474 ({F474})
+    end
+
+step 17             # from 14
+    Gwenno [anger]: @826C6C
+    change mana of Avatar for good by -1
+    set flag 474 ({F474})
+    end
+
+step 9              # from 14
+    Gwenno [anger]: @826BD8
+    set flag 474 ({F474})
+    end
+
+step 7              # from 1
+    Gwenno [greet]: @826BC8
+    reply [bow] @827480 -> 8
+    reply [nod_c] @826B8C -> 18
+    reply [shrug] @826BB0 -> 19
+    ask
+
+step 18             # from 7
+    Gwenno [nod_a]: @826B14
+    Avatar: @826AF4
+    Gwenno [nod]: @826A00
+    end
+
+step 20             # started by the game
+    Gwenno [nod_c]: @826A74
+    Avatar: @826A54
+    Gwenno [nod]: @826A00
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 19             # from 7
+    end

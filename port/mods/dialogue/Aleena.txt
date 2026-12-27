@@ -1,0 +1,304 @@
+# conversation of Aleena as a state machine with 28 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Aleena
+program 70C590
+person Aleena = 22
+
+step 2              # started by the game
+    if Avatar in region 7 and Aleena in region 7
+        if flag 24 ({F24})
+            Aleena aside [greet]: @831C9C
+            end
+        Aleena aside [greet]: @7DA598
+        end
+    end
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        if not flag 255 ({F255})
+            if not flag 16 ({F16})
+                go 5
+            Aleena [bow_b]: @831C60
+            Aleena [nod]: @831BE4
+            Aleena [lecture]: @831B4C
+            end
+        Avatar [apology]: @831AD0
+        Aleena [nod]: @831A5C
+        Aleena [shrug]: @831A0C
+        end
+    if flag 24 ({F24})
+        go 6
+    go 4
+
+step 4              # from 1
+    Aleena: @8319E4
+    reply [negate_a] @8319A0 -> 13
+    reply [shrug] @8319C8 -> 15
+    reply [boast] @7B68C0 -> 14
+    ask
+
+step 13             # from 4
+    Aleena: @7D2454
+    end
+
+step 15             # from 4, 6, 14, 16, 17, 19, 20, 22 ..
+    if flag 24 ({F24})
+        Aleena [nod]: @831978
+        if flag 74 ({F74})
+            reply [wave] @831964 -> 11
+        else
+            reply @7B3E24 -> 11
+        reply @8318C8 -> 20
+        reply [apology] @8318F4 -> 28
+        reply [nod_c] @831918 -> 22
+        reply [shrug] @83193C -> 26
+        ask
+    Aleena [shrug]: @8318B0
+    Aleena [insist_a]: @83180C
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [apology] @8318F4 -> 29
+    reply [boast] @7B68C0 -> 14
+    ask
+
+step 29             # from 15
+    Aleena [lecture]: @8317AC
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [boast] @7B68C0 -> 14
+    ask
+
+step 28             # from 14, 15
+    Aleena [lecture]: @8317AC
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [nod_c] @831918 -> 22
+    reply @8318C8 -> 20
+    ask
+
+step 14             # from 4, 15, 29
+    set flag 24 ({F24})
+    Aleena [pleased_b]: @831758
+    Aleena: @831704
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [apology] @8318F4 -> 28
+    reply @8318C8 -> 20
+    reply @7C88E8 -> 17
+    ask
+
+step 16             # from 17, 26, 27, 30
+    Aleena [negate_a]: @831690
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [shrug] @83166C -> 19
+    reply @8318C8 -> 20
+    ask
+
+step 19             # from 16, 20
+    Aleena [remember]: @831610
+    Aleena [lecture]: @8315B8
+    Aleena [plead 2200]: @831574
+    journal once 547: @8314B0
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [nod_c] @831918 -> 22
+    reply [apology] @831478 -> 23
+    reply [worry] @83149C -> 18
+    ask
+
+step 22             # from 15, 19, 23, 28
+    Aleena [shrug]: @83142C
+    Aleena: @8313EC
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [apology] @831478 -> 23
+    ask
+
+step 23             # from 19, 22
+    Aleena [nod_c]: @831398
+    Aleena [nod]: @83131C
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [nod_c] @831918 -> 22
+    ask
+
+step 20             # from 14, 15, 16, 17, 24, 28
+    Aleena [apology]: @831308
+    Aleena [nod]: @8312C8
+    Aleena: @83125C
+    Aleena [worry]: @831220
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [apology] @83166C -> 19
+    reply [apology] @8311F8 -> 24
+    ask
+
+step 24             # from 20
+    Aleena [lecture]: @831198
+    Aleena [medium]: @831174
+    Aleena [apology]: @8310E8
+    journal once 548: @831040
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [apology] @8318C8 -> 20
+    reply [apology] @831028 -> 25
+    ask
+
+step 25             # from 24
+    Aleena [negate]: @830FD8
+    Aleena: @830F6C
+    Aleena: @830F14
+    journal once 549: @830E6C
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    ask
+
+step 17             # from 14
+    Aleena [greet]: @830E38
+    Aleena [plead]: @830DD0
+    set flag 74 ({F74})
+    reply [wave] @831964 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [apology] @830DB0 -> 16
+    reply @8318C8 -> 20
+    ask
+
+step 11             # from 7, 14, 15, 16, 17, 19, 20, 22 ..
+    if flag 75 ({F75})
+        Aleena [wave]: @7F5C68
+        end
+    Aleena: @7C4924
+    end
+
+step 18             # from 19
+    Aleena [apology]: @830D50
+    go 30
+
+step 30             # from 18
+    Aleena [anger_a]: @830CB8
+    gesture Aleena anger_b after 500
+    gesture Aleena negate_a after 1000
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [apology] @83193C -> 26
+    reply [apology] @830DB0 -> 16
+    reply [apology] @830C90 -> 27
+    ask
+
+step 26             # from 15, 27, 30
+    Aleena [insist_a]: @830C1C
+    Aleena [plead 4000]: @830BB8
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [apology] @830DB0 -> 16
+    reply [apology] @830C90 -> 27
+    ask
+
+step 27             # from 26, 30
+    Aleena [nod]: @830B48
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [shrug] @8319C8 -> 15
+    reply [apology] @830DB0 -> 16
+    reply [apology] @83193C -> 26
+    ask
+
+step 12             # from 5, 6, 8, 9, 10
+    Aleena [nod]: @830ACC
+    end
+
+step 5              # from 1
+    Aleena [pleased_b]: @830A58
+    Aleena [insist_a]: @8309F8
+    reply [negate_a] @830834 -> 12
+    reply [lecture] @830934 -> 7
+    reply [apology] @830980 -> 8
+    reply @8309BC -> 10
+    ask
+
+step 8              # from 5, 7, 9, 10
+    Aleena [pleased_b]: @83088C
+    reply [negate_a] @830834 -> 12
+    reply [lecture] @830934 -> 7
+    reply @8309BC -> 10
+    reply [apology] @83086C -> 9
+    ask
+
+step 9              # from 8
+    Aleena [nod]: @8307D4
+    Aleena [lecture]: @830744
+    reply [negate_a] @830834 -> 12
+    reply [apology] @830980 -> 8
+    reply [lecture] @830934 -> 7
+    reply @8309BC -> 10
+    ask
+
+step 7              # from 5, 8, 9, 10
+    Aleena [pleased_b]: @8306C8
+    Avatar [negate_a]: @830654
+    Aleena [insist_a]: @8305C4
+    Avatar [nod]: @8305B4
+    if flag 74 ({F74})
+        reply [wave] @831964 -> 11
+    else
+        reply @7B3E24 -> 11
+    reply [apology] @830980 -> 8
+    reply @8309BC -> 10
+    ask
+
+step 10             # from 5, 7, 8, 9
+    Aleena [lecture]: @830540
+    Aleena [shrug]: @8304D4
+    Avatar [apology]: @8304B4
+    Aleena [lecture]: @830470
+    Aleena [negate]: @8303C8
+    journal once 550: @830320
+    reply [negate_a] @830834 -> 12
+    reply [lecture] @830934 -> 7
+    reply [apology] @830980 -> 8
+    ask
+
+step 6              # from 1
+    Aleena: @830300
+    reply [negate_a] @830834 -> 12
+    reply @8302E0 -> 15
+    ask

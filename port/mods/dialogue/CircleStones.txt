@@ -1,0 +1,24 @@
+# conversation of CircleStones as a state machine with 5 states. Out of your own copy of the game: do not publish this file.
+conversation CircleStones
+program 68FF00
+person CircleStones = 124
+
+step 100            # started by the game
+    begin silently
+    go 7
+
+step 7              # from 100
+    input moongate CircleStones: @7D4734 unknown -> 4 closed -> 5 open -> 6 longest 100
+    wait
+
+step 4              # from 7
+    CircleStones: @7D4700
+    end
+
+step 5              # from 7
+    CircleStones: @7D46DC
+    end
+
+step 6              # from 7
+    CircleStones: @7D46A0
+    end

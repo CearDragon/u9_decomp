@@ -1,0 +1,192 @@
+#ifndef C7506A8_H
+#define C7506A8_H
+#include "ai/ver_ai.h"
+struct EvInfo { unsigned char flags; char _1[3]; int _4[2]; int m_c; int _10[2]; int m_18; int _1c[2]; int m_24; char _28[0x14]; };
+struct EvReq { int id; int _04[3]; float f10; int _14[2]; EvInfo info; EvReq(); };
+void __fastcall Anim_GetBodyPartMask(int, EvInfo *);
+struct Ev10 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); char _4[0x40]; void TransitionToAnimation(EvReq *); };
+struct Ev14 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void v100(); virtual void v104(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s70(); virtual void s71(); virtual void s72(); virtual void s73(); virtual void s74(); virtual void s75(); virtual void s76(); virtual void s77(); virtual void v138(int); char _4[0x40]; };
+struct Obj_C43 { char _0[0x14]; unsigned m14; };
+struct Ev0c { char _0[0x48]; unsigned char b48; Obj_C43 *Find(); };
+struct ElemSlot { int v; int getprop(int); };
+class EvBase {
+public:
+    virtual ~EvBase();
+    virtual void vs1();
+    virtual void vs2();
+    virtual void v0c(int);
+    virtual void v10();
+    virtual void vs5();
+    virtual void vs6();
+    virtual void vs7();
+    virtual void vs8();
+    virtual void vs9();
+    virtual void v28(int, int, int, int, int, int);
+    virtual void vs11();
+    virtual void vs12();
+    virtual void vs13();
+    virtual void vs14();
+    virtual void vs15();
+    virtual void vs16();
+    virtual void vs17();
+    virtual void vs18();
+    virtual void vs19();
+    virtual void vs20();
+    virtual void vs21();
+    virtual void vs22();
+    virtual void vs23();
+    virtual void vs24();
+    virtual void vs25();
+    virtual void vs26();
+    virtual void vs27();
+    virtual void vs28();
+    virtual void vs29();
+    virtual void vs30();
+    virtual void vs31();
+    virtual void vs32();
+    virtual void vs33();
+    virtual void vs34();
+    virtual void vs35();
+    virtual void vs36();
+    virtual void vs37();
+    virtual void vs38();
+    virtual void vs39();
+    virtual void vs40();
+    virtual void vs41();
+    virtual void vs42();
+    virtual void vs43();
+    virtual void vs44();
+    virtual void vb4(int, int);
+    virtual void vs46();
+    virtual void vs47();
+    virtual void vs48();
+    virtual void vs49();
+    virtual void vs50();
+    virtual void vs51();
+    virtual void vs52();
+    virtual void vs53();
+    virtual void vs54();
+    virtual void vs55();
+    virtual void vs56();
+    virtual void vs57();
+    virtual void vs58();
+    virtual void vs59();
+    virtual void vs60();
+    virtual void vs61();
+    virtual void vs62();
+    virtual void vs63();
+    virtual void vs64();
+    virtual void vs65();
+    virtual void vs66();
+    virtual void vs67();
+    virtual void vs68();
+    virtual void vs69();
+    virtual int v118();
+    virtual char v11c();
+    virtual void vs72();
+    virtual void vs73();
+    virtual void vs74();
+    virtual void vs75();
+    virtual void vs76();
+    virtual void vs77();
+    virtual void vs78();
+    virtual void vs79();
+    virtual void vs80();
+    virtual void vs81();
+    virtual void vs82();
+    virtual void vs83();
+    virtual void Update();
+    virtual void vs85();
+    virtual void vs86();
+    virtual void vs87();
+    virtual void vs88();
+    virtual void vs89();
+    virtual void vs90();
+    virtual void vs91();
+    virtual void vs92();
+#if U9_VER < 107
+    virtual void onHit105_93();   // 1.05: OnHit of the derived class is a new slot here
+#endif
+    virtual void vs93();
+    virtual void vs94();
+    virtual void vs95();
+    virtual void vs96();
+    virtual void vs97();
+    virtual void vs98();
+    virtual void vs99();
+    virtual void vs100();
+    virtual void vs101();
+    virtual void vs102();
+    virtual void vs103();
+    virtual void vs104();
+    virtual void vs105();
+    virtual void vs106();
+    virtual void vs107();
+    virtual char UpdateRest();
+    virtual void vs109();
+    virtual char v1b8();
+    virtual void vs111();
+    virtual void vs112();
+    virtual void vs113();
+    virtual void vs114();
+    virtual void vs115();
+    virtual void vs116();
+    char _04[0x08];
+    Ev0c *m_0c;
+    Ev10 *m_10;
+    Ev14 *m_14;
+    ElemSlot m_18;
+    char _1c[0x18];
+    int m_34;
+    char _38[0x220 - 0x38];
+    int m_220;
+    int m_224;
+    char _228[0x23c - 0x228];
+    void EndStun();
+    void Stun(int);
+};
+class AI_Humanoid : public EvBase {
+public:
+    virtual ~AI_Humanoid();
+    void EndStun_4B7D50();
+    void Stun_4B7CC0(int);
+    void OnAnimLoop(int, int);
+    void OnHit(int, int, int, int, int HIT6(int));
+#if U9_VER < 107
+    void OnHit(int, int, int, int, int, int);   // no code in 1.05; the placeholder files define it
+#endif
+};
+class AI_Guard : public AI_Humanoid {
+public:
+    AI_Guard(int);
+    virtual ~AI_Guard();
+    virtual void Update();
+    virtual char v1b8();
+    virtual void v1d4();
+    virtual void v1d8();
+    virtual void v1dc();
+    virtual void v1e0();
+    char _23c[0xc];
+};
+class AI_Wyrmguard : public AI_Guard {
+public:
+    AI_Wyrmguard(int);
+    virtual ~AI_Wyrmguard();
+    virtual void v0c(int);
+    virtual void v10();
+    virtual void v28(int, int, int, int, int HIT6(int));
+    virtual void vb4(int, int);
+    virtual void Update();
+    virtual char v1b8();
+    virtual void v1d8();
+    virtual void v1dc();
+    virtual void v1e0();
+    int m_248;
+    int m_24c;
+    char _250[8];
+    char m_258;
+    char m_259;
+    char _25a[2];
+    int m_25c;
+};
+#endif

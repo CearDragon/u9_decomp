@@ -1,0 +1,104 @@
+# conversation of Castro as a state machine with 15 states; changes the maximum mana, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Castro
+program 705920
+person Felix = 264
+person Castro = 289
+
+step 100            # started by the game
+    set flag 194 ({F194})
+    Castro aside: @82C0B4
+    Felix aside: @82C058
+    Felix aside: @82C020
+    Castro aside: @82C000
+    Felix aside: @82BFE4
+    Castro aside: @82BF7C
+    Felix aside: @82BF60
+    Castro aside: @82BF10
+    Felix aside: @82BEC8
+    Castro aside: @82BEBC
+    Felix aside: @82BE68
+    Felix aside: @82BDD4
+    Castro aside: @82BD5C
+    end
+
+step 101            # started by the game
+    Felix: @82BD3C
+    end
+
+step 102            # from 1
+    Castro: @82BD04
+    if not flag 769
+        set flag 769
+        change mana of Avatar for good by 1
+    reply [negate_a] @82BCD8 -> 8
+    reply @7AEDD4 -> 18
+    ask
+
+step 103            # started by the game
+    Castro aside: @82BCB8
+    end
+
+step 13             # started by the game
+    run trigger 1 of Felix
+    end
+
+step 1              # spoken to
+    if flag 180 ({F180})
+        Felix [nod]: @828628
+        Castro: @8285A0
+        end
+    go 102
+
+step 18             # from 102
+    Castro [introduce]: @82BC80
+    Felix [lecture]: @82BC04
+    Castro [nod_c]: @82BB74
+    reply [negate_a] @82BCD8 -> 8
+    reply [shrug] @82BB58 -> 4
+    ask
+
+step 4              # from 15, 18
+    set flag 180 ({F180})
+    Castro [lecture]: @82BACC
+    Castro [shrug]: @82BA30
+    Castro [nod_b]: @82B9F0
+    journal once 559: @82B894
+    reply [wave] @82B840 -> 8
+    reply [nod_c] @82B868 -> 7
+    ask
+
+step 8              # from 4, 15, 18, 102
+    if flag 215 ({F215})
+        go 9
+    run trigger 2 of Felix
+    go 9
+
+step 9              # from 8
+    Castro aside [bow_a]: @82BCB8
+    go 17
+
+step 17             # from 9
+    run trigger 1 of Castro
+    end
+
+step 7              # from 4
+    Castro [shrug]: @82B7C4
+    Castro: @82B76C
+    Castro [lecture]: @82B6F4
+    Felix: @82B6AC
+    Felix [worry]: @82B610
+    go 14
+
+step 14             # from 7
+    set flag 215 ({F215})
+    run trigger 2 of Felix
+    go 15
+
+step 15             # from 14
+    reply [wave] @82B840 -> 8
+    reply [shrug] @82BB58 -> 4
+    ask
+
+step 11             # started by the game
+    Castro [shrug]: @82B5D0
+    end

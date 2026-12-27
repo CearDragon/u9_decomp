@@ -1,0 +1,67 @@
+# conversation of GenericChildFemale as a state machine with 10 states. Out of your own copy of the game: do not publish this file.
+conversation GenericChildFemale
+program 68D2D0
+person GenericChildFemale = 277
+
+step 2              # started by the game
+    random
+        option
+            GenericChildFemale aside: @7D305C
+            end
+        option
+            GenericChildFemale aside: @7D3040
+            end
+        option
+            GenericChildFemale aside: @7D302C
+            end
+        option
+            GenericChildFemale aside: @7AEDD4
+            end
+        option
+            GenericChildFemale aside: @7C10A8
+            end
+        option
+            GenericChildFemale aside: @7D3018
+            end
+        option
+            GenericChildFemale aside: @7D2DF4
+            end
+        option
+            GenericChildFemale aside: @7D3004
+            end
+
+step 1              # spoken to
+    random
+        option
+            GenericChildFemale aside: @7D2FDC
+            end
+        option
+            GenericChildFemale aside: @7D2FC8
+            end
+        option
+            GenericChildFemale aside: @7D2FBC
+            end
+        option
+            GenericChildFemale aside: @7D2F9C
+            end
+        option
+            GenericChildFemale aside: @7D2F88
+            end
+        option
+            GenericChildFemale aside: @7D2F60
+            end
+        option
+            GenericChildFemale aside: @7D2F34
+            end
+        option
+            GenericChildFemale aside: @7D2F28
+            end
+        option
+            GenericChildFemale aside: @7D2F18
+            end
+        option
+            GenericChildFemale aside: @7C6858
+            end
+        option
+            GenericChildFemale aside: @7D2F10
+            end

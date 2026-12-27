@@ -1,0 +1,108 @@
+# conversation of Synnovea as a state machine with 15 states; takes Gold, gives Trinsic Inn Key, trades. Out of your own copy of the game: do not publish this file.
+conversation Synnovea
+program 6AD300
+person Emile = 29
+person Synnovea = 309
+
+step 100            # started by the game
+    Synnovea [greet]: @7B8508
+    end
+
+step 1              # spoken to
+    if not flag 117 ({F117})
+        if not flag 120 ({F120})
+            if flag 121 ({F121})
+                go 8
+            go 10
+        go 6
+    go 7
+
+step 10             # from 1
+    Synnovea: @7EBBB4
+    reply @7B3E24 -> 11
+    reply @7EBB88 -> 4
+    reply @7C7FD4 -> 12
+    reply @7EBB9C -> 13
+    ask
+
+step 12             # from 4, 10, 13
+    Synnovea [introduce]: @7EBB68
+    Emile: @7D2F10
+    Synnovea: @7EBB58
+    reply @7B3E24 -> 11
+    reply @7EBB88 -> 4
+    reply @7EBB9C -> 13
+    ask
+
+step 4              # from 10, 12, 13
+    Synnovea: @7EBB28
+    reply @7B3E24 -> 11
+    reply @7C7FD4 -> 12
+    reply @7EBB9C -> 13
+    ask
+
+step 13             # from 4, 10, 12
+    Synnovea [shrug]: @7EBA94
+    reply @7B3E24 -> 11
+    reply @7EBB88 -> 4
+    reply @7C7FD4 -> 12
+    ask
+
+step 8              # from 1
+    Synnovea: @7EBA60
+    Emile: @7EBA28
+    Synnovea [nod_c]: @7EB9A0
+    end
+
+step 6              # from 1
+    Synnovea [worry]: @7EB940
+    Emile: @7EB92C
+    Synnovea [nod]: @7EB8F8
+    end
+
+step 7              # from 1
+    Synnovea [greet]: @7EB870
+    Synnovea: @7EB81C
+    Emile: @7EB7F4
+    reply @7B3E24 -> 11
+    reply @7EB7C4 -> 9
+    reply @7EB7E0 -> 14
+    reply @7DDF78 -> 5
+    ask
+
+step 9              # from 7
+    Synnovea [nod]: @7EB748
+    reply @7B3E24 -> 11
+    reply @7EB7E0 -> 14
+    reply @7DDF78 -> 5
+    ask
+
+step 14             # from 7, 9, 15
+    Synnovea: @7EB6F8
+    if Avatar amount of item 908 ({I908}) < 150
+        Avatar: @7EB6B0
+        go 15
+    reply @7EB678 -> 15
+    reply @7EB698 -> 16
+    ask
+
+step 16             # from 14
+    Synnovea [take]: @7EB654
+    gesture Avatar give
+    take from Avatar amount 150 of item 908 ({I908})
+    give Avatar item 5598 ({I5598}) quality 253
+    go 15
+
+step 5              # from 7, 9, 15
+    open buying list 205
+    go 15
+
+step 15             # from 5, 14, 16
+    Synnovea: @7EB630
+    reply @7B3E24 -> 11
+    reply @7EB7E0 -> 14
+    reply @7DDF78 -> 5
+    ask
+
+step 11             # from 4, 7, 9, 10, 12, 13, 15
+    end

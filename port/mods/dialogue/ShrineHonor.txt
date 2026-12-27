@@ -1,0 +1,186 @@
+# conversation of ShrineHonor as a state machine with 26 states; cleansing, reward and meditation, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation ShrineHonor
+program 6ADF70
+person ShrineHonor = 313
+
+step 101            # started by the game
+    camera held
+    ShrineHonor: @7AC218
+    let number = Avatar strength points
+    let number2 = Avatar dexterity points
+    let number3 = Avatar intelligence points
+    if number >= 3 and number2 >= 3 and number3 >= 3
+        raise largest mana of Avatar by 10
+        go 20
+    if number < 3
+        if number2 < 3
+            if number3 < 3
+                question ShrineHonor: @7DCF94
+                reply @7AC1C8 -> 17
+                reply @7AC1D4 -> 18
+                reply @7AC1E0 -> 19
+                ask
+            question ShrineHonor: @7DCF94
+            reply @7AC1C8 -> 17
+            reply @7AC1D4 -> 18
+            ask
+        if number3 < 3
+            question ShrineHonor: @7DCF94
+            reply @7AC1C8 -> 17
+            reply @7AC1E0 -> 19
+            ask
+        go 17
+    if number2 < 3
+        if number3 < 3
+            question ShrineHonor: @7DCF94
+            reply @7AC1D4 -> 18
+            reply @7AC1E0 -> 19
+            ask
+        go 18
+    go 19
+
+step 17             # from 101
+    set flag 117 ({F117})
+    mark object of ShrineHonor with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise strength of Avatar by 1
+    ShrineHonor: @7AC1AC
+    go 21
+
+step 18             # from 101
+    set flag 117 ({F117})
+    mark object of ShrineHonor with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise dexterity of Avatar by 1
+    ShrineHonor: @7AC190
+    go 21
+
+step 19             # from 101
+    set flag 117 ({F117})
+    mark object of ShrineHonor with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise intelligence of Avatar by 1
+    ShrineHonor: @7AC170
+    go 21
+
+step 20             # from 101
+    set flag 117 ({F117})
+    mark object of ShrineHonor with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    ShrineHonor: @7AC158
+    go 21
+
+step 21             # from 17, 18, 19, 20
+    finish shrine flight
+    end
+
+step 100            # started by the game
+    begin silently
+    go 28
+
+step 28             # from 100
+    camera beside the speakers
+    input ShrineHonor: @7DA570 answer @7DA590 -> 15 wrong -> 16
+    wait
+
+step 15             # from 28
+    mark object of ShrineHonor with bits 16384
+    camera stays after the talk
+    journal: @7EBFF8
+    end
+
+step 16             # from 28
+    if not flag 117 ({F117})
+        ShrineHonor: @7EBF70
+    else
+        ShrineHonor: @7EBEF8
+    mark object of ShrineHonor with bits 32768
+    end
+
+step 1              # spoken to
+    if object of ShrineHonor has all bits 196608
+        camera stays after the talk
+        run trigger 2 of ShrineHonor
+        end
+    camera beside the speakers
+    begin silently
+    go 29
+
+step 29             # from 1
+    input ShrineHonor: @7DA570 answer @7DA590 -> 26 wrong -> 27
+    wait
+
+step 27             # from 29
+    if not flag 117 ({F117})
+        ShrineHonor: @7EBF70
+    else
+        ShrineHonor: @7EBEF8
+    end
+
+step 26             # from 29
+    if flag 117 ({F117})
+        go 5
+    go 6
+
+step 7              # started by the game
+    if flag 286 ({F286})
+        go 8
+    go 6
+
+step 8              # from 7
+    ShrineHonor: @7EBE60
+    reply @7EBE30 -> 9
+    reply @7EBE4C -> 6
+    ask
+
+step 6              # from 7, 8, 26
+    ShrineHonor: @7EBDA4
+    ShrineHonor: @7EBD18
+    end
+
+step 11002          # from 13
+    go 9
+
+step 9              # from 8, 11002
+    ShrineHonor: @7EBCA8
+    end
+
+step 13             # started by the game
+    ShrineHonor: @7EBC90
+    reply @7B3E24 -> 14
+    reply @7EBC7C -> 11002
+    ask
+
+step 14             # from 13
+    ShrineHonor: @7EBC0C
+    end
+
+step 5              # from 26
+    ShrineHonor: @7EC070
+    ShrineHonor: @7ABE9C
+    reply @7ABE90 -> 23
+    reply @7ABE94 -> 22
+    ask
+
+step 22             # from 5, 25
+    input ShrineHonor: @7ABE58 answer @7ABE80 -> 24 wrong -> 25
+    wait
+
+step 23             # from 5
+    ShrineHonor: @7EBBF4
+    end
+
+step 24             # from 22
+    mana ritual of speaker
+    end
+
+step 25             # from 22
+    if tries before < 2
+        ShrineHonor: @7ABD98
+        go 22
+    ShrineHonor: @7ABD44
+    end

@@ -1,0 +1,55 @@
+# conversation of Sentinel as a state machine with 7 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Sentinel
+program 674500
+person Sentinel = 237
+
+before
+    camera distance 1200
+
+step 2              # started by the game
+    if not flag 479 ({F479})
+        go 4
+    Sentinel: @7BBFA0
+    end
+
+step 4              # from 2
+    Sentinel: @7BBED4
+    Sentinel: @7BBE44
+    reply @7BBBD4 -> 5
+    reply @7BBBF8 -> 6
+    reply @7BBE20 -> 7
+    ask
+
+step 7              # from 4, 6, 8
+    Sentinel: @7BBD88
+    Sentinel: @7BBD10
+    journal once 657: @7BBC4C
+    reply @7BBBD4 -> 5
+    reply @7BBBF8 -> 6
+    reply @7BBC1C -> 8
+    ask
+
+step 8              # from 6, 7
+    Sentinel: @7BBB60
+    reply @7BBBD4 -> 5
+    reply @7BBBF8 -> 6
+    reply @7BBE20 -> 7
+    ask
+
+step 6              # from 4, 7, 8
+    Sentinel: @7BBB24
+    reply @7BBBD4 -> 5
+    reply @7BBE20 -> 7
+    reply @7BBC1C -> 8
+    ask
+
+step 5              # from 4, 6, 7, 8
+    Sentinel: @7BBABC
+    end
+
+step 100            # started by the game
+    set flag 479 ({F479})
+    Sentinel: @7BBA24
+    Sentinel: @7BB9D8
+    journal once 377 ({F377}): @7BB998
+    end

@@ -1,0 +1,134 @@
+# conversation of Peiter as a state machine with 19 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Peiter
+program 6EAEB0
+person Peiter = 226
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        Peiter aside [wave]: @81027C
+        end
+    if flag 12 ({F12})
+        Peiter aside [pleased]: @816198
+        end
+    Peiter aside [worry]: @816180
+    end
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        go 4
+    if flag 12 ({F12})
+        if not flag 32 ({F32})
+            set flag 32 ({F32})
+            Peiter [conspire]: @816130
+            go 21
+        go 16
+    if flag 15 ({F15})
+        go 16
+    if flag 316 ({F316})
+        go 17
+    go 11
+
+step 21             # from 1
+    reply [sigh] @8160F0 -> 23
+    reply [insist] @816110 -> 22
+    ask
+
+step 22             # from 21
+    Peiter [sarcasm]: @8160D0
+    Peiter [laugh]: @816084
+    end
+
+step 23             # from 21
+    Peiter [laugh]: @816024
+    end
+
+step 4              # from 1
+    Peiter [greet]: @816018
+    Peiter [conspire]: @815FBC
+    Peiter: @815FA0
+    reply [sarcasm] @815F4C -> 5
+    reply [apology] @815F68 -> 6
+    ask
+
+step 6              # from 4
+    Peiter: @815ED4
+    Peiter [conspire]: @815E70
+    Peiter [insist_a]: @815DE0
+    Peiter: @815DAC
+    journal once 592: @815D34
+    reply [negate_a] @815CB8 -> 7
+    reply [apology] @815CDC -> 8
+    reply [worry] @815D08 -> 9
+    ask
+
+step 3              # started by the game
+    end
+
+step 8, 9           # from 6
+    go 10
+
+step 10             # from 8
+    Peiter [anger]: @815C34
+    end
+
+step 11             # from 1
+    Peiter [greet]: @815C2C
+    Peiter [excited]: @815BFC
+    reply [negate_a] @815BA0 -> 12
+    reply [shrug] @815BC0 -> 13
+    ask
+
+step 13             # from 11
+    Peiter [pleased]: @815B58
+    Peiter [conspire]: @815B20
+    reply [pleased] @815AFC -> 15
+    reply [nod_c] @815B18 -> 14
+    ask
+
+step 14             # from 13
+    Peiter [gusto]: @815A30
+    journal once 593: @8159A4
+    end
+
+step 16             # from 1
+    Peiter [wave]: @81598C
+    end
+
+step 17             # from 1
+    Peiter [excited]: @815964
+    Peiter [insist_a]: @8158C0
+    Peiter [nod]: @815898
+    journal once 594: @8157F0
+    reply [bow] @815774 -> 7
+    reply [worry] @815794 -> 18
+    reply [shrug] @8157B4 -> 19
+    reply [nod_c] @8157D4 -> 20
+    ask
+
+step 18             # from 17, 19, 20
+    Peiter [negate_a]: @815720
+    Peiter [insist]: @81567C
+    reply [bow] @815774 -> 7
+    reply [shrug] @8157B4 -> 19
+    reply [nod_c] @8157D4 -> 20
+    ask
+
+step 19             # from 17, 18, 20
+    Peiter [lecture]: @8155B8
+    Peiter [negate]: @815558
+    reply [bow] @815774 -> 7
+    reply [worry] @815794 -> 18
+    reply [nod_c] @81553C -> 20
+    ask
+
+step 20             # from 17, 18, 19
+    Peiter: @8154C4
+    Peiter [lecture]: @815464
+    reply [bow] @815774 -> 7
+    reply [worry] @815794 -> 18
+    reply [shrug] @8157B4 -> 19
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 5, 7, 12, 15   # from 4, 6, 11, 13, 17, 18, 19, 20
+    end

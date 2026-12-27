@@ -1,0 +1,152 @@
+# conversation of Warrick as a state machine with 26 states; trades, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Warrick
+program 6D6A00
+person Warrick = 349
+
+step 2              # started by the game
+    Warrick aside: @808B94
+    end
+
+step 1              # spoken to
+    if flag 59 ({F59})
+        go 4
+    if not flag 338 ({F338})
+        go 30
+    if flag 470 ({F470})
+        go 27
+    go 5
+
+step 30             # from 1
+    Warrick [greet]: @808B38
+    reply @808AC0 -> 9
+    reply [nod] @808AE4 -> 31
+    reply [negate_a] @808A44 -> 32
+    ask
+
+step 32             # from 29, 30
+    Warrick: @808B08
+    reply @808AC0 -> 9
+    reply @808AE4 -> 31
+    ask
+
+step 31             # from 29, 30, 32
+    Warrick [pleased_b]: @808A74
+    go 28
+
+step 28             # from 31
+    open buying list 176
+    go 29
+
+step 29             # from 28
+    Warrick: @808B08
+    reply @808AC0 -> 9
+    reply [nod] @808AE4 -> 31
+    reply [negate_a] @808A44 -> 32
+    ask
+
+step 5              # from 1
+    set flag 470 ({F470})
+    Warrick [greet]: @8089E0
+    reply @80896C -> 6
+    reply [shrug] @8089A4 -> 7
+    reply [nod] @808AE4 -> 24
+    reply [negate_a] @808A44 -> 25
+    ask
+
+step 27             # from 1
+    Warrick [greet]: @808B38
+    reply @808AC0 -> 9
+    reply [nod] @808AE4 -> 24
+    reply [negate_a] @808A44 -> 25
+    ask
+
+step 24             # from 5, 25, 26, 27
+    Warrick [pleased_b]: @808A74
+    go 23
+
+step 23             # from 24
+    open buying list 176
+    go 26
+
+step 26             # from 23
+    Warrick: @808B08
+    reply @808AC0 -> 9
+    reply [nod] @808AE4 -> 24
+    reply [negate_a] @808A44 -> 25
+    ask
+
+step 25             # from 5, 26, 27
+    Warrick [shrug]: @808920
+    reply @808AC0 -> 9
+    reply @80896C -> 6
+    reply [shrug] @8089A4 -> 7
+    reply @808AE4 -> 24
+    ask
+
+step 6              # from 5, 25
+    Warrick [boast]: @808888
+    reply @808AC0 -> 9
+    reply [insist_a] @80880C -> 10
+    reply [nod_c] @808860 -> 11
+    ask
+
+step 10             # from 6
+    Warrick [apology]: @8087BC
+    Warrick [gusto]: @808774
+    reply [sigh] @808708 -> 12
+    reply [anger] @80873C -> 13
+    ask
+
+step 14             # from 13
+    Warrick [anger]: @8086E8
+    reply [negate_a] @80866C -> 21
+    reply [shrug] @8086B0 -> 22
+    ask
+
+step 21             # from 14, 17
+    Warrick [accuse]: @808630
+    end
+
+step 22             # from 14
+    Warrick [accuse]: @8085FC
+    end
+
+step 11             # from 6
+    Warrick [excited]: @8085B8
+    end
+
+step 7              # from 5, 25
+    Warrick [plead]: @808594
+    reply @808544 -> 12
+    reply [negate_a] @808578 -> 16
+    ask
+
+step 13, 16         # from 7, 10
+    go 14
+
+step 8              # started by the game
+    Warrick [boast]: @808518
+    reply @808AC0 -> 9
+    reply [accuse] @8084F4 -> 17
+    ask
+
+step 17             # from 8
+    Warrick [admonish]: @80848C
+    reply @808400 -> 12
+    reply [negate_a] @808420 -> 21
+    ask
+
+step 4              # from 1
+    Warrick [sarcasm]: @8083D8
+    reply @808394 -> 12
+    reply [shrug] @8083A8 -> 20
+    ask
+
+step 20             # from 4
+    Warrick [anger]: @80831C
+    Warrick [anger]: @8082A0
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 9, 12          # from 4, 6, 7, 8, 10, 17, 25, 26 ..
+    end

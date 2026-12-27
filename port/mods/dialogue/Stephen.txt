@@ -1,0 +1,69 @@
+# conversation of Stephen as a state machine with 11 states; may fight, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Stephen
+program 670640
+person Stephen = 127
+
+step 1, 2           # spoken to
+    Stephen [accuse]: @7B8AFC
+    reply @7B8AC0 -> 9
+    reply @7B8AE0 -> 10
+    if flag 426 ({F426})
+        reply @7B8AA4 -> 11
+    ask
+
+step 4              # from 9
+    Stephen: @7B8A40
+    Stephen [conspire]: @7B89D0
+    Stephen [insist_a]: @7B898C
+    reply @7B8918 -> 5
+    reply @7B8930 -> 6
+    reply @7B894C -> 8
+    ask
+
+step 5              # from 4, 7, 9, 10
+    Stephen [anger]: @7B889C
+    go 12
+
+step 6              # from 4, 7, 10
+    Stephen [anger]: @7B8818
+    go 12
+
+step 7              # from 9
+    Stephen [negate_a]: @7B87D8
+    Stephen [insist_c]: @7B8778
+    reply @7B8918 -> 5
+    reply @7B8930 -> 6
+    reply @7B894C -> 8
+    ask
+
+step 8              # from 4, 7, 10
+    Stephen [insist_a]: @7B8708
+    Stephen [anger]: @7B86D8
+    go 12
+
+step 9              # from 1, 11
+    Stephen [sarcasm]: @7B8658
+    Stephen [accuse]: @7B8634
+    reply @7B8918 -> 5
+    reply @7B85E0 -> 4
+    reply @7B8608 -> 7
+    ask
+
+step 10             # from 1, 11
+    Stephen [sarcasm]: @7B8590
+    Stephen [insist_c]: @7B8778
+    reply @7B8918 -> 5
+    reply @7B8930 -> 6
+    reply @7B894C -> 8
+    ask
+
+step 11             # from 1
+    Stephen [negate_a]: @7B8538
+    reply @7B8AC0 -> 9
+    reply @7B8AE0 -> 10
+    ask
+
+step 12             # from 5, 6, 8
+    fight Stephen against Avatar
+    set flag 426 ({F426})
+    end

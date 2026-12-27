@@ -1,0 +1,22 @@
+#include "ai/AI_Base_419090.h"
+void Fw_501250::ToMatrixTransposed(int) {}
+void Fw_4F4F50::g(int) {}
+void Fw_64D950::g(int) {}
+void Fw_5C44D0::PushBack(int) {}
+void Fw_5E3950::Allocate(int) {}
+void Fw_41AA70::g(int) {}
+void Fw_41BA40::IsPointInRect(int) {}
+void Fw_42F520::g(int) {}
+void Fw_42F530::g(int) {}
+void Fw_4A6C70::g(int) {}
+void Fw_4A6C80::g(int) {}
+void Fw_4AC5B0::g(int) {}
+void Fw_4D47A0::g(int) {}
+void Fw_4D47B0::g(int) {}
+void Fw_5B6050::g(int) {}
+void Es_43F980::Release(int) {}
+void Es_43F9B0::Release(int) {}
+void Es_43F9E0::Release(int) {}
+void Vc_58C2B0::v0() {}
+void Vc_5954B0::v0() {}
+void Vc_52CFB0::v0() {}

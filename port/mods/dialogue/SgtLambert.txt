@@ -1,0 +1,238 @@
+# conversation of SgtLambert as a state machine with 29 states; takes Head of the Dragon, Heirloom Shield, changes the maximum mana, sets 6 story flags. Out of your own copy of the game: do not publish this file.
+conversation SgtLambert
+program 6A7660
+person SirReynaldGhost = 48
+person SirEris = 63
+person SgtLambert = 67
+
+step 100            # started by the game
+    if flag 93 ({F93})
+        SgtLambert aside [bow]: @7E852C
+    else if flag 98 ({F98})
+        SgtLambert aside: @7E850C
+    else
+        SgtLambert aside: @7E84EC
+    go 1
+
+step 1              # spoken to; from 100
+    if flag 106 ({F106})
+        if flag 105 ({F105})
+            if flag 104 ({F104}) and flag 103 ({F103})
+                if flag 93 ({F93})
+                    if flag 123 ({F123})
+                        go 4
+                    go 27
+                if flag 98 ({F98})
+                    if flag 107 ({F107})
+                        SgtLambert [boast]: @7E84A0
+                    else
+                        SgtLambert [insist_a]: @7E8434
+                    end
+                go 10
+            if flag 104 ({F104})
+                go 5
+            SgtLambert [bow_a]: @7E83C0
+            end
+        go 6
+    if flag 110 ({F110})
+        go 13
+    go 7
+
+step 7              # from 1
+    SgtLambert [gusto]: @7E8394
+    Avatar: @7B68C0
+    SirEris [insist_a]: @7E8334
+    SirEris [insist_b]: @7E82E4
+    SgtLambert [worry]: @7E8260
+    go 31
+
+step 31             # from 7
+    run trigger 1 of SgtLambert
+    go 30
+
+step 30             # from 31
+    SgtLambert [insist_a]: @7E81DC
+    journal once 705: @7E8164
+    reply [negate_a] @7E812C -> 16
+    reply [nod] @7E814C -> 15
+    ask
+
+step 15             # from 13, 30
+    SgtLambert [nod_c]: @7E809C
+    set flag 106 ({F106})
+    reply @7B22A0 -> 20
+    reply @7E8070 -> 28
+    ask
+
+step 19             # from 28
+    SgtLambert [nod]: @7E8054
+    SgtLambert [lecture]: @7E7FB4
+    SgtLambert [nod_c]: @7E7F7C
+    reply @7B22A0 -> 20
+    reply [shrug] @7E7F54 -> 18
+    ask
+
+step 18             # from 19, 28
+    SgtLambert [negate_a]: @7E7F0C
+    SgtLambert [shrug]: @7E7EA0
+    journal once 706: @7E7E2C
+    end
+
+step 16             # from 30
+    SgtLambert [gusto]: @7E7DEC
+    set flag 110 ({F110})
+    end
+
+step 28             # from 9, 15
+    SgtLambert: @7E7D44
+    journal once 707: @7E7CC0
+    reply @7B22A0 -> 20
+    reply [shrug] @7E7F54 -> 18
+    reply [nod_c] @7E7CA4 -> 19
+    ask
+
+step 13             # from 1
+    SgtLambert [insist_a]: @7E7C40
+    reply [insist_b] @7E7C04 -> 17
+    reply [nod] @7E7C18 -> 15
+    ask
+
+step 17             # from 13
+    SgtLambert [anger]: @7E7BB8
+    end
+
+step 6              # from 1
+    if flag 101 ({F101})
+        SgtLambert [apology]: @7E7B54
+        set flag 100 ({F100})
+        if Avatar has item 5315 ({I5315})
+            go 11
+        go 12
+    SgtLambert: @7E7B10
+    if Avatar has item 5514 ({I5514})
+        go 8
+    go 9
+
+step 8              # from 6
+    set flag 101 ({F101})
+    Avatar [take]: @7E7B04
+    gesture SgtLambert give
+    take from Avatar item 5514 ({I5514})
+    SgtLambert: @7E7AB8
+    SirEris [insist_c]: @7E7A48
+    SirEris [anger]: @7E79E8
+    go 21
+
+step 21             # from 8
+    run trigger 3 of SirEris
+    go 22
+
+step 22             # from 21
+    SgtLambert: @7E79B0
+    SgtLambert [nod]: @7E7990
+    go 14
+
+step 14             # from 22
+    run trigger 3 of SgtLambert
+    end
+
+step 101            # started by the game
+    SgtLambert [sigh]: @7E7910
+    SgtLambert [lecture]: @7E787C
+    SgtLambert [worry]: @7E7844
+    if not flag 478 ({F478})
+        journal once 708: @7E77EC
+    else
+        journal once 708: @7E7730
+    if Avatar has item 5315 ({I5315})
+        go 11
+    go 12
+
+step 12             # from 6, 101
+    Avatar [negate_a]: @7E76F4
+    end
+
+step 9              # from 6
+    Avatar [negate_a]: @7C5998
+    SirEris [accuse]: @7E7680
+    reply @7B22A0 -> 20
+    reply [shrug] @7E8070 -> 28
+    ask
+
+step 11             # from 6, 101
+    Avatar: @7E75E8
+    Avatar [take]: @7E75A4
+    gesture SgtLambert give
+    set flag 105 ({F105})
+    take from Avatar item 5315 ({I5315})
+    give SgtLambert item 5315 ({I5315}) quality 0
+    SgtLambert [sigh]: @7E7590
+    change mana of Avatar for good by 1
+    journal once 709: @7E74E8
+    end
+
+step 10             # from 1
+    SgtLambert [sigh]: @7E74C0
+    Avatar: @7E7464
+    SgtLambert [negate_a]: @7E7410
+    Avatar: @7E73C8
+    SgtLambert [plead]: @7E73A4
+    go 23
+
+step 23             # from 10
+    run trigger 0 of SgtLambert
+    end
+
+step 102            # started by the game
+    SirReynaldGhost: @7E7388
+    SgtLambert: @7E7358
+    SirReynaldGhost: @7E7340
+    SgtLambert: @7E72F4
+    SirReynaldGhost: @7E7268
+    SirReynaldGhost: @7E71F4
+    SgtLambert: @7E7140
+    SgtLambert [insist_a]: @7E8434
+    if not flag 107 ({F107})
+        journal once 710: @7E70CC
+    else
+        journal once 710: @7E702C
+    go 25
+
+step 25             # from 102
+    run trigger 1 of SirReynaldGhost
+    go 26
+
+step 26             # from 25
+    if not flag 107 ({F107})
+        SgtLambert: @7E6FE0
+    set flag 98 ({F98})
+    end
+
+step 4              # from 1
+    SgtLambert [bow_a]: @7E6F80
+    Avatar: @7E6F60
+    SgtLambert [nod]: @7E6F0C
+    Avatar: @7E6EE4
+    if flag 99 ({F99})
+        Avatar [apology]: @7E6E30
+        SgtLambert: @7E6DBC
+        SgtLambert [sigh]: @7E6D50
+        SgtLambert [nod_b]: @7E6CF8
+    else
+        Avatar: @7E6CD0
+        SgtLambert [negate_a]: @7E6C68
+        Avatar: @7E6C1C
+    end
+
+step 5              # from 1
+    SgtLambert [sigh]: @7E6BBC
+    SgtLambert [negate_a]: @7E6B54
+    end
+
+step 27             # from 1
+    SgtLambert [bow_b]: @7E6AC0
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 20             # from 9, 15, 19, 28
+    end

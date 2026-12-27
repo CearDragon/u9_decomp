@@ -1,0 +1,121 @@
+/* O6k: DirectX7Rasterizer, mesh drawing (59A120 clip test, 59A9A0 vf048) */
+#pragma once
+extern "C" void *memcpy(void *, const void *, unsigned);
+#pragma intrinsic(memcpy)
+struct V3_O6k { float x, y, z; V3_O6k() {} V3_O6k(float a, float b, float c); V3_O6k(const V3_O6k &); void set(float a, float b, float c) { x = a; y = b; z = c; } };
+struct Mtx_O6k { float m[12]; Mtx_O6k(); void TransformPointTo(const V3_O6k *in, V3_O6k *out); };
+struct Pln_O6k { float a, b, c, d; float dist(const V3_O6k *) const; };
+struct Cor_O6k { int idx; unsigned char r, g, b, a, r2, g2, b2, flag; float fc, f10, tu, tv; };
+struct Src_O6k { Cor_O6k c[3]; unsigned flags; int f58; Pln_O6k plane; };
+struct Face_O6k { Cor_O6k c[3]; int f54, f58; Src_O6k *src; };
+struct Vtx_O6k { float ox, oy, oz; V3_O6k p; };
+void __fastcall Matrix34_Multiply(const Mtx_O6k *a, const Mtx_O6k *b, Mtx_O6k *out);
+struct Res_O6k { char *volatile p; char *Load(); };
+struct Box_O6k { char _0[0x18]; V3_O6k lo, hi; };
+struct Ref_O6k { Res_O6k *r; int off; Box_O6k *get() { return (Box_O6k *)((r->p == 0 ? r->Load() : r->p) + off); } };
+struct Grp_O6k { int f0; unsigned f4; unsigned short first, count; char fc; unsigned char alpha; char _e[2]; int f10, f14; };
+struct Mesh_O6k { char _0[0x10]; int nverts; int f14; int ngroups; char _1c[0x14]; Ref_O6k ref; Grp_O6k *groups(); Face_O6k *faces(); Vtx_O6k *GetPoints(); };
+struct Obj_O6k { char _0[0xc]; Mtx_O6k mat; Mtx_O6k inv; char _6c[0xa8 - 0x6c]; Mesh_O6k *mesh; char _ac[0xc4 - 0xac]; unsigned flags; int own() { return (char)(flags >> 2) & 1; } };
+struct Cam_O6k { char _0[8]; float f8, fc; int bpp; char _14[0x44 - 0x14]; Mtx_O6k m44; char _74[0xa4 - 0x74]; float fa4, fa8; char _ac[0xc4 - 0xac]; V3_O6k pos; };
+struct Col_O6k { unsigned b : 8; unsigned g : 8; unsigned r : 8; unsigned a : 8; };
+struct Out_O6k { float x, y, z, rhw; Col_O6k color; int spec; float tu, tv; };
+struct Q_O6k { int f0, f4; float f8; int fc; int f10; Out_O6k *f14; };
+struct Ob_O6k { virtual void q0(); virtual void q1(); virtual void q2(); virtual void q3(); virtual void q4(); virtual void q5(); virtual void q6(); virtual void q7(); virtual void q8(); virtual void q9(); virtual void q10(); virtual int s2c(float); };
+struct Batch_595E80;
+struct Cls_595E80 { Batch_595E80 *AllocTriangle(); Batch_595E80 *AllocOverbrightTriangle(); };
+class K_O6k {
+public:
+    virtual void q0();
+    virtual void q1();
+    virtual void q2();
+    virtual void q3();
+    virtual void q4();
+    virtual void q5();
+    virtual void q6();
+    virtual void q7();
+    virtual void q8();
+    virtual void q9();
+    virtual void q10();
+    virtual void vf02C(Grp_O6k *);
+    virtual void q12();
+    virtual void q13();
+    virtual void q14();
+    virtual void q15();
+    virtual void q16();
+    virtual void q17();
+    virtual bool DrawMesh(Obj_O6k *);
+    virtual void q19();
+    virtual void q20();
+    virtual void q21();
+    virtual void q22();
+    virtual void q23();
+    virtual void q24();
+    virtual void q25();
+    virtual void q26();
+    virtual void q27();
+    virtual void q28();
+    virtual void q29();
+    virtual void q30();
+    virtual void vf07C(V3_O6k *, V3_O6k *, int);
+    virtual void q32();
+    virtual void q33();
+    virtual void vf088(int, Out_O6k *);
+    virtual void q35();
+    virtual void q36();
+    virtual void q37();
+    virtual void q38();
+    virtual void q39();
+    virtual void q40();
+    virtual void vf0A4(void *, Q_O6k *);
+    virtual void q42();
+    virtual void q43();
+    virtual void q44();
+    virtual void q45();
+    virtual void q46();
+    virtual void q47();
+    virtual void vf0C0(int);
+    char _4[8];
+    Ob_O6k *m_c;
+    Cam_O6k *cam;
+    char _14[0x29 - 0x14];
+    char m_29;
+    char _2a[2];
+    float f2c, f30, f34;
+    int m_38, m_3c, m_40, w, h;
+    int m_4c;
+    float far32, far16, nearz;
+    char _5c[0xed9c - 0x5c];
+    Q_O6k q_ed9c[10000];
+    int m_4971c[32];
+    char _p2[0x49cbc - 0x4971c - 128];
+    int m_49cbc;
+    char _p3[8];
+    float f49cc8, f49ccc;
+    int m_49cd0, m_49cd4, m_49cd8;
+    unsigned m_49cdc;
+    int m_49ce0;
+    char m_49ce4;
+    char _p4[0x49d7c - 0x49ce5];
+    Out_O6k v_49d7c[25000];
+    char _p5[0x3fc228 - 0x49d7c - 800000];
+    Out_O6k v_3fc228[3];
+    char _p6[0x3fc509 - 0x3fc228 - 96];
+    char m_509;
+    char _50a[2];
+    int m_50c;
+    char _510[0x3fc564 - 0x3fc510];
+    float cx0, cx1, cy0, cy1;
+    int ClassifyMeshBounds(Obj_O6k *o);
+};
+extern "C" int g_98c760_5989E0, g_98c764_5989E0;
+extern int g_98c770, g_98c774;
+extern "C" int g_fog_O6k[3000];
+extern "C" float g_inv_O6k[3000];
+inline int ftoi_O6k(float f) { int r; 
+#ifdef U9_NO_MSASM
+    r = u9_round(f);
+#else
+    __asm { fld f } __asm { fistp r }
+#endif
+ return r; }
+#define FT(e) ((unsigned char)ftoi_O6k(e))

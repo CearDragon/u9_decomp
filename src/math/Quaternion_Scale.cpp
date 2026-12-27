@@ -1,0 +1,37 @@
+#include "math/Quaternion_5012B0.h"
+typedef int zp0;
+typedef int zp1;
+typedef int zp2;
+typedef int zp3;
+typedef int zp4;
+typedef int zp5;
+typedef int zp6;
+typedef int zp7;
+typedef int zp8;
+typedef int zp9;
+typedef int zp10;
+typedef int zp11;
+typedef int zp12;
+typedef int zp13;
+typedef int zp14;
+typedef int zp15;
+typedef int zp16;
+typedef int zp17;
+typedef int zp18;
+typedef int zp19;
+typedef int zp20;
+typedef int zp21;
+typedef int zp22;
+typedef int zp23;
+typedef int zp24;
+typedef int zp25;
+typedef int zp26;
+typedef int zp27;
+typedef int zp28;
+typedef int zp29;
+typedef int zp30;
+typedef int zp31;
+typedef int zp32;
+typedef int zp33;
+typedef int zp34;
+void Q_5012B0::Scale(float s) { w = s * w; v.Scale(s); }

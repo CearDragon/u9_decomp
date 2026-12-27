@@ -1,0 +1,14 @@
+# conversation of Teresa as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation Teresa
+program 699990
+person Teresa = 139
+
+step 1              # spoken to
+    if not flag 249 ({F249})
+        if rain
+            Teresa [sigh]: @7DC5C0
+        else
+            Teresa: @7DC598
+    else
+        Teresa [wave]: @7C10C4
+    end

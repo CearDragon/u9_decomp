@@ -1,0 +1,168 @@
+# conversation of Meribeth as a state machine with 17 states; takes Serpentwyne, changes the maximum mana, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Meribeth
+program 6F0400
+person Meribeth = 223
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        Meribeth aside [cough]: @81A7DC
+        end
+    end
+
+step 1              # spoken to
+    set flag 401 ({F401})
+    if not flag 2 ({F2})
+        if flag 114 ({F114})
+            Meribeth: @81A79C
+            Avatar: @81A770
+            Meribeth [negate_a]: @81A6F4
+            Meribeth: @81A680
+            Avatar: @81A644
+            Meribeth: @7F3F38
+            end
+        if not flag 3 ({F3})
+            Meribeth [greet]: @81A61C
+            Meribeth [flirt]: @81A5CC
+            go 13
+        Meribeth aside: @7E852C
+        Meribeth aside [plead]: @81A5B8
+        end
+    go 14
+
+step 13             # from 1, 16, 17
+    reply @7B3E24 -> 9
+    if flag 63 ({F63})
+        reply [shrug] @81A590 -> 12
+    reply [nod_c] @81A55C -> 4
+    reply [worry] @81A574 -> 6
+    if not flag 414 ({F414})
+        reply @7AF3F4 -> 15
+    ask
+
+step 4              # from 6, 12, 13, 15
+    Meribeth: @81A52C
+    Meribeth [flirt]: @81A508
+    reply @7B3E24 -> 9
+    if flag 63 ({F63})
+        reply [shrug] @81A590 -> 12
+    reply [worry] @81A574 -> 6
+    let number = flag 414 ({F414})
+    if not number
+        reply @7AF3F4 -> 15
+    ask
+
+step 15             # from 4, 6, 12, 13
+    set flag 414 ({F414})
+    Meribeth: @81A4D4
+    Avatar: @81A4B8
+    Meribeth: @81A478
+    reply @7B3E24 -> 9
+    if flag 63 ({F63})
+        reply [shrug] @81A590 -> 12
+    reply [nod_c] @81A55C -> 4
+    reply [worry] @81A574 -> 6
+    if not flag 64 ({F64})
+        reply @81A458 -> 16
+    else
+        reply @81A410 -> 17
+    ask
+
+step 16             # from 15
+    Meribeth: @81A3AC
+    Meribeth: @81A368
+    go 13
+
+step 17             # from 15
+    Meribeth: @81A32C
+    go 13
+
+step 12             # from 4, 6, 13, 15
+    Meribeth: @81A30C
+    journal once 575: @81A298
+    reply @7B3E24 -> 9
+    reply [nod_c] @81A55C -> 4
+    reply [worry] @81A574 -> 6
+    if not flag 414 ({F414})
+        reply @7AF3F4 -> 15
+    ask
+
+step 6              # from 4, 12, 13, 15
+    Meribeth [cough]: @81A284
+    reply @7B3E24 -> 9
+    if flag 63 ({F63})
+        reply [shrug] @81A590 -> 12
+    reply [nod_c] @81A55C -> 4
+    let number = flag 414 ({F414})
+    if not number
+        reply @7AF3F4 -> 15
+    ask
+
+step 9              # from 4, 6, 12, 13, 15
+    Meribeth: @81A270
+    end
+
+step 14             # from 1
+    Meribeth: @81A264
+    Meribeth [flirt]: @81A230
+    reply [bow] @81A1D8 -> 10
+    reply [pleased] @81A1F4 -> 7
+    reply [excited] @81A204 -> 5
+    if Avatar has item 3130 ({I3130}) and not flag 462 ({F462})
+        reply @81A1A4 -> 18
+    ask
+
+step 7              # from 5, 14, 18
+    Meribeth: @81A140
+    Meribeth [negate]: @81A0DC
+    Meribeth: @81A090
+    if not flag 462 ({F462})
+        Meribeth [pleased]: @81A048
+    reply [bow] @81A1D8 -> 10
+    reply [excited] @81A204 -> 5
+    if Avatar has item 3130 ({I3130}) and not flag 462 ({F462})
+        reply @81A1A4 -> 18
+    ask
+
+step 18             # from 5, 7, 14
+    set flag 462 ({F462})
+    take from Avatar amount 1 of item 3130 ({I3130})
+    Meribeth: @81A018
+    change mana of Avatar for good by 1
+    reply [bow] @81A1D8 -> 10
+    reply [pleased] @81A1F4 -> 7
+    reply [excited] @81A204 -> 5
+    if Avatar has item 3130 ({I3130}) and not flag 462 ({F462})
+        reply @81A1A4 -> 18
+    ask
+
+step 5              # from 7, 14, 18
+    Meribeth [giggle]: @819FC8
+    Meribeth: @819F94
+    if not flag 462 ({F462})
+        Meribeth [pleased]: @819F40
+    reply [bow] @81A1D8 -> 10
+    reply [pleased] @81A1F4 -> 7
+    if Avatar has item 3130 ({I3130}) and not flag 462 ({F462})
+        reply @81A1A4 -> 18
+    ask
+
+step 100            # started by the game
+    Meribeth aside: @7E852C
+    Meribeth aside [plead]: @81A5B8
+    Meribeth aside [cringe]: @819F14
+    Meribeth aside [anger]: @819EF4
+    Meribeth aside [cringe]: @819ED0
+    end
+
+step 101            # started by the game
+    Meribeth [flirt]: @819EB8
+    Meribeth [giggle]: @819E94
+    set flag 114 ({F114})
+    end
+
+step 8              # started by the game
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 10             # from 5, 7, 14, 18
+    end

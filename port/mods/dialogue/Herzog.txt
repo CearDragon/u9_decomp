@@ -1,0 +1,87 @@
+# conversation of Herzog as a state machine with 10 states; trades, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Herzog
+program 6DFC80
+person Herzog = 339
+
+step 1              # spoken to
+    go 5
+
+step 2              # started by the game
+    Herzog aside [pleased]: @80EA44
+    if rain
+        Herzog aside: @80EA10
+        end
+    end
+
+step 5              # from 1
+    if flag 452 ({F452})
+        Herzog [greet]: @80E97C
+    else if not flag 420 ({F420})
+        set flag 420 ({F420})
+        Herzog [greet]: @80E918
+    else
+        Herzog [greet]: @80E8C0
+    if flag 338 ({F338})
+        Herzog: @80E87C
+    reply [negate_a] @80E85C -> 8
+    if something to sell for list 425
+        reply @7B1AE4 -> 7
+    reply [nod] @80E7F4 -> 6
+    reply @7ED52C -> 9
+    reply [shrug] @80E824 -> 10
+    ask
+
+step 9              # from 5
+    Herzog [nod_b]: @80E750
+    reply [negate_a] @80E85C -> 8
+    if something to sell for list 425
+        reply @7B1AE4 -> 7
+    reply [nod] @80E7F4 -> 6
+    reply [shrug] @80E824 -> 10
+    ask
+
+step 10             # from 5, 9
+    Herzog [shrug]: @80E6B0
+    Herzog: @80E668
+    if not flag 452 ({F452})
+        Herzog [insist_a]: @80E618
+    reply [negate_a] @80E85C -> 8
+    if something to sell for list 425
+        reply @7B1AE4 -> 7
+    reply [nod] @80E7F4 -> 6
+    if flag 451 ({F451})
+        reply [nod_b] @80E5DC -> 11
+    ask
+
+step 11             # from 10
+    set flag 452 ({F452})
+    Herzog: @80E5B4
+    reply [wave] @7D8D64 -> 12
+    if something to sell for list 425
+        reply @7B1AE4 -> 7
+    reply [nod] @80E7F4 -> 6
+    ask
+
+step 8              # from 5, 9, 10
+    Herzog: @80E590
+    end
+
+step 7              # from 5, 9, 10, 11, 13
+    open selling list 425
+    go 13
+
+step 6              # from 5, 9, 10, 11, 13
+    open buying list 175
+    go 13
+
+step 13             # from 6, 7
+    Herzog: @80E578
+    reply [negate_a] @7D8D64 -> 12
+    if something to sell for list 425
+        reply @7B1AE4 -> 7
+    reply [nod] @80E7F4 -> 6
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 12             # from 11, 13
+    end

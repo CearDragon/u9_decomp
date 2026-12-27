@@ -1,0 +1,85 @@
+# conversation of Jarlath as a state machine with 8 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Jarlath
+program 6FB690
+person Jarlath = 136
+person Elva = 227
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        if not flag 30 ({F30})
+            set flag 30 ({F30})
+            go 4
+        end
+    if not flag 31 ({F31})
+        set flag 31 ({F31})
+        go 5
+    end
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        Jarlath [anger]: @823F54
+        go 6
+    Jarlath [apology]: @823F34
+    end
+
+step 11             # from 7, 8, 10
+    Jarlath [introduce]: @823EF4
+    reply @823D54 -> 9
+    reply [shrug] @823D64 -> 7
+    reply [nod_c] @823D7C -> 8
+    reply [worry] @823ECC -> 10
+    ask
+
+step 10             # from 7, 8, 11
+    Jarlath: @823E7C
+    Jarlath [insist_c]: @823DF0
+    Jarlath [insist_a]: @823DC4
+    reply @823D54 -> 9
+    reply [shrug] @823D64 -> 7
+    reply [nod_c] @823D7C -> 8
+    reply @823DA0 -> 11
+    ask
+
+step 7              # from 8, 10, 11
+    Jarlath [negate_a]: @823CE8
+    Jarlath: @823C94
+    reply @823D54 -> 9
+    reply [nod_c] @823D7C -> 8
+    reply [worry] @823ECC -> 10
+    reply @823DA0 -> 11
+    ask
+
+step 8              # from 7, 10, 11
+    Jarlath: @823C34
+    Jarlath [insist_a]: @823BF4
+    reply @823D54 -> 9
+    reply [shrug] @823D64 -> 7
+    reply [worry] @823ECC -> 10
+    reply @823DA0 -> 11
+    ask
+
+step 4              # from 2
+    Jarlath aside [insist_a]: @823B74
+    Jarlath aside [anger]: @823B28
+    Elva aside [negate]: @823AE0
+    Jarlath aside [accuse]: @823AAC
+    Elva aside [plead]: @823A54
+    Jarlath aside: @823A34
+    Jarlath aside [anger]: @8239B8
+    Elva aside [negate_a]: @823944
+    Jarlath aside: @823934
+    Jarlath aside [laugh]: @8238E4
+    end
+
+step 5              # from 2
+    Jarlath aside [regret]: @823894
+    Elva aside [negate]: @82383C
+    Jarlath aside [apology]: @82381C
+    Elva aside: @8237C4
+    Elva aside [excited]: @823778
+    Jarlath aside: @82373C
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 6, 9           # from 1, 7, 8, 10, 11
+    end

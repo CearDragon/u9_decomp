@@ -1,0 +1,59 @@
+# conversation of RestlessSpirit as a state machine with 10 states. Out of your own copy of the game: do not publish this file.
+conversation RestlessSpirit
+program 674CD0
+person RestlessSpirit = 307
+
+step 99             # started by the game
+    RestlessSpirit: @7BC654
+    go 4
+
+step 4              # from 99
+    RestlessSpirit: @7BC600
+    RestlessSpirit: @7BC5BC
+    RestlessSpirit: @7BC590
+    reply @7B5060 -> 5
+    reply @7BC548 -> 6
+    reply [nod_c] @7BC570 -> 7
+    ask
+
+step 5              # from 4
+    RestlessSpirit: @7BC534
+    RestlessSpirit: @7BC4C0
+    RestlessSpirit: @7BC424
+    journal once 532: @7BC2FC
+    end
+
+step 6              # from 4
+    RestlessSpirit: @7BC3F0
+    RestlessSpirit: @7BC4C0
+    RestlessSpirit: @7BC424
+    journal once 532: @7BC2FC
+    end
+
+step 7              # from 4
+    RestlessSpirit: @7BC3A4
+    journal once 532: @7BC2FC
+    end
+
+step 100            # started by the game
+    RestlessSpirit aside: @7BC2B0
+    end
+
+step 101            # started by the game
+    RestlessSpirit aside: @7BC240
+    end
+
+step 102            # started by the game
+    RestlessSpirit aside: @7BC1F4
+    end
+
+step 103            # started by the game
+    RestlessSpirit aside: @7BC194
+    journal: @7BC154
+    end
+
+step 104            # started by the game
+    RestlessSpirit aside: @7BC0DC
+    RestlessSpirit aside: @7BC070
+    journal: @7BBFF0
+    end

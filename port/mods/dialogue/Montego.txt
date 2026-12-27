@@ -1,0 +1,107 @@
+# conversation of Montego as a state machine with 16 states; takes Gold, changes the maximum mana, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Montego
+program 6DB4F0
+person Montego = 336
+
+step 2              # started by the game
+    if Montego in region 44
+        if not flag 419 ({F419})
+            Montego aside: @80BBA0
+            end
+        end
+    Montego aside: @80BB08
+    Montego aside: @80BA7C
+    end
+
+step 1, 100         # spoken to
+    if Montego in region 44
+        if flag 419 ({F419})
+            go 12
+        go 4
+    if flag 514
+        Montego: @80B9D4
+        end
+    if flag 419 ({F419})
+        go 11
+    Montego [nod]: @80B950
+    reply @7C4924 -> 13
+    reply @80B938 -> 16
+    ask
+
+step 11             # from 1
+    Montego: @80B924
+    Avatar [accuse]: @80B8E8
+    Montego [negate_a]: @80B894
+    end
+
+step 4              # from 1
+    if flag 332 ({F332})
+        go 5
+    go 6
+
+step 6              # from 4
+    Montego: @80B85C
+    reply [apology] @80B7F8 -> 7
+    reply [shrug] @80B81C -> 8
+    reply [nod] @80B844 -> 9
+    ask
+
+step 7              # from 5, 6, 8
+    Montego [anger]: @80B794
+    set flag 332 ({F332})
+    end
+
+step 8              # from 5, 6
+    Montego [sigh]: @80B748
+    Montego [insist_a]: @80B6BC
+    Montego [plead]: @80B69C
+    journal: @80B5D8
+    reply [negate_a] @80B7F8 -> 7
+    reply [nod] @80B844 -> 9
+    ask
+
+step 10             # started by the game
+    Montego [nod]: @80B550
+    set flag 419 ({F419})
+    end
+
+step 9              # from 5, 6, 8
+    Montego [nod]: @80B514
+    change mana of Avatar for good by -1
+    Montego: @80B4DC
+    end
+
+step 12             # from 1
+    Montego: @80B4A8
+    end
+
+step 5              # from 4
+    Montego [anger]: @80B438
+    reply [negate_a] @80B7F8 -> 7
+    reply [shrug] @80B81C -> 8
+    reply [nod] @80B844 -> 9
+    ask
+
+step 16             # from 1
+    Montego [nod_b]: @80B3F0
+    reply [nod] @80B3B4 -> 14
+    reply [negate_a] @80B3C8 -> 15
+    ask
+
+step 14             # from 16
+    if Avatar amount of item 908 ({I908}) >= 3000
+        take from Avatar amount 3000 of item 908 ({I908})
+        Montego: @80B394
+        set flag 451 ({F451})
+        set flag 514
+        journal: @80B2FC
+        end
+    Montego [negate_a]: @80B298
+    end
+
+step 15             # from 16
+    Montego [accuse]: @80B27C
+    end
+
+step 13             # from 1
+    end

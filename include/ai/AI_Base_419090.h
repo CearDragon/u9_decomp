@@ -1,0 +1,32 @@
+#pragma once
+// tiny twins written directly (2026-12-12): forwarders, by-value ElemSlot sinks, field clears/setters, vptr ctors
+struct Fw_501250 { void ToMatrixTransposed_Copy2(int a); void ToMatrixTransposed(int a); };
+struct Fw_4F4F50 { void f(int a); void g(int a); };
+struct Fw_64D950 { void f(int a); void g(int a); };
+struct Fw_5C44D0 { void Add(int a); void PushBack(int a); };
+struct Fw_5E3950 { void Palette(int a); void Allocate(int a); };
+struct Fw_41AA70 { void f(int a); void g(int a); };
+struct Fw_41BA40 { void ContainsPoint(int a); void IsPointInRect(int a); };
+struct Fw_42F520 { void f(int a); void g(int a); };
+struct Fw_42F530 { void f(int a); void g(int a); };
+struct Fw_4A6C70 { void f(int a); void g(int a); };
+struct Fw_4A6C80 { void f(int a); void g(int a); };
+struct Fw_4AC5B0 { void f(int a); void g(int a); };
+struct Fw_4D47A0 { void f(int a); void g(int a); };
+struct Fw_4D47B0 { void f(int a); void g(int a); };
+struct Fw_5B6050 { void f(int a); void g(int a); };
+struct Es_43F980 { int v; Es_43F980(const Es_43F980 &); ~Es_43F980() { Release(v); } void Release(int); };
+struct Sk_43F980 { void f(Es_43F980 s); };
+struct Es_43F9B0 { int v; Es_43F9B0(const Es_43F9B0 &); ~Es_43F9B0() { Release(v); } void Release(int); };
+struct Sk_43F9B0 { void f(Es_43F9B0 s); };
+struct Es_43F9E0 { int v; Es_43F9E0(const Es_43F9E0 &); ~Es_43F9E0() { Release(v); } void Release(int); };
+struct Sk_43F9E0 { void f(Es_43F9E0 s); };
+struct Z2_419090 { char p[0x618]; int a, b; void ClearBlockedCallback(); };
+struct Z2_4191F0 { char p[0x618]; int a, b; void ClearMoveDoneCallback(); };
+struct Vb_58C2B0 { Vb_58C2B0() { a = 0; } virtual void v0() {} int a; };
+struct Vc_58C2B0 : Vb_58C2B0 { Vc_58C2B0(); virtual void v0(); };
+struct Vb_5954B0 { Vb_5954B0() { a = 0; } virtual void v0() {} int a; };
+struct Vc_5954B0 : Vb_5954B0 { Vc_5954B0(); virtual void v0(); };
+struct Vc_52CFB0 { Vc_52CFB0(); virtual void v0(); int a, b; };
+struct St_5B9ED0 { char p[0x430c]; int a; void RequestUpdate(int, int); };
+struct St_647680 { char p[0xe8]; int a; void OnCastAnimEvent(int, int); };

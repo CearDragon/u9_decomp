@@ -1,0 +1,16 @@
+# conversation of MoonglowGenericFemale as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation MoonglowGenericFemale
+program 6C0A30
+person MoonglowGenericFemale = 162
+
+step 1              # spoken to
+    if not flag 49 ({F49})
+        if chance 1 in 2
+            MoonglowGenericFemale: @7F7F60
+        else
+            MoonglowGenericFemale: @7F7F14
+    else if chance 1 in 2
+        MoonglowGenericFemale: @7F7EF0
+    else
+        MoonglowGenericFemale: @7F7EA4
+    end

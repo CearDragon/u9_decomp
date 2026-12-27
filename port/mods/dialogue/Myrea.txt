@@ -1,0 +1,74 @@
+# conversation of Myrea as a state machine with 9 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Myrea
+program 6B1E60
+person Myrea = 70
+
+step 2              # started by the game
+    if flag 117 ({F117})
+        Myrea aside [pleased]: @7EE5C0
+        end
+    Myrea aside: @7EE5AC
+    end
+
+step 1              # spoken to
+    if not flag 117 ({F117})
+        if not flag 437 ({F437})
+            set flag 437 ({F437})
+            go 4
+        go 5
+    go 6
+
+step 4              # from 1
+    Myrea [worry]: @7EE53C
+    Myrea [plead]: @7EE4F8
+    reply [bow] @7B3E24 -> 10
+    reply [shrug] @7EE4B8 -> 9
+    reply [apology] @7EE4E0 -> 7
+    if flag 436 ({F436})
+        reply [nod_c] @7EE354 -> 8
+    ask
+
+step 9              # from 4, 5, 7
+    Myrea [sigh]: @7EE430
+    Myrea [negate_a]: @7EE3B0
+    Myrea: @7EE384
+    reply [bow] @7B3E24 -> 10
+    reply [apology] @7EE4E0 -> 7
+    if flag 436 ({F436})
+        reply [nod_c] @7EE354 -> 8
+    ask
+
+step 7              # from 4, 5, 9
+    Myrea [introduce]: @7EE2AC
+    reply [bow] @7B3E24 -> 10
+    reply [shrug] @7EE4B8 -> 9
+    if flag 436 ({F436})
+        reply [nod_c] @7EE354 -> 8
+    ask
+
+step 10             # from 4, 5, 7, 9
+    Myrea: @7EE294
+    end
+
+step 8              # from 4, 5, 7, 9
+    Myrea [nod]: @7EE250
+    Myrea: @7EE200
+    Myrea [insist_a]: @7EE1C0
+    Myrea: @7EE144
+    teach Avatar spell 41
+    journal once 693: @7EE044
+    end
+
+step 5              # from 1
+    Myrea [greet]: @7EE014
+    reply [bow] @7B3E24 -> 10
+    reply [shrug] @7EE4B8 -> 9
+    reply [apology] @7EE4E0 -> 7
+    if flag 436 ({F436})
+        reply [nod_c] @7EE354 -> 8
+    ask
+
+step 6              # from 1
+    Myrea [pleased_b]: @7EDF5C
+    Myrea: @7EDF3C
+    end

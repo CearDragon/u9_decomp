@@ -1,0 +1,109 @@
+# conversation of Saphera as a state machine with 17 states; may fight, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Saphera
+program 66A690
+person Saphera = 252
+
+step 2              # started by the game
+    if flag 734
+        go 18
+    Saphera aside: @7B3CCC
+    end
+
+step 1              # spoken to
+    if flag 734
+        go 18
+    if flag 233 ({F233})
+        go 4
+    go 5
+
+step 5              # from 1
+    Saphera [insist_a]: @7B3C90
+    reply [shrug] @7B3C34 -> 6
+    reply [sarcasm] @7B3C50 -> 8
+    reply [negate_a] @7B3C78 -> 7
+    ask
+
+step 8              # from 5, 6
+    Saphera [anger]: @7B3B98
+    reply [shrug] @7B3C34 -> 6
+    reply [negate_a] @7B3C78 -> 7
+    ask
+
+step 6              # from 5, 8
+    Saphera [anger]: @7B3B98
+    Saphera: @7B3B6C
+    reply [sarcasm] @7B3C50 -> 8
+    reply [negate_a] @7B3C78 -> 7
+    ask
+
+step 7              # from 5, 6, 8
+    Saphera [gusto]: @7B3AF8
+    reply @7B3AB0 -> 11
+    reply [shrug] @7B3AD0 -> 9
+    reply [nod_c] @7B3AE4 -> 10
+    ask
+
+step 10             # from 7, 9, 12
+    set flag 233 ({F233})
+    Saphera [insist_a]: @7B3A58
+    Saphera [lecture]: @7B3A04
+    Saphera [nod]: @7B395C
+    reply @7B3AB0 -> 11
+    reply [apology] @7B393C -> 12
+    reply [shrug] @7B3AD0 -> 9
+    ask
+
+step 12             # from 10
+    Saphera: @7B389C
+    Saphera [nod]: @7B385C
+    reply @7B3AB0 -> 11
+    reply [nod_c] @7B3AE4 -> 10
+    reply [shrug] @7B3AD0 -> 9
+    ask
+
+step 9              # from 7, 10, 12
+    set flag 233 ({F233})
+    Saphera: @7B37C4
+    Saphera [insist_a]: @7B3790
+    reply @7B3AB0 -> 11
+    reply [accuse] @7B3768 -> 13
+    reply [nod_c] @7B3AE4 -> 10
+    ask
+
+step 13             # from 9
+    Saphera [lecture]: @7B36C0
+    Saphera [nod]: @7B3628
+    reply [nod] @7B35E4 -> 15
+    reply [boast] @7B3610 -> 14
+    ask
+
+step 14             # from 13
+    Saphera [anger]: @7B35C0
+    go 18
+
+step 18             # from 1, 2, 14, 16
+    set flag 734
+    fight Saphera against Avatar
+    end
+
+step 15             # from 13
+    Saphera [nod]: @7B3564
+    journal once 605: @7B34B8
+    end
+
+step 11             # from 7, 9, 10, 12
+    Saphera: @7B3498
+    end
+
+step 4              # from 1
+    if flag 232 ({F232})
+        go 16
+    go 17
+
+step 16             # from 4
+    Saphera [anger]: @7B343C
+    go 18
+
+step 17             # from 4
+    Saphera [insist_a]: @7B3414
+    end

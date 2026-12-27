@@ -1,0 +1,58 @@
+# conversation of Joshua as a state machine with 8 states; takes Sage's Journal, gives Scroll: Wizard Eye, Scroll: Infernal Armor, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Joshua
+program 6C4980
+person Joshua = 276
+
+step 1              # spoken to
+    if not flag 41 ({F41})
+        go 4
+    if flag 42 ({F42})
+        go 9
+    if Avatar has item 4934 ({I4934})
+        go 7
+    go 10
+
+step 4              # from 1
+    Joshua [pleased_b]: @7FB1E4
+    reply [negate_a] @7FB1A4 -> 5
+    reply [insist_a] @7FB1C8 -> 6
+    ask
+
+step 5              # from 4
+    Joshua: @7FB184
+    go 8
+
+step 6              # from 4
+    Joshua [nod]: @7FB104
+    Joshua: @7FB0C0
+    go 8
+
+step 8              # from 5, 6
+    Avatar: @7FB09C
+    Joshua [shrug]: @7FB06C
+    Joshua [lecture]: @7FAFE0
+    Joshua [insist_a]: @7FAF24
+    journal once 41 ({F41}): @7FAEA4
+    end
+
+step 10             # from 1
+    Joshua: @7FAE78
+    Avatar [negate_a]: @7FAE2C
+    end
+
+step 7              # from 1
+    Joshua [pleased_b]: @7FADFC
+    gesture Avatar take
+    gesture Joshua give
+    take from Avatar item 4934 ({I4934})
+    give Joshua item 4934 ({I4934}) quality 0
+    Joshua [take]: @7FADA0
+    gesture Avatar give
+    give Avatar item 5354 ({I5354}) quality 0
+    give Avatar item 5347 ({I5347}) quality 0
+    set flag 42 ({F42})
+    end
+
+step 9              # from 1
+    Joshua: @7FAD64
+    end

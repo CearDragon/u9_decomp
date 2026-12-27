@@ -1,0 +1,121 @@
+# conversation of Anaaj as a state machine with 19 states; may fight, changes the maximum mana, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Anaaj
+program 6950A0
+person Anaaj = 179
+
+step 102            # started by the game
+    if flag 748
+        go 19
+    Anaaj: @7D8E5C
+    Anaaj: @7D8E0C
+    reply @7D8D64 -> 4
+    reply [plead] @7D8D80 -> 16
+    reply [shrug] @7D8DA8 -> 17
+    reply [insist_a] @7D8DCC -> 18
+    ask
+
+step 18             # from 16, 17, 102
+    Anaaj: @7D8D40
+    Avatar [anger]: @7D8D08
+    go 19
+
+step 17             # from 16, 102
+    Anaaj [admonish]: @7D8C68
+    Anaaj: @7D8C0C
+    Anaaj: @7D8BC8
+    reply @7D8D64 -> 4
+    reply [plead] @7D8D80 -> 16
+    reply [insist_a] @7D8DCC -> 18
+    ask
+
+step 4              # from 17, 102
+    Anaaj: @7D8B64
+    go 19
+
+step 16             # from 17, 102
+    Anaaj: @7D8AF0
+    Avatar: @7D8AC4
+    Anaaj [anger]: @7D8A98
+    reply @7D8D64 -> 5
+    reply [shrug] @7D8DA8 -> 17
+    reply [insist_a] @7D8DCC -> 18
+    ask
+
+step 100            # started by the game
+    Anaaj: @7D8A70
+    reply @7D899C -> 6
+    reply [negate_a] @7D89D8 -> 7
+    reply [nod_c] @7D8A38 -> 8
+    ask
+
+step 101            # started by the game
+    Anaaj: @7D8978
+    reply @7D899C -> 5
+    reply [negate_a] @7D89D8 -> 7
+    reply [nod_c] @7D8A38 -> 8
+    ask
+
+step 8              # from 100, 101
+    Anaaj [nod]: @7D88E0
+    go 10
+
+step 10             # from 8
+    run trigger 2 of Anaaj
+    Anaaj: @7D88CC
+    set flag 748
+    fight Anaaj against Avatar
+    end
+
+step 6              # from 100
+    Anaaj: @7D88A4
+    end
+
+step 5              # from 7, 12, 16, 101
+    Anaaj [insist_a]: @7D8834
+    end
+
+step 7              # from 100, 101
+    Anaaj [shrug]: @7D8760
+    reply @7D899C -> 5
+    reply [negate_a] @7D8710 -> 11
+    reply [insist_a] @7D8740 -> 12
+    ask
+
+step 12             # from 7
+    Anaaj: @7D8690
+    reply @7D899C -> 5
+    reply @7D8658 -> 13
+    reply [negate_a] @7D8710 -> 11
+    ask
+
+step 11             # from 7, 12
+    Anaaj: @7D85DC
+    journal once 620: @7D8518
+    end
+
+step 13             # from 12
+    Anaaj [negate_a]: @7D84F8
+    Avatar [insist_a]: @7D8468
+    Anaaj: @7D843C
+    go 9
+
+step 9              # from 13
+    run trigger 1 of Anaaj
+    Anaaj: @7D8424
+    reply [negate_a] @7D83B0 -> 14
+    reply [nod] @7D8400 -> 15
+    ask
+
+step 15             # from 9
+    Anaaj: @7D8390
+    same as step 19
+
+step 19             # from 4, 15, 18, 102
+    set flag 748
+    fight Anaaj against Avatar
+    end
+
+step 14             # from 9
+    Anaaj [anger]: @7D8348
+    change mana of Avatar for good by -1
+    end

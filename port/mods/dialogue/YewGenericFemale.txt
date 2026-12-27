@@ -1,0 +1,17 @@
+# conversation of YewGenericFemale as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation YewGenericFemale
+program 697E80
+person YewGenericFemale = 163
+
+step 1              # spoken to
+    if not flag 249 ({F249})
+        if chance 1 in 2
+            YewGenericFemale: @7DA8D4
+            end
+        YewGenericFemale: @7DA870
+        end
+    if chance 1 in 2
+        YewGenericFemale: @7DA838
+        end
+    YewGenericFemale: @7DA794
+    end

@@ -1,0 +1,90 @@
+// Area_4323A0 header
+#pragma once
+extern unsigned long (__stdcall *g_GetTickCount_BC)(void);
+struct Hdr_4323A0 { int a; unsigned flags; char p[9]; unsigned char b11; char b12; char p2[5]; };
+class Sink_4323A0 {
+public:
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
+    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
+    virtual void s20(); virtual void s24(); virtual void s28();
+    virtual void s2c(void *fx);
+    virtual void s30(); virtual void s34(); virtual void s38(); virtual void s3c();
+    virtual void s40(); virtual void s44();
+#if U9_VER >= 118    // 1.18 added the slot at 0x48 (DrawMesh)
+    virtual void s48();
+#endif
+    virtual void s4c();
+    virtual void s50();
+    virtual int s54(void *a, void *b, void *c, int d);
+    virtual void s58(); virtual void s5c();
+    virtual void s60(void *a, void *b, void *c, int d);
+};
+class Fx_4323A0 {
+public:
+    Hdr_4323A0 h;
+    char _p0[4];
+    float f1c;
+    char _p1[4];
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    char _p2[24];
+    float f4c;
+    float f50;
+    char _p3[4];
+    float f58;
+    float f5c;
+    float f60;
+    float f64;
+    char _p4[24];
+    float f80;
+    float f84;
+    float f88;
+    float f8c;
+    float f90;
+    float f94;
+    float f98;
+    char _p6[28];
+    float fb8;
+    float fbc;
+    float fc0;
+    float fc4;
+    float fc8;
+    float fcc;
+    char _p8[24];
+    float fe8;
+    float fec;
+    float ff0;
+    float ff4;
+    float ff8;
+    float ffc;
+    float f100;
+    char _p9[16];
+    float f114;
+    float f118;
+    char b11c;
+    char b11d;
+    char _p10[2];
+    int i120;
+    float f124;
+    float f128;
+    float f12c;
+    unsigned u130;
+    void SetTexture_4323A0(const Hdr_4323A0 *p);
+    void FUN_4323f0(char on);
+    void SetDepth(float v);
+    void SetCornerColor(unsigned c);
+    void SetCenterColor(unsigned c);
+    void SetCornerAlpha(unsigned char v);
+    void SetCenterAlpha(unsigned char v);
+    void SetCenterPixels(int a, int b);
+    void SetCenter(float a, float b);
+    void SetUsesCenter(char v);
+    void SetVisible(char v);
+    void Suspend();
+    void Resume();
+    void Draw_432810(Sink_4323A0 *o);
+    void Animate();
+    void SetSize(float a, float b);
+};

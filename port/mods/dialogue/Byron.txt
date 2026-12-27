@@ -1,0 +1,21 @@
+# conversation of Byron as a state machine with 2 states; may fight, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Byron
+program 6C75B0
+person Byron = 20
+person Richter = 281
+
+step 100            # started by the game
+    if not flag 48 ({F48})
+        set flag 48 ({F48})
+        set flag 38 ({F38})
+        Byron [gusto]: @7FCC80
+        Byron [anger]: @7FCC54
+        go 4
+    go 4
+
+step 4              # from 100
+    if not Byron dead
+        fight Byron against Avatar
+    if not Richter dead
+        fight Richter against Avatar
+    end

@@ -1,0 +1,30 @@
+# The ritual at the circle of bind.sav: the Avatar casts Ignite on the circle, which lights the five candles and starts the ritual (65CB30); bind.txt types the words; then he casts the new spell with the game's own command.
+9 51DD30 ecx=*AD126C 5
+13 4F3700 ecx=*98F31C 7
+13 show *98F31C+38
+13 poke 10000600 77406
+13 poke 10000604 59956
+13 poke 10000608 3418
+# circle, then candles, scroll and reagent: their flags (4000 = burns) and whether they are still there
+13 4C2090 ecx=0x10000500 0x10000600 70 0x14c6 7
+13 poke 10000660 $
+13 4C2090 ecx=0x10000500 0x10000600 70 0xb60 7
+13 poke 10000620 $
+13 4F1D90 ecx=*98F31C
+13 poke 10000640 $
+13 show *10000620+14
+14 4C3910 ecx=0x10000650 *10000640
+14 poke 10000650 $
+14 4C3910 ecx=0x10000654 *10000660
+14 poke 10000654 $
+14 5ED950 ecx=*84F810 *10000650 3 *10000654 0 -1 0
+19 show *10000620+14
+45 4F3700 ecx=*98F31C 7
+45 show *98F31C+118
+45 show *98F31C+24
+45 show *98F31C+38
+45 show *10000620+14
+45 4C2090 ecx=0x10000500 0x10000600 70 0x14de 7
+45 4C2090 ecx=0x10000500 0x10000600 70 0x897 7
+46 5F34F0 ecx="cast_light" edx=0 0 0 0 0 0 0x20 0 0
+58 show *98F31C+38

@@ -1,0 +1,205 @@
+# conversation of SirRobin as a state machine with 25 states. Out of your own copy of the game: do not publish this file.
+conversation SirRobin
+program 6A3550
+person SirRobin = 143
+
+step 2              # started by the game
+    SirRobin aside: @7E4CCC
+    end
+
+step 1              # spoken to
+    if not flag 123 ({F123})
+        SirRobin: @7E4CA4
+        reply @7C4924 -> 4
+        reply @7E4C84 -> 5
+        reply @7C7FD4 -> 6
+        ask
+    SirRobin [sway]: @7E4BF4
+    SirRobin [accuse]: @7E4B84
+    SirRobin [plead]: @7E4B30
+    SirRobin: @7E4B08
+    end
+
+step 5              # from 1
+    SirRobin [shrug]: @7E4AB8
+    reply @7C4924 -> 4
+    reply @7E4A94 -> 7
+    reply @7C7FD4 -> 6
+    ask
+
+step 4              # from 1, 5, 6, 7, 8, 9, 13, 14 ..
+    SirRobin: @7B3E24
+    end
+
+step 6              # from 1, 5
+    SirRobin [worry]: @7E4A54
+    reply @7C4924 -> 4
+    reply @7E49A0 -> 8
+    reply @7E49EC -> 9
+    reply @7E4A24 -> 10
+    ask
+
+step 10             # from 6
+    go 8
+
+step 8              # from 6, 10
+    SirRobin [sigh]: @7E492C
+    reply @7C4924 -> 4
+    reply @7E48F4 -> 11
+    ask
+
+step 9              # from 6
+    SirRobin [shrug]: @7E48A0
+    reply @7E4890 -> 4
+    if flag 106 ({F106})
+        reply @7E485C -> 12
+    else
+        reply @7E483C -> 13
+    reply @7E4828 -> 14
+    ask
+
+step 14             # from 9
+    SirRobin [nod]: @7E47C4
+    reply @7E4890 -> 4
+    if flag 106 ({F106})
+        reply @7E485C -> 12
+    else
+        reply @7E483C -> 13
+    reply @7E4A94 -> 7
+    ask
+
+step 15             # started by the game
+    SirRobin [negate_a]: @7E4790
+    reply @7E4890 -> 4
+    if flag 106 ({F106})
+        reply @7E485C -> 12
+    else
+        reply @7E483C -> 13
+    reply @7E4A94 -> 7
+    ask
+
+step 7              # from 5, 14, 15, 19
+    SirRobin: @7E470C
+    reply @7E4890 -> 4
+    if flag 106 ({F106})
+        reply @7E485C -> 12
+    else
+        reply @7E483C -> 13
+    reply @7E46F8 -> 16
+    ask
+
+step 16             # from 7
+    SirRobin [lecture]: @7E4660
+    SirRobin [shrug]: @7E4610
+    reply @7E4890 -> 4
+    if flag 106 ({F106})
+        reply @7E485C -> 12
+    else
+        reply @7E483C -> 13
+    reply @7E45F0 -> 17
+    ask
+
+step 17             # from 16
+    SirRobin [nod]: @7E458C
+    reply @7E4890 -> 4
+    if flag 106 ({F106})
+        reply @7E485C -> 12
+    else
+        reply @7E483C -> 13
+    reply @7E4538 -> 18
+    reply @7E4564 -> 19
+    ask
+
+step 13             # from 7, 9, 14, 15, 16, 17, 18, 19
+    SirRobin [insist_a]: @7E44F8
+    reply @7E4890 -> 4
+    more reply @7E4538 -> 18
+    reply @7E4564 -> 19
+    ask
+
+step 18             # from 13, 17
+    SirRobin [negate_a]: @7E44C4
+    reply @7E4890 -> 4
+    if flag 106 ({F106})
+        reply @7E485C -> 12
+    else
+        reply @7E483C -> 13
+    reply @7E4488 -> 19
+    ask
+
+step 19             # from 13, 17, 18
+    SirRobin [anger]: @7E4444
+    reply @7E4890 -> 4
+    if flag 106 ({F106})
+        reply @7E485C -> 12
+    else
+        reply @7E483C -> 13
+    reply @7E4A94 -> 7
+    ask
+
+step 12             # from 7, 9, 14, 15, 16, 17, 18, 19
+    SirRobin [negate_a]: @7E4400
+    reply @7E437C -> 22
+    reply @7E4394 -> 20
+    reply @7E43DC -> 21
+    ask
+
+step 21             # from 12
+    SirRobin [insist_b]: @7E42F0
+    reply @7E42C0 -> 22
+    reply @7E4394 -> 20
+    ask
+
+step 20             # from 12, 21
+    SirRobin [sigh]: @7E4294
+    Avatar: @7E4240
+    SirRobin [lecture]: @7E41A8
+    SirRobin [shrug]: @7E4120
+    SirRobin [sigh]: @7E40E0
+    journal once 713: @7E3F64
+    reply @7E3CE0 -> 23
+    reply @7E3F2C -> 24
+    reply @7E3F4C -> 25
+    ask
+
+step 23             # from 20, 24, 25, 26, 27
+    SirRobin: @7E3F14
+    end
+
+step 24             # from 20, 25
+    SirRobin: @7E3E80
+    reply @7E3CE0 -> 23
+    reply @7E3F4C -> 25
+    reply @7E3E38 -> 26
+    ask
+
+step 26             # from 24, 27
+    SirRobin [worry]: @7E3DCC
+    SirRobin: @7E3D30
+    reply @7E3CE0 -> 23
+    reply @7E3F4C -> 25
+    reply @7E3D04 -> 27
+    ask
+
+step 27             # from 26
+    SirRobin [nod_c]: @7E3C40
+    SirRobin [insist_a]: @7E3BB8
+    SirRobin [nod]: @7E3B8C
+    reply @7E3CE0 -> 23
+    reply @7E3F4C -> 25
+    reply @7E3E38 -> 26
+    ask
+
+step 25             # from 20, 24, 26, 27
+    SirRobin [shrug]: @7E3B64
+    reply @7E3CE0 -> 23
+    reply @7E3F2C -> 24
+    ask
+
+step 11             # from 8
+    SirRobin: @7E3B18
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 22             # from 12, 21
+    end

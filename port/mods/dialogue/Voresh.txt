@@ -1,0 +1,112 @@
+# conversation of Voresh as a state machine with 14 states; may fight, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Voresh
+program 665720
+person Voresh = 190
+
+step 2              # started by the game
+    if flag 189 ({F189}) and not flag 469 ({F469})
+        Voresh [anger]: @7AF874
+        end
+    if flag 469 ({F469})
+        Voresh [anger]: @7AF85C
+        go 7
+    end
+
+step 1              # spoken to
+    if not flag 469 ({F469})
+        if not flag 189 ({F189})
+            if not flag 411 ({F411})
+                go 4
+            Voresh [accuse]: @7AF82C
+            end
+        end
+    Voresh [anger]: @7AF85C
+    go 7
+
+step 4              # from 1
+    Voresh [shrug]: @7AF7D8
+    reply @7AF750 -> 8
+    reply [apology] @7AF770 -> 9
+    reply [introduce] @7AF7A0 -> 10
+    ask
+
+step 9              # from 4
+    Voresh [insist_a]: @7AF6FC
+    Voresh [nod_b]: @7AF6A4
+    Voresh [apology]: @7AF61C
+    reply @7AF750 -> 8
+    reply [negate_a] @7AF4E4 -> 11
+    reply [shrug] @7AF5FC -> 12
+    ask
+
+step 12             # from 9
+    Voresh [insist_b]: @7AF5CC
+    Voresh [accuse]: @7AF528
+    reply @7AF750 -> 8
+    reply [negate_a] @7AF4E4 -> 11
+    reply [bow] @7AF504 -> 14
+    ask
+
+step 14             # from 12
+    set flag 411 ({F411})
+    Voresh [nod]: @7AF48C
+    reply @7AF750 -> 8
+    reply [shrug] @7AF430 -> 15
+    reply [nod_b] @7AF464 -> 13
+    if flag 394 ({F394})
+        reply [nod_c] @7AF408 -> 16
+    reply @7AF3F4 -> 18
+    ask
+
+step 15             # from 13, 14, 16, 18
+    Voresh [boast]: @7AF370
+    journal once 540: @7AF304
+    reply @7AF750 -> 8
+    reply [nod_b] @7AF464 -> 13
+    if flag 394 ({F394})
+        reply [nod_c] @7AF408 -> 16
+    reply @7AF3F4 -> 18
+    ask
+
+step 13             # from 14, 15, 16, 18
+    Voresh [gusto]: @7AF264
+    reply @7AF750 -> 8
+    reply [shrug] @7AF430 -> 15
+    if flag 394 ({F394})
+        reply [nod_c] @7AF408 -> 16
+    reply @7AF3F4 -> 18
+    ask
+
+step 16             # from 13, 14, 15, 18
+    Voresh [nod]: @7AF1D0
+    journal once 541: @7AF118
+    reply @7AF750 -> 8
+    reply [shrug] @7AF430 -> 15
+    reply [nod_b] @7AF464 -> 13
+    reply @7AF3F4 -> 18
+    ask
+
+step 10, 11         # from 4, 9, 12
+    go 19
+
+step 18             # from 13, 14, 15, 16
+    Voresh [introduce]: @7AF0AC
+    reply @7AF750 -> 8
+    reply [shrug] @7AF430 -> 15
+    reply [nod_b] @7AF464 -> 13
+    if flag 394 ({F394})
+        reply [nod_c] @7AF408 -> 16
+    ask
+
+step 19             # from 10
+    Voresh [anger]: @7AF024
+    go 7
+
+step 7              # from 1, 2, 19
+    set flag 469 ({F469})
+    fight Voresh against Avatar
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 8              # from 4, 9, 12, 13, 14, 15, 16, 18
+    end

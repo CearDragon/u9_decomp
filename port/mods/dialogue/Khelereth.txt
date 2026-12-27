@@ -1,0 +1,42 @@
+# conversation of Khelereth as a state machine with 7 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Khelereth
+program 683150
+person Khelereth = 305
+
+before
+    camera distance 300
+
+step 2              # started by the game
+    if not flag 761
+        set flag 761
+        Khelereth: @7C9D78
+        reply [accuse] @7C9D48 -> 4
+        reply [boast] @7B68C0 -> 5
+        reply [shrug] @7C9D68 -> 6
+        ask
+    end
+
+step 4              # from 2
+    Khelereth: @7C9CAC
+    go 8
+
+step 5              # from 2
+    Khelereth: @7C9C18
+    Khelereth: @7C9BD8
+    go 7
+
+step 6              # from 2
+    Khelereth: @7C9B44
+    go 7
+
+step 7              # from 5, 6
+    Khelereth: @7C9B18
+    go 9
+
+step 9              # from 7, 8
+    run trigger 1 of Khelereth
+    end
+
+step 8              # from 4
+    Khelereth: @7C9AFC
+    go 9

@@ -1,0 +1,143 @@
+# conversation of Laurana as a state machine with 19 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Laurana
+program 6F68D0
+person Laurana = 94
+
+step 2              # started by the game
+    if flag 2 ({F2})
+        Laurana aside: @80B924
+        end
+    Laurana aside: @8200B8
+    end
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        if flag 16 ({F16})
+            if flag 123 ({F123}) and flag 117 ({F117})
+                if flag 222 ({F222})
+                    go 8
+                go 4
+            if flag 249 ({F249})
+                go 5
+            go 6
+        if not flag 164 ({F164}) and not flag 49 ({F49}) and not flag 236 ({F236})
+            go 7
+        go 5
+    go 9
+
+step 9              # from 1
+    Laurana [nod]: @820050
+    Laurana [nod_c]: @82002C
+    reply @81FFF4 -> 11
+    reply [shrug] @820010 -> 12
+    if not flag 759
+        reply [nod_c] @81FFC4 -> 13
+    ask
+
+step 11             # from 9, 12, 13
+    Laurana [nod_a]: @81FF80
+    end
+
+step 13             # from 9, 12
+    set flag 759
+    Laurana [worry]: @81FF28
+    Laurana: @81FEE4
+    reply @81FFF4 -> 11
+    reply @81FEC0 -> 14
+    reply [shrug] @820010 -> 12
+    ask
+
+step 12             # from 9, 13
+    Laurana [shrug]: @81FE68
+    Laurana [rubhands]: @81FDE8
+    reply @81FFF4 -> 11
+    reply @81FEC0 -> 14
+    if not flag 759
+        reply [nod_c] @81FFC4 -> 13
+    ask
+
+step 14             # from 12, 13
+    Laurana [worry]: @81FD64
+    reply [negate_a] @81FD24 -> 15
+    reply [nod] @81FD44 -> 16
+    ask
+
+step 16             # from 14
+    Laurana: @81FCC4
+    reply [negate_a] @81FC84 -> 17
+    reply [nod] @81FCB8 -> 18
+    ask
+
+step 15             # from 14
+    Laurana [nod_c]: @81FC1C
+    Laurana [lecture]: @81FBD8
+    Laurana: @81FB74
+    Laurana [shrug]: @81FB0C
+    Laurana [nod]: @81FA90
+    Laurana [nod_c]: @81FA58
+    reply [negate_a] @81FC84 -> 17
+    reply [nod] @81FCB8 -> 18
+    ask
+
+step 18             # from 15, 16
+    Laurana [nod]: @81F9E4
+    Laurana: @81F9B8
+    end
+
+step 17             # from 15, 16
+    Laurana [negate_b]: @81F928
+    Laurana [shrug]: @81F8B0
+    Laurana: @81F88C
+    end
+
+step 7              # from 1
+    Laurana [nod_c]: @81F804
+    Laurana [nod]: @81F79C
+    Laurana [insist_a]: @81F734
+    Laurana: @81F704
+    end
+
+step 6              # from 1
+    Laurana [greet]: @81F6A4
+    Laurana [nod_c]: @81F63C
+    Laurana [sigh]: @81F5BC
+    Laurana [tapfoot]: @81F588
+    end
+
+step 5              # from 1
+    random
+        option
+            Laurana: @81F548
+            go 10
+        option
+            Laurana: @81F508
+            go 10
+        option
+            Laurana: @81F4C8
+            go 10
+        option
+            Laurana: @81F488
+            go 10
+        option
+            Laurana: @81F444
+            go 10
+
+step 10             # from 5
+    Laurana [negate_a]: @81F3D0
+    Laurana [nod_c]: @81F3A4
+    end
+
+step 4              # from 1
+    Laurana [greet]: @81F340
+    Laurana [tapfoot]: @81F2D0
+    Laurana [shrug]: @81F250
+    Laurana: @81F208
+    end
+
+step 8              # from 1
+    Laurana [sigh]: @81F1B8
+    Laurana [shrug]: @81F158
+    Laurana [lecture]: @81F0CC
+    Laurana [negate_a]: @81F060
+    Laurana: @81F014
+    end

@@ -1,0 +1,32 @@
+# conversation of TrinsicGenericMale as a state machine with 3 states. Out of your own copy of the game: do not publish this file.
+conversation TrinsicGenericMale
+program 6ACA10
+person TrinsicGenericMale = 218
+
+step 1              # spoken to
+    if not flag 117 ({F117})
+        if not rain
+            random
+                option
+                    TrinsicGenericMale: @7EB498
+                option
+                    TrinsicGenericMale: @7EB4B0
+                option
+                    TrinsicGenericMale: @7EB4C0
+        else if chance 1 in 2
+            TrinsicGenericMale: @7EB484
+        else
+            TrinsicGenericMale: @7EB464
+    else if not rain
+        random
+            option
+                TrinsicGenericMale: @7EB428
+            option
+                TrinsicGenericMale: @7EB438
+            option
+                TrinsicGenericMale: @7EB44C
+    else if chance 1 in 2
+        TrinsicGenericMale: @7EB400
+    else
+        TrinsicGenericMale: @7EB3D0
+    end

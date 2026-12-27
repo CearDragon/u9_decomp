@@ -1,0 +1,215 @@
+# conversation of Aneassa as a state machine with 22 states; trades, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Aneassa
+program 6E37D0
+person Bjorn = 341
+person Aneassa = 342
+
+step 100            # started by the game
+    if flag 164 ({F164})
+        go 4
+    go 5
+
+step 1              # spoken to
+    if flag 164 ({F164})
+        if flag 12 ({F12})
+            go 22
+        go 6
+    go 7
+
+step 5              # from 100
+    Bjorn aside everywhere: @8113A8
+    Aneassa aside everywhere: @811390
+    Bjorn aside everywhere: @811388
+    Bjorn aside everywhere [point]: @811374
+    Aneassa aside everywhere [nod_c]: @81133C
+    Bjorn aside everywhere [worry]: @811328
+    Aneassa aside everywhere [rubhands]: @8112D0
+    Bjorn aside everywhere: @811260
+    Aneassa aside everywhere [shrug]: @811234
+    Bjorn aside everywhere [nod]: @8111E8
+    Aneassa aside everywhere [conspire]: @8111BC
+    Bjorn aside everywhere: @811198
+    end
+
+step 4              # from 100
+    Bjorn aside everywhere: @811104
+    Aneassa aside everywhere: @811068
+    Bjorn aside everywhere: @811014
+    end
+
+step 7              # from 1
+    Aneassa: @810FF8
+    reply @7B3E24 -> 8
+    reply [nod_b] @810FA4 -> 9
+    reply [shrug] @810FCC -> 10
+    if not flag 386 ({F386})
+        reply @810F7C -> 18
+    if flag 387 ({F387})
+        reply @810CD0 -> 20
+    ask
+
+step 20             # from 7, 10, 11, 18, 19, 24
+    Aneassa [rubhands]: @810F44
+    Avatar: @810F14
+    Aneassa [shrug]: @810EB4
+    reply @7B3E24 -> 8
+    reply [nod_b] @810FA4 -> 9
+    reply [shrug] @810FCC -> 10
+    if not flag 386 ({F386})
+        reply @810F7C -> 18
+    ask
+
+step 10             # from 7, 11, 18, 19, 20, 24
+    Aneassa [insist]: @810E50
+    Aneassa [insist]: @810DEC
+    Aneassa [shrug]: @810D7C
+    Aneassa: @810D20
+    Bjorn: @810D0C
+    reply @7B3E24 -> 8
+    reply [nod_b] @810FA4 -> 9
+    if not flag 386 ({F386})
+        reply @810F7C -> 18
+    if flag 387 ({F387})
+        reply @810CD0 -> 20
+    reply [nod_c] @810CB0 -> 11
+    ask
+
+step 18             # from 7, 10, 11, 19, 20, 24
+    Aneassa: @810C68
+    Aneassa [lecture]: @810BE4
+    Aneassa [shrug]: @810B9C
+    Bjorn [conspire]: @810B6C
+    reply @7B3E24 -> 8
+    reply [nod_b] @810FA4 -> 9
+    reply [shrug] @810FCC -> 10
+    reply @810B40 -> 19
+    if flag 387 ({F387})
+        reply @810CD0 -> 20
+    ask
+
+step 19             # from 18
+    Aneassa [negate_a]: @810AC8
+    set flag 386 ({F386})
+    reply @7B3E24 -> 8
+    reply [nod_b] @810FA4 -> 9
+    reply [shrug] @810FCC -> 10
+    if not flag 386 ({F386})
+        reply @810F7C -> 18
+    if flag 387 ({F387})
+        reply @810CD0 -> 20
+    ask
+
+step 11             # from 10
+    Aneassa [apology]: @810A34
+    Avatar: @810A1C
+    Aneassa [shrug]: @810994
+    reply @7B3E24 -> 8
+    reply [nod_b] @810FA4 -> 9
+    reply [shrug] @810FCC -> 10
+    let number = flag 386 ({F386})
+    if not number
+        reply @810F7C -> 18
+    if flag 387 ({F387})
+        reply @810CD0 -> 20
+    ask
+
+step 24             # from 14, 15
+    Aneassa: @810980
+    reply @7B3E24 -> 8
+    reply [nod_b] @810FA4 -> 9
+    reply [shrug] @810FCC -> 10
+    let number = flag 386 ({F386})
+    if not number
+        reply @810F7C -> 18
+    if flag 387 ({F387})
+        reply @810CD0 -> 20
+    ask
+
+step 9              # from 6, 7, 10, 11, 18, 19, 20, 24
+    set flag 388 ({F388})
+    if not flag 59 ({F59})
+        Aneassa [nod_c]: @810928
+    else
+        Aneassa [nod_a]: @8108F4
+    reply [negate_a] @7C8318 -> 12
+    if not flag 59 ({F59})
+        reply @8108E0 -> 13
+    reply [nod] @8108C0 -> 17
+    ask
+
+step 12             # from 9, 13, 21
+    Aneassa: @810880
+    end
+
+step 17             # from 9, 21
+    Aneassa: @810868
+    go 14
+
+step 14             # from 17
+    open buying list 162
+    go 24
+
+step 13             # from 9
+    Aneassa [conspire]: @810818
+    Avatar: @8107FC
+    Aneassa: @8107D0
+    Aneassa: @81073C
+    reply [negate_a] @7C8318 -> 12
+    reply [nod] @810720 -> 16
+    ask
+
+step 16             # from 13, 21
+    Aneassa: @810718
+    go 15
+
+step 15             # from 16
+    open buying list 428
+    go 24
+
+step 6              # from 1
+    Aneassa: @8106A0
+    reply @7B3E24 -> 8
+    if flag 388 ({F388})
+        reply [shrug] @810684 -> 21
+    else
+        reply [shrug] @810FA4 -> 9
+    ask
+
+step 21             # from 6, 22
+    if not flag 59 ({F59})
+        Aneassa: @810644
+    else
+        Aneassa: @8108F4
+    reply [negate_a] @810624 -> 12
+    if not flag 59 ({F59})
+        reply @810604 -> 16
+    reply [nod] @8105E4 -> 17
+    ask
+
+step 22             # from 1
+    if not flag 425 ({F425})
+        Aneassa: @810564
+        Aneassa [shrug]: @810544
+    else
+        Aneassa [greet]: @8104DC
+        Aneassa: @810488
+    reply @7B3E24 -> 8
+    reply [shrug] @810684 -> 21
+    if not flag 425 ({F425})
+        reply [worry] @810470 -> 23
+    ask
+
+step 23             # from 22
+    Aneassa: @81043C
+    Avatar [apology]: @810410
+    Aneassa [worry]: @7C5EAC
+    Avatar [sigh]: @8103F0
+    Aneassa: @81037C
+    Bjorn [nod]: @810340
+    Aneassa: @8102FC
+    set flag 425 ({F425})
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 8              # from 6, 7, 10, 11, 18, 19, 20, 22 ..
+    end

@@ -1,0 +1,86 @@
+# conversation of Molly as a state machine with 12 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Molly
+program 66B1F0
+person Molly = 250
+
+step 2              # started by the game
+    Molly aside: @7B45A4
+    end
+
+step 1              # spoken to
+    if flag 231 ({F231})
+        if flag 232 ({F232})
+            go 4
+        go 5
+    go 6
+
+step 6              # from 1
+    Molly [insist_a]: @7B4560
+    reply [bow] @7B452C -> 12
+    reply [shrug] @7B4548 -> 7
+    reply [apology] @7AEDD4 -> 8
+    ask
+
+step 8              # from 6
+    Molly [sigh]: @7B44AC
+    reply [bow] @7B452C -> 12
+    reply [shrug] @7B4548 -> 7
+    ask
+
+step 13             # from 7, 9, 10, 11
+    Molly [sigh]: @7B4428
+    reply [bow] @7B452C -> 12
+    reply [nod_c] @7B43F8 -> 9
+    reply @7B4410 -> 10
+    ask
+
+step 7              # from 6, 8
+    Molly [regret]: @7B4380
+    Molly [negate]: @7B42EC
+    journal once 603: @7B424C
+    reply [bow] @7B452C -> 12
+    reply [nod_c] @7B43F8 -> 9
+    reply @7B4410 -> 10
+    reply [apology] @7AEDD4 -> 13
+    ask
+
+step 10             # from 7, 9, 11, 13
+    set flag 231 ({F231})
+    Molly [regret]: @7B41E0
+    Molly: @7B4128
+    reply [bow] @7B452C -> 12
+    reply [worry] @7B410C -> 11
+    reply @7B43F8 -> 9
+    reply [apology] @7AEDD4 -> 13
+    ask
+
+step 11             # from 10
+    Molly [regret]: @7B4058
+    reply [bow] @7B452C -> 12
+    reply [nod_c] @7B4410 -> 10
+    reply @7B43F8 -> 9
+    reply [apology] @7AEDD4 -> 13
+    ask
+
+step 9              # from 7, 10, 11, 13
+    Molly [insist_a]: @7B3FD8
+    Molly [regret]: @7B3F5C
+    Molly: @7B3F20
+    journal once 604: @7B3E30
+    reply [bow] @7B452C -> 12
+    reply [nod_c] @7B4410 -> 10
+    reply [apology] @7AEDD4 -> 13
+    ask
+
+step 12             # from 6, 7, 8, 9, 10, 11, 13
+    Molly: @7B3E24
+    end
+
+step 5              # from 1
+    Molly [plead]: @7B3DEC
+    end
+
+step 4              # from 1
+    Molly [nod]: @7B3D70
+    Molly [insist_a]: @7B3D0C
+    end

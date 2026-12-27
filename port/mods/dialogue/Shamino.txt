@@ -1,0 +1,172 @@
+# conversation of Shamino as a state machine with 22 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Shamino
+program 6730F0
+person Shamino = 6
+
+step 2              # started by the game
+    if flag 256 ({F256})
+        Shamino: @7BB940
+        end
+    end
+
+step 1              # spoken to
+    if flag 256 ({F256})
+        if flag 257 ({F257})
+            if flag 342 ({F342})
+                if flag 222 ({F222})
+                    go 4
+                end
+            Shamino: @7BB914
+            go 14
+        go 5
+    end
+
+step 5              # from 1
+    Shamino [bow]: @7BB8B0
+    Shamino: @7BB828
+    reply [negate_a] @7BB794 -> 13
+    reply [nod] @7BB7DC -> 14
+    reply [shrug] @7BB80C -> 15
+    ask
+
+step 13             # from 5
+    Shamino [negate_a]: @7BB720
+    reply @7BB708 -> 16
+    reply [nod] @7BB7DC -> 14
+    reply [shrug] @7BB80C -> 15
+    ask
+
+step 15             # from 5, 13
+    Shamino [worry]: @7BB6BC
+    Shamino: @7BB63C
+    Avatar [nod_c]: @7BB608
+    Shamino: @7BB5C4
+    Shamino [lecture]: @7BB524
+    Avatar [accuse]: @7BB4EC
+    Shamino [negate_a]: @7BB4A4
+    journal: @7BB374
+    reply [worry] @7BB308 -> 17
+    reply [negate_a] @7BB33C -> 18
+    reply [plead] @7BB35C -> 19
+    ask
+
+step 18             # from 15, 16, 17
+    Shamino [nod]: @7BB288
+    Shamino [lecture]: @7BB220
+    Shamino [insist_a]: @7BB19C
+    Shamino [shrug]: @7BB11C
+    set flag 257 ({F257})
+    reply @7BB708 -> 16
+    reply [nod_c] @7BB7DC -> 14
+    ask
+
+step 28             # from 23
+    Shamino [worry]: @7BB6BC
+    Shamino: @7BB63C
+    Avatar [nod_c]: @7BB608
+    Shamino: @7BB5C4
+    Shamino [lecture]: @7BB524
+    Avatar [accuse]: @7BB4EC
+    Shamino [negate_a]: @7BB4A4
+    journal: @7BB374
+    reply [worry] @7BB308 -> 29
+    reply [negate_a] @7BB33C -> 29
+    reply [plead] @7BB35C -> 29
+    ask
+
+step 29             # from 28
+    Shamino [nod]: @7BB288
+    Shamino [lecture]: @7BB220
+    Shamino [insist_a]: @7BB19C
+    Shamino [shrug]: @7BB11C
+    set flag 257 ({F257})
+    Shamino: @7BB098
+    go 11
+
+step 16             # from 13, 14, 18, 22
+    if flag 257 ({F257})
+        if flag 342 ({F342})
+            Shamino: @7BB06C
+            end
+        Shamino: @7BB014
+        end
+    Shamino: @7BAFE0
+    go 18
+
+step 17, 19         # from 15
+    go 18
+
+step 14             # from 1, 5, 13, 18
+    Shamino [worry]: @7BAF24
+    reply @7BB708 -> 16
+    reply [nod] @7BAEAC -> 21
+    reply [shrug] @7BAEF4 -> 22
+    ask
+
+step 22             # from 14
+    Shamino [negate_a]: @7BAE3C
+    reply @7BB708 -> 16
+    reply [nod] @7BAEAC -> 21
+    ask
+
+step 21             # from 14, 22
+    Shamino [lecture]: @7BADB0
+    Shamino [sigh]: @7BAD34
+    reply [shrug] @7BACAC -> 23
+    reply [nod_c] @7BACD8 -> 25
+    reply @7BAD10 -> 26
+    ask
+
+step 26             # from 21, 25
+    Shamino [negate_a]: @7BAC1C
+    reply [shrug] @7BACAC -> 23
+    reply [nod_c] @7BACD8 -> 25
+    ask
+
+step 25             # from 21, 26
+    Shamino [negate_a]: @7BABB8
+    reply [shrug] @7BACAC -> 23
+    reply @7BAD10 -> 26
+    ask
+
+step 23             # from 21, 25, 26
+    Shamino [lecture]: @7BAB74
+    Shamino [insist_a]: @7BAAF8
+    Shamino [worry]: @7BAA80
+    Avatar [nod]: @7BA9D4
+    journal: @7BA874
+    if not flag 257 ({F257})
+        Shamino: @7BA844
+        go 28
+    go 11
+
+step 11             # from 23, 29
+    set flag 342 ({F342})
+    gesture Shamino divination
+    spirit of speaker goes back to item 126 with link 54046
+    end
+
+step 4              # from 1
+    Shamino: @7BA810
+    Shamino [insist_a]: @7BA778
+    Shamino [shrug]: @7BA708
+    Shamino [bow]: @7BA69C
+    end
+
+step 100            # started by the game
+    Shamino [nod]: @7BA614
+    Shamino [bow]: @7BA59C
+    go 12
+
+step 12             # from 100
+    journal: @7BA4F8
+    next 0
+    clear lines
+    Avatar leaves the talk
+    stop camera flight
+    give interface back
+    run trigger 1 of Shamino
+    quit
+
+step 27             # started by the game
+    end

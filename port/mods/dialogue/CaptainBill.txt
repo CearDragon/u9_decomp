@@ -1,0 +1,30 @@
+# conversation of CaptainBill as a state machine with 3 states. Out of your own copy of the game: do not publish this file.
+conversation CaptainBill
+program 7065C0
+person CaptainBill = 118
+person Simon = 119
+person Davey = 182
+
+step 5              # from 2
+    CaptainBill aside everywhere: @82C40C
+    Davey aside everywhere: @82C3C4
+    Simon aside everywhere: @82C398
+    CaptainBill aside everywhere [nod]: @82C374
+    end
+
+step 4              # from 2
+    CaptainBill aside everywhere: @82C33C
+    Davey aside everywhere [excited]: @82C2DC
+    Simon aside everywhere [worry]: @82C2BC
+    Simon aside everywhere [admonish]: @82C294
+    Davey aside everywhere: @82C25C
+    Davey aside everywhere: @82C224
+    Simon aside everywhere [cry]: @82C1D0
+    CaptainBill aside everywhere [regret]: @82C178
+    Simon aside everywhere: @82C150
+    end
+
+step 2              # started by the game
+    if flag 2 ({F2})
+        go 5
+    go 4

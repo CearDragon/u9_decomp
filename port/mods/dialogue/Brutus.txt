@@ -1,0 +1,93 @@
+# conversation of Brutus as a state machine with 18 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Brutus
+program 6E17D0
+person Linus = 345
+person Brutus = 346
+
+step 100            # started by the game
+    if flag 164 ({F164})
+        end
+    go 15
+
+step 1              # spoken to
+    if flag 164 ({F164})
+        go 16
+    go 17
+
+step 15             # from 100
+    Linus aside: @80F5E8
+    Brutus aside [gusto]: @80F5B8
+    Linus aside: @80F5E8
+    Brutus aside: @80F5A0
+    end
+
+step 17             # from 1
+    Brutus [anger]: @7C8004
+    reply @80F558 -> 5
+    reply [apology] @80F570 -> 4
+    ask
+
+step 4              # from 17
+    Brutus [anger]: @80F4EC
+    reply [insist_a] @80F470 -> 6
+    reply [admonish] @80F498 -> 7
+    reply [accuse] @80F4C4 -> 19
+    ask
+
+step 19             # from 4
+    Brutus [accuse]: @80F438
+    go 18
+
+step 7              # from 4
+    Brutus [anger]: @80F3F4
+    Brutus [sarcasm]: @80F3D0
+    Brutus [anger]: @80F3A4
+    reply [nod] @80F360 -> 9
+    reply [insist] @80F380 -> 8
+    ask
+
+step 8              # from 7
+    Brutus: @80F2F8
+    Brutus [anger]: @80F2C8
+    go 18
+
+step 18             # from 8, 19
+    fight Brutus against Avatar
+    end
+
+step 16             # from 1
+    Linus [insist_a]: @80F28C
+    reply [nod] @7ABE94 -> 10
+    reply [negate_a] @7C5998 -> 11
+    ask
+
+step 11             # from 16
+    Linus [anger]: @80F24C
+    go 12
+
+step 10             # from 16
+    go 12
+
+step 12             # from 10, 11
+    Linus [anger]: @80F1B0
+    reply [apology] @80F130 -> 13
+    reply [shrug] @80F174 -> 14
+    ask
+
+step 13             # from 12
+    Linus: @80F0F0
+    Linus [sarcasm]: @7C8860
+    end
+
+step 14             # from 12
+    Linus [insist_a]: @80F0C8
+    end
+
+step 5              # from 17
+    end
+
+step 6              # from 4
+    end
+
+step 9              # from 7
+    end

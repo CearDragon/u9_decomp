@@ -1,0 +1,190 @@
+# conversation of GenericMinocGuard as a state machine with 24 states; takes Gold, may fight, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation GenericMinocGuard
+program 6D1F10
+person GenericMinocGuard = 81
+
+step 2              # started by the game
+    if speaker in region 40
+        if not flag 87 ({F87}) and not flag 236 ({F236}) and not flag 735
+            if not flag 467 ({F467})
+                GenericMinocGuard aside: @805D94
+                end
+            end
+        go 15
+    if not flag 87 ({F87}) and not flag 236 ({F236})
+        go 9
+    if flag 236 ({F236})
+        go 9
+    go 15
+
+step 1              # spoken to
+    if speaker in region 40
+        if flag 735
+            go 16
+        if flag 467 ({F467})
+            if not flag 236 ({F236})
+                GenericMinocGuard: @805D3C
+                end
+            GenericMinocGuard: @805CF0
+            end
+        if flag 380 ({F380})
+            go 10
+        if flag 236 ({F236})
+            go 18
+        go 17
+    go 14
+
+step 17             # from 1
+    GenericMinocGuard: @805CC8
+    reply @805C48 -> 5
+    reply @805C7C -> 19
+    reply @805C94 -> 4
+    ask
+
+step 18             # from 1
+    GenericMinocGuard: @805CC8
+    reply @805BFC -> 20
+    reply @805C48 -> 21
+    reply @805C14 -> 22
+    reply @805C94 -> 23
+    ask
+
+step 23             # from 18, 21, 22
+    GenericMinocGuard: @805BB4
+    set flag 467 ({F467})
+    end
+
+step 21             # from 18, 22
+    GenericMinocGuard: @805B74
+    reply @805BFC -> 20
+    reply @805C14 -> 22
+    reply @805C94 -> 23
+    ask
+
+step 22             # from 18, 21
+    GenericMinocGuard: @805B30
+    reply @805BFC -> 20
+    reply @805C48 -> 21
+    reply @805C94 -> 23
+    ask
+
+step 4              # from 17, 19
+    GenericMinocGuard [laugh]: @805B10
+    GenericMinocGuard [conspire]: @805AC0
+    reply @805A80 -> 8
+    reply @805AA4 -> 7
+    reply @805C48 -> 5
+    ask
+
+step 19             # from 17
+    GenericMinocGuard: @805A0C
+    GenericMinocGuard: @8059A0
+    reply @805C94 -> 4
+    reply @805C48 -> 5
+    ask
+
+step 5              # from 4, 10, 17, 19
+    GenericMinocGuard [anger]: @80597C
+    go 16
+
+step 7              # from 4
+    if Avatar amount of item 908 ({I908}) >= 10
+        GenericMinocGuard: @80596C
+        gesture speaker give
+        gesture Avatar take
+        take from Avatar amount 10 of item 908 ({I908})
+        give speaker amount 10 of item 908 ({I908})
+        set flag 467 ({F467})
+        GenericMinocGuard: @8058F4
+        end
+    go 13
+
+step 8              # from 4
+    GenericMinocGuard [108]: @8058C8
+    set flag 380 ({F380})
+    journal: @805874
+    end
+
+step 10             # from 1
+    GenericMinocGuard: @805814
+    GenericMinocGuard: @8057B0
+    journal once 614: @80573C
+    reply @8056E0 -> 12
+    reply @805708 -> 5
+    if Avatar amount of item 908 ({I908}) >= 15
+        reply @8056B4 -> 11
+    else
+        reply @805698 -> 13
+    ask
+
+step 11             # from 10
+    if Avatar amount of item 908 ({I908}) >= 15
+        GenericMinocGuard: @80596C
+        gesture speaker give
+        gesture Avatar take
+        take from Avatar amount 15 of item 908 ({I908})
+        give speaker amount 15 of item 908 ({I908})
+        set flag 467 ({F467})
+        GenericMinocGuard: @8058F4
+        end
+    go 13
+
+step 12             # from 10
+    GenericMinocGuard: @805664
+    go 16
+
+step 13             # from 7, 10, 11
+    GenericMinocGuard: @805638
+    end
+
+step 9              # from 2
+    if rain
+        random
+            option
+                GenericMinocGuard aside: @805604
+            option
+                GenericMinocGuard aside: @8055D4
+            option
+                GenericMinocGuard aside: @8055C0
+            option
+                GenericMinocGuard aside: @8055A4
+        if not chance 1 in 2
+            gesture speaker sigh
+            end
+        end
+    GenericMinocGuard aside: @80558C
+    end
+
+step 14             # from 1
+    random
+        option weight 3
+            GenericMinocGuard aside: @805564
+        option
+            GenericMinocGuard aside: @805550
+        option
+            GenericMinocGuard aside: @805538
+        option
+            GenericMinocGuard aside: @80552C
+    end
+
+step 15             # from 2
+    random
+        option
+            GenericMinocGuard aside: @805D94
+        option
+            GenericMinocGuard aside: @805500
+        option
+            GenericMinocGuard aside: @805518
+    go 16
+
+step 100            # started by the game
+    GenericMinocGuard: @8054CC
+    go 16
+
+step 16             # from 1, 5, 12, 15, 100
+    set flag 735
+    fight against Avatar
+    end
+
+step 20             # from 18, 21, 22
+    end

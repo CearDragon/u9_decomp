@@ -1,0 +1,37 @@
+// O11c: types of 5B73F0 (armour set change of the avatar model); same objects as SW_5B7070.h
+struct Ent_5B7020 { char name[32]; int id; };
+struct Grp_5B7020 { int n; Ent_5B7020 e[4]; };
+extern Grp_5B7020 g_grp_7a0f48[];
+struct ElemSlot { int v; ElemSlot &operator=(const ElemSlot &o) { Release(v); v = o.v; AddReference(v); return *this; } void touch(); void Release(int); void AddReference(int); void RebuildCollisionBody(int); int *acquire(int); ElemSlot(const ElemSlot &o) { v = o.v; AddReference(v); } void set(int id) { Release(v); v = (int)acquire(id); } ElemSlot() { v = 0; } ~ElemSlot() { Release(v); v = 0; } };
+struct Flg_5B7070 { int _0[0x2a]; int a8; int ac; };
+struct Inner_5B7070 { Flg_5B7070 *FindElement(int, int, int); void MarkDirty(); };
+struct Appr_5B7070 { virtual ~Appr_5B7070(); Flg_5B7070 *FindElement(int, int, int); };
+struct Fac_5B7070 { Appr_5B7070 *Appearance_Load(unsigned short, int); };
+extern Fac_5B7070 *g_fac_5B7070;
+extern unsigned short g_map_7a12c0[];
+void __fastcall Armor_GetLevels_413A30_4(int *);
+void __fastcall Avatar_EquipArmor_413A50_4(int *);
+struct P3_5B73F0 { int x, y; short z; };
+struct V3_5B73F0 { float x, y, z; V3_5B73F0 &operator=(const V3_5B73F0 &); };
+struct Pose_5B73F0 { float w; V3_5B73F0 v; Pose_5B73F0(); };
+struct ArmRec_5B73F0 { int type; int slot; int level; unsigned char mn, mx, f5, f6; };
+struct Rec16_5B73F0 { int a; unsigned short id; short sh6; char _8[8]; };
+extern Rec16_5B73F0 *g_recs16_ae7c7c;
+struct Obj_5B73F0 {
+    char _0[0x14 - 0];
+    unsigned m_14;
+    Inner_5B7070 *GetAppearance();
+    void GetNpcRecord_4BF6A0();
+    void GetAppearanceNumber();
+    P3_5B73F0 GetPosition();
+    Pose_5B73F0 GetRotation();
+};
+struct Rec_5B73F0 { int a, b; Obj_5B73F0 *id; };
+extern Rec_5B73F0 *g_Recs_5B73F0;
+struct Proc_5B73F0 { char _0[12]; Proc_5B73F0(ElemSlot); };
+struct Lst_5B73F0 { void PushBack_5E0E90_2(Proc_5B73F0 *); };
+unsigned short __fastcall Armor_FindType(int, int);
+char __fastcall Armor_FindNextByType(short, ArmRec_5B73F0 *, int *);
+void __fastcall Object_DeleteFromMap(Obj_5B73F0 *, int);
+ElemSlot __fastcall Item_CreateAt(unsigned short, short, P3_5B73F0 *, const Pose_5B73F0 *, unsigned);
+char __fastcall Avatar_PutOnArmor(ElemSlot *, Lst_5B73F0 *, ElemSlot);

@@ -1,0 +1,58 @@
+# conversation of Janus as a state machine with 6 states. Out of your own copy of the game: do not publish this file.
+conversation Janus
+program 6C50A0
+person Janus = 71
+person Linda = 147
+
+step 2              # started by the game
+    if not flag 49 ({F49})
+        Janus aside: @7FB778
+        Linda aside [giggle]: @7FB748
+        Janus aside [giggle]: @7FB708
+        Linda aside: @7FB6D0
+        Janus aside [excited]: @7FB6CC
+        end
+    end
+
+step 1              # spoken to
+    if flag 49 ({F49})
+        go 11
+    go 10
+
+step 10             # from 1
+    Janus [greet]: @7FB6A4
+    reply @7FB638 -> 4
+    reply [greet] @7FB664 -> 5
+    ask
+
+step 5              # from 10
+    Janus [excited]: @7FB5E4
+    Linda [point]: @7FB580
+    reply [wave] @7FB548 -> 6
+    reply [point] @7FB568 -> 7
+    ask
+
+step 7              # from 5
+    Janus [point]: @7FB540
+    Linda [point]: @7FB538
+    reply @7FB510 -> 8
+    reply [anger] @7FB530 -> 9
+    ask
+
+step 11             # from 1
+    Janus: @7FB484
+    Linda [excited]: @7FB474
+    Janus: @7FB430
+    Linda: @7FB424
+    Janus: @7FB398
+    Linda [excited]: @7FB388
+    Janus: @7FB368
+    Linda: @7FB34C
+    Janus [apology]: @7FB328
+    Linda: @7FB2BC
+    Janus [bow_b]: @7FB280
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 4, 6, 8, 9     # from 5, 7, 10
+    end

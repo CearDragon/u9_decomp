@@ -1,0 +1,162 @@
+# conversation of ShrineHonesty as a state machine with 20 states; cleansing, reward and meditation, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation ShrineHonesty
+program 6BDF90
+person ShrineHonesty = 294
+
+step 101            # started by the game
+    camera held
+    ShrineHonesty: @7AC218
+    let number = Avatar strength points
+    let number2 = Avatar dexterity points
+    let number3 = Avatar intelligence points
+    if number >= 3 and number2 >= 3 and number3 >= 3
+        raise largest mana of Avatar by 10
+        go 9
+    if number < 3
+        if number2 < 3
+            if number3 < 3
+                question ShrineHonesty: @7AC1F0
+                reply @7AC1C8 -> 6
+                reply @7AC1D4 -> 7
+                reply @7AC1E0 -> 8
+                ask
+            question ShrineHonesty: @7AC1F0
+            reply @7AC1C8 -> 6
+            reply @7AC1D4 -> 7
+            ask
+        if number3 < 3
+            question ShrineHonesty: @7AC1F0
+            reply @7AC1C8 -> 6
+            reply @7AC1E0 -> 8
+            ask
+        go 6
+    if number2 < 3
+        if number3 < 3
+            question ShrineHonesty: @7AC1F0
+            reply @7AC1D4 -> 7
+            reply @7AC1E0 -> 8
+            ask
+        go 7
+    go 8
+
+step 6              # from 101
+    set flag 49 ({F49})
+    mark object of ShrineHonesty with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise strength of Avatar by 1
+    ShrineHonesty: @7AC1AC
+    go 10
+
+step 7              # from 101
+    set flag 49 ({F49})
+    mark object of ShrineHonesty with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise dexterity of Avatar by 1
+    ShrineHonesty: @7AC190
+    go 10
+
+step 8              # from 101
+    set flag 49 ({F49})
+    mark object of ShrineHonesty with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise intelligence of Avatar by 1
+    ShrineHonesty: @7AC170
+    go 10
+
+step 9              # from 101
+    set flag 49 ({F49})
+    mark object of ShrineHonesty with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    ShrineHonesty: @7AC158
+    go 10
+
+step 10             # from 6, 7, 8, 9
+    finish shrine flight
+    end
+
+step 100            # started by the game
+    begin silently
+    go 19
+
+step 19             # from 100
+    camera beside the speakers
+    input ShrineHonesty: @7F6BEC answer @7F6C10 -> 4 wrong -> 5
+    wait
+
+step 4              # from 19
+    mark object of ShrineHonesty with bits 16384
+    camera stays after the talk
+    journal: @7F6B80
+    end
+
+step 5              # from 19
+    if not flag 49 ({F49})
+        ShrineHonesty: @7F6B00
+    else
+        ShrineHonesty: @7F6A84
+    mark object of ShrineHonesty with bits 32768
+    end
+
+step 1              # spoken to
+    if object of ShrineHonesty has all bits 196608
+        camera stays after the talk
+        run trigger 2 of ShrineHonesty
+        end
+    camera beside the speakers
+    begin silently
+    go 20
+
+step 20             # from 1
+    input ShrineHonesty: @7F6BEC answer @7F6C10 -> 17 wrong -> 18
+    wait
+
+step 18             # from 20
+    if not flag 49 ({F49})
+        ShrineHonesty: @7F6B00
+        end
+    ShrineHonesty: @7F6A84
+    end
+
+step 17             # from 20
+    if flag 49 ({F49})
+        go 12
+    go 11
+
+step 11             # from 17
+    ShrineHonesty: @7F6A24
+    ShrineHonesty: @7F69CC
+    ShrineHonesty: @7F69A4
+    ShrineHonesty: @7F6944
+    ShrineHonesty: @7F6904
+    end
+
+step 12             # from 17
+    ShrineHonesty: @7F68A0
+    ShrineHonesty: @7F6808
+    ShrineHonesty: @7ABE9C
+    reply @7ABE90 -> 14
+    reply @7ABE94 -> 13
+    ask
+
+step 13             # from 12, 16
+    input ShrineHonesty: @7ABE58 answer @7ABE80 -> 15 wrong -> 16
+    wait
+
+step 14             # from 12
+    ShrineHonesty: @7F67EC
+    end
+
+step 15             # from 13
+    mana ritual of speaker
+    end
+
+step 16             # from 13
+    if tries before < 2
+        ShrineHonesty: @7ABD98
+        go 13
+    ShrineHonesty: @7ABD44
+    end

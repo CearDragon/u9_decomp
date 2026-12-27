@@ -1,0 +1,211 @@
+# conversation of Bakura as a state machine with 31 states; takes Britannian Star, trains, may fight, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Bakura
+program 693C00
+person Bakura = 99
+
+step 1, 2           # spoken to
+    if flag 517
+        go 11
+    if flag 295 ({F295})
+        if flag 296 ({F296})
+            if staff skill < 3
+                go 4
+            Bakura [anger]: @7D82EC
+            end
+        go 5
+    go 6
+
+step 6              # from 1
+    Bakura [insist_a]: @7D82D0
+    Bakura [accuse]: @7D8258
+    reply [apology] @7D81A8 -> 7
+    reply [introduce] @7D81E4 -> 8
+    reply @7D8214 -> 9
+    reply @7D823C -> 10
+    ask
+
+step 7              # from 5, 6, 8, 9, 10, 13, 15, 16
+    Bakura: @7D8190
+    set flag 295 ({F295})
+    end
+
+step 8              # from 6
+    Bakura [negate_b]: @7D8114
+    set flag 297 ({F297})
+    reply [apology] @7D81A8 -> 7
+    reply [anger] @7D80EC -> 11
+    reply @7D8214 -> 9
+    reply @7D823C -> 10
+    ask
+
+step 11             # from 1, 5, 8, 9, 15, 18, 25
+    set flag 517
+    fight Bakura against Avatar
+    end
+
+step 9              # from 6, 8, 15
+    Bakura [insist_b]: @7D806C
+    reply [apology] @7D81A8 -> 7
+    reply [anger] @7D80EC -> 11
+    reply @7D823C -> 10
+    ask
+
+step 10             # from 6, 8, 9, 15
+    Bakura: @7D7FE8
+    reply [apology] @7D81A8 -> 7
+    reply @7D7EA0 -> 12
+    reply [shrug] @7D7FC8 -> 13
+    ask
+
+step 13             # from 10
+    Bakura: @7D7F1C
+    Bakura [shrug]: @7D7EF8
+    reply [apology] @7D81A8 -> 7
+    reply @7D7EA0 -> 12
+    reply [nod_c] @7D7ED8 -> 14
+    ask
+
+step 14             # from 13
+    if flag 297 ({F297})
+        go 15
+    go 16
+
+step 16             # from 14
+    Bakura [tapfoot]: @7D7E30
+    reply [apology] @7D81A8 -> 7
+    reply @7D7EA0 -> 12
+    ask
+
+step 15             # from 14
+    Bakura [negate_b]: @7D8114
+    set flag 297 ({F297})
+    reply [apology] @7D81A8 -> 7
+    reply [anger] @7D80EC -> 11
+    reply @7D8214 -> 9
+    reply @7D823C -> 10
+    ask
+
+step 12             # from 10, 13, 16
+    Bakura [sarcasm]: @7D7DE4
+    reply [shrug] @7D7D58 -> 17
+    reply [insist_a] @7D7D88 -> 18
+    reply [nod_c] @7D7DB8 -> 19
+    ask
+
+step 17             # from 12
+    Bakura [accuse]: @7D7D08
+    set flag 295 ({F295})
+    end
+
+step 18             # from 12
+    Bakura [anger]: @7D7CF0
+    go 11
+
+step 19             # from 5, 12
+    Bakura: @7D7CAC
+    Avatar: @7D7C98
+    Bakura: @7D7C38
+    Avatar: @7C4780
+    Bakura: @7D7BDC
+    journal once 621: @7D7B2C
+    reply [negate_a] @7D7A20 -> 20
+    reply @7D7A50 -> 21
+    reply @7D7B10 -> 22
+    ask
+
+step 20             # from 19, 21, 22
+    Bakura: @7D7AFC
+    set flag 295 ({F295})
+    end
+
+step 22             # from 19, 21
+    Bakura: @7D7A98
+    reply [negate_a] @7D7A20 -> 20
+    reply @7D7A50 -> 21
+    reply [nod] @7D7A78 -> 23
+    ask
+
+step 21             # from 19, 22
+    Bakura: @7D79E4
+    reply [negate_a] @7D7A20 -> 20
+    reply [nod] @7D7A78 -> 23
+    reply @7D7B10 -> 22
+    ask
+
+step 23             # from 21, 22
+    Bakura: @7D79B0
+    set flag 295 ({F295})
+    set flag 296 ({F296})
+    end
+
+step 5              # from 1
+    Bakura: @7D7960
+    reply [negate_a] @7D81A8 -> 7
+    reply @7D7DB8 -> 19
+    reply [anger] @7D80EC -> 11
+    ask
+
+step 4              # from 1
+    Bakura: @7D7924
+    if not Avatar has item 5481 ({I5481})
+        Avatar [negate_a]: @7D4A04
+        go 24
+    Avatar [nod]: @7D790C
+    go 26
+
+step 24             # from 4
+    Bakura [anger]: @7D7868
+    end
+
+step 26             # from 4
+    Bakura: @7D7850
+    Avatar: @7D7818
+    Bakura [accuse]: @7D77FC
+    Avatar [negate_a]: @7D77D8
+    Bakura [sigh]: @7D7780
+    reply @7D7700 -> 25
+    reply [take] @7D774C -> 27
+    ask
+
+step 25             # from 26
+    Bakura [anger]: @7D76D0
+    go 11
+
+step 27             # from 26
+    Bakura [nod_b]: @7D76B4
+    go 29
+
+step 29             # from 27
+    if staff skill >= 3
+        Bakura [accuse]: @7D7678
+        end
+    if Avatar dexterity >= 3 and staff skill >= 2
+        go 28
+    go 30
+
+step 30             # from 29
+    if staff skill >= 2
+        Bakura [lecture]: @7D7630
+        Bakura [insist_a]: @7D75E0
+        Bakura [nod]: @7D7574
+        end
+    Bakura: @7D7630
+    Bakura: @7D753C
+    Bakura [insist_a]: @7D7574
+    end
+
+step 28             # from 29
+    Bakura: @7D74AC
+    take from Avatar item 5481 ({I5481})
+    give Bakura item 5481 ({I5481}) quality 0
+    raise staff skill
+    go 31
+
+step 31             # from 28
+    run trigger 1 of Bakura
+    end
+
+step 100            # started by the game
+    Bakura [nod]: @7D743C
+    Bakura: @7D7404
+    end

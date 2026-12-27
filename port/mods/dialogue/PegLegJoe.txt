@@ -1,0 +1,189 @@
+# conversation of PegLegJoe as a state machine with 22 states; takes Gold, trains, changes the maximum mana, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation PegLegJoe
+program 6B8620
+person PegLegJoe = 84
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        if flag 12 ({F12})
+            go 22
+        go 11
+    if flag 114 ({F114})
+        go 16
+    go 13
+
+step 16             # from 1
+    PegLegJoe [pleased_b]: @7F390C
+    if staff skill < 1
+        PegLegJoe [conspire]: @7F3890
+        PegLegJoe [nod_b]: @7F3850
+        journal once 685: @7F37F0
+        reply [negate_a] @7F37D8 -> 17
+        if Avatar amount of item 908 ({I908}) >= 250
+            reply [nod] @7F37B0 -> 18
+        else
+            reply @7F3784 -> 17
+        ask
+    end
+
+step 18             # from 11, 16, 22
+    if Avatar dexterity < 1
+        go 20
+    go 19
+
+step 20             # from 18
+    PegLegJoe [apology]: @7F370C
+    end
+
+step 4              # from 13, 14, 15
+    end
+
+step 19             # from 18
+    PegLegJoe [give]: @7F36D0
+    gesture Avatar take
+    take from Avatar amount 250 of item 908 ({I908})
+    give PegLegJoe amount 250 of item 908 ({I908})
+    PegLegJoe [lecture]: @7F3630
+    raise staff skill
+    go 30
+
+step 30             # from 19
+    run trigger 1 of PegLegJoe
+    end
+
+step 100            # started by the game
+    PegLegJoe: @7F360C
+    Avatar: @7F35D0
+    end
+
+step 11             # from 1
+    PegLegJoe [greet]: @7F35C4
+    if staff skill < 1
+        PegLegJoe [nod_c]: @7F3534
+        PegLegJoe [shrug]: @7F3510
+    reply [greet] @7F34D4 -> 7
+    reply @7F34F8 -> 5
+    if staff skill < 1
+        reply [negate_a] @7F37D8 -> 17
+        if Avatar amount of item 908 ({I908}) >= 250
+            reply [nod] @7F37B0 -> 18
+        else
+            reply @7F3784 -> 17
+    ask
+
+step 5              # from 11
+    PegLegJoe [pleased_b]: @7F34B8
+    reply @7F3478 -> 6
+    reply [bow] @7F3494 -> 7
+    ask
+
+step 6              # from 5
+    PegLegJoe [pleased_b]: @7F341C
+    PegLegJoe [lecture]: @7F33D0
+    PegLegJoe [pleased_b]: @7F33A4
+    Avatar: @7F337C
+    end
+
+step 13             # from 1
+    PegLegJoe [negate]: @7F330C
+    reply [negate_a] @7F32B0 -> 4
+    reply [shrug] @7F32D8 -> 14
+    reply @7AEDD4 -> 15
+    ask
+
+step 14             # from 13, 15
+    PegLegJoe [nod]: @7F324C
+    PegLegJoe [sigh]: @7F31F8
+    journal once 686: @7F3160
+    reply [bow] @7F3134 -> 4
+    reply @7AEDD4 -> 15
+    ask
+
+step 15             # from 13, 14
+    PegLegJoe [gusto]: @7F3094
+    reply [bow] @7F3074 -> 4
+    reply [shrug] @7F32D8 -> 14
+    ask
+
+step 22             # from 1
+    PegLegJoe [wave]: @7F3060
+    if staff skill < 1
+        PegLegJoe [nod_c]: @7F3534
+        PegLegJoe [shrug]: @7F3510
+    reply [bow] @7F302C -> 23
+    reply [shrug] @7F303C -> 21
+    if staff skill < 1
+        reply [negate_a] @7F37D8 -> 17
+        if Avatar amount of item 908 ({I908}) >= 250
+            reply [nod] @7F37B0 -> 18
+        else
+            reply @7F3784 -> 17
+    ask
+
+step 21             # from 17, 22
+    PegLegJoe [pleased_b]: @7F2FAC
+    reply [bow] @7F302C -> 23
+    reply [nod_c] @7F2F80 -> 24
+    reply @7F2F90 -> 25
+    ask
+
+step 24             # from 21, 26, 28, 29
+    PegLegJoe [nod]: @7F2F2C
+    PegLegJoe: @7F2EA4
+    PegLegJoe [sigh]: @7F2E80
+    journal once 687: @7F2DC4
+    reply [bow] @7F302C -> 23
+    reply @7F2F90 -> 25
+    reply [worry] @7F2D98 -> 26
+    ask
+
+step 26             # from 24
+    PegLegJoe [shrug]: @7F2D44
+    reply [bow] @7F302C -> 23
+    reply [nod_c] @7F2F80 -> 24
+    reply @7F2F90 -> 25
+    ask
+
+step 25             # from 21, 24, 26, 28, 29
+    PegLegJoe [nod]: @7F2D10
+    reply [nod] @7F2CD0 -> 28
+    reply [apology] @7F2CDC -> 29
+    ask
+
+step 28             # from 25
+    if Avatar amount of item 908 ({I908}) >= 20
+        PegLegJoe: @7F2CAC
+        if not flag 423 ({F423})
+            change mana of Avatar for good by 1
+        set flag 423 ({F423})
+    else
+        Avatar [apology]: @7F3784
+        PegLegJoe: @7F2C78
+    reply @7F302C -> 23
+    reply [nod_c] @7F2F80 -> 24
+    reply @7F2F90 -> 25
+    ask
+
+step 29             # from 25
+    if Avatar amount of item 1 ({I1})
+        PegLegJoe [sigh]: @7F2C54
+        change mana of Avatar for good by -1
+    else
+        PegLegJoe: @7F2C78
+    reply @7F302C -> 23
+    reply [nod_c] @7F2F80 -> 24
+    reply @7F2F90 -> 25
+    ask
+
+step 17             # from 11, 16, 22
+    if flag 280 ({F280})
+        PegLegJoe [sigh]: @7F2C54
+        reply [bow] @7F302C -> 23
+        reply [shrug] @7F303C -> 21
+        ask
+    PegLegJoe [sigh]: @7F2C54
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 7, 23          # from 5, 11, 17, 21, 22, 24, 26, 28 ..
+    end

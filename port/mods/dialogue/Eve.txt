@@ -1,0 +1,17 @@
+# conversation of Eve as a state machine with 3 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Eve
+program 68DAF0
+person Eve = 75
+
+step 1              # spoken to
+    end
+
+step 4              # from 2
+    fight Eve against Avatar
+    end
+
+step 2              # started by the game
+    Eve [tapfoot]: @7D319C
+    Eve [gusto]: @7D3100
+    Eve [anger]: @7D30A8
+    go 4

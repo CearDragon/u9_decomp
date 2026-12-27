@@ -1,0 +1,72 @@
+# conversation of Hennington as a state machine with 10 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Hennington
+program 6FE870
+person Hennington = 133
+
+step 2              # started by the game
+    if flag 2 ({F2})
+        Hennington aside: @7D2A54
+    else
+        Hennington aside: @8261CC
+    end
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        if flag 123 ({F123}) and flag 117 ({F117})
+            if flag 222 ({F222}) and flag 221 ({F221})
+                go 6
+            if flag 269 ({F269})
+                go 8
+            if not flag 314 ({F314})
+                go 4
+            Hennington: @82619C
+            end
+        go 5
+    go 7
+
+step 7              # from 1
+    Hennington [pleased_b]: @8260FC
+    Hennington [insist]: @8260A8
+    reply [bow] @826094 -> 11
+    if flag 79 ({F79})
+        reply [nod] @82606C -> 9
+    else
+        reply [shrug] @82604C -> 10
+    ask
+
+step 9              # from 7
+    Hennington [insist_b]: @825FA8
+    end
+
+step 10             # from 7
+    Hennington [gusto]: @825F58
+    end
+
+step 11             # from 7
+    Hennington: @825F44
+    end
+
+step 5              # from 1
+    Hennington [nod]: @825EB0
+    Hennington [lecture]: @825E38
+    end
+
+step 4              # from 1
+    Hennington [relief]: @825D90
+    gesture Hennington take
+    gesture Avatar give
+    give Avatar book 5469 ({I5469}) quality 10 text 160
+    set flag 314 ({F314})
+    Hennington [plead]: @825CF8
+    Hennington [negate_a]: @825CB0
+    journal: @825BF0
+    end
+
+step 6              # from 1
+    Hennington [nod]: @825B44
+    Hennington [bow_a]: @825B10
+    end
+
+step 8              # from 1
+    Hennington [tapfoot]: @825A80
+    end

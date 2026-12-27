@@ -1,0 +1,83 @@
+#pragma once
+/* 0x423330 (BookGump close: frees the book and writes the settings page to the .ini) */
+extern "C" __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char *, const char *, const char *, const char *);
+extern "C" int sprintf(char *, const char *, ...);
+void operator delete(void *);
+struct PrC_423330 { int a, b; PrC_423330(int x, int y) { a = x; b = y; } };
+struct BMgr_423330 { void FreeMemoryBitmap(PrC_423330); };
+struct Obj1b0_423330 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    char _p[0x84 - 4];
+    int m84;
+};
+struct Anim_423330 { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); };
+struct Thing_423330 { virtual ~Thing_423330(); };
+struct Conv_423330 { void RequestLoad(int); void SaveToSlot(int, int, int); };
+struct Cam_423330 {
+    char _p[0x16c];
+    float m16c, m170;
+    void SetFieldOfView(float);
+    void EndMenuScene();
+    void RemoveMenuModel(Thing_423330 *);
+    void SetMiddleClip(float);
+    void SetFarClip(float);
+};
+struct C8_423330 { void SetMode(int); };
+struct Av_423330 { char _p[0xbc]; Cam_423330 *mbc; char _q[8]; C8_423330 *mc8; char _r[8]; int *md4; };
+struct Snd_423330 { void Update_5351B0(); void SetMasterVolume(int, int); void SetMusicVolume(int, int); void SetSpeechVolume(int, int); };
+struct Scr_423330 { void Trigger_RunScript(int, int, int); };
+struct Base_423330 { void EndFullScreen(); };
+struct K_423330 : Base_423330 {
+    char _p0[0x70];
+    int m70, m74, m78, m7c, m80;
+    Thing_423330 *m84;
+    int m88[5], m9c[5];
+    char _pb0[0xc4 - 0xb0];
+    void *mc4, *mc8;
+    char _pcc[0x124 - 0xcc];
+    int m124, m128;
+    char _p12c[0x144 - 0x12c];
+    int m144;
+    float m148, m14c;
+    unsigned m150;
+    int m154, m158;
+    float m15c, m160, m164;
+    char _p168[0x17c - 0x168];
+    int m17c;
+    void *m180;
+    Anim_423330 *m184;
+    char _p188[4];
+    int m18c, m190;
+    char _p194[0x1a0 - 0x194];
+    Thing_423330 *m1a0;
+    char _p1a4[4];
+    void *m1a8;
+    int m1ac;
+    Obj1b0_423330 *m1b0;
+    char _p1b4[4];
+    void *m1b8;
+    char _p1bc[4];
+    float m1c0;
+    void FinishAndApply();
+};
+extern int g_839260_423330[], g_838fa8_423330[], g_83d268_423330, g_787310_423330;
+#if U9_VER < 118
+extern char *g_107_82870C;
+#endif
+extern BMgr_423330 *g_bm_423330;
+extern Conv_423330 *g_conv_423330;
+extern Av_423330 *g_av_423330;
+extern Snd_423330 *g_snd_423330;
+extern Scr_423330 *g_scr_423330;
+extern float g_kn1_423330, g_k2000_423330, g_kn100_423330, g_kh_423330;
+extern char g_ini_423330[];
+extern int g_far_423330, g_mid_423330, g_text_423330, g_audio_423330, g_replies_423330;
+extern int g_cull_423330, g_culldist_423330, g_poof_423330, g_tree_423330, g_lightq_423330, g_water_423330;
+extern unsigned g_skip_423330, g_askip_423330, g_movedelta_423330;
+extern int g_nasound_423330, g_asound_423330, g_hires_423330;
+extern unsigned g_851628_423330, g_85162c_423330;
+extern int g_85161c_423330, g_851640_423330;
+extern float g_851634_423330;

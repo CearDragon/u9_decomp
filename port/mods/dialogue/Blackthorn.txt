@@ -1,0 +1,123 @@
+# conversation of Blackthorn as a state machine with 23 states. Out of your own copy of the game: do not publish this file.
+conversation Blackthorn
+program 693080
+person Laszlo = 7
+person Irina = 11
+person Blackthorn = 161
+
+step 120            # started by the game
+    Blackthorn aside everywhere [accuse]: @7D7390
+    end
+
+step 121            # started by the game
+    Laszlo aside everywhere [negate_a]: @7D735C
+    end
+
+step 122            # started by the game
+    Blackthorn aside everywhere: @7D72DC
+    end
+
+step 123            # started by the game
+    run trigger 1 of Blackthorn
+    end
+
+step 124            # started by the game
+    Blackthorn aside everywhere [insist_a]: @7D72A0
+    end
+
+step 125            # started by the game
+    Irina aside everywhere [cringe]: @7D727C
+    Laszlo aside everywhere [plead]: @7D725C
+    end
+
+step 126            # started by the game
+    Avatar aside everywhere: @7D720C
+    end
+
+step 127            # started by the game
+    Blackthorn aside everywhere: @7D71B4
+    end
+
+step 128            # started by the game
+    Avatar aside everywhere [gusto]: @7D7178
+    end
+
+step 129            # started by the game
+    Blackthorn aside everywhere: @7D7120
+    end
+
+step 130            # started by the game
+    Blackthorn aside everywhere: @7D70BC
+    Blackthorn aside everywhere: @7D7070
+    Blackthorn aside everywhere: @7D7040
+    journal: @7D6F48
+    end
+
+step 131            # started by the game
+    Blackthorn aside everywhere: @7D6F00
+    end
+
+step 106            # started by the game
+    Blackthorn aside everywhere: @7D2A54
+    last line stays 5 seconds
+    end
+
+step 107            # started by the game
+    Avatar aside everywhere: @7D6EF4
+    last line stays 5 seconds
+    end
+
+step 108            # started by the game
+    Blackthorn: @7D6E8C
+    shot kind 2
+    Blackthorn: @7D6DF8
+    reply [anger] @7D6D28 -> 4
+    reply [nod] @7D6D64 -> 5
+    reply [negate_a] @7D6DA4 -> 6
+    reply [shrug] @7D6DDC -> 7
+    ask
+
+step 5              # from 6, 7, 108
+    Blackthorn: @7D6CB4
+    go 9
+
+step 9              # from 5
+    run trigger 2 of Blackthorn
+    end
+
+step 7              # from 6, 108
+    Blackthorn: @7D6C2C
+    Blackthorn: @7D6BA4
+    reply [anger] @7D6D28 -> 4
+    reply [nod] @7D6D64 -> 5
+    reply [negate_a] @7D6DA4 -> 6
+    ask
+
+step 6              # from 7, 108
+    Blackthorn: @7D6B18
+    reply [anger] @7D6D28 -> 4
+    reply [nod] @7D6D64 -> 5
+    reply [shrug] @7D6DDC -> 7
+    ask
+
+step 4              # from 6, 7, 108
+    run trigger 3 of Blackthorn
+    leave the camera move alone after the talk
+    talk mode is on
+    do not wait for the camera move
+    end
+
+step 109            # started by the game
+    Blackthorn aside everywhere: @7D6AB0
+    last line stays 8 seconds
+    end
+
+step 110            # started by the game
+    Blackthorn aside everywhere: @7D6A40
+    last line stays 8 seconds
+    end
+
+step 111            # started by the game
+    Avatar aside everywhere: @7D6A1C
+    last line stays 6 seconds
+    end

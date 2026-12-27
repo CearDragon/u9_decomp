@@ -1,0 +1,160 @@
+# conversation of Bjorn as a state machine with 19 states; takes Gold, sets 5 story flags. Out of your own copy of the game: do not publish this file.
+conversation Bjorn
+program 6E21B0
+person Bjorn = 341
+person Aneassa = 342
+
+step 1              # spoken to
+    if flag 164 ({F164})
+        go 20
+    if flag 390 ({F390})
+        go 13
+    if flag 391 ({F391})
+        go 15
+    if flag 389 ({F389})
+        go 14
+    go 4
+
+step 4              # from 1
+    if not flag 457 ({F457})
+        Bjorn: @81027C
+    else
+        Bjorn: @810260
+    reply @7B3E24 -> 6
+    reply [shrug] @8101EC -> 18
+    reply @810218 -> 10
+    reply @810244 -> 11
+    ask
+
+step 5              # from 7, 8, 14
+    set flag 457 ({F457})
+    Bjorn [nod_c]: @810188
+    Bjorn [shrug]: @810128
+    reply @7B3E24 -> 6
+    reply [shrug] @8101EC -> 18
+    reply @810218 -> 10
+    ask
+
+step 6              # from 4, 5, 9, 10, 11, 18, 20
+    gesture Bjorn nod
+    end
+
+step 7              # from 18
+    Bjorn: @8100D8
+    reply [introduce] @8100A0 -> 5
+    reply @7F131C -> 8
+    reply [insist_a] @8100B8 -> 16
+    ask
+
+step 8              # from 7
+    Bjorn [negate_a]: @810034
+    reply [introduce] @8100A0 -> 5
+    reply [insist_a] @8100B8 -> 16
+    ask
+
+step 9              # from 10
+    Bjorn [negate_a]: @80FFE8
+    Avatar: @80FFC0
+    Bjorn [shrug]: @80FF40
+    set flag 386 ({F386})
+    reply @7B3E24 -> 6
+    reply @810244 -> 11
+    reply [shrug] @8101EC -> 18
+    reply @810218 -> 10
+    ask
+
+step 10             # from 4, 5, 9, 11, 18
+    Bjorn [lecture]: @80FED4
+    Bjorn [shrug]: @80FE54
+    reply @7B3E24 -> 6
+    reply @810244 -> 11
+    reply [shrug] @8101EC -> 18
+    if flag 387 ({F387})
+        reply @80FE20 -> 17
+    else
+        reply @80FDF8 -> 9
+    ask
+
+step 11             # from 4, 9, 10
+    Bjorn [introduce]: @80FDBC
+    Aneassa: @80FD84
+    Bjorn [negate_a]: @80FD34
+    reply @7B3E24 -> 6
+    reply [shrug] @8101EC -> 18
+    reply @810218 -> 10
+    ask
+
+step 12             # from 13, 15, 17
+    Bjorn: @80FD0C
+    set flag 391 ({F391})
+    end
+
+step 13             # from 1
+    Bjorn: @80FCD4
+    reply @80FC78 -> 19
+    reply [negate_a] @80FCA8 -> 12
+    ask
+
+step 14             # from 1
+    Bjorn [sarcasm]: @80FC24
+    reply [introduce] @8100A0 -> 5
+    reply [insist_a] @8100B8 -> 16
+    ask
+
+step 15             # from 1
+    Bjorn: @80FBC0
+    reply @80FC78 -> 19
+    reply [negate_a] @80FCA8 -> 12
+    ask
+
+step 16             # from 7, 8, 14
+    Bjorn [nod]: @80FB6C
+    Bjorn [nod_c]: @80FB44
+    set flag 392 ({F392})
+    end
+
+step 17             # from 10
+    Bjorn: @80FAC0
+    Avatar: @80FAB4
+    Bjorn: @80FAA0
+    reply @80FC78 -> 19
+    reply [negate_a] @80FCA8 -> 12
+    ask
+
+step 18             # from 4, 5, 9, 10, 11
+    Bjorn [nod]: @80FA78
+    Avatar: @80FA48
+    Bjorn [shrug]: @80FA00
+    Bjorn [lecture]: @80F980
+    Bjorn: @80F950
+    Aneassa [insist_a]: @80F8E4
+    Bjorn: @80F8B8
+    Bjorn [conspire]: @80F884
+    reply @7B3E24 -> 6
+    reply @80F85C -> 7
+    reply @810218 -> 10
+    ask
+
+step 19             # from 13, 15, 17
+    if Avatar amount of item 908 ({I908}) >= 50
+        gesture Avatar take
+        gesture Bjorn give
+        take from Avatar amount 50 of item 908 ({I908})
+        Bjorn: @80F80C
+        Bjorn: @80F7C4
+        end
+    Bjorn: @80F760
+    set flag 390 ({F390})
+    end
+
+step 20             # from 1
+    Bjorn [greet]: @80F72C
+    reply @7B3E24 -> 6
+    reply [nod] @80F6FC -> 21
+    ask
+
+step 21             # from 20
+    Aneassa: @80F6E4
+    Bjorn [sarcasm]: @80F658
+    Aneassa [nod]: @80F614
+    end

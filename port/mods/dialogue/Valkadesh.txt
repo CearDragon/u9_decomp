@@ -1,0 +1,132 @@
+# conversation of Valkadesh as a state machine with 15 states; sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Valkadesh
+program 666380
+person Valkadesh = 5
+
+step 2              # started by the game
+    if not flag 182 ({F182}) and not flag 189 ({F189})
+        Valkadesh aside everywhere: @7B09AC
+        Valkadesh aside everywhere [insist_a]: @7B0938
+        set flag 182 ({F182})
+        end
+    end
+
+step 1              # spoken to
+    if flag 189 ({F189})
+        go 4
+    if Valkadesh in region 22
+        go 5
+    end
+
+step 5              # from 1
+    set flag 204 ({F204})
+    Valkadesh: @7B08B0
+    reply @7AEE0C -> 6
+    reply [shrug] @7B04AC -> 7
+    reply [lecture] @7B04DC -> 11
+    reply [worry] @7B0894 -> 12
+    ask
+
+step 13             # from 16
+    Valkadesh [lecture]: @7B0804
+    Valkadesh: @7B07B4
+    journal once 536: @7B0728
+    reply @7AEE0C -> 6
+    reply [shrug] @7B04AC -> 7
+    reply [nod] @7B0708 -> 17
+    reply [worry] @7B0894 -> 12
+    ask
+
+step 14             # from 12
+    Valkadesh: @7B068C
+    Valkadesh [insist_a]: @7B0644
+    Valkadesh: @7B05DC
+    journal once 537: @7B0550
+    reply @7AEE0C -> 6
+    reply [shrug] @7B04AC -> 7
+    reply [lecture] @7B04DC -> 11
+    reply [nod_c] @7B0524 -> 15
+    ask
+
+step 12             # from 5, 13, 17
+    Valkadesh: @7B0424
+    reply @7AEE0C -> 6
+    reply [shrug] @7B04AC -> 7
+    reply [lecture] @7B04DC -> 11
+    reply @7B0404 -> 14
+    ask
+
+step 15             # from 14
+    Valkadesh [nod]: @7B03B0
+    Valkadesh: @7B0340
+    Valkadesh [lecture]: @7B02A8
+    Valkadesh: @7B0250
+    reply @7AEE0C -> 6
+    reply [shrug] @7B04AC -> 7
+    reply [lecture] @7B04DC -> 11
+    reply [negate_a] @7B0224 -> 18
+    ask
+
+step 18             # from 15
+    Valkadesh [accuse]: @7B0184
+    Valkadesh: @7B0108
+    Valkadesh [lecture]: @7B0070
+    Valkadesh [sigh]: @7B0000
+    reply @7AEE0C -> 6
+    reply [shrug] @7B04AC -> 7
+    reply [lecture] @7B04DC -> 11
+    ask
+
+step 7              # from 5, 11, 12, 13, 14, 15, 16, 17 ..
+    set flag 394 ({F394})
+    Valkadesh: @7AFFA0
+    Valkadesh: @7AFF78
+    journal once 538: @7AFEDC
+    reply @7AEE0C -> 6
+    reply [nod_c] @7AFEC0 -> 8
+    ask
+
+step 16             # from 11
+    Valkadesh: @7AFE64
+    Valkadesh [shrug]: @7AFDE0
+    reply @7AEE0C -> 6
+    reply [shrug] @7B04AC -> 7
+    reply [nod_a] @7AFDC4 -> 13
+    ask
+
+step 11             # from 5, 12, 14, 15, 18
+    Valkadesh: @7AFD24
+    Valkadesh [nod]: @7AFCCC
+    reply @7AEE0C -> 6
+    reply [shrug] @7B04AC -> 7
+    reply [nod_c] @7AFCA4 -> 16
+    ask
+
+step 17             # from 13
+    Valkadesh [laugh]: @7AFC2C
+    Valkadesh: @7AFBAC
+    Valkadesh: @7AFB4C
+    journal once 539: @7AFABC
+    reply @7AEE0C -> 6
+    reply [shrug] @7B04AC -> 7
+    reply [worry] @7B0894 -> 12
+    ask
+
+step 8              # from 7
+    Valkadesh: @7AFA3C
+    Valkadesh: @7AF9EC
+    Valkadesh: @7AF9D0
+    end
+
+step 4              # from 1
+    Valkadesh: @7AF970
+    Valkadesh: @7AF910
+    go 10
+
+step 10             # from 4
+    run trigger 3 of Valkadesh
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 6              # from 5, 7, 11, 12, 13, 14, 15, 16 ..
+    end

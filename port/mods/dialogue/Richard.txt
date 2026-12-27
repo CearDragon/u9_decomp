@@ -1,0 +1,45 @@
+# conversation of Richard as a state machine with 5 states. Out of your own copy of the game: do not publish this file.
+conversation Richard
+program 6EA050
+person Richard = 285
+
+step 1, 100         # spoken to
+    if flag 222 ({F222})
+        Richard [sigh]: @815074
+        Richard [shrug]: @815008
+        Richard [bow_a]: @814FC4
+        end
+    if flag 12 ({F12})
+        random
+            option
+                Richard: @814F44
+                Richard: @814EC0
+                Richard: @814E3C
+                Richard: @814DBC
+                end
+            option
+                Richard: @814DA8
+                end
+            option
+                Richard: @814D04
+                end
+            option
+                Richard [conspire]: @814C84
+                Richard [plead]: @814C04
+                end
+    else
+        random
+            option
+                Richard: @814B78
+                end
+            option
+                Richard: @814AF0
+                end
+            option
+                Richard: @814A84
+                Richard: @814A48
+                Richard: @814A24
+                end
+            option
+                Richard: @814978
+                end

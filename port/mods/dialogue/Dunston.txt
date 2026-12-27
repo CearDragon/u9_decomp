@@ -1,0 +1,29 @@
+# conversation of Dunston as a state machine with 3 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Dunston
+program 6E0C70
+person Aria = 347
+person Dunston = 348
+
+step 100            # started by the game
+    if not Aria dead
+        Dunston [anger]: @80EEEC
+        Dunston [insist_a]: @80EE8C
+        Aria [plead]: @80EDF8
+        Aria: @80ED8C
+        Dunston [insist_b]: @80ED2C
+        Aria [sarcasm]: @80ECDC
+        Dunston [anger]: @80EC58
+        Aria [sigh]: @80EBC4
+        Aria: @80EB78
+        Dunston [accuse]: @80EB24
+        end
+    end
+
+step 4              # from 2
+    fight Dunston against Avatar
+    fight Aria against Avatar
+    end
+
+step 2              # started by the game
+    Dunston aside: @80EAEC
+    go 4

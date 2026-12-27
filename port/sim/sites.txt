@@ -1,0 +1,44 @@
+Britanniaa 9 87259 75223 2412 # Chicken 5, GenericPeasantMale 4, MinocGenGypsyFemale 2, Wolf 1, MinocGenericGypsyMale 1, Vulture 1, Butterfly 4 1, Dragonfly 1
+Britanniab 9 67497 31687 2080 # Generic Thug 6, BucDenGenPirateFemale 2, Small Rat 2, BucDenGenPirateMale 2, GenericChildMale 1, Dragonfly 1
+Britanniac 9 71041 69689 2187 # Giant Rat 3, Generic Ninja 1, GenericGuard 1, Goblin Grunt 1, Generic Pirate 1, Goat 1, Pig 1, Hellhound 1
+Britanniad 9 67259 60427 2638 # GenericPeasantFemale 5, GenericPeasantMale 4, GenericGuard 2, Butterfly 2 1, GenericChildMale 1
+Britanniae 9 58925 57758 2997 # Skeleton 5, Giant Rat 3, Giant Bat 2, Small Rat 1
+Britanniaf 9 89043 70539 2291 # GenericMinocGuard 4, Crusty 1, GenericChildMale 1, Pig 1, GenericChildFemale 1, Bluebird 1
+Britanniag 9 92086 26075 2218 # Fishschool 3, Butterfly 1 3, Dragonfly 2
+Britanniah 9 62388 60847 2626 # Small Fish 2, Songbird 1, GenericChildFemale 1, GenericChildMale 1, GenericGuard 1, Generic Bandit 1, GenericPeasantMale 1, Swan 1
+Britanniai 9 68669 14491 1112 # GenericGhost1 5, Predatory Fish 1, generic spirits  1
+Britanniaj 9 35944 59776 3826 # Hellhound 3, Zombie 3, Questions 1
+Britanniak 9 53184 30491 2557 # Salvador 2, Amande 2, TrinsicGenericFemale 1
+Britannial 9 66677 66970 2546 # Small Rat 2, GenericPeasantMale 1, Butterfly 1 1, Butterfly 2 1, Bluebird 1, Yellowbird 1, Butterfly 3 1, Butterfly 4 1
+Britanniam 9 47581 22445 2512 # Generic Robinhood 2, Crusty 2, Goblin Grunt 2, GenericPeasantFemale 1, GenericPeasantMale 1
+Britannian 9 56558 23546 2406 # Phase Spider 3, Goat 2, Pig 1
+AvatarsHouseEa 14 8667 4862 1849 # Goat 3, Small Fish 3, Butterfly 2 3, Butterfly 3 2, Dragonfly 1, Titmouse 1
+CovetousLevel0 16 4943 2689 1953 # Skeleton 4
+CovetousLevel2 17 6041 12182 2048 # Skeleton 3, Zombie 2
+CovetousLevel3 18 9414 11891 1754 # GenericGhost1 1
+CovetousLevel4 19 7917 5920 935 # Predatory Fish 4, Skeleton 1
+CovetousLiftSh 20 7205 5114 369 # Giant Bat 1
+BritainSewersa 24 5056 4495 1064 # SmallSpider 8, Giant Rat 4
+BritainSewersb 24 1389 9985 555 # Predatory Fish 6
+NewDespisea 25 22703 5077 776 # Small Rat 4, Giant Rat 3, SmallSpider 1
+NewDespiseb 25 5916 5456 1292 # Giant Bat 3, Small Rat 2, Giant Rat 2
+Terfinlevel1a 26 8110 6767 1400 # Terfin Gargoyle Drone 6, Chest Mimic 6, Small Rat 2, Giant Bat 2, Terfin Winged Gargoyle 1, Winged Gargoyle 1, Generic Ninja 1, Phase Spider 1
+Terfinlevel1b 26 9104 2485 1109 # Small Rat 8, Bloated Demon 1, Hellhound 1, Terfin Gargoyle Drone 1, Terfin Winged Gargoyle 1
+Deceit1 35 4391 741 1322 # Pig 6, Goat 3
+AmbrosiaSweetA 40 3424 3092 1951 # Winged Gargoyle 4, GenericGargoyle 2, GenericGargoyleGuard 2
+Deceit2 43 8145 9104 1300 # Hellhound 2, Wyrmguard Hariam 2
+AbyssDungeonMa 44 7290 7981 2137 # Magic Dart 12, Predatory Fish 4, Gazer 1
+Wronga 45 3821 11629 1241 # GenericWrongGuard 4, SmallSpider 3, Generic Ninja 2, Zombie 1, Generic Thug 1
+Wrongb 45 9652 5154 1227 # GenericWrongGuard 5, Predatory Fish 2, Skeleton 2, Chest Mimic 1, generic spirits  1, Wolf 1
+Terfindungeona 46 14589 2628 3709 # GenericWyrmguard 7, Small Fish 2, Chest Mimic 1, Winged Gargoyle 1
+Terfindungeonb 46 17020 5595 3866 # GenericWyrmguard 4, Skeleton 2, SmallSpider 1, Phase Spider 1
+NewDestarda 47 20937 21366 1714 # Skeleton 4, Vampire Bat 2, Liche 1, Giant Spider 1, Torsoid 1
+NewDestardb 47 19581 15765 2042 # GenericCultMember 3, Giant Spider 1, Small Rat 1, Demon 1, GenericWyrmguard 1
+HythlothUpperL 50 7809 23408 973 # Predatory Fish 5, SmallSpider 5
+Valleyofsouls 51 3935 3727 1263 # Goat 2, Pig 2, GenericPeasantFemale 1, Chicken 1, GenericPeasantMale 1
+DropInAbyss 54 5602 12370 1256 # Dragon 1, Demon 1
+Water 61 8433 9561 2122 # Ice Hound 2
+Air 62 4778 6299 2819 # Vulture 2, Slasher Demon 1
+Earth 63 8772 10238 1280 # Creeper Plant 4, Giant Bat 3
+Fire 64 10675 10422 1467 # Demon 2, Sea Monster 1
+MariahsBasemen 90 12286 13926 3075 # Small Fish 6, Dog 1, Stone Demon 1, Skeleton 1

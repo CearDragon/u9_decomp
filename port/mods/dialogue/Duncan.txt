@@ -1,0 +1,237 @@
+# conversation of Duncan as a state machine with 36 states; takes Duncan's Dagger, Gold, trains, may fight, changes the maximum mana, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Duncan
+program 6C5FD0
+person Duncan = 240
+
+step 2              # started by the game
+    if flag 741
+        go 15
+    if not flag 45 ({F45})
+        Duncan: @7FCC14
+        go 4
+    Duncan aside: @7DE608
+    end
+
+step 1              # spoken to
+    if flag 741
+        go 15
+    if flag 35 ({F35})
+        if not flag 36 ({F36})
+            if Avatar has item 4935 ({I4935})
+                go 6
+            Duncan: @7FCBEC
+            Avatar [negate_a]: @7FCBCC
+            end
+        go 5
+    go 37
+
+step 5              # from 1
+    if two-handed skill >= 2
+        Duncan [wave]: @7FCBA0
+        Duncan [nod_c]: @7FCB04
+        end
+    Duncan [greet]: @7FCAC0
+    Duncan [gusto]: @7FCA6C
+    go 7
+
+step 6              # from 1
+    Duncan [pleased_b]: @7FCA3C
+    reply [take] @7FC9C4 -> 19
+    reply [negate_a] @7FC9F8 -> 20
+    ask
+
+step 19             # from 6
+    gesture Duncan give
+    take from Avatar item 4935 ({I4935})
+    give Duncan item 4935 ({I4935}) quality 0
+    set flag 36 ({F36})
+    go 7
+
+step 20             # from 6
+    Duncan [anger]: @7FC98C
+    go 22
+
+step 22             # from 20
+    set flag 741
+    fight Duncan against Avatar
+    change mana of Avatar for good by -1
+    end
+
+step 7              # from 5, 19
+    if not two-handed skill
+        if Avatar dexterity >= 1
+            go 31
+        Duncan [shrug]: @7FC920
+        end
+    if two-handed skill = 1
+        if Avatar dexterity >= 2
+            go 32
+        Duncan [shrug]: @7FC920
+        end
+    if two-handed skill >= 2
+        Duncan [wave]: @7FCBA0
+        Duncan [nod_c]: @7FCB04
+        end
+    Duncan [shrug]: @7FC8AC
+    end
+
+step 32             # from 7
+    Duncan [nod]: @7FC814
+    reply [negate_a] @7FC7D0 -> 24
+    reply [nod] @7FC7F8 -> 23
+    ask
+
+step 24             # from 32
+    Duncan: @7FC76C
+    end
+
+step 23             # from 32
+    if Avatar amount of item 908 ({I908}) < 2500
+        go 26
+    go 25
+
+step 25             # from 23
+    gesture Avatar take
+    gesture Duncan give
+    take from Avatar amount 2500 of item 908 ({I908})
+    give Duncan amount 2500 of item 908 ({I908})
+    Duncan [lecture]: @7FC718
+    raise two-handed skill
+    go 34
+
+step 34             # from 25
+    run trigger 2 of Duncan
+    end
+
+step 35, 101        # started by the game
+    Duncan [nod]: @7FC6F8
+    Duncan [worry]: @7FC694
+    end
+
+step 31             # from 7
+    Duncan: @7FC634
+    Avatar: @7FC618
+    Duncan [lecture]: @7FC5A4
+    raise two-handed skill
+    go 33
+
+step 33             # from 31
+    run trigger 1 of Duncan
+    end
+
+step 36, 100        # started by the game
+    Duncan: @7FC510
+    end
+
+step 26             # from 23
+    Duncan: @7FC478
+    end
+
+step 4              # from 2
+    set flag 45 ({F45})
+    Duncan [accuse]: @7FC3F4
+    reply [anger] @7FC380 -> 15
+    reply [insist_a] @7FC3B4 -> 14
+    reply [shrug] @7FC3E4 -> 27
+    ask
+
+step 27             # from 4
+    Duncan [accuse]: @7FC338
+    Duncan [insist_c]: @7FC2A8
+    reply [anger] @7FC380 -> 15
+    reply [insist_a] @7FC3B4 -> 14
+    ask
+
+step 16             # started by the game
+    Duncan [anger]: @7FC270
+    end
+
+step 14             # from 4, 27
+    Duncan [accuse]: @7FC244
+    reply [anger] @7FC1FC -> 15
+    reply @7FC214 -> 8
+    ask
+
+step 8              # from 14
+    Duncan: @7FC1E4
+    Duncan [apology]: @7FC1C4
+    same as step 37
+
+step 37             # from 1, 8
+    Duncan [apology]: @7FC170
+    Duncan: @7FC10C
+    journal once 661: @7FC020
+    go 9
+
+step 9              # from 37
+    reply @7C4924 -> 13
+    reply @7FBFCC -> 12
+    reply [worry] @7FBFE8 -> 28
+    reply [nod_c] @7FC010 -> 10
+    reply @7AEDD4 -> 11
+    ask
+
+step 28             # from 9
+    Duncan [negate_a]: @7FBF5C
+    Duncan [sigh]: @7FBF08
+    reply @7C4924 -> 13
+    reply @7FBFCC -> 12
+    reply [nod_c] @7FC010 -> 10
+    reply @7AEDD4 -> 11
+    ask
+
+step 10             # from 9, 11, 12, 28
+    Duncan [lecture]: @7FBE64
+    Duncan: @7FBE40
+    journal once 662: @7FBDB8
+    reply @7C4924 -> 13
+    reply @7FBFCC -> 12
+    reply @7FBDA0 -> 29
+    reply @7AEDD4 -> 11
+    ask
+
+step 29             # from 10
+    Duncan: @7FBD00
+    journal once 663: @7FBC88
+    reply @7C4924 -> 13
+    reply @7FBFCC -> 12
+    reply [nod] @7FBC70 -> 30
+    reply @7AEDD4 -> 11
+    ask
+
+step 30             # from 29
+    Duncan: @7FBBF4
+    journal once 664: @7FBBAC
+    reply @7C4924 -> 13
+    reply @7FBFCC -> 12
+    reply @7AEDD4 -> 11
+    ask
+
+step 12             # from 9, 10, 11, 28, 29, 30
+    Duncan: @7FBB24
+    reply [negate_a] @7FBAD8 -> 13
+    reply [nod] @7FBAF8 -> 21
+    reply [nod_c] @7FC010 -> 10
+    reply @7AEDD4 -> 11
+    ask
+
+step 21             # from 12
+    journal once 35 ({F35}): @7FBAA0
+    go 13
+
+step 11             # from 9, 10, 12, 28, 29, 30
+    Duncan [introduce]: @7FBA5C
+    reply @7C4924 -> 13
+    reply [nod_c] @7FC010 -> 10
+    reply @7FBFCC -> 12
+    ask
+
+step 13             # from 9, 10, 11, 12, 21, 28, 29, 30
+    Duncan: @7FB9C8
+    Duncan: @7FB988
+    end
+
+step 15             # from 1, 2, 4, 14, 27
+    set flag 741
+    fight Duncan against Avatar
+    end

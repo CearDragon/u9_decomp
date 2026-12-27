@@ -1,0 +1,50 @@
+# conversation of Emile as a state machine with 5 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Emile
+program 6B5F90
+person Emile = 29
+person Synnovea = 309
+
+step 100            # started by the game
+    Emile aside everywhere: @7F196C
+    Synnovea aside everywhere: @7F1918
+    Emile aside everywhere: @7F18E4
+    Synnovea aside everywhere: @7F18C4
+    Emile aside everywhere: @7F188C
+    Synnovea aside everywhere: @7F184C
+    end
+
+step 1              # spoken to
+    if not flag 117 ({F117})
+        if not flag 120 ({F120})
+            if not flag 121 ({F121})
+                if flag 131 ({F131})
+                    Emile: @7F182C
+                    end
+                set flag 131 ({F131})
+                Emile [sway]: @7F17E8
+                end
+            go 5
+        go 4
+    go 6
+
+step 4              # from 1
+    Emile [worry]: @7F17A4
+    Synnovea [conspire]: @7F177C
+    Emile [insist_a]: @7F16F4
+    Emile [lecture]: @7F1690
+    Synnovea [nod_c]: @7F1670
+    Emile [shrug]: @7F162C
+    end
+
+step 5              # from 1
+    Emile: @7F15A4
+    Emile: @7F156C
+    end
+
+step 6              # from 1
+    Synnovea: @7F1548
+    Emile [nod]: @7F14D8
+    Synnovea [shrug]: @7F1670
+    Emile: @7F149C
+    Synnovea [pleased]: @7F145C
+    end

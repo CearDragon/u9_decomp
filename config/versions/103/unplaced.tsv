@@ -1,0 +1,10 @@
+# GENERATED: rows of 105 without a place in 103
+no reader	stub	Other_5936E0	0058F7D0	0	?CopyAlphaToSurface@C5936E0@@QAEXPAXPAUBObj@@@Z
+not found in 103	func	FUN_0058e360	00589C10	20	?FlushTranslucent@DirectX6Rasterizer@@UAEXXZ
+no reader	stub	auto_00594770	0058F7D0	0	?CopyAlphaToSurface@Class_590D70@@QAEXPAUBObj_590D70@@0@Z
+not found in 103	func	FUN_00594770	0058F7D0	484	?CopyAlphaToSurface@DirectX6Rasterizer@@QAEXPADPAUSurfD@@@Z
+no reader	bss	g_7954a4	00781DC0	1	?g_7954a4@@3DA
+not found in 103	func	FUN_0058ef40	0058A050	55	?DrawTriangleList@Dev_58BFF0_D3c@@QAEXHPAX@Z
+not found in 103	func	r105_0058FA00	0058FA00	372	?FlushSolid@DirectX6Rasterizer@@UAEXXZ
+not found in 103	func	r105_0058FB80	0058FB80	287	?FlushOverbright@DirectX6Rasterizer@@UAEXXZ
+not found in 103	func	r105_0058FCA0	0058FCA0	378	?Flush2D@DirectX6Rasterizer@@UAEXXZ

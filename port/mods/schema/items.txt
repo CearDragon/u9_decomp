@@ -1,0 +1,135 @@
+table    container_limits
+title    How much containers hold
+about    Largest number of items in the hands of the Avatar and in some containers. Other people hold 10; a container without a row takes nothing (0 or less = closed).
+about    More items than the window has places are put on the ground: change container_windows too.
+address  7856E8
+rows     3
+size     8
+count    785700
+key      container
+column   container  0  i32  Item type of the container. 0 = the Avatar.
+column   items      4  i32  Largest number of items. 0 = nothing can be put in.
+end
+
+table    container_windows
+title    Windows of the Avatar and of containers
+about    Picture, place and grid of the windows with the things you carry. Places are cells of 32 x 32 pixels on a screen of 640 x 480.
+about    Read when a window is opened. The number of free places is also counted from rows x columns.
+address  7A1A20
+rows     4
+size     48
+count    7A1AE0
+key      container window
+column   container    0  u16  Item type of the container. 0 = the Avatar.
+column   window       2  u16  Which window of it: the Avatar has 1, 2 and 3, a container 0.
+column   picture      4  i32  Number of the background picture.
+column   x            8  i32  Place of the window on the screen, from the left, in pixels.
+column   y            12 i32  Place of the window, from the top.
+column   rows         16 i32  Rows of cells. 0 = no cells.
+column   columns      20 i32  Cells in a row.
+column   gap_x        24 i32  Pixels between two cells side by side.
+column   gap_y        28 i32  Pixels between two rows.
+column   left         32 i32  Place of the first cell in the window, from the left.
+column   top          36 i32  Place of the first cell, from the top.
+column   group        40 i32  After so many cells comes an extra gap. 0 = never.
+column   group_gap    44 i32  Width of that gap in pixels.
+end
+
+# Bytes 2 and 3 of a row are not used.
+table    gold_piles
+title    Gold: heaps and amounts
+about    Which heap is shown for an amount of gold, and how much a heap is worth that has no amount of its own.
+about    Read when gold is dropped, split or taken. The first row whose limit is large enough counts, so keep the limits rising. Larger amounts get item type 908.
+about    Heaps from loot do not use this table: their steps are fixed in the program.
+address  7885E0
+rows     6
+size     12
+key      type
+column   type    0  u16  Item type of the heap.
+column   limit   4  u32  Largest amount for which this heap is shown.
+column   amount  8  i32  Amount of gold in a heap that has no amount set on the map.
+end
+
+# Bytes 2 and 3 of a row are not used.
+table    arrow_bundles
+title    Arrows: bundles and numbers
+about    Which bundle is shown for a number of arrows, and how many arrows a bundle has that has no number of its own.
+about    The first row whose limit is large enough counts, so keep the limits rising. More arrows get item type 5652.
+address  788628
+rows     3
+size     12
+key      type
+column   type    0  u16  Item type of the arrows.
+column   limit   4  u32  Largest number for which this item is shown.
+column   amount  8  i32  Number of arrows in one that has no number set on the map.
+end
+
+table    doors
+title    Doors: direction and speed
+about    Rows 0 to 2 are for all common doors (type 0; the program finds them by the kind of door), rows 3 to 6 for single door types.
+about    Read while a door moves. A door always turns by a quarter, only faster or slower.
+address  7A7FA8
+rows     7
+size     12
+key      row
+column   type   0  u32  Item type of a special door; 0 in the first three rows, which must stay so.
+column   axis   4  u32  Axis round which it swings. up and down are the usual ones; the others make a trapdoor or a lid.
+values   axis   0=x 1=minus-x 2=y 3=minus-y 4=up 5=down
+column   speed  8  f32  Speed in radians per millisecond. 0.0015708 is a quarter turn in 1 second. 0 = the door never opens.
+end
+
+table    door_pairs
+title    Double doors
+about    Two door types that belong together: opening one also opens the other, if it stands within 32 map units.
+address  7A8000
+rows     13
+size     4
+key      row
+column   first   0  u16  Item type of the first half.
+column   second  2  u16  Item type of the second half.
+end
+
+table    shrines
+title    Shrines: what must be put in the circle
+about    One row for each of the eight shrine circles. The glyph and the relic must lie in the circle, then the script of the shrine goes on. Read when something touches the circle.
+about    Careful: the story needs these items, and the link numbers are set on the maps.
+address  7A7AF8
+rows     8
+size     16
+key      link
+column   link    0  u32  Link number of the circle and its shrine on the map. 0 would end the list.
+column   shrine  4  u32  Item type of the shrine; it must stand within 1280 map units.
+column   glyph   8  u32  Item type of the glyph.
+column   relic   12 u32  Item type of the relic.
+end
+
+table    world_maps
+title    Map pictures
+about    The full-screen maps and pictures. The game takes the first row with the number of the present map; paper maps name a row directly.
+about    left, top, right and bottom are the part of the world that the picture shows, x_1 to y_2 the place on the screen where it is drawn. The blinking mark is worked out from both. Read when a map is opened.
+address  7A1D08
+rows     18
+size     40
+key      row
+column   map      0  i32  Number of the map (world). picture = only a picture without the mark. 0 would end the list.
+values   map      -1=picture
+column   left     4  i32  Left edge in the world, in map units.
+column   top      8  i32  Top edge in the world, counted from the north.
+column   right    12 i32  Right edge in the world. Must differ from left.
+column   bottom   16 i32  Bottom edge in the world. Must differ from top.
+column   picture  20 i32  Number of the picture, 640 x 480.
+column   x_1      24 i32  Left edge of the map on the screen, in pixels.
+column   y_1      28 i32  Top edge on the screen.
+column   x_2      32 i32  Right edge on the screen.
+column   y_2      36 i32  Bottom edge on the screen.
+end
+
+table    map_mark
+title    Map pictures: the blinking mark
+about    The two pictures of the mark that shows where you are. They change every half second.
+address  7A1FE0
+rows     2
+size     4
+key      row
+column   picture  0  i32  Number of the picture.
+end

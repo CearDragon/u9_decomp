@@ -1,0 +1,235 @@
+# GENERATED: rows of 107 without a place in 105
+no reader	bss	C4A77B0_vftable	00738048	4	??_7C4A77B0@@6B@
+not found in 105	func	C4A77B0_dtor_004A77B0	004A6E20	97	??1C4A77B0@@UAE@XZ
+not found in 105	func	FUN_004a7790	004A6E00	30	?DeletingDtor@C4A7790@@QAEPAXE@Z
+no reader	stub	Fin_4A7790	004A6E20	0	?Fin_4A7790@C4A7790@@QAEXXZ
+not found in 105	func	FUN_0058c2e0	005895C0	30	?DeletingDtor@C58C2E0@@QAEPAXE@Z
+no reader	stub	Fin_5954C0	00591720	0	?Fin_5954C0@C5954C0@@QAEXXZ
+not found in 105	func	FUN_0059f3f0	005918D0	30	?DeletingDtor@C59F3F0@@QAEPAXE@Z
+not found in 105	func	FUN_005ceaa0	005BFF90	30	?DeletingDtor@C5CEAA0@@QAEPAXE@Z
+not found in 105	func	FUN_00590980	0058CD70	999	?Fn@C590980@@QAEHPAUVert@@00I@Z
+no reader	bss	g_C_590980	007409E0	4	?g_C_590980@@3MA
+no reader	bss	g_Obj_594C80	00AD6DA8	4	?g_Obj_594C80@@3UMgr@@A
+no reader	bss	s0_594C80	00787ACC	84	_s0_594C80
+no reader	bss	s1_594C80	00787B20	84	_s1_594C80
+no reader	bss	s2_594C80	00787B74	84	_s2_594C80
+no reader	bss	s3_594C80	00787BC8	84	_s3_594C80
+no reader	bss	s4_594C80	00787C1C	84	_s4_594C80
+no reader	bss	s5_594C80	00787C70	84	_s5_594C80
+no reader	bss	s6_594C80	00787CC4	84	_s6_594C80
+no reader	bss	s7_594C80	00787D18	84	_s7_594C80
+no reader	bss	s8_594C80	00787D6C	84	_s8_594C80
+no reader	bss	s9_594C80	00787DC0	84	_s9_594C80
+no reader	bss	s10_594C80	00787E14	84	_s10_594C80
+no reader	bss	s11_594C80	00787E68	84	_s11_594C80
+no reader	bss	s12_594C80	00787EBC	84	_s12_594C80
+no reader	bss	s13_594C80	00787F10	84	_s13_594C80
+no reader	bss	s14_594C80	00787F64	84	_s14_594C80
+no reader	bss	s15_594C80	00787FB8	84	_s15_594C80
+no reader	bss	s16_594C80	0078800C	84	_s16_594C80
+no reader	bss	s17_594C80	00788060	84	_s17_594C80
+no reader	bss	s18_594C80	007880B4	84	_s18_594C80
+no reader	bss	s19_594C80	00788108	84	_s19_594C80
+no reader	bss	s20_594C80	0078815C	84	_s20_594C80
+no reader	bss	s21_594C80	007881B0	84	_s21_594C80
+no reader	bss	s22_594C80	00788204	84	_s22_594C80
+no reader	bss	s23_594C80	00788258	84	_s23_594C80
+no reader	bss	s24_594C80	007882AC	84	_s24_594C80
+no reader	bss	g_Obj_59ECA0	00AD6DA8	4	?g_Obj_59ECA0@@3UMgr@@A
+not found in 105	func	FUN_004A7EA0	004A7510	165	?PlayAnimation@S4A7EA0@@QAEHHHHHH@Z
+not found in 105	func	FUN_0059ee90	00591730	20	?HideDebugScreen@DirectX7Rasterizer@@UAEXXZ
+not found in 105	func	FUN_0041df90	0041DF50	96	?ReleaseFreedBitmaps@BMgr@@QAEXXZ
+not found in 105	func	FUN_00594e70	00591340	20	?HideDebugScreen@DirectX6Rasterizer@@UAEXXZ
+not found in 105	func	FUN_0059ff30	00592400	75	?FlushOverbright@GlideRasterizer@@UAEXXZ
+no reader	stub	ElemC	005918A0	0	??0Elem@@QAE@XZ
+not found in 105	func	FUN_00494f00	004947B0	43	??0GlideFog@@QAE@H@Z
+not found in 105	func	FUN_00494430	00493F60	44	??0Fog_745768@@QAE@H@Z
+not found in 105	func	FUN_004a7b70	004A71E0	20	?SetState@AI_GiantRat@@UAEXH@Z
+not found in 105	func	FUN_004a7f70	004A75E0	107	?OnAnimEnd@AI_GiantRat@@UAEXH@Z
+not found in 105	func	FUN_004a79a0	004A7010	221	?vf028@AI_GiantRat@@UAEXHHHHHH@Z
+not found in 105	func	FUN_004a76c0	004A6D30	198	??0AI_GiantRat@@QAE@H@Z
+no reader	bss	Class_007470D8_vftable	00738048	4	??_7AI_GiantRat@@6B@
+not found in 105	func	FUN_0064b3a0	0063C080	22	?OnCastAnimEnd@SpellLevitate@@UAEXPAH@Z
+not found in 105	func	FUN_00645920	00636630	34	?OnCastAnimEnd@SpellBigStone@@UAEXH@Z
+not found in 105	func	FUN_006517d0	00642420	155	?OnCastAnimEnd@SpellLight@@UAEXH@Z
+not found in 105	func	FUN_00648c10	006398F0	42	?OnCastAnimEnd@SpellTimeStop@@UAEXH@Z
+not found in 105	func	FUN_0064abd0	0063B8B0	32	?OnCastAnimEnd@SpellSummonUndead@@UAEXPAH@Z
+not found in 105	func	FUN_0064c950	0063D5B0	62	?OnCastAnimEnd@SpellCharm@@UAEXH@Z
+not found in 105	func	FUN_00494cf0	004946D0	62	?v034@DirectX6Fog@@UAEXXZ
+not found in 105	func	FUN_00647690	00638370	32	?OnCastAnimEnd@SpellInferno@@UAEXH@Z
+not found in 105	func	FUN_00642d00	00633A70	47	?OnCastAnimEnd@SpellCure@@UAEXH@Z
+not found in 105	func	FUN_00645130	00635E40	34	?OnCastAnimEnd@SpellDouse@@UAEXH@Z
+not found in 105	func	FUN_0064a360	0063B040	38	?OnCastAnimEnd@SpellFrostStorm@@UAEXPAH@Z
+not found in 105	func	FUN_00644c30	00635940	34	?OnCastAnimEnd@SpellIgnite@@UAEXH@Z
+not found in 105	func	FUN_005ceb90	005C0080	5	?OnMouse@FrameStatsGump@@QAEHH@Z
+not found in 105	func	FUN_005ceac0	005BFFB0	151	??0FrameStatsGump@@QAE@H@Z
+no reader	bss	g_strFps_753830	0078CF88	4	?g_strFps_00753830@@3PADA
+no reader	bss	g_strBogus_753830	0078CFBC	4	?g_strBogus_00753830@@3PADA
+no reader	bss	vft_753830	00744278	4	??_7FrameStatsGump@@6B@
+no reader	bss	g_strBad_753830	0078CFC4	4	?g_strBadDepth_00753830@@3PADA
+no reader	bss	g_strFmt_753830	0078CFD8	4	?g_strFmt_00753830@@3PADA
+not found in 105	func	FUN_005ceba0	005C0090	159	?Draw_5CEBA0@FrameStatsGump@@QAEXHHH@Z
+not found in 105	func	FUN_00640ae0	00631850	36	?OnCastAnimEnd@SpellCrystalBarrier@@UAEXH@Z
+not found in 105	func	FUN_004a84c0	004A7B30	148	?UpdateStrideSpeed@K4A84C0@@QAEXXZ
+not found in 105	func	FUN_0058c2b0	00589590	16	??0Vc_58C2B0@@QAE@XZ
+no reader	bss	vt_58C2B0	007409A4	4	??_7Vc_58C2B0@@6B@
+not found in 105	func	FUN_0064dce0	0063E940	126	?OnCastAnimEnd@SpellFreeze@@UAEXH@Z
+not found in 105	func	FUN_00644650	00635360	44	?OnCastAnimEnd@SpellGust@@UAEXH@Z
+not found in 105	func	FUN_006410d0	00631E40	169	?OnCastAnimEnd@SpellLightningBolt@@UAEXH@Z
+no reader	bss	gen4D2A10_789A30	007799E0	11	?s_789A30@@3PADA
+no reader	stub	gen4D2A10_49AD40	0049A580	0	?Command_MouseLeft@@YAXXZ
+no reader	bss	gen4D2A10_789A24	007799D4	10	?s_789A24@@3PADA
+no reader	bss	gen4D2A10_78A014	00779F9C	12	?s_78A014@@3PADA
+no reader	stub	gen4D2A10_49CC40	0049C440	0	?Command_FlushMusic@@YAXXZ
+no reader	bss	gen4D2A10_78A02C	00779FB4	13	?s_78A02C@@3PADA
+no reader	stub	gen4D2A10_49CC70	0049C470	0	?Command_FlushSpells@@YAXXZ
+no reader	bss	gen4D2A10_78A020	00779FA8	10	?s_78A020@@3PADA
+no reader	bss	gen4D2A10_78A40C	0077A394	14	?s_78A40C@@3PADA
+no reader	bss	gen4D2A10_78A400	0077A388	10	?s_78A400@@3PADA
+no reader	bss	gen4D2A10_78A428	0077A3B0	11	?s_78A428@@3PADA
+no reader	bss	gen4D2A10_78A41C	0077A3A4	10	?s_78A41C@@3PADA
+no reader	bss	gen4D2A10_78A440	0077A3C8	11	?s_78A440@@3PADA
+no reader	bss	gen4D2A10_78A434	0077A3BC	10	?s_78A434@@3PADA
+no reader	bss	gen4D2A10_78A458	0077A3E0	11	?s_78A458@@3PADA
+no reader	bss	gen4D2A10_78A44C	0077A3D4	10	?s_78A44C@@3PADA
+no reader	bss	gen4D2A10_78A470	0077A3F8	15	?s_78A470@@3PADA
+no reader	bss	gen4D2A10_78A464	0077A3EC	10	?s_78A464@@3PADA
+no reader	bss	gen59EEB0_79C880	007883A8	5	?s_79C880@@3PADA
+no reader	bss	gen59EEB0_79C888	007883A8	5	?s_79C888@@3PADA
+no reader	bss	gen59EEB0_79C890	007883A8	5	?s_79C890@@3PADA
+no reader	bss	gen59EEB0_AF5118	00AD6DA8	4	?g_con_AF5118@@3UCon_59EEB0@@A
+not found in 105	func	FUN_00594e90	00591360	949	?UpdateDebugScreen@Stats_594E90@@QAEXXZ
+no reader	bss	gen594E90_79B068	00788300	5	?s_79B068@@3PADA
+no reader	bss	gen594E90_79B070	00788308	6	?s_79B070@@3PADA
+no reader	bss	gen594E90_79B078	00788310	5	?s_79B078@@3PADA
+no reader	bss	gen594E90_79B080	00788318	5	?s_79B080@@3PADA
+no reader	bss	gen594E90_79B088	00788320	5	?s_79B088@@3PADA
+no reader	bss	gen594E90_79B090	00788328	5	?s_79B090@@3PADA
+no reader	bss	gen594E90_79B098	00788330	5	?s_79B098@@3PADA
+no reader	bss	gen594E90_79B0A0	00788338	5	?s_79B0A0@@3PADA
+no reader	bss	gen594E90_79B0A8	00788340	5	?s_79B0A8@@3PADA
+no reader	bss	gen594E90_79B0B0	00788348	5	?s_79B0B0@@3PADA
+no reader	bss	gen594E90_79B0B8	00788350	5	?s_79B0B8@@3PADA
+no reader	bss	gen594E90_79B0C0	00788358	5	?s_79B0C0@@3PADA
+no reader	bss	gen594E90_79B0C8	00788360	5	?s_79B0C8@@3PADA
+no reader	bss	gen594E90_79B0D0	00788368	5	?s_79B0D0@@3PADA
+no reader	bss	gen594E90_79B0D8	00788370	5	?s_79B0D8@@3PADA
+no reader	bss	gen594E90_838FA0	00824420	4	?g_838FA0@@3HA
+no reader	bss	gen594E90_79B0E8	00788378	5	?s_79B0E8@@3PADA
+no reader	bss	gen594E90_79B0F0	00788380	5	?s_79B0F0@@3PADA
+no reader	bss	gen594E90_79B0F8	00788388	5	?s_79B0F8@@3PADA
+no reader	bss	gen594E90_AF4150	00AD6DA8	4	?g_con_AF4150@@3UCon_594E90@@A
+not found in 105	func	FUN_005949b0	00590E80	99	?GetMipLevelRange@DirectX6Rasterizer@@UAEXPAXPAH1@Z
+not found in 105	func	FUN_0049aaf0	0049A330	303	?MovePointerByKeys@K_49AAF0@@QAEXXZ
+no reader	bss	ac20_s4	00777508	11	?s_mouse_left@@3PADA
+no reader	bss	ac20_s5	00777514	12	?s_mouse_right@@3PADA
+no reader	bss	ac20_s6	00777520	9	?s_mouse_up@@3PADA
+no reader	bss	ac20_s7	0077752C	11	?s_mouse_down@@3PADA
+no reader	bss	ac20_s8	00777538	14	?s_mouse_button1@@3PADA
+no reader	bss	ac20_s9	00777548	14	?s_mouse_button2@@3PADA
+no reader	bss	kf0_step	00973648	4	?g_99091c_49AAF0@@3IA
+not found in 105	func	FUN_0041df50	0041DF10	64	?GetFreedBitmaps@TexMgr_41D0C0@@QAEDPAPAHPAH@Z
+no reader	bss	A41DE40_cnt	00824420	4	?g_texCount_41DE40@@3HA
+no reader	bss	L_m10	0077BDFA	4	?g_m10_4E3F90@@3HA
+no reader	stub	x_5ceac0	005BFFB0	0	??0E8_497F50@@QAE@PAUW_498170@@@Z
+no reader	bss	x_98faec	00972AC4	4	?g_98faec@@3HA
+not found in 105	func	FUN_00642f60	00633CD0	3	?OnCastAnimEnd_642F60@@YGXH@Z
+not found in 105	func	FUN_0064c1c0	0063CEA0	3	?OnCastAnimEnd_64C1C0@@YGXH@Z
+not found in 105	func	FUN_00652450	00643090	3	?OnCastAnimEnd_652450@@YGXH@Z
+not found in 105	func	FUN_00652530	00643170	3	?OnCastAnimEnd_652530@@YGXH@Z
+not found in 105	func	FUN_005acf00	0059E720	271	?InvalidateBitmap@TexMgr_5AC9D0@@QAEXH@Z
+not found in 105	func	FUN_004a7820	004A6E90	379	?Update_4A7820@AI_GiantRat_4A7820@@QAEXXZ
+not found in 105	func	FUN_004a7b90	004A7200	423	?Wander@AI_GiantRat_4A7820@@QAEXXZ
+not found in 105	func	FUN_004a7d40	004A73B0	340	?StartAttack@AI_GiantRat_4A7820@@QAEXXZ
+not found in 105	func	FUN_00576d80	005753E0	84	?ReplaceMesh@Anim_576360@@QAEXHH@Z
+not found in 105	func	FUN_0064e080	0063ECE0	3	?OnCastAnimEnd_64E080@@YGXH@Z
+not found in 105	func	FUN_0064e0c0	0063ED20	3	?OnCastAnimEnd_64E0C0@@YGXH@Z
+not found in 105	func	FUN_0064ff90	00640BE0	3	?OnCastAnimEnd_64FF90@@YGXH@Z
+not found in 105	func	FUN_0064f740	006403A0	246	?OnCastAnimEnd@Cls_64F740@@UAEXH@Z
+not found in 105	func	FUN_006500b0	00640D00	3	?OnCastAnimEnd_6500B0@@YGXH@Z
+not found in 105	func	FUN_00650000	00640C50	3	?OnCastAnimEnd_650000@@YGXH@Z
+not found in 105	func	FUN_005cec40	005C0130	57	?SetValues@Class_5CEC40@@QAEXHHHHH@Z
+not found in 105	func	FUN_0064a520	0063B200	3	?RestoreAfterMapChange_64A520@Stub_64A4B0@@QAEXH@Z
+not found in 105	func	FUN_0064a570	0063B250	3	?OnCastAnimEnd_64A570@Stub_64A4B0@@QAEXH@Z
+not found in 105	func	FUN_006401e0	00630F30	3	?RestoreAfterMapChange_6401E0@@YGXH@Z
+not found in 105	func	FUN_00640230	00630F80	3	?OnCastAnimEnd_640230@@YGXH@Z
+not found in 105	func	FUN_00640370	006310C0	3	?RestoreAfterMapChange_640370@@YGXH@Z
+not found in 105	func	FUN_0058db00	0058A350	53	?SetColorKeyEnable@C58D1C0@@QAEXH@Z
+not found in 105	func	FUN_0058e390	0058A9E0	11	?FlushLines@C58D1C0@@QAEXXZ
+not found in 105	func	FUN_0058e880	0058AED0	246	?AllocTriangle@C58D1C0@@QAEPADXZ
+no reader	stub	s58ecc0	0058B310	0	?FlushBatches@C58D1C0@@QAEXXZ
+not found in 105	func	FUN_0058d080	00589E70	53	?SetAlphaReference@Cls_58C410@@QAEXH@Z
+not found in 105	func	FUN_0058e980	0058AFD0	295	?AllocPolygon@Cls_58C410@@QAEPAUVtx_58C410@@H@Z
+not found in 105	func	FUN_0058eab0	0058B100	237	?AllocOverbrightTriangle@Cls_58C410@@QAEPAUVtx_58C410@@XZ
+not found in 105	func	FUN_0058eba0	0058B1F0	286	?AllocOverbrightPolygon@Cls_58C410@@QAEPAUVtx_58C410@@H@Z
+not found in 105	func	FUN_0058ecc0	0058B310	458	?FlushBatches@Cls_58C410@@QAEXXZ
+not found in 105	func	FUN_005aaa50	0059CE50	246	?InvalidateBitmap@Cache_5AAA50@@QAEXH@Z
+not found in 105	func	FUN_005aad10	0059D110	72	?UpdateDebugScreen@Cache_5AAA50@@QAEXXZ
+no reader	bss	spct_5AAD10	00788E78	7	_s_pct_5AAD10
+no reader	bss	spct_5AB910	00788E78	7	_s_pct_5AB910
+no reader	bss	c595_g	00AD6DA8	4	?g_con_595270@@3UCon_595270@@A
+not found in 105	func	FUN_0058c0d0	005893B0	24	_$E4@stub_area_589f50_58c0d0
+no reader	bss	g_Con_58C0D0	00AD6DA8	4	?g_Con_58C0D0@@3UCon_58C0D0@@A
+not found in 105	func	FUN_0049ad40	0049A580	30	?Command_MouseLeft@@YGXUEv_49AD40@@@Z
+not found in 105	func	FUN_0049ad60	0049A5A0	30	?Command_MouseRight@@YGXUEv_49AD40@@@Z
+not found in 105	func	FUN_0049ad80	0049A5C0	30	?Command_MouseUp@@YGXUEv_49AD40@@@Z
+not found in 105	func	FUN_0049ada0	0049A5E0	30	?Command_MouseDown@@YGXUEv_49AD40@@@Z
+not found in 105	func	FUN_0049adc0	0049A600	181	?Command_MouseButton1@@YGXUEv_49AD40@@@Z
+not found in 105	func	FUN_0049ae80	0049A6C0	181	?Command_MouseButton2@@YGXUEv_49AD40@@@Z
+not found in 105	func	FUN_0049cc40	0049C440	37	?Command_FlushMusic@@YGXHHHHHIHH@Z
+not found in 105	func	FUN_0049cc70	0049C470	33	?Command_FlushSpells@@YGXHHHHHIHH@Z
+no reader	stub	auto_005ed670	005DE930	0	?TerminateAvatarSpells@Spell_49CC70@@QAEXXZ
+not found in 105	func	FUN_0059f3c0	005918A0	16	??0GlideOverbrightPolygon@@QAE@XZ
+no reader	stub	auto_005954a0	00591720	0	??1Ent3_0074FBB8@@QAE@XZ
+not found in 105	func	FUN_0064fe80	00640AD0	11	??1C64FE80@@UAE@XZ
+not found in 105	func	FUN_006487d0	006394B0	3	?RestoreAfterMapChange@E6487D0@@QAEXH@Z
+not found in 105	func	FUN_00648820	00639500	3	?OnCastAnimEnd@E648820@@QAEXH@Z
+not found in 105	func	FUN_00648940	00639620	3	?OnCastAnimEnd@E648940@@QAEXH@Z
+not found in 105	func	FUN_005ceb60	005C0050	33	??1FrameStatsGump@@UAE@XZ
+no reader	stub	auto_0058c2b0	00589590	0	??0Vc_58C100@@QAE@XZ
+no reader	stub	e5954a0	00591720	0	??1Batch_5952A0@@QAE@XZ
+no reader	bss	auto_00838fa0	00824420	4	?g_cnt_41DF90@@3HA
+no reader	stub	auto_005acf00	0059E720	0	?InvalidateBitmap@TexCache_5AC770@@QAEXH@Z
+no reader	stub	auto_0041df50	0041DF10	0	?GetFreedBitmaps@BMgr_5AC770@@QAEDPAPAHPAH@Z
+no reader	stub	auto_0041df90	0041DF50	0	?ReleaseFreedBitmaps@BMgr_5AC770@@QAEXXZ
+no reader	bss	auto_007a88b8	00793D38	4	?g_str_651A20@@3PADA
+no reader	stub	auto_005cec40	005C0130	0	?SetValues@Pr_4E4C50@@QAEXIIIII@Z
+not found in 105	func	FUN_004eb490	004E9F70	1341	?MoveTo@Mv_4EB490@@UAEHUP3_4EB490@@UQ_4EB490@@@Z
+not found in 105	func	FUN_005ed670	005DE930	366	?TerminateAvatarSpells@M_5ED670@@QAEXXZ
+no reader	stub	auto_0041df50	0041DF10	0	?GetFreedBitmaps@BMgr_5AA800@@QAEDPAPAHPAH@Z
+no reader	stub	auto_0041df90	0041DF50	0	?ReleaseFreedBitmaps@BMgr_5AA800@@QAEXXZ
+no reader	stub	auto_005aaa50	0059CE50	0	?InvalidateBitmap@Cache_5AA800@@QAEXH@Z
+no reader	bss	auto_0079d374	00788E78	7	_s_pct_5AA800
+no reader	stub	auto_0041df50	0041DF10	0	?GetFreedBitmaps@BMgr_5AB400@@QAEDPAPAHPAH@Z
+no reader	stub	auto_0041df90	0041DF50	0	?ReleaseFreedBitmaps@BMgr_5AB400@@QAEXXZ
+no reader	bss	auto_0079d9dc	00788E78	7	_s_pct_5AB400
+not found in 105	func	FUN_004a4490	004A3B00	772	?CanMoveTo@GargoyleWingedMovementController@@QAEHPBUV3_GW@@PAU2@PAUCx_GW@@@Z
+not found in 105	func	FUN_00491b00	00491630	203	?CopyDisplayName@DevList_D1f@@QAEPADPAUGuid_D1f@@@Z
+not found in 105	func	FUN_00491bd0	00491700	133	?FindDisplay@DevList_D1f@@QAEPAUDev_D1f@@PAUGuid_D1f@@@Z
+not found in 105	func	FUN_0049aad0	0049A310	18	?SetMouseKey@@YIXPAURr_D1fb@@USet_D1fb@@@Z
+not found in 105	func	FUN_005a0620	00592B20	36	?Glide_ToggleDebugFlag@@YIXUEv_59F2C0_D3c@@@Z
+not found in 105	func	FUN_005ae240	0059FA60	36	?DestroyElements_Copy2@Pnl_5AE240_D3d@@QAEXXZ
+not found in 105	func	FUN_0058c0f0	005893D0	10	_$E2@stub_area_589f50_58c0d0
+not found in 105	func	SpellManaBreath_OnCastAnimEnd	00631110	3	?SpellManaBreath_OnCastAnimEnd@@YGXH@Z
+not found in 105	func	r107_0058A390	0058A390	53	?SetSourceBlend@C58D1C0@@QAEXH@Z
+not found in 105	func	r107_0058A3D0	0058A3D0	53	?SetDestBlend@C58D1C0@@QAEXH@Z
+not found in 105	func	r107_0058A410	0058A410	53	?SetAlphaTestEnable@C58D1C0@@QAEXH@Z
+not found in 105	func	r107_0058A450	0058A450	53	?SetAlphaFunction@C58D1C0@@QAEXH@Z
+not found in 105	func	r107_0058A8D0	0058A8D0	58	?FUN_0058d140@S58DC00@@QAEXH@Z
+no reader	stub	r107s_0058A8D0_8	0058A8D0	0	?SetStage0AlphaArg1@C58D1C0@@QAEXH@Z
+not found in 105	func	r107_0058A910	0058A910	58	?FUN_0058d140@S58DC40@@QAEXH@Z
+no reader	stub	r107s_0058A910_10	0058A910	0	?SetStage0AlphaArg2@C58D1C0@@QAEXH@Z
+not found in 105	func	r107_0058A950	0058A950	58	?FUN_0058d140@S58DC80@@QAEXH@Z
+no reader	stub	r107s_0058A950_12	0058A950	0	?SetStage0AlphaOp@C58D1C0@@QAEXH@Z
+not found in 105	func	r107_00591150	00591150	485	?ShowDebugScreen_594C80@@YIXXZ
+no reader	stub	r107s_00972A2C_48	00972A2C	0	?g_98fa54@@3HA
+no reader	stub	r107s_00972A78_49	00972A78	0	?g_98faa0@@3HA
+no reader	stub	r107s_00788378_50	00788378	0	?s_79B0E0@@3PADA
+no reader	stub	r107s_00788390_51	00788390	0	?s_79B100@@3PADA
+no reader	stub	r107s_00788398_52	00788398	0	?s_79B108@@3PADA
+no reader	stub	r107s_007883A0_53	007883A0	0	?s_79B110@@3PADA
+no reader	stub	r107s_007883A8_55	007883A8	0	?s_79B118@@3PADA
+not found in 105	func	r107_00494140	00494140	3	?FillConstant@TableFog_4945D0@@QAEXH@Z
+not found in 105	func	r107_00494150	00494150	475	?SetLinear@TableFog_4945D0@@QAEXMM@Z
+not found in 105	func	r107_004946C0	004946C0	8	?Suspend@Cls_494AB0@@QAEXXZ
+not found in 105	func	FUN_0044d220	0044CF10	1383	?Item_PlaceNear@@YIDPAUEs_O10c@@UP3_O10c@@@Z

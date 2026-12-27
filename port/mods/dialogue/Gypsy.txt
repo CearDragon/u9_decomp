@@ -1,0 +1,203 @@
+# conversation of Gypsy as a state machine with 17 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Gypsy
+program 6881F0
+person Gypsy = 98
+
+before
+    if flag 69 ({F69})
+        if step = 2
+            Gypsy aside: @7D048C
+        else if step = 1
+            Gypsy: @7D045C
+        end
+    if questions of the Gypsy
+        quit
+
+step 2              # started by the game
+    Gypsy aside: @7D048C
+    end
+
+step 12             # from 8
+    shuffle the virtues
+    wait
+
+step 100            # started by the game
+    Gypsy aside: @7D0434
+    end
+
+step 1              # spoken to
+    Gypsy [sit_greet]: @7D0434
+    end
+
+step 101            # started by the game
+    if flag 433 ({F433})
+        Gypsy [sit_greet]: @7D03F4
+        go 14
+    Gypsy [sit_greet]: @7D03CC
+    shot kind 7
+    shot zoom 250 to 120
+    shot turn 0
+    shot tilt -10
+    shot without bits 16
+    Gypsy [sit_nod]: @7D03A4
+    shot kind 0
+    Gypsy [sit_forward]: @7D0374
+    shot kind 0
+    Gypsy [sit_back]: @7D0358
+    gesture Gypsy sit_offer
+    shot kind 0
+    Gypsy [sit_negate]: @7D030C
+    shot kind 6
+    shot distance 120
+    shot turn 30
+    shot tilt -10
+    shot pan 60
+    shot without bits 52
+    Gypsy [sit_offer]: @7D02D8
+    shot kind 0
+    reply @7ADB60 -> 7
+    reply @7D0298 -> 5
+    reply @7D02A8 -> 6
+    reply @7D02C8 -> 5
+    show replies
+    shot kind 2
+    wait
+
+step 14             # from 101
+    reply @7ADB60 -> 7
+    reply @7D0298 -> 5
+    reply @7D02A8 -> 6
+    reply @7D02C8 -> 5
+    show replies
+    shot kind 2
+    wait
+
+step 5              # from 6, 14, 101
+    Gypsy [sit_forward]: @7D026C
+    shot kind 2
+    shot zoom 150 to 100
+    shot tilt -10
+    shot turn 0
+    shot without bits 16
+    Gypsy: @7D0214
+    shot kind 2
+    shot zoom 150 to 100
+    shot tilt -10
+    shot turn 0
+    shot without bits 48
+    Gypsy [sit_forward]: @7D01F0
+    shot kind 6
+    shot zoom 150 to 100
+    shot turn 0
+    shot tilt -10
+    shot pan -20
+    shot without bits 48
+    Gypsy [sit_back]: @7D01B0
+    shot kind 0
+    Gypsy: @7D016C
+    shot kind 0
+    reply @7D0138 -> 7
+    reply @7D014C -> 9
+    reply @7D0160 -> 8
+    show replies
+    shot kind 2
+    wait
+
+step 7              # from 5, 6, 9, 14, 101
+    Gypsy [sit_nod]: @7D0128
+    shot kind 2
+    shot zoom 150 to 100
+    shot turn 0
+    shot without bits 48
+    set flag 433 ({F433})
+    Gypsy: @7D0104
+    shot kind 0
+    end
+
+step 6              # from 14, 101
+    Gypsy: @7D00E0
+    shot kind 2
+    shot zoom 150 to 100
+    shot turn 30
+    shot without bits 48
+    Gypsy [sit_nod]: @7D0050
+    shot kind 0
+    Gypsy [sit_question]: @7D0040
+    shot kind 0
+    reply @7ADB60 -> 7
+    reply @7D02C8 -> 5
+    reply @7D0298 -> 5
+    show replies
+    shot kind 2
+    wait
+
+step 9              # from 5
+    Gypsy [sit_negate]: @7D002C
+    shot kind 2
+    shot zoom 150 to 100
+    shot turn 30
+    shot without bits 48
+    Gypsy [sit_nod]: @7D0010
+    shot kind 0
+    Gypsy [sit_question]: @7D0040
+    shot kind 0
+    reply @7ADB60 -> 7
+    reply @7D02C8 -> 8
+    show replies
+    shot kind 2
+    wait
+
+step 8              # from 5, 9
+    Gypsy [sit_nod]: @7CFFE8
+    shot kind 8
+    shot zoom 140 to 100
+    shot turn -30
+    shot tilt -10
+    shot without bits 16
+    Gypsy [sit_forward]: @7CFFB8
+    shot kind 2
+    Gypsy [sit_back]: @7CFF40
+    shot kind 2
+    go 12
+
+step 13             # started by the game
+    select value of flag 480 ({F480})
+        case 0
+            Gypsy: @7CFEDC
+            Gypsy: @7CFE48
+        case 1
+            Gypsy: @7CFDE0
+            Gypsy: @7CFD44
+        case 2
+            Gypsy: @7CFCD8
+            Gypsy: @7CFC2C
+        case 3
+            Gypsy: @7CFBC4
+            Gypsy: @7CFB1C
+        case 4
+            Gypsy: @7CFAB4
+            Gypsy: @7CF9FC
+        case 5
+            Gypsy: @7CF994
+            Gypsy: @7CF8E8
+        case 6
+            Gypsy: @7CF87C
+            Gypsy: @7CF7CC
+        case 7
+            Gypsy: @7CF768
+    Gypsy: @7CF6B0
+    Gypsy [sit_back]: @7CF67C
+    gesture Gypsy sit_question
+    go 15
+
+step 15             # from 13
+    run trigger 1 of Gypsy
+    Gypsy: @7CF634
+    go 16
+
+step 16             # from 15
+    Gypsy: @7CF608
+    shot kind 2
+    set flag 69 ({F69})
+    journal dated: @7CF5AC
+    end

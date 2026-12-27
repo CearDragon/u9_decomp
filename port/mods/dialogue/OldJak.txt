@@ -1,0 +1,100 @@
+# conversation of OldJak as a state machine with 13 states; takes Gold, trains, trades. Out of your own copy of the game: do not publish this file.
+conversation OldJak
+program 6A8D90
+person OldJak = 176
+
+step 1              # spoken to
+    if flag 123 ({F123})
+        OldJak [excited]: @7E8B14
+        OldJak: @7E8AE8
+        go 5
+    if flag 93 ({F93})
+        if one-handed skill >= 2
+            OldJak [gusto]: @7E8A50
+            go 5
+        OldJak [pleased_b]: @7E89AC
+        go 5
+    OldJak [greet]: @7E8948
+    OldJak [insist_a]: @7E88F0
+    OldJak: @7E8AE8
+    if one-handed skill = 1
+        OldJak: @7E88C8
+        go 5
+    go 5
+
+step 5              # from 1, 4, 6, 9
+    reply [negate_a] @7E88A0 -> 7
+    if something to sell for list 348
+        reply @7B1AE4 -> 6
+    reply [nod] @7E887C -> 4
+    if one-handed skill = 1
+        reply @7E8860 -> 13
+    ask
+
+step 6              # from 5
+    open selling list 348
+    OldJak: @7E8848
+    go 5
+
+step 4              # from 5
+    open buying list 223
+    OldJak: @7E8848
+    go 5
+
+step 13             # from 5
+    if flag 93 ({F93})
+        go 11
+    go 8
+
+step 8              # from 13
+    OldJak: @7E87EC
+    if Avatar amount of item 908 ({I908}) < 2000
+        reply [shrug] @7E87BC -> 9
+    else
+        reply [negate_a] @7E878C -> 9
+        reply [nod] @7E87A8 -> 10
+    ask
+
+step 11             # from 13
+    OldJak [nod_c]: @7E8700
+    if Avatar amount of item 908 ({I908}) < 1500
+        reply [shrug] @7E87BC -> 9
+    else
+        reply [negate_a] @7E878C -> 9
+        reply [nod] @7E87A8 -> 12
+    ask
+
+step 9              # from 8, 11
+    OldJak [shrug]: @7E86D0
+    go 5
+
+step 10             # from 8
+    if Avatar dexterity < 2
+        OldJak [apology]: @7E8660
+        end
+    take from Avatar amount 2000 of item 908 ({I908})
+    OldJak: @7E8604
+    OldJak [lecture]: @7E859C
+    raise one-handed skill
+    go 14
+
+step 12             # from 11
+    if Avatar dexterity < 2
+        OldJak [apology]: @7E8660
+        end
+    take from Avatar amount 1500 of item 908 ({I908})
+    OldJak: @7E8604
+    OldJak [lecture]: @7E859C
+    raise one-handed skill
+    go 14
+
+step 14             # from 10, 12
+    run trigger 1 of OldJak
+    end
+
+step 100            # started by the game
+    OldJak: @7E8550
+    end
+
+step 7              # from 5
+    end

@@ -1,0 +1,44 @@
+# conversation of Marna as a state machine with 6 states. Out of your own copy of the game: do not publish this file.
+conversation Marna
+program 6C0D70
+person Marna = 279
+
+step 2              # started by the game
+    Marna aside [excited]: @7F854C
+    end
+
+step 1              # spoken to
+    if not flag 49 ({F49})
+        go 4
+    Marna: @7F84FC
+    Marna [plead]: @7F84CC
+    end
+
+step 4              # from 1
+    Marna [greet]: @7F8454
+    Marna [introduce]: @7F83CC
+    reply @7F836C -> 5
+    reply [nod_c] @7F837C -> 7
+    reply [shrug] @7F839C -> 6
+    ask
+
+step 6              # from 4, 7
+    Marna [shrug]: @7F82FC
+    reply @7F836C -> 5
+    reply [nod_c] @7F837C -> 7
+    ask
+
+step 5              # from 4, 6, 7
+    Marna: @7F5C68
+    end
+
+step 7              # from 4, 6
+    Marna [nod]: @7F827C
+    Marna [lecture]: @7F81DC
+    Marna [insist]: @7F8168
+    Marna [nod_c]: @7F810C
+    Marna [lecture]: @7F809C
+    journal once 668: @7F7FEC
+    reply @7F836C -> 5
+    reply [shrug] @7F839C -> 6
+    ask

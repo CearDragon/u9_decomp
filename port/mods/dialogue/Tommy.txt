@@ -1,0 +1,11 @@
+# conversation of Tommy as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation Tommy
+program 6BDCA0
+person Tommy = 275
+
+step 1              # spoken to
+    if not flag 49 ({F49})
+        Tommy [excited]: @7F67A8
+    else
+        Tommy [worry]: @7F6770
+    end

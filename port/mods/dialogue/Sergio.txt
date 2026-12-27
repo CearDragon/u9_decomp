@@ -1,0 +1,86 @@
+# conversation of Sergio as a state machine with 12 states; trades, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Sergio
+program 6AF050
+person Sergio = 225
+
+step 100            # started by the game
+    Sergio: @7EC57C
+    end
+
+step 1              # spoken to
+    Sergio [greet]: @7EC554
+    reply @7EC504 -> 9
+    reply [shrug] @7EC51C -> 5
+    if something to sell for list 204
+        reply @7B1AE4 -> 6
+    reply @7EC4F4 -> 4
+    ask
+
+step 6              # from 1, 11, 13
+    open selling list 204
+    go 13
+
+step 4              # from 1, 11, 13
+    if Sergio in region 35
+        Sergio [nod_a]: @7EC4E8
+        go 7
+    Sergio [apology]: @7EC46C
+    end
+
+step 7              # from 4
+    open buying list 203
+    if flag 120 ({F120}) and not flag 446 ({F446})
+        go 8
+    go 13
+
+step 5              # from 1, 13
+    if Sergio in region 35
+        if not flag 117 ({F117})
+            if flag 120 ({F120}) and not flag 446 ({F446})
+                go 8
+            Sergio [nod_b]: @7EC3E0
+            Sergio: @7EC3AC
+            reply [bow] @7B3E24 -> 10
+            reply [shrug] @7EC37C -> 11
+            ask
+        Sergio: @7EC3AC
+    else
+        Sergio [shrug]: @7EC14C
+        end
+    same as step 8
+
+step 8              # from 5, 7
+    Sergio [apology]: @7EC320
+    Sergio: @7EC2BC
+    Sergio [negate_a]: @7EC250
+    Sergio [insist_a]: @7EC1EC
+    Sergio: @7EC19C
+    set flag 446 ({F446})
+    go 12
+
+step 12             # from 8
+    run trigger 1 of Sergio
+    end
+
+step 11             # from 5
+    Sergio [negate_a]: @7EC118
+    reply @7B3E24 -> 10
+    reply @7EC4F4 -> 4
+    if something to sell for list 204
+        reply @7B1AE4 -> 6
+    ask
+
+step 13             # from 6, 7
+    Sergio: @7EC0F8
+    reply @7B3E24 -> 10
+    reply [shrug] @7EC51C -> 5
+    if something to sell for list 204
+        reply @7B1AE4 -> 6
+    reply @7EC4F4 -> 4
+    ask
+
+step 9              # from 1
+    end
+
+step 10             # from 5, 11, 13
+    end

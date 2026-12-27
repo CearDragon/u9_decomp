@@ -1,0 +1,153 @@
+# conversation of Amoranth as a state machine with 16 states; sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Amoranth
+program 709220
+person Amoranth = 3
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        go 6
+    if not Avatar has item 3128 ({I3128})
+        if flag 396 ({F396}) and flag 395 ({F395})
+            go 4
+        go 14
+    go 5
+
+step 6              # from 1
+    Amoranth [bow_b]: @82E528
+    reply [bow_a] @82E4C0 -> 7
+    reply [shrug] @82E4D4 -> 13
+    reply @82E500 -> 12
+    ask
+
+step 12             # from 6
+    Amoranth: @82E488
+    reply [bow_a] @82E4C0 -> 7
+    reply [shrug] @82E45C -> 13
+    ask
+
+step 13             # from 6, 12
+    Amoranth [negate_a]: @82E3F8
+    Amoranth [lecture]: @82E3B8
+    Amoranth [nod]: @82E34C
+    Amoranth [apology]: @82E2C0
+    set flag 398 ({F398})
+    reply [bow_a] @82E4C0 -> 7
+    reply @82E264 -> 8
+    reply [worry] @82E2A4 -> 9
+    ask
+
+step 9              # from 8, 13
+    set flag 395 ({F395})
+    Amoranth [nod]: @82E1CC
+    Amoranth [negate_a]: @82E16C
+    journal once 556: @82E078
+    reply [bow_a] @82E4C0 -> 7
+    reply [nod_c] @82E02C -> 10
+    reply @82E05C -> 11
+    ask
+
+step 10             # from 9, 11
+    Amoranth: @82DF7C
+    journal once 557: @82DECC
+    reply [bow_a] @82E4C0 -> 7
+    reply [apology] @82E264 -> 8
+    reply @82E05C -> 11
+    ask
+
+step 11             # from 9, 10
+    set flag 396 ({F396})
+    Amoranth: @82DE64
+    Amoranth [shrug]: @82DE34
+    reply [bow_a] @82E4C0 -> 7
+    reply [nod_c] @82E02C -> 10
+    reply [apology] @82E264 -> 8
+    ask
+
+step 8              # from 10, 11, 13
+    Amoranth [plead]: @82DDB4
+    Amoranth [lecture]: @82DD38
+    Amoranth [nod]: @82DCE8
+    reply [bow_a] @82E4C0 -> 7
+    reply [worry] @82E2A4 -> 9
+    ask
+
+step 4              # from 1
+    if not flag 397 ({F397})
+        set flag 397 ({F397})
+        Amoranth [pleased_b]: @82DC90
+        Amoranth: @82DC2C
+        Amoranth [bow]: @82DBBC
+        end
+    Amoranth: @82DB68
+    end
+
+step 5              # from 1
+    Amoranth: @82DB28
+    Amoranth: @82DAD4
+    Amoranth: @82DA78
+    end
+
+step 14             # from 1
+    if not flag 397 ({F397})
+        Amoranth: @82DA34
+        Amoranth [pleased_b]: @82D9E8
+        Amoranth: @82DC2C
+        Amoranth [bow]: @82DBBC
+        Amoranth: @7DDFCC
+    else
+        Amoranth: @82D9C0
+        Amoranth: @7DDFCC
+    set flag 397 ({F397})
+    reply @82E4C0 -> 7
+    if not flag 398 ({F398})
+        reply [shrug] @82E4D4 -> 19
+    if not flag 395 ({F395}) and flag 398 ({F398})
+        reply [apology] @82E2A4 -> 15
+    if not flag 396 ({F396}) and flag 398 ({F398})
+        reply @82E05C -> 17
+    reply @82E500 -> 18
+    ask
+
+step 18             # from 14
+    Amoranth: @82E488
+    reply [bow_a] @82E4C0 -> 7
+    if not flag 398 ({F398})
+        reply [shrug] @82E45C -> 19
+    ask
+
+step 19             # from 14, 18
+    Amoranth [negate_a]: @82D95C
+    Amoranth [gusto]: @82E3B8
+    set flag 398 ({F398})
+    reply [bow_a] @82E4C0 -> 7
+    reply [worry] @82E2A4 -> 15
+    ask
+
+step 15             # from 14, 19
+    set flag 395 ({F395})
+    Amoranth [nod]: @82E1CC
+    Amoranth [negate_a]: @82E16C
+    journal once 556: @82E078
+    reply [bow_a] @82E4C0 -> 7
+    reply [nod_c] @82E02C -> 16
+    reply @82E05C -> 17
+    ask
+
+step 16             # from 15, 17
+    Amoranth: @82DF7C
+    journal once 557: @82DECC
+    reply [bow_a] @82E4C0 -> 7
+    reply @82E05C -> 17
+    ask
+
+step 17             # from 14, 15, 16
+    set flag 396 ({F396})
+    Amoranth: @82D8F4
+    Amoranth [shrug]: @82D8C4
+    reply [bow_a] @82E4C0 -> 7
+    reply [nod_c] @82E02C -> 16
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 7              # from 6, 8, 9, 10, 11, 12, 13, 14 ..
+    end

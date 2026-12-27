@@ -1,0 +1,87 @@
+# conversation of Ashling as a state machine with 15 states. Out of your own copy of the game: do not publish this file.
+conversation Ashling
+program 6BB8E0
+person Ashling = 270
+
+step 100            # started by the game
+    Ashling aside [cry]: @7F51A8
+    end
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        go 13
+    go 14
+
+step 14             # from 1
+    Ashling [regret]: @7F5180
+    reply [insist_a] @7F514C -> 5
+    reply @7F5168 -> 6
+    reply [apology] @7AEDD4 -> 4
+    ask
+
+step 4              # from 14
+    Ashling [regret]: @7F511C
+    go 16
+
+step 15             # from 6
+    Ashling [regret]: @7F511C
+    reply @7F50C4 -> 9
+    reply [shrug] @7F50D8 -> 8
+    reply [accuse] @7F50F8 -> 7
+    ask
+
+step 6              # from 14
+    Ashling [regret]: @7F505C
+    Ashling [negate]: @7F5000
+    Ashling: @7F4FC0
+    Ashling [negate]: @7F4FAC
+    reply @7F50C4 -> 9
+    reply [shrug] @7F50D8 -> 8
+    reply [accuse] @7F50F8 -> 7
+    reply [apology] @7AEDD4 -> 15
+    ask
+
+step 16             # from 4
+    Ashling [regret]: @7F505C
+    Ashling [negate]: @7F5000
+    Ashling: @7F4FC0
+    Ashling [negate]: @7F4FAC
+    reply @7F50C4 -> 9
+    reply [shrug] @7F50D8 -> 8
+    reply [accuse] @7F50F8 -> 7
+    ask
+
+step 7              # from 6, 15, 16
+    Ashling [insist_c]: @7F4F64
+    end
+
+step 8              # from 6, 15, 16
+    Ashling [insist]: @7F4EF8
+    Ashling [cry]: @7F4E98
+    end
+
+step 13             # from 1
+    Ashling [wave]: @7F4E84
+    reply @7F4E20 -> 11
+    reply @7F4E3C -> 12
+    reply [greet] @7F4E5C -> 10
+    ask
+
+step 10             # from 13
+    Ashling [pleased]: @7F4D6C
+    end
+
+step 11             # from 13
+    Ashling [nod]: @7F4D20
+    end
+
+step 12             # from 13
+    Ashling [gusto]: @7F4CE0
+    Ashling [lecture]: @7F4C38
+    end
+
+step 5              # from 14
+    end
+
+step 9              # from 6, 15, 16
+    end

@@ -1,0 +1,32 @@
+# conversation of Hairam as a state machine with 7 states. Out of your own copy of the game: do not publish this file.
+conversation Hairam
+program 6C5940
+person Hairam = 96
+
+step 100            # started by the game
+    Hairam aside everywhere [anger]: @7FB8F4
+    end
+
+step 101            # started by the game
+    Hairam aside everywhere [anger]: @7FB8CC
+    end
+
+step 102            # started by the game
+    Hairam aside everywhere [insist_a]: @7FB8A0
+    end
+
+step 103            # started by the game
+    Hairam aside everywhere [regret]: @7FB878
+    end
+
+step 104            # started by the game
+    Hairam aside everywhere [regret]: @7FB858
+    end
+
+step 105            # started by the game
+    Hairam aside everywhere [anger]: @7FB7F8
+    end
+
+step 106            # started by the game
+    Hairam aside everywhere: @7FB7D0
+    end

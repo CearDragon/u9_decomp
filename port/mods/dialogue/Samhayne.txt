@@ -1,0 +1,171 @@
+# conversation of Samhayne as a state machine with 29 states; takes Katie's Letter, sets 5 story flags. Out of your own copy of the game: do not publish this file.
+conversation Samhayne
+program 6D7F80
+person Samhayne = 36
+
+step 100            # started by the game
+    if flag 268 ({F268})
+        Samhayne: @80A074
+        go 21
+    if flag 762
+        end
+    go 4
+
+step 4              # from 100
+    set flag 762
+    Samhayne [pleased]: @80A030
+    end
+
+step 1              # spoken to
+    if not flag 13 ({F13})
+        go 31
+    if not flag 164 ({F164})
+        Samhayne: @809F90
+        end
+    end
+
+step 31             # from 1
+    set flag 197 ({F197})
+    Samhayne: @809F00
+    Samhayne [lecture]: @809E98
+    Samhayne [shrug]: @809E30
+    Samhayne [nod]: @809D90
+    reply [negate_a] @809D20 -> 5
+    reply [shrug] @809D34 -> 25
+    reply [insist_a] @809D5C -> 26
+    if Avatar has item 5346 ({I5346})
+        reply @809D04 -> 32
+    ask
+
+step 25             # from 26, 27, 28, 31, 32
+    Samhayne [nod_a]: @809CA4
+    reply [negate_a] @809D20 -> 5
+    reply [insist_a] @809D5C -> 26
+    ask
+
+step 26             # from 25, 31, 32
+    Samhayne [nod]: @809C1C
+    reply [negate_a] @809D20 -> 5
+    reply [shrug] @809D34 -> 25
+    reply [negate_a] @809BC4 -> 27
+    ask
+
+step 27             # from 26
+    Samhayne [rubhands]: @809B68
+    Samhayne [shrug]: @809B18
+    reply @809AD4 -> 28
+    reply [nod_a] @809AFC -> 29
+    reply [shrug] @809D34 -> 25
+    ask
+
+step 28             # from 27
+    Samhayne [negate_a]: @809A64
+    reply [nod_a] @809AFC -> 29
+    reply [shrug] @809D34 -> 25
+    ask
+
+step 6              # started by the game
+    Samhayne [pleased_b]: @809A0C
+    reply [excited] @8099B4 -> 8
+    reply [nod_c] @8099CC -> 24
+    reply [nod] @8099F8 -> 9
+    ask
+
+step 8              # from 6
+    Samhayne: @809940
+    reply [negate_a] @80990C -> 10
+    reply [nod_c] @8099CC -> 24
+    reply [nod] @8099F8 -> 9
+    ask
+
+step 10             # from 8
+    Samhayne [sigh]: @809864
+    Samhayne [shrug]: @809834
+    set flag 268 ({F268})
+    end
+
+step 11             # from 9, 17, 18
+    Samhayne [lecture]: @8097E8
+    Avatar: @8097D8
+    Samhayne: @80979C
+    reply [anger] @809740 -> 13
+    reply [shrug] @809754 -> 12
+    reply [accuse] @809770 -> 30
+    ask
+
+step 30             # from 11
+    Samhayne [admonish]: @80969C
+    reply [anger] @809740 -> 13
+    reply [shrug] @809754 -> 12
+    ask
+
+step 12             # from 11, 30
+    Samhayne: @809668
+    go 14
+
+step 14             # from 12, 13
+    Samhayne [shrug]: @809600
+    Samhayne [lecture]: @809594
+    Samhayne [nod_c]: @8094F4
+    Samhayne [nod]: @8094AC
+    Samhayne: @809478
+    set flag 13 ({F13})
+    journal: @809368
+    end
+
+step 15             # from 5
+    Samhayne [sigh]: @809330
+    Avatar: @80930C
+    Samhayne [lecture]: @8092A0
+    reply [negate_a] @809270 -> 16
+    reply [accuse] @809284 -> 17
+    ask
+
+step 17             # from 15
+    Samhayne [shrug]: @80922C
+    Avatar: @809218
+    go 11
+
+step 13, 20         # from 11, 30
+    go 14
+
+step 18             # started by the game
+    Samhayne: @8091E4
+    go 11
+
+step 9, 24, 29      # from 6, 8, 23, 27, 28
+    go 11
+
+step 5, 7           # from 25, 26, 31, 32
+    go 15
+
+step 21             # from 100
+    Samhayne: @8091AC
+    reply [negate_a] @809174 -> 22
+    reply [nod] @8091A0 -> 23
+    ask
+
+step 23             # from 21
+    set flag 13 ({F13})
+    go 9
+
+step 22             # from 21
+    Samhayne [shrug]: @809108
+    end
+
+step 32             # from 31
+    Samhayne: @8090F0
+    gesture Avatar take
+    gesture Samhayne give
+    take from Avatar item 5346 ({I5346})
+    give Samhayne item 5346 ({I5346}) quality 0
+    set flag 472 ({F472})
+    Samhayne [nod]: @809088
+    reply [negate_a] @809D20 -> 5
+    reply [shrug] @809D34 -> 25
+    reply [insist_a] @809D5C -> 26
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 16             # from 15
+    end

@@ -1,0 +1,186 @@
+# conversation of Adreanna as a state machine with 22 states; takes Darim's Journal, gives Magic eggshell, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Adreanna
+program 66CD30
+person Adreanna = 245
+
+step 100            # started by the game
+    if flag 225 ({F225})
+        if flag 227 ({F227})
+            Adreanna [wave]: @7B6A40
+            go 27
+        Adreanna aside: @7B6A30
+        end
+    Adreanna aside: @7B69FC
+    end
+
+step 1              # spoken to
+    if flag 226 ({F226})
+        if flag 229 ({F229})
+            if flag 227 ({F227})
+                end
+            go 22
+        go 23
+    go 5
+
+step 5              # from 1
+    set flag 225 ({F225})
+    Adreanna [rubhands]: @7B698C
+    reply @7B6934 -> 6
+    reply [apology] @7B694C -> 7
+    reply @7B696C -> 8
+    ask
+
+step 8              # from 5
+    Adreanna [introduce]: @7B68E4
+    reply @7B68C0 -> 9
+    reply @7B68D4 -> 10
+    ask
+
+step 9              # from 8
+    Adreanna [negate_a 4800]: @7B6868
+    Adreanna [lecture]: @7B67E8
+    gesture Adreanna worry after 3500
+    Adreanna [plead 6000]: @7B6784
+    set flag 228 ({F228})
+    reply [bow] @7B6770 -> 11
+    reply @7B6934 -> 6
+    reply [apology] @7B694C -> 7
+    ask
+
+step 10             # from 8
+    Adreanna [lecture]: @7B66F0
+    gesture Adreanna insist_b after 1500
+    Adreanna [plead 6000]: @7B668C
+    reply [bow] @7B6770 -> 11
+    reply @7B6934 -> 6
+    reply [apology] @7B694C -> 7
+    ask
+
+step 6              # from 5, 7, 9, 10
+    Adreanna [nod]: @7B661C
+    Adreanna: @7B65DC
+    journal once 512: @7B649C
+    reply [bow] @7B6770 -> 11
+    reply [apology] @7B694C -> 7
+    reply [nod_c] @7B6474 -> 28
+    ask
+
+step 28             # from 6
+    Adreanna [nod_c 1900]: @7B6418
+    Adreanna: @7B63CC
+    Adreanna [lecture]: @7B636C
+    Adreanna [insist_a]: @7B630C
+    journal once 513: @7B6220
+    reply [bow] @7B6770 -> 11
+    reply [apology] @7B694C -> 7
+    ask
+
+step 7              # from 5, 6, 9, 10, 28
+    Adreanna [worry]: @7B6184
+    gesture Adreanna shrug after 3000
+    Adreanna [shiver]: @7B60EC
+    Adreanna [plead 1500]: @7B6088
+    reply [bow] @7B6770 -> 11
+    reply @7B6934 -> 6
+    reply [shrug] @7B6064 -> 12
+    ask
+
+step 12             # from 7
+    Adreanna [lecture]: @7B5FC4
+    Adreanna [shrug]: @7B5F44
+    gesture Adreanna insist_b after 5000
+    Adreanna [insist_a]: @7B5EC4
+    reply [bow] @7B6770 -> 11
+    reply [worry] @7B5E78 -> 13
+    reply @7B5E94 -> 14
+    ask
+
+step 13             # from 12
+    Adreanna [nod_b]: @7B5DC4
+    gesture Adreanna negate after 10500
+    reply [bow] @7B6770 -> 11
+    reply @7B5E94 -> 14
+    ask
+
+step 14             # from 12, 13
+    Adreanna [lecture]: @7B5CEC
+    gesture Adreanna shrug after 5500
+    Adreanna [insist_c]: @7B5C60
+    Adreanna [insist_a]: @7B5C10
+    reply [negate_a] @7B5BD0 -> 15
+    reply @7B5BFC -> 16
+    ask
+
+step 16             # from 14
+    Adreanna [accuse]: @7B5B68
+    Adreanna [sigh]: @7B5B1C
+    Adreanna [worry]: @7B5AB4
+    Adreanna [plead 4000]: @7B5A68
+    reply [negate_a] @7B59F4 -> 18
+    reply [nod] @7B5A38 -> 17
+    ask
+
+step 17             # from 16, 19, 20
+    set flag 226 ({F226})
+    journal: @7B596C
+    Adreanna [nod_c 9500]: @7B58C0
+    gesture Adreanna bow_a after 1000
+    end
+
+step 18             # from 16
+    Adreanna [apology 4250]: @7B5854
+    Adreanna [insist_c]: @7B5800
+    if flag 228 ({F228})
+        Adreanna [plead 3900]: @7B57C4
+    else
+        Adreanna [plead 4500]: @7B577C
+    reply [nod_a] @7B5700 -> 19
+    reply [nod_a] @7B5754 -> 20
+    ask
+
+step 19             # from 18
+    go 17
+
+step 20             # from 18
+    go 17
+
+step 23             # from 1
+    Adreanna [cry 4800]: @7B568C
+    Adreanna [apology 200]: @7B5658
+    if Avatar has item 5495 ({I5495})
+        Avatar [nod_b]: @7B563C
+        go 21
+    Avatar [negate_a]: @7ADB60
+    go 24
+
+step 21             # from 23
+    gesture Avatar take
+    gesture Adreanna give
+    take from Avatar item 5495 ({I5495}) quality 4
+    give Adreanna item 5495 ({I5495}) quality 4
+    Adreanna [sigh]: @7B55AC
+    Adreanna [nod]: @7B5528
+    Adreanna [take]: @7B54A0
+    gesture Avatar give
+    gesture Adreanna bow_b after 10250
+    take from Adreanna item 5678 ({I5678}) quality 53
+    give Avatar item 5678 ({I5678}) quality 53
+    set flag 229 ({F229})
+    journal: @7B53D8
+    end
+
+step 24             # from 23
+    Adreanna [plead]: @7B5370
+    end
+
+step 22             # from 1
+    Adreanna [sigh 5200]: @7B52E0
+    end
+
+step 27             # from 100
+    run trigger 1 of Adreanna
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 11, 15         # from 6, 7, 9, 10, 12, 13, 14, 28
+    end

@@ -1,0 +1,241 @@
+# conversation of Mathis as a state machine with 30 states; sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Mathis
+program 67E150
+person Mathis = 111
+
+step 2              # started by the game
+    Mathis aside: @7C6868
+    end
+
+step 1              # spoken to
+    Mathis [cringe]: @7C6858
+    reply [introduce] @7C67EC -> 4
+    reply @7C67FC -> 5
+    reply @7C6814 -> 6
+    reply [shrug] @7C6838 -> 7
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    ask
+
+step 6              # from 1, 4, 7
+    Mathis [introduce]: @7C6788
+    set flag 266 ({F266})
+    reply [shrug] @7C6838 -> 7
+    reply @7C67FC -> 5
+    reply [introduce] @7C67EC -> 4
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    ask
+
+step 7              # from 1, 4, 6
+    Mathis: @7C6704
+    Mathis [sigh]: @7C66A0
+    reply [introduce] @7C67EC -> 4
+    if flag 266 ({F266})
+        reply @7C6814 -> 6
+    reply @7C67FC -> 5
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    ask
+
+step 4              # from 1, 6, 7
+    Mathis [shrug]: @7C6650
+    reply [shrug] @7C6838 -> 7
+    reply @7C67FC -> 5
+    if flag 266 ({F266})
+        reply @7C6814 -> 6
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    ask
+
+step 5              # from 1, 4, 6, 7
+    Mathis [negate_a 500]: @7C65C8
+    Mathis [shrug]: @7C6550
+    Mathis [sigh]: @7C64FC
+    if flag 266 ({F266})
+        reply @7C64E8 -> 8
+    else
+        reply @7C4924 -> 8
+    reply [shrug] @7C64BC -> 9
+    reply [shrug] @7C64D0 -> 10
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    ask
+
+step 10             # from 5
+    set flag 519
+    Mathis: @7C645C
+    if flag 266 ({F266})
+        reply @7C64E8 -> 8
+    else
+        reply @7C4924 -> 8
+    journal once 628: @7C6420
+    reply [shrug] @7C64BC -> 9
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    ask
+
+step 9              # from 5, 10
+    Mathis [lecture]: @7C63A4
+    Mathis [nod]: @7C6358
+    Mathis [sigh]: @7C62D8
+    if flag 266 ({F266})
+        reply @7C64E8 -> 8
+    else
+        reply @7C4924 -> 8
+    reply [nod_c] @7C62AC -> 11
+    reply [shrug] @7C64D0 -> 30
+    reply [nod_c] @7C62C4 -> 12
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    ask
+
+step 30             # from 9, 12
+    set flag 519
+    Mathis: @7C645C
+    if flag 266 ({F266})
+        reply @7C64E8 -> 8
+    else
+        reply @7C4924 -> 8
+    reply [nod_c] @7C62AC -> 11
+    reply [nod_c] @7C62C4 -> 12
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    ask
+
+step 12             # from 9, 30
+    Mathis: @7C6270
+    if flag 266 ({F266})
+        reply @7C64E8 -> 8
+    else
+        reply @7C4924 -> 8
+    reply [nod_c] @7C62AC -> 11
+    reply [nod_c] @7C64D0 -> 30
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    ask
+
+step 11             # from 9, 12, 30
+    Mathis: @7C61C8
+    Mathis: @7C612C
+    Mathis: @7C60A0
+    journal once 629: @7C5FAC
+    set flag 519
+    reply [accuse] @7C5F54 -> 13
+    reply [insist_b] @7C5F70 -> 14
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    else
+        reply @7C5F38 -> 16
+    ask
+
+step 13             # from 11, 14
+    Mathis: @7C5F00
+    reply [nod_c] @7C5F70 -> 14
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    else
+        reply @7C5F38 -> 16
+    ask
+
+step 14             # from 11, 13
+    Mathis: @7C5EB4
+    reply [accuse] @7C5F54 -> 13
+    if flag 482 and flag 519
+        reply [accuse] @7C6480 -> 15
+    else
+        reply @7C5F38 -> 16
+    ask
+
+step 15             # from 1, 4, 5, 6, 7, 9, 10, 11 ..
+    Mathis: @7C5EAC
+    Avatar: @7C5E1C
+    go 18
+
+step 16             # from 11, 13, 14
+    Mathis: @7C5DD0
+    reply @7C5D78 -> 17
+    reply [insist_a] @7C5DA4 -> 19
+    reply [nod] @7C5DC4 -> 20
+    ask
+
+step 19             # from 16
+    Mathis: @7C5D08
+    journal once 630: @7C5B44
+    set flag 267 ({F267})
+    end
+
+step 17             # from 16
+    Mathis: @7C5C5C
+    journal once 630: @7C5B44
+    set flag 267 ({F267})
+    end
+
+step 20             # from 16
+    Mathis: @7C5A9C
+    journal once 630: @7C5B44
+    set flag 267 ({F267})
+    end
+
+step 21             # started by the game
+    Mathis: @7C5A24
+    Mathis: @7C59B0
+    journal once 630: @7C5B44
+    set flag 267 ({F267})
+    end
+
+step 18             # from 15
+    Mathis: @7C599C
+    reply [insist_a] @7C58D0 -> 22
+    reply [accuse] @7C5920 -> 23
+    reply [insist_c] @7C5964 -> 24
+    reply [negate_a] @7C5998 -> 25
+    ask
+
+step 24             # from 18
+    Mathis: @7C58B4
+    go 25
+
+step 23             # from 18
+    Mathis: @7C5894
+    go 25
+
+step 25             # from 18, 22, 23, 24
+    Mathis: @7C5800
+    Mathis: @7C578C
+    Mathis: @7C5744
+    Mathis: @7C56DC
+    reply [shrug] @7C5640 -> 26
+    reply [nod_a] @7C5678 -> 27
+    reply [shrug] @7C56B4 -> 28
+    ask
+
+step 22             # from 18
+    Mathis: @7C5630
+    go 25
+
+step 28             # from 25
+    Mathis: @7C55D4
+    Mathis: @7C557C
+    Mathis: @7C54F8
+    journal once 327 ({F327}): @7C53EC
+    go 29
+
+step 29             # from 26, 27, 28
+    run trigger 1 of Mathis
+    end
+
+step 27             # from 25
+    Mathis: @7C53C0
+    go 29
+
+step 26             # from 25
+    Mathis: @7C5378
+    go 29
+
+step 8              # from 5, 9, 10, 12, 30
+    Mathis: @7C4924
+    end
+
+step 3              # started by the game
+    end

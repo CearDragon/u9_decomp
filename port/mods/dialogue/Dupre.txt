@@ -1,0 +1,49 @@
+# conversation of Dupre as a state machine with 7 states. Out of your own copy of the game: do not publish this file.
+conversation Dupre
+program 6B6730
+person Shamino = 6
+person Iolo = 55
+person Dupre = 243
+
+step 2              # started by the game
+    if flag 222 ({F222})
+        Dupre aside: @7F1EF8
+        end
+    end
+
+step 1              # spoken to
+    if Dupre in region 34 and flag 222 ({F222})
+        go 8
+    go 4
+
+step 8              # from 1
+    Dupre [pleased_b]: @7F1EA4
+    Dupre [bow_b]: @7F1E3C
+    Dupre [lecture]: @7F1DD4
+    end
+
+step 4              # from 1
+    Dupre: @7F1D8C
+    Iolo [conspire]: @7F1D44
+    Dupre [nod_c]: @7F1CC8
+    Shamino [shrug 500]: @7F1CA4
+    Dupre: @7F1C78
+    Dupre: @7F1C2C
+    Dupre [insist_a]: @7F1BB0
+    Dupre [nod]: @7F1B68
+    reply [nod] @7F1AB0 -> 5
+    reply [negate_a] @7F1AFC -> 6
+    reply [nod_c] @7F1B38 -> 7
+    ask
+
+step 6              # from 4
+    Dupre: @7F1A70
+    end
+
+step 7              # from 4
+    Dupre: @7F1A34
+    end
+
+step 5              # from 4
+    Dupre: @7F19D8
+    end

@@ -1,0 +1,6 @@
+# conversation of SirReynaldGhost as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation SirReynaldGhost
+program 6A4950
+
+step 1              # spoken to
+    end

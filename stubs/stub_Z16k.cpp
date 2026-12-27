@@ -1,0 +1,3 @@
+#include "movement/VultureMovementController.h"
+char g_strVulture[1];
+G_VU_VultureMovementController g_VU_a_VultureMovementController, g_VU_b_VultureMovementController;

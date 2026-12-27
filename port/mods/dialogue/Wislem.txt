@@ -1,0 +1,147 @@
+# conversation of Wislem as a state machine with 17 states; gives Sculpture Power Cube, Wislem's Crystal, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Wislem
+program 664700
+person Wislem = 10
+
+step 1              # spoken to
+    if not flag 189 ({F189})
+        if flag 430 ({F430})
+            Wislem [accuse]: @7AEFA8
+            Wislem [anger]: @7AEF3C
+            end
+        if flag 431 ({F431})
+            go 14
+        go 5
+    go 4
+
+step 5              # from 1
+    Wislem [apology]: @7AEEC8
+    Wislem [insist_a]: @7AEE80
+    Wislem [remember]: @7AEE20
+    reply @7AEE0C -> 6
+    if flag 202 ({F202})
+        reply @7AEDE4 -> 7
+    reply [nod_c] @7AEDA0 -> 8
+    reply [shrug] @7AEDB4 -> 11
+    reply @7AEDD4 -> 9
+    ask
+
+step 8              # from 5, 7, 9, 11
+    Wislem [accuse]: @7AED64
+    Wislem [gusto]: @7AED28
+    reply @7AEE0C -> 6
+    reply @7AEDD4 -> 15
+    reply [negate_a] @7AECD8 -> 16
+    reply [nod] @7AED0C -> 17
+    ask
+
+step 14             # from 1
+    Wislem [insist_a]: @7AEC88
+    reply @7AEE0C -> 6
+    reply [negate_a] @7AECD8 -> 16
+    reply [nod] @7AED0C -> 17
+    ask
+
+step 17             # from 8, 14, 15
+    Wislem [nod_b]: @7AEC58
+    gesture Wislem take
+    gesture Avatar give
+    give Avatar item 5498 ({I5498}) quality 24
+    take from Wislem item 5498 ({I5498})
+    set flag 430 ({F430})
+    Wislem [accuse]: @7AEC24
+    journal: @7AEB5C
+    reply @7AEE0C -> 6
+    reply [nod_c] @7AEB3C -> 10
+    ask
+
+step 16             # from 8, 14, 15
+    set flag 431 ({F431})
+    Wislem [anger]: @7AEAD8
+    end
+
+step 9              # from 5, 7, 11
+    Wislem [boast]: @7AEA78
+    Wislem [gusto]: @7AE9F4
+    reply @7AEE0C -> 6
+    reply [nod_c] @7AEDB4 -> 11
+    if flag 202 ({F202})
+        reply [accuse] @7AEDE4 -> 7
+    reply [shrug] @7AEDA0 -> 8
+    ask
+
+step 15             # from 8
+    Wislem [boast]: @7AEA78
+    Wislem [gusto]: @7AE9F4
+    reply @7AEE0C -> 6
+    reply [negate_a] @7AECD8 -> 16
+    reply [nod] @7AE9D8 -> 17
+    ask
+
+step 10             # from 17
+    Wislem: @7AE98C
+    Wislem: @7AE934
+    Wislem: @7AE8E0
+    Wislem [negate_a]: @7AE8B4
+    journal: @7AE868
+    end
+
+step 11             # from 5, 7, 9
+    Wislem [insist_c]: @7AE7C0
+    journal once 542: @7AE6C0
+    reply @7AEE0C -> 6
+    if flag 202 ({F202})
+        reply [accuse] @7AEDE4 -> 7
+    reply [shrug] @7AEDA0 -> 8
+    reply @7AEDD4 -> 9
+    ask
+
+step 7              # from 5, 9, 11
+    Wislem: @7AE684
+    Wislem [insist_a]: @7AE600
+    journal once 731: @7AE594
+    reply @7AEE0C -> 6
+    reply [nod_c] @7AEDB4 -> 11
+    reply [shrug] @7AEDA0 -> 8
+    reply @7AEDD4 -> 9
+    ask
+
+step 4              # from 1
+    Wislem: @7AE524
+    Wislem: @7AE488
+    Wislem [plead]: @7AE420
+    journal: @7AE32C
+    reply [shrug] @7AE2C8 -> 19
+    reply [nod_c] @7AE310 -> 13
+    ask
+
+step 13             # from 4
+    Wislem: @7AE214
+    journal: @7AE180
+    go 12
+
+step 12             # from 13
+    Wislem: @7AE114
+    give Avatar item 5501 ({I5501}) quality 15
+    journal: @7AE048
+    go 18
+
+step 19             # from 4
+    Wislem: @7AE114
+    give Avatar item 5501 ({I5501}) quality 15
+    journal: @7AE048
+    Avatar [first nod_c]: @7AE310
+    go 20
+
+step 20             # from 19
+    Wislem: @7AE214
+    journal: @7AE180
+    go 18
+
+step 18             # from 12, 20
+    run trigger 1 of Wislem
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 6              # from 5, 7, 8, 9, 11, 14, 15, 17
+    end

@@ -1,0 +1,220 @@
+# conversation of Ciara as a state machine with 29 states; takes Ciara Treasure Key, gives Power Cube, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Ciara
+program 6902E0
+person Ciara = 319
+
+step 2              # started by the game
+    if flag 136 ({F136})
+        Ciara aside: @7D5A14
+        end
+    Ciara aside: @7D59F8
+    end
+
+step 1              # spoken to
+    if flag 137 ({F137})
+        if not flag 445 ({F445})
+            go 4
+        Ciara: @7D59A0
+        end
+    go 5
+
+step 5              # from 1
+    Ciara: @7D5978
+    Ciara [apology]: @7D590C
+    reply [negate_a] @7D58C0 -> 6
+    reply [shrug] @7D58F8 -> 7
+    reply @7AEDD4 -> 8
+    ask
+
+step 6              # from 5, 7, 19
+    Ciara [gusto]: @7D5848
+    reply [bow] @7D5818 -> 9
+    reply [shrug] @7D58F8 -> 7
+    reply [nod_c] @7D5834 -> 10
+    if flag 138 ({F138})
+        reply @7D5800 -> 11
+    else
+        reply @7AEDD4 -> 8
+    ask
+
+step 10             # from 6, 11, 21
+    Ciara [apology]: @7D5770
+    Ciara [conspire]: @7D56F4
+    reply [bow] @7D568C -> 9
+    reply [nod_c] @7D56A8 -> 12
+    reply @7D56CC -> 13
+    reply @7AEDD4 -> 8
+    ask
+
+step 12             # from 10
+    Ciara: @7D5654
+    Ciara [excited]: @7D5614
+    Ciara: @7D55B8
+    set flag 136 ({F136})
+    if flag 139 ({F139})
+        Avatar: @7D558C
+        go 27
+    Avatar [negate]: @7D5548
+    go 28
+
+step 27             # from 12
+    Avatar: @7D5514
+    go 4
+
+step 28             # from 12
+    Ciara [nod]: @7D54F4
+    Ciara [flirt]: @7D5470
+    Ciara: @7D540C
+    Ciara [plead]: @7D53F4
+    journal once 465 ({F465}): @7D536C
+    reply @7AEDD4 -> 8
+    reply [shrug] @7D58F8 -> 7
+    reply @7D56CC -> 13
+    reply [nod] @7D5324 -> 14
+    reply [negate_a] @7D5344 -> 15
+    ask
+
+step 14             # from 13, 15, 18, 28, 30
+    Ciara: @7D52B4
+    set flag 137 ({F137})
+    end
+
+step 15             # from 13, 28, 30
+    Ciara [insist_a]: @7D5248
+    reply [nod_c] @7D5324 -> 14
+    reply [nod_c] @7D5230 -> 16
+    ask
+
+step 16             # from 15
+    Ciara [gusto]: @7D51A4
+    end
+
+step 13             # from 10, 28, 30
+    Ciara [shrug]: @7D5104
+    reply @7AEDD4 -> 8
+    if flag 140 ({F140})
+        Avatar: @7D50C4
+        reply @7D5818 -> 9
+        if flag 138 ({F138})
+            reply [insist_a] @7D509C -> 17
+        else
+            reply [insist_a] @7D507C -> 17
+        reply [anger] @7D5058 -> 18
+        ask
+    Avatar [nod]: @7D5044
+    Ciara [remember]: @7D4FD8
+    reply [nod] @7D5324 -> 14
+    reply [negate_a] @7D5344 -> 15
+    ask
+
+step 17             # from 13
+    Ciara [gusto]: @7D4F40
+    set flag 137 ({F137})
+    end
+
+step 18             # from 13
+    Ciara [flirt]: @7D4F24
+    Ciara [gusto]: @7D4F40
+    reply [bow] @7D5818 -> 9
+    reply [nod] @7D5324 -> 14
+    ask
+
+step 11             # from 6, 21
+    Ciara [sarcasm]: @7D4EF8
+    Avatar: @7D4EB4
+    Ciara [sarcasm]: @7D4E64
+    reply [negate_a] @7D4E10 -> 29
+    reply [shrug] @7D4E40 -> 10
+    ask
+
+step 29             # from 11
+    Ciara [anger]: @7D4E00
+    set flag 141 ({F141})
+    end
+
+step 7              # from 5, 6, 28
+    Ciara [nod]: @7D4D4C
+    reply [negate_a] @7D58C0 -> 6
+    reply @7AEDD4 -> 8
+    ask
+
+step 8              # from 4, 5, 6, 7, 10, 13, 21, 28 ..
+    Ciara [flirt]: @7D4D0C
+    reply [introduce] @7B68C0 -> 19
+    reply @7D4CF0 -> 20
+    ask
+
+step 19             # from 8, 20
+    Ciara [flirt]: @7D4C78
+    set flag 138 ({F138})
+    reply [bow] @7D5818 -> 9
+    reply [negate_a] @7D58C0 -> 6
+    reply @7D4C58 -> 21
+    ask
+
+step 9              # from 6, 10, 13, 18, 19, 21
+    Ciara [flirt]: @7D4C2C
+    end
+
+step 21             # from 19
+    Ciara [pleased]: @7D4BA0
+    Ciara: @7D4B18
+    reply [bow] @7D5818 -> 9
+    reply [nod_c] @7D5834 -> 10
+    if flag 138 ({F138})
+        reply [apology] @7D5800 -> 11
+    else
+        reply @7AEDD4 -> 8
+    ask
+
+step 20             # from 8
+    Ciara: @7D4AA4
+    reply [insist_a] @7D4A80 -> 24
+    reply [introduce] @7B68C0 -> 19
+    ask
+
+step 24             # from 20
+    Ciara: @7D4A4C
+    end
+
+step 4              # from 1, 27
+    Ciara: @7D4A20
+    reply [bow] @7D5818 -> 25
+    reply @7AEDD4 -> 8
+    reply [negate_a] @7D4A04 -> 23
+    if Avatar has item 5494 ({I5494})
+        reply [take] @7D49EC -> 22
+    if flag 465 ({F465})
+        reply [shrug] @7D49D0 -> 26
+    ask
+
+step 25             # from 4
+    go 23
+
+step 22             # from 4
+    Ciara [give]: @7D49BC
+    take from Avatar item 5494 ({I5494})
+    give Ciara item 5494 ({I5494}) quality 0
+    Ciara [take]: @7D495C
+    gesture Avatar give
+    take from Ciara item 5497 ({I5497})
+    give Avatar item 5497 ({I5497}) quality 14
+    journal once 445 ({F445}): @7D48EC
+    end
+
+step 23             # from 4, 25
+    Ciara [tapfoot]: @7D48AC
+    end
+
+step 26             # from 4
+    Ciara [sigh]: @7D47FC
+    journal once 624: @7D478C
+    end
+
+step 30             # started by the game
+    Ciara [sigh]: @7D47FC
+    reply @7AEDD4 -> 8
+    reply @7D56CC -> 13
+    reply [nod_a] @7D5324 -> 14
+    reply [negate_a] @7D5344 -> 15
+    ask

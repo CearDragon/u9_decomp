@@ -1,0 +1,192 @@
+# conversation of Raliegh as a state machine with 24 states; takes Gold, trains, trades, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Raliegh
+program 69B330
+person Raliegh = 231
+
+step 2              # started by the game
+    if not flag 754
+        Raliegh: @7DDCB4
+        end
+    end
+
+step 1              # spoken to
+    if flag 195 ({F195})
+        if flag 249 ({F249})
+            go 19
+        go 20
+    go 21
+
+step 20             # from 1
+    set flag 754
+    Raliegh [greet]: @7DDC54
+    Raliegh [sigh]: @7DDBDC
+    reply [wave] @7B3E24 -> 4
+    reply [nod_c] @7DDB94 -> 9
+    reply @7DDBB8 -> 22
+    ask
+
+step 19             # from 1
+    set flag 754
+    Raliegh [greet]: @7DDB14
+    Raliegh [nod]: @7DDAAC
+    reply [wave] @7B3E24 -> 4
+    reply [nod_c] @7DDB94 -> 9
+    reply @7DDBB8 -> 22
+    ask
+
+step 21             # from 1
+    set flag 754
+    Raliegh [insist_a]: @7DDA20
+    reply [wave] @7B3E24 -> 4
+    reply [shrug] @7DD950 -> 5
+    reply [apology] @7AF3F4 -> 6
+    ask
+
+step 4              # from 5, 6, 7, 8, 16, 19, 20, 21 ..
+    Raliegh: @7DDA0C
+    end
+
+step 6              # from 5, 8, 21, 23, 24
+    Raliegh [apology]: @7DD9A8
+    set flag 208 ({F208})
+    reply [wave] @7B3E24 -> 4
+    reply [shrug] @7DD950 -> 5
+    reply [nod_c] @7DD978 -> 7
+    ask
+
+step 5              # from 6, 7, 16, 21
+    Raliegh [sigh]: @7DD8C4
+    Raliegh [insist]: @7DD88C
+    Raliegh: @7DD828
+    Raliegh [negate_a]: @7DD7C0
+    Raliegh: @7DD748
+    Raliegh [lecture]: @7DD6D0
+    reply [wave] @7B3E24 -> 4
+    if flag 208 ({F208})
+        reply [nod_c] @7DD978 -> 7
+    else
+        reply [apology] @7AF3F4 -> 6
+    reply @7DD574 -> 8
+    reply @7DD598 -> 11
+    reply [nod] @7DD6B0 -> 23
+    ask
+
+step 23             # from 5
+    Raliegh: @7DD634
+    Raliegh [insist_a]: @7DD5D8
+    reply [wave] @7B3E24 -> 4
+    if flag 208 ({F208})
+        reply [nod_c] @7DD978 -> 7
+    else
+        reply [apology] @7AF3F4 -> 6
+    reply @7DD574 -> 8
+    reply @7DD598 -> 11
+    reply [shrug] @7DD5B0 -> 24
+    ask
+
+step 24             # from 23
+    Raliegh [negate_a]: @7DD514
+    Raliegh [insist_b]: @7DD48C
+    reply [wave] @7B3E24 -> 4
+    if flag 208 ({F208})
+        reply [nod_c] @7DD978 -> 7
+    else
+        reply [apology] @7AF3F4 -> 6
+    reply @7DD574 -> 8
+    reply @7DD598 -> 11
+    ask
+
+step 8              # from 5, 23, 24
+    Raliegh [nod]: @7DD428
+    reply [wave] @7B3E24 -> 4
+    if flag 208 ({F208})
+        reply [nod_c] @7DD978 -> 7
+    else
+        reply [apology] @7DD40C -> 6
+    reply @7DD598 -> 11
+    ask
+
+step 7              # from 5, 6, 8, 16, 23, 24
+    Raliegh [sigh]: @7DD360
+    Raliegh [shrug]: @7DD324
+    reply [wave] @7B3E24 -> 4
+    reply [shrug] @7DD950 -> 5
+    reply @7DDB94 -> 9
+    ask
+
+step 9              # from 7, 16, 19, 20
+    Raliegh: @7DD2FC
+    go 10
+
+step 10             # from 9
+    open buying list 180
+    go 25
+
+step 11             # from 5, 8, 23, 24
+    Raliegh [nod]: @7DD2AC
+    Raliegh: @7DD284
+    reply [negate_a] @7DD254 -> 12
+    reply [nod] @7DD278 -> 13
+    ask
+
+step 22             # from 19, 20
+    Raliegh [nod]: @7DD218
+    Raliegh: @7DD284
+    reply [negate_a] @7DD254 -> 12
+    reply [nod] @7DD278 -> 13
+    ask
+
+step 13             # from 11, 22
+    if Avatar dexterity >= 2 and ranged skill >= 1
+        go 14
+    go 15
+
+step 14             # from 13
+    if ranged skill < 2
+        go 17
+    go 16
+
+step 17             # from 14
+    Raliegh: @7DD1F4
+    if Avatar amount of item 908 ({I908}) >= 2000
+        go 18
+    Avatar [shrug]: @7DD1DC
+    Raliegh: @7DD1AC
+    end
+
+step 18             # from 17
+    gesture Avatar take
+    gesture Raliegh give
+    take from Avatar amount 2000 of item 908 ({I908})
+    give Raliegh amount 2000 of item 908 ({I908})
+    Raliegh: @7DD170
+    raise ranged skill
+    go 26
+
+step 26             # from 18
+    run trigger 1 of Raliegh
+    same as step 100
+
+step 100            # from 26
+    Raliegh: @7DD110
+    end
+
+step 15             # from 13
+    Raliegh: @7DD0A4
+    Raliegh [lecture]: @7DD050
+    end
+
+step 16             # from 14
+    Raliegh [apology]: @7DCFD8
+    if not flag 195 ({F195})
+        reply [wave] @7B3E24 -> 4
+        reply [shrug] @7DD950 -> 5
+        reply [nod_c] @7DD978 -> 7
+        ask
+    reply [wave] @7B3E24 -> 4
+    reply @7DDB94 -> 9
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 12, 25         # from 10, 11, 22
+    end

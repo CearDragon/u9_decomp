@@ -1,0 +1,115 @@
+# conversation of Calan as a state machine with 16 states; sets 5 story flags. Out of your own copy of the game: do not publish this file.
+conversation Calan
+program 6919E0
+person Calan = 113
+
+step 2              # started by the game
+    Calan aside: @7D6218
+    end
+
+step 1              # spoken to
+    Calan [plead]: @7D61E0
+    reply [apology] @7D61C8 -> 4
+    reply [shrug] @7D2E5C -> 5
+    reply @7AF3F4 -> 6
+    ask
+
+step 4              # from 1, 6
+    Calan [sigh]: @7D61BC
+    end
+
+step 6              # from 1, 5
+    Calan: @7D61A0
+    reply [apology] @7D61C8 -> 4
+    reply [shrug] @7D2E5C -> 5
+    ask
+
+step 5              # from 1, 6
+    Calan [shrug]: @7D612C
+    Calan [lecture]: @7D60BC
+    reply [apology] @7D608C -> 7
+    reply [nod_c] @7D60A0 -> 8
+    reply @7AF3F4 -> 6
+    ask
+
+step 8              # from 5
+    Calan [worry]: @7D6034
+    Calan [insist_a]: @7D5FD4
+    reply [nod] @7D5F68 -> 13
+    reply [insist_a] @7D5FB0 -> 9
+    ask
+
+step 13             # from 8
+    Calan [nod_c]: @7D5F34
+    end
+
+step 9              # from 8
+    Calan: @7D5F20
+    reply [lecture] @7D5E84 -> 10
+    reply [insist_b] @7D5EC0 -> 11
+    reply @7D5EF4 -> 12
+    ask
+
+step 12             # from 9, 10, 11
+    if flag 261 ({F261}) and flag 262 ({F262})
+        go 14
+    Calan [shrug]: @7D5E30
+    set flag 263 ({F263})
+    reply [negate_a] @7D5E84 -> 10
+    reply [shrug] @7D5EC0 -> 11
+    ask
+
+step 14             # from 10, 11, 12
+    Calan [sigh]: @7D5DD0
+    Calan [rubhands]: @7D5D68
+    set flag 278 ({F278})
+    reply [nod] @7D5D00 -> 15
+    reply @7D5D1C -> 16
+    reply [nod_a] @7D5D44 -> 17
+    ask
+
+step 11             # from 9, 10, 12
+    if flag 262 ({F262}) and flag 263 ({F263})
+        go 14
+    Calan [worry]: @7D5CA4
+    Calan [shrug]: @7D5C80
+    set flag 261 ({F261})
+    reply [lecture] @7D5E84 -> 10
+    reply @7D5EF4 -> 12
+    ask
+
+step 10             # from 9, 11, 12
+    if flag 261 ({F261}) and flag 263 ({F263})
+        go 14
+    Calan [lecture]: @7D5C0C
+    set flag 262 ({F262})
+    reply [shrug] @7D5EC0 -> 11
+    reply @7D5EF4 -> 12
+    ask
+
+step 17             # from 14, 16
+    Calan [nod]: @7D5BE0
+    reply [bow] @7D5D00 -> 15
+    reply [nod_c] @7D5D1C -> 16
+    ask
+
+step 15             # from 14, 16, 17
+    Calan: @7D5BA4
+    go 18
+
+step 18             # from 15
+    run trigger 1 of Calan
+    end
+
+step 16             # from 14, 17
+    Calan [nod]: @7D5B30
+    Calan: @7D5AC4
+    journal once 623: @7D5A44
+    set flag 487
+    reply [nod] @7D5D00 -> 15
+    reply @7D5D44 -> 17
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 7              # from 5
+    end

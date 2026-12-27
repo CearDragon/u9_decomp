@@ -1,0 +1,22 @@
+#ifndef D3C_586A80_H
+#define D3C_586A80_H
+void DestroyGlobal_WorldLineStart();
+void DestroyGlobal_WorldLineEnd();
+void DestroyGlobal_CameraLineStart();
+void DestroyGlobal_CameraLineEnd();
+void DestroyGlobal_ClippedWorldLineStart();
+void DestroyGlobal_ClippedWorldLineEnd();
+void DestroyGlobal_ClippedCameraLineStart();
+void DestroyGlobal_ClippedCameraLineEnd();
+void DestroyGlobal_ClippedScreenLineStart();
+void DestroyGlobal_ClippedScreenLineEnd();
+void DestroyGlobal_WorldTriangleVertex1();
+void DestroyGlobal_WorldTriangleVertex2();
+void DestroyGlobal_WorldTriangleVertex3();
+void DestroyGlobal_CameraTriangleVertex1();
+void DestroyGlobal_CameraTriangleVertex2();
+void DestroyGlobal_CameraTriangleVertex3();
+void DestroyGlobal_ClippedWorldTriangleVertex1();
+void DestroyGlobal_ClippedWorldTriangleVertex2();
+void DestroyGlobal_ClippedWorldTriangleVertex3();
+#endif

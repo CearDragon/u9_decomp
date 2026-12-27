@@ -1,0 +1,90 @@
+# conversation of Oracle as a state machine with 14 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Oracle
+program 6C0030
+person Oracle = 292
+
+step 100            # started by the game
+    if flag 49 ({F49})
+        go 5
+    go 4
+
+step 101            # started by the game
+    if not flag 279 ({F279})
+        Oracle: @7F7E50
+        go 11
+    if not flag 487
+        go 13
+    Oracle: @7F7E50
+    go 11
+
+step 4              # from 100
+    Oracle: @7F7DCC
+    Oracle: @7F7D64
+    journal once 669: @7F7CE4
+    end
+
+step 5              # from 100
+    Oracle: @7F7C88
+    Oracle: @7F7C18
+    journal once 670: @7F7BB8
+    end
+
+step 7              # started by the game
+    if flag 487
+        go 8
+    if flag 279 ({F279})
+        end
+    go 8
+
+step 8              # from 7
+    Oracle: @7F7B58
+    reply [shrug] @7F7AFC -> 9
+    reply [nod_c] @7F7B20 -> 10
+    reply [lecture] @7F7B3C -> 11
+    ask
+
+step 9              # from 8, 10
+    Oracle: @7F7ADC
+    reply @7F7AC0 -> 12
+    reply [nod_c] @7F7B20 -> 10
+    reply [lecture] @7F7B3C -> 11
+    ask
+
+step 10             # from 8, 9
+    Oracle: @7F7A84
+    reply @7F7AC0 -> 12
+    reply [shrug] @7F7AFC -> 9
+    reply [lecture] @7F7B3C -> 11
+    ask
+
+step 11             # from 8, 9, 10, 101
+    Oracle: @7F7A18
+    set flag 279 ({F279})
+    reply [negate_a] @7F79D0 -> 13
+    reply [nod] @7F7A04 -> 14
+    ask
+
+step 6              # started by the game
+    Oracle: @7F7938
+    Oracle: @7F78C8
+    reply [negate_a] @7F79D0 -> 13
+    reply [nod] @7F7A04 -> 14
+    ask
+
+step 13             # from 6, 11, 101
+    Oracle: @7F7848
+    set flag 279 ({F279})
+    journal once 671: @7F778C
+    end
+
+step 14             # from 6, 11
+    Oracle: @7F7748
+    journal once 672: @7F7698
+    go 15
+
+step 15             # from 14
+    run trigger 2 of Oracle
+    end
+
+step 12             # from 9, 10
+    end

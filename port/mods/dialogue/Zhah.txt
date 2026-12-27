@@ -1,0 +1,20 @@
+# conversation of Zhah as a state machine with 2 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Zhah
+program 664370
+person Zhah = 217
+
+before
+    camera distance 400
+
+step 4              # from 2
+    fight against Avatar
+    end
+
+step 2              # started by the game
+    Zhah: @7ADFB0
+    shot without bits 1
+    Zhah: @7ADF68
+    shot without bits 1
+    Zhah: @7ADF18
+    shot without bits 1
+    go 4

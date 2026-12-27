@@ -1,0 +1,37 @@
+# conversation of Tristan as a state machine with 5 states; may fight, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Tristan
+program 6B8020
+person Wilma = 109
+person Tristan = 268
+
+step 100            # started by the game
+    if flag 739
+        go 7
+    Tristan [accuse]: @7F2BD0
+    Wilma [plead]: @7F2B80
+    Tristan [anger]: @7F2B00
+    reply @7F2A60 -> 4
+    reply [accuse] @7F2A90 -> 5
+    reply [insist_a] @7F2AC4 -> 6
+    ask
+
+step 4              # from 100
+    Tristan [sarcasm]: @7F29E0
+    Tristan [shrug]: @7F2990
+    Tristan [insist_a]: @7F28F8
+    go 7
+
+step 7              # from 4, 5, 6, 100
+    set flag 739
+    run trigger 1 of Tristan
+    fight Tristan against Avatar
+    end
+
+step 5              # from 100
+    Tristan [insist_a]: @7F28A8
+    go 7
+
+step 6              # from 100
+    Tristan: @7F285C
+    Tristan [laugh]: @7F27BC
+    go 7

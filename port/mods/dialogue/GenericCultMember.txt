@@ -1,0 +1,26 @@
+# conversation of GenericCultMember as a state machine with 6 states. Out of your own copy of the game: do not publish this file.
+conversation GenericCultMember
+program 68C8E0
+person GenericCultMember = 253
+
+step 2              # started by the game
+    random
+        option
+            GenericCultMember aside: @7D2C10
+            next 0
+        option
+            GenericCultMember aside: @7D2BE0
+            next 0
+        option
+            GenericCultMember aside: @7D2BC8
+            next 0
+        option
+            GenericCultMember aside: @7D2BB0
+            next 0
+        option
+            GenericCultMember aside: @7D2B90
+            next 0
+        option
+            GenericCultMember aside: @7D2B78
+            next 0
+    end

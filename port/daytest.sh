@@ -1,0 +1,6 @@
+#!/bin/bash
+# daytest.sh: ten minutes of the game at a place with people (Britanniad, worldsaves.sh), in the original and the clang build: once untouched (65 minutes of the game's day: sunrise), once with the game's own command "pass_one_hour" every 24 s (a whole day).
+# Hour, weather and light of the ground (linux/simlog.c) must be the same in the same picture. X = the program to test (default: the clang build). About 4 minutes; results in O/still_o ..
+O=${O:-~/.cache/u9run/day}; W=${W:-~/.cache/u9run/world}; H=$(dirname "$(readlink -f "$0")"); mkdir -p "$O"; bad=0
+for r in still:slot5 day:day; do for k in o:u9.exe h:${X:-clang}; do echo ${r%%:*}_${k%%:*} ${r#*:} ${k#*:}; done; done | S=$W/${P:-Britanniad}.sav O=$O H=$H xargs -P ${J:-4} -L1 bash -c 'SAVE=$S T=500 EVENTS=1 "$H/simtest.sh" "$O/$1" "$H/sim/tenminutes.txt" "$H/sim/$2.calls" $3 > "$O/$1.out" 2>&1; rm -rf "$O/$1/game"' _
+for r in still day; do e() { grep -E ' (hour|light|weather) ' "$O/${r}_$1/events"; }; n=$(e o | wc -l); if [ $n -gt 60 ] && cmp -s <(e o) <(e h); then echo "ok    $r: $n values of hour, light and weather the same, $(e o | grep -c hour) hours"; else echo "WRONG $r:"; diff <(e o) <(e h) | head; bad=1; fi; done; exit $bad

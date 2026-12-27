@@ -1,0 +1,51 @@
+# conversation of Wilma as a state machine with 6 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Wilma
+program 6B7110
+person Wilma = 109
+
+step 8              # from 6
+    end
+
+step 1              # spoken to
+    if Wilma in region 20
+        if flag 174 ({F174})
+            go 4
+        Wilma [plead]: @7F2530
+        end
+    if flag 116 ({F116})
+        go 5
+    go 6
+
+step 5              # from 1
+    Wilma: @7F24B4
+    end
+
+step 4              # from 1
+    Wilma: @7F2448
+    if flag 116 ({F116})
+        Avatar: @7F2404
+        Wilma [cry]: @7F23E8
+        Avatar: @7F23B4
+        Wilma [negate_a]: @7F233C
+        Wilma [shrug]: @7F22B4
+        Wilma [rubhands]: @7F2260
+        journal once 688: @7F217C
+        end
+    Avatar: @7F2168
+    Wilma: @7F2110
+    Wilma: @7F20BC
+    end
+
+step 6              # from 1
+    Wilma [wave]: @7F2050
+    reply [wave] @7F2000 -> 8
+    reply [shrug] @7F23B4 -> 7
+    reply @7F2028 -> 7
+    ask
+
+step 7              # from 6
+    Wilma [negate_a]: @7F233C
+    Wilma [shrug]: @7F22B4
+    Wilma [rubhands]: @7F2260
+    set flag 116 ({F116})
+    end

@@ -1,0 +1,47 @@
+# conversation of Lucian as a state machine with 7 states. Out of your own copy of the game: do not publish this file.
+conversation Lucian
+program 6B2780
+person Lucian = 31
+
+step 2              # started by the game
+    Lucian aside everywhere: @7EEC54
+    end
+
+step 1              # spoken to
+    if not flag 117 ({F117})
+        go 6
+    Lucian: @7EEBD0
+    end
+
+step 6              # from 1
+    Lucian [apology]: @7EEB78
+    Lucian: @7EEB04
+    Lucian [sigh]: @7EEA9C
+    Lucian: @7EEA1C
+    Lucian [insist_a]: @7EE9E4
+    reply [nod] @7EE964 -> 4
+    reply [negate_a] @7EE9A8 -> 5
+    ask
+
+step 4              # from 6
+    Lucian [nod]: @7EE90C
+    Lucian [lecture]: @7EE8A4
+    go 8
+
+step 5              # from 6
+    Lucian [negate_a]: @7EE840
+    Lucian [insist_a]: @7EE7E0
+    Lucian: @7EE794
+    Lucian [lecture]: @7EE8A4
+    go 8
+
+step 8              # from 4, 5
+    run trigger 1 of Lucian
+    go 7
+
+step 7              # from 8
+    Avatar: @7EE74C
+    Lucian [insist_a]: @7EE6DC
+    run trigger 2 of Lucian
+    journal once 436 ({F436}): @7EE5EC
+    end

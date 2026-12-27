@@ -1,0 +1,16 @@
+# conversation of Amande as a state machine with 3 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Amande
+program 6B6DE0
+person Amande = 90
+
+step 1              # spoken to
+    end
+
+step 4              # from 2
+    fight against Avatar
+    end
+
+step 2              # started by the game
+    Amande aside everywhere [insist_a]: @7F1F8C
+    Amande aside everywhere [insist_b]: @7F1F28
+    go 4

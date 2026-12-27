@@ -1,0 +1,134 @@
+# conversation of Lorence as a state machine with 17 states; trades, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Lorence
+program 6B4410
+person Lorence = 122
+
+step 1              # spoken to
+    if not flag 117 ({F117})
+        if flag 120 ({F120})
+            go 15
+        go 5
+    go 16
+
+step 5              # from 1
+    Lorence [nod_c]: @7F0A80
+    reply [wave] @7C4924 -> 6
+    reply [negate_a] @7F0A4C -> 7
+    reply [worry] @7F0A60 -> 8
+    ask
+
+step 15             # from 1
+    Lorence [greet]: @7F09E4
+    Lorence [nod]: @7F0964
+    Lorence: @7F0928
+    reply [wave] @7C4924 -> 6
+    reply @7F0908 -> 9
+    ask
+
+step 16             # from 1
+    Lorence [greet]: @7F08A0
+    reply [wave] @7C4924 -> 6
+    reply @7F0908 -> 9
+    reply [shrug] @7F0880 -> 17
+    ask
+
+step 17             # from 16
+    Lorence [insist_a]: @7F07CC
+    Lorence [lecture]: @7F0758
+    Lorence [nod]: @7F0720
+    reply [wave] @7C4924 -> 6
+    reply @7F0908 -> 9
+    ask
+
+step 8              # from 5
+    Lorence [nod]: @7F0660
+    journal once 691: @7F05D0
+    reply [wave] @7C4924 -> 6
+    reply @7AF3F4 -> 13
+    reply [negate_a] @7F0A4C -> 7
+    ask
+
+step 6              # from 5, 7, 8, 9, 13, 14, 15, 16 ..
+    Lorence [wave]: @7C4924
+    end
+
+step 7              # from 5, 8
+    Lorence: @7F0554
+    set flag 132 ({F132})
+    reply [wave] @7C4924 -> 6
+    reply @7AF3F4 -> 13
+    reply [nod_a] @7F0534 -> 14
+    ask
+
+step 9              # from 13, 14, 15, 16, 17, 18, 19, 20
+    if flag 435 ({F435}) and not flag 120 ({F120})
+        Lorence [insist_b]: @7F04D4
+        reply [wave] @7F0460 -> 6
+        reply [insist_a] @7F0474 -> 18
+        reply [nod_c] @7F04A8 -> 19
+        ask
+    if not flag 435 ({F435}) and not flag 120 ({F120})
+        Lorence [apology]: @7F041C
+        set flag 435 ({F435})
+        reply [wave] @7F0460 -> 6
+        reply [insist_a] @7F0474 -> 18
+        reply [nod_c] @7F04A8 -> 19
+        ask
+    Lorence: @7F03FC
+    go 10
+
+step 10             # from 9
+    open buying list 206
+    go 20
+
+step 11             # started by the game
+    open selling list 207
+    go 20
+
+step 20             # from 10, 11
+    Lorence: @7EB630
+    reply [wave] @7C4924 -> 6
+    reply [nod] @7F0908 -> 9
+    ask
+
+step 12             # started by the game
+    Lorence [wave]: @7C4924
+    end
+
+step 13             # from 7, 8, 14
+    set flag 133 ({F133})
+    Lorence [introduce]: @7F037C
+    set flag 435 ({F435})
+    reply [wave] @7F0460 -> 6
+    reply @7F0908 -> 9
+    reply [insist_a] @7F0474 -> 18
+    reply [nod_c] @7F04A8 -> 19
+    ask
+
+step 18             # from 9, 13, 19
+    Lorence [shrug]: @7F02FC
+    reply [wave] @7F0460 -> 6
+    reply @7F0908 -> 9
+    reply [nod_c] @7F04A8 -> 19
+    ask
+
+step 19             # from 9, 13, 18
+    Lorence [insist]: @7F0298
+    reply [wave] @7F0460 -> 6
+    reply @7F0908 -> 9
+    reply [insist_a] @7F0474 -> 18
+    ask
+
+step 14             # from 7
+    Lorence [negate_a]: @7F025C
+    Lorence [shrug]: @7F01DC
+    Lorence: @7F0184
+    Lorence: @7F0128
+    if flag 133 ({F133})
+        reply [wave] @7F0460 -> 6
+        reply @7F0908 -> 9
+    else
+        reply [wave] @7C4924 -> 6
+        reply @7F0908 -> 9
+        reply @7AF3F4 -> 13
+    ask

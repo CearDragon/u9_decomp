@@ -1,0 +1,108 @@
+# conversation of Lindonia as a state machine with 17 states; changes the maximum mana. Out of your own copy of the game: do not publish this file.
+conversation Lindonia
+program 6B5170
+person Lindonia = 310
+
+step 22             # started by the game
+    if Lindonia in region 36
+        Lindonia aside: @7F13D0
+        end
+    Lindonia aside [cry]: @7F13BC
+    end
+
+step 1              # spoken to
+    if not flag 290 ({F290})
+        if flag 121 ({F121})
+            go 15
+        go 7
+    go 16
+
+step 7              # from 1
+    Lindonia [sigh]: @7C8004
+    reply @7B3E24 -> 8
+    reply [worry] @7F1368 -> 9
+    reply @7F1398 -> 10
+    ask
+
+step 10             # from 7
+    Lindonia: @7F133C
+    reply @7B3E24 -> 8
+    reply [worry] @7F1368 -> 9
+    reply [shrug] @7F131C -> 11
+    reply [introduce] @7B68C0 -> 12
+    ask
+
+step 9              # from 7, 10
+    Lindonia [nod]: @7F1264
+    journal once 534: @7F10C8
+    reply @7B3E24 -> 8
+    reply [shrug] @7F104C -> 13
+    reply [apology] @7F105C -> 14
+    ask
+
+step 12             # from 10
+    Lindonia [nod_c]: @7F1218
+    Lindonia [lecture]: @7F1180
+    journal once 534: @7F10C8
+    reply @7B3E24 -> 8
+    reply [shrug] @7F104C -> 13
+    reply [apology] @7F105C -> 14
+    ask
+
+step 11             # from 10
+    Lindonia [negate_a]: @7F1088
+    Lindonia [lecture]: @7F1180
+    reply @7B3E24 -> 8
+    reply [shrug] @7F104C -> 13
+    reply [apology] @7F105C -> 14
+    ask
+
+step 13             # from 9, 11, 12
+    Lindonia: @7F1018
+    reply @7B3E24 -> 8
+    reply [shrug] @7F0FC0 -> 17
+    reply @7F0FF0 -> 18
+    ask
+
+step 17             # from 13
+    Lindonia [negate_a]: @7F0FAC
+    go 19
+
+step 18             # from 13
+    Lindonia [negate_b]: @7F0F88
+    go 19
+
+step 19             # from 17, 18
+    Lindonia [accuse]: @7F0EF8
+    Lindonia [sigh]: @7F0E80
+    Lindonia [shrug]: @7F0E44
+    end
+
+step 14             # from 9, 11, 12
+    Lindonia: @7F0DF4
+    Lindonia [sigh]: @7B3E24
+    end
+
+step 8              # from 7, 9, 10, 11, 12, 13
+    Lindonia: @7B3E24
+    end
+
+step 15             # from 1
+    Lindonia [nod_c]: @7F0D60
+    Lindonia [negate_a]: @7F0CE8
+    end
+
+step 16             # from 1
+    Lindonia: @7F0C74
+    reply [apology] @7F0BF0 -> 20
+    reply [negate_a] @7F0C54 -> 21
+    ask
+
+step 20             # from 16
+    Lindonia [sigh]: @7F0B54
+    end
+
+step 21             # from 16
+    Lindonia [anger]: @7F0AE8
+    change mana of Avatar for good by -1
+    end

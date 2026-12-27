@@ -1,0 +1,77 @@
+# conversation of Brock as a state machine with 10 states. Out of your own copy of the game: do not publish this file.
+conversation Brock
+program 692730
+person Brock = 102
+
+step 1              # spoken to
+    if flag 275 ({F275})
+        go 4
+    go 5
+
+step 5              # from 1
+    Brock [bow_b]: @7D69D4
+    reply [wave] @7B3E24 -> 8
+    reply [shrug] @7D69C0 -> 12
+    reply @7AF3F4 -> 6
+    ask
+
+step 12             # from 4, 5, 6, 7, 11
+    Brock: @7D6934
+    Brock [sigh]: @7D6888
+    reply [wave] @7B3E24 -> 8
+    reply [nod_c] @7D686C -> 7
+    reply @7AF3F4 -> 6
+    ask
+
+step 6              # from 4, 5, 7, 11, 12
+    Brock [shrug]: @7D681C
+    reply [wave] @7B3E24 -> 8
+    reply [shrug] @7D69C0 -> 12
+    ask
+
+step 7              # from 4, 11, 12
+    Brock [lecture]: @7D6788
+    Brock [insist_a]: @7D6720
+    reply [wave] @7B3E24 -> 8
+    reply [shrug] @7D69C0 -> 12
+    reply @7AF3F4 -> 6
+    ask
+
+step 8              # from 4, 5, 6, 7, 9, 10, 11, 12
+    Brock: @7D670C
+    end
+
+step 4              # from 1
+    Brock [bow_b]: @7D66E0
+    reply [wave] @7B3E24 -> 8
+    reply [lecture] @7D66B4 -> 9
+    reply [nod_c] @7D686C -> 7
+    reply [shrug] @7D69C0 -> 12
+    reply @7AF3F4 -> 6
+    ask
+
+step 9              # from 4, 11
+    Brock [nod]: @7D6610
+    reply [wave] @7B3E24 -> 8
+    reply [accuse] @7D65B0 -> 10
+    reply [nod] @7D65E4 -> 11
+    ask
+
+step 10             # from 9
+    Brock [negate_a]: @7D6538
+    reply [wave] @7B3E24 -> 8
+    reply [apology] @7D64F0 -> 11
+    ask
+
+step 11             # from 9, 10
+    Brock [nod]: @7D645C
+    Brock [lecture]: @7D6400
+    Brock: @7D6390
+    Brock [introduce]: @7D6350
+    journal once 622: @7D6248
+    reply [wave] @7B3E24 -> 8
+    reply [lecture] @7D66B4 -> 9
+    reply [nod_c] @7D686C -> 7
+    reply [shrug] @7D69C0 -> 12
+    reply @7AF3F4 -> 6
+    ask

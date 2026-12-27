@@ -1,0 +1,498 @@
+# GENERATED: rows of 118 without a place in 107
+not found in 107	func	FUN_00576D70	00577E80	4	?get_field_48@C_00576D70@@QAEHXZ
+not found in 107	func	H5EC4E0_dtor_005EC4E0	005ED560	127	??1H5EC4E0@@QAE@XZ
+no reader	stub	HMapQ_dtor	00530F20	0	??1HMapQ@@QAE@XZ
+not found in 107	func	HOwner_ctor_0052F920	00530A30	185	??0HOwner@@QAE@XZ
+not found in 107	func	FUN_0053f420	00540530	30	?DeletingDtor@C53F420@@QAEPAXE@Z
+no reader	stub	Fin_53F420	00540550	0	?Fin_53F420@C53F420@@QAEXXZ
+not found in 107	func	FUN_005ec4c0	005ED540	30	?DeletingDtor@C5EC4C0@@QAEPAXE@Z
+no reader	stub	Fin_5EC4C0	005ED560	0	?Fin_5EC4C0@C5EC4C0@@QAEXXZ
+not found in 107	func	FUN_0053f4d0	005405E0	30	?DeletingDtor@C53F4D0@@QAEPAXE@Z
+no reader	stub	Fin_53F4D0	00540600	0	?Fin_53F4D0@C53F4D0@@QAEXXZ
+not found in 107	func	FUN_00494590	00494590	30	?DeletingDtor@C494590@@QAEPAXE@Z
+not found in 107	func	FUN_00494be0	00494BE0	30	?DeletingDtor@C494BE0@@QAEPAXE@Z
+not found in 107	func	FUN_00494db0	00494DB0	30	?DeletingDtor@C494DB0@@QAEPAXE@Z
+no reader	stub	Fin_494DB0	00494DD0	0	?Fin_494DB0@C494DB0@@QAEXXZ
+not found in 107	func	FUN_0058b000	0058C110	30	?DeletingDtor@C58B000@@QAEPAXE@Z
+no reader	stub	Fin_58B000	0058C1B0	0	?Fin_58B000@C58B000@@QAEXXZ
+not found in 107	func	FUN_005954c0	00596630	30	?DeletingDtor@C5954C0@@QAEPAXE@Z
+not found in 107	func	FUN_005954e0	00596650	30	?DeletingDtor@C5954E0@@QAEPAXE@Z
+no reader	stub	Fin_5954E0	00596670	0	?Fin_5954E0@C5954E0@@QAEXXZ
+not found in 107	func	FUN_0059B210	0059C370	1002	?Fn@C59B210@@QAEHPAUVert@@00I@Z
+no reader	bss	g_C_59B210	00750CC4	4	?g_C_59B210@@3MA
+not found in 107	func	FUN_0059D010	0059E0B0	911	?Fn@C59D010@@QAEXXZ
+not found in 107	func	FUN_0059eca0	0059FDD0	485	?ShowDebugScreen_59ECA0@@YAXXZ
+no reader	bss	s0_59ECA0	0079D308	84	_s0_59ECA0
+no reader	bss	s1_59ECA0	0079D35C	84	_s1_59ECA0
+no reader	bss	s2_59ECA0	0079D3B0	84	_s2_59ECA0
+no reader	bss	s3_59ECA0	0079D404	84	_s3_59ECA0
+no reader	bss	s4_59ECA0	0079D458	84	_s4_59ECA0
+no reader	bss	s5_59ECA0	0079D4AC	84	_s5_59ECA0
+no reader	bss	s6_59ECA0	0079D500	84	_s6_59ECA0
+no reader	bss	s7_59ECA0	0079D554	84	_s7_59ECA0
+no reader	bss	s8_59ECA0	0079D5A8	84	_s8_59ECA0
+no reader	bss	s9_59ECA0	0079D5FC	84	_s9_59ECA0
+no reader	bss	s10_59ECA0	0079D650	84	_s10_59ECA0
+no reader	bss	s11_59ECA0	0079D6A4	84	_s11_59ECA0
+no reader	bss	s12_59ECA0	0079D6F8	84	_s12_59ECA0
+no reader	bss	s13_59ECA0	0079D74C	84	_s13_59ECA0
+no reader	bss	s14_59ECA0	0079D7A0	84	_s14_59ECA0
+no reader	bss	s15_59ECA0	0079D7F4	84	_s15_59ECA0
+no reader	bss	s16_59ECA0	0079D848	84	_s16_59ECA0
+no reader	bss	s17_59ECA0	0079D89C	84	_s17_59ECA0
+no reader	bss	s18_59ECA0	0079D8F0	84	_s18_59ECA0
+no reader	bss	s19_59ECA0	0079D944	84	_s19_59ECA0
+no reader	bss	s20_59ECA0	0079D998	84	_s20_59ECA0
+no reader	bss	s21_59ECA0	0079D9EC	84	_s21_59ECA0
+no reader	bss	s22_59ECA0	0079DA40	84	_s22_59ECA0
+no reader	bss	s23_59ECA0	0079DA94	84	_s23_59ECA0
+no reader	bss	s24_59ECA0	0079DAE8	84	_s24_59ECA0
+not found in 107	func	FUN_0059d3a0	0059E440	490	?Fn@C59D3A0@@QAEPAUBObj@@HH@Z
+no reader	stub	Make_59D3A0	0059ED10	0	?CreateTextureSurface@C59D3A0@@QAEPAUBObj@@HHPAXH@Z
+no reader	stub	Cfg_59D3A0	0059EF30	0	?FillTextureSurface@C59D3A0@@QAEXHHPAUBObj@@@Z
+no reader	stub	Swap_59D3A0	0059F230	0	?ConvertSurface@C59D3A0@@QAEXPAUBObj@@0@Z
+no reader	stub	Other_59D3A0	0059F760	0	?CopyAlphaToSurface@C59D3A0@@QAEXPAXPAUBObj@@@Z
+not found in 107	func	FUN_0058d140	0058E240	58	?FUN_0058d140@S58D140@@QAEXH@Z
+not found in 107	func	FUN_0058d0c0	0058E1C0	58	?FUN_0058d140@S58D0C0@@QAEXH@Z
+not found in 107	func	FUN_0058cb40	0058DC40	58	?FUN_0058d140@S58CB40@@QAEXH@Z
+not found in 107	func	FUN_0058cb80	0058DC80	58	?FUN_0058d140@S58CB80@@QAEXH@Z
+not found in 107	func	FUN_0058cc70	0058DD70	58	?FUN_0058d140@S58CC70@@QAEXH@Z
+not found in 107	func	FUN_0058ccb0	0058DDB0	58	?FUN_0058d140@S58CCB0@@QAEXH@Z
+not found in 107	func	FUN_0058ccf0	0058DDF0	58	?FUN_0058d140@S58CCF0@@QAEXH@Z
+not found in 107	func	FUN_0058d100	0058E200	58	?FUN_0058d140@S58D100@@QAEXH@Z
+not found in 107	func	FUN_0058d180	0058E280	58	?FUN_0058d140@S58D180@@QAEXH@Z
+not found in 107	func	FUN_0058db40	0058EC30	58	?FUN_0058d140@S58DB40@@QAEXH@Z
+not found in 107	func	FUN_0058db80	0058EC70	58	?FUN_0058d140@S58DB80@@QAEXH@Z
+not found in 107	func	FUN_0058dbc0	0058ECB0	58	?FUN_0058d140@S58DBC0@@QAEXH@Z
+not found in 107	func	FUN_0058de80	0058EF70	58	?FUN_0058d140@S58DE80@@QAEXH@Z
+not found in 107	func	FUN_005ab750	005AC7D0	413	?ShowDebugScreen_5AB750@@YAXXZ
+no reader	bss	s0_5AB750	0079E6F4	1	_s0_5AB750
+no reader	bss	s1_5AB750	0079E740	1	_s1_5AB750
+no reader	bss	s2_5AB750	0079E78C	1	_s2_5AB750
+no reader	bss	s3_5AB750	0079E7D8	1	_s3_5AB750
+no reader	bss	s4_5AB750	0079E824	1	_s4_5AB750
+no reader	bss	s5_5AB750	0079E870	1	_s5_5AB750
+no reader	bss	s6_5AB750	0079E8BC	1	_s6_5AB750
+no reader	bss	s7_5AB750	0079E908	1	_s7_5AB750
+no reader	bss	s8_5AB750	0079E954	1	_s8_5AB750
+no reader	bss	s9_5AB750	0079E9A0	1	_s9_5AB750
+no reader	bss	s10_5AB750	0079E9EC	1	_s10_5AB750
+no reader	bss	s11_5AB750	0079EA38	1	_s11_5AB750
+no reader	bss	s12_5AB750	0079EA84	1	_s12_5AB750
+no reader	bss	s13_5AB750	0079EAD0	1	_s13_5AB750
+no reader	bss	s14_5AB750	0079EB1C	1	_s14_5AB750
+no reader	bss	s15_5AB750	0079EB68	1	_s15_5AB750
+no reader	bss	s16_5AB750	0079EBB4	1	_s16_5AB750
+no reader	bss	s17_5AB750	0079EC00	1	_s17_5AB750
+no reader	bss	s18_5AB750	0079EC4C	1	_s18_5AB750
+no reader	bss	s19_5AB750	0079EC98	1	_s19_5AB750
+no reader	bss	s20_5AB750	0079ECE4	1	_s20_5AB750
+not found in 107	func	FUN_0059d580	0059E630	363	?Fn@C59D580@@QAEPAHHH@Z
+no reader	stub	Make_59D580	0059ED10	0	?CreateTextureSurface@C59D580@@QAEPAHHHPAXH@Z
+no reader	stub	Cfg_59D580	0059EF30	0	?FillTextureSurface@C59D580@@QAEXHHPAH@Z
+no reader	stub	Swap_59D580	0059F230	0	?ConvertSurface@C59D580@@QAEXPAH0@Z
+not found in 107	func	FUN_00597aa0	00598C20	23	?FlushQueues@DirectX7Rasterizer@@UAEXE@Z
+not found in 107	func	FUN_00597ac0	00598C40	42	?FlushTranslucent@DirectX7Rasterizer@@UAEXXZ
+not found in 107	func	FUN_0059e8e0	0059FA10	50	?GetSkippedMipLevels@DirectX7Rasterizer@@UAEHPAX@Z
+not found in 107	func	FUN_00597b00	00598C80	51	?SwapBuffers@DirectX7Rasterizer@@UAEXXZ
+not found in 107	func	FUN_0059a050	0059B1D0	88	?BeginScene@DirectX7Rasterizer@@UAEXXZ
+no reader	stub	Err	004A09F0	0	?Game_ShowError@@YAXPAUEvGlob@@HHPBDZZ
+no reader	stub	S3F0	005AC470	0	?BeginFrame@Sub3A8@@QAEXXZ
+no reader	stub	S400	005AC480	0	?EndFrame@Sub3A8@@QAEXXZ
+no reader	bss	s_begin	0079CB94	24	_s_begin
+not found in 107	func	FUN_00597a40	00598BC0	90	?ApplyMaterialState@DirectX7Rasterizer@@UAEXH@Z
+not found in 107	func	FUN_00597760	005988E0	690	?ApplyTexturedState@DirectX7Rasterizer@@QAEXXZ
+not found in 107	func	FUN_00598720	005998A0	90	?vf088@DirectX7Rasterizer@@UAEXHH@Z
+no reader	bss	s_fan	0079C880	29	_s_fan
+not found in 107	func	FUN_00597d70	00598EF0	94	?DisableDepthBuffer@DirectX7Rasterizer@@UAEXXZ
+no reader	bss	s_zdis	0079C7DC	28	_s_zdis
+not found in 107	func	FUN_00597dd0	00598F50	98	?SetDepthWrite@DirectX7Rasterizer@@UAEXH@Z
+no reader	bss	s_zw	0079C7F8	39	_s_zw
+not found in 107	func	FUN_0059a0b0	0059B230	101	?EndScene@DirectX7Rasterizer@@UAEXXZ
+no reader	bss	s_end	0079CBAC	22	_s_end
+not found in 107	func	FUN_00599890	0059AA10	115	?SetFarClipDistance@DirectX7Rasterizer@@UAEXM@Z
+not found in 107	func	FUN_00599f20	0059B0A0	293	?BuildProjectionMatrix@DirectX7Rasterizer@@QAEXXZ
+not found in 107	func	FUN_0059bf20	0059D080	192	?ReleaseInterfaces@DirectX7Rasterizer@@QAEXXZ
+no reader	bss	s_proj	0079C914	33	_s_proj
+not found in 107	func	FUN_0059ea90	0059FBC0	160	?FlushOverbright@DirectX7Rasterizer@@UAEXXZ
+no reader	bss	s_ovb	0079D2B0	46	_s_ovb
+not found in 107	func	FUN_00597f70	005990F0	197	?SetMipMapLevel@DirectX7Rasterizer@@UAEXH@Z
+no reader	stub	Sd	005ABE40	0	??0Sub3A8@@QAE@XZ
+no reader	stub	Sx	005ABF00	0	??1Sub3A8@@QAE@XZ
+not found in 107	func	FUN_00597500	00598680	234	?Sleep@DirectX7Rasterizer@@UAEXXZ
+no reader	stub	O494	00494DE0	0	?SetDevice_494DE0@Obj0c@@QAEXH@Z
+no reader	bss	s_coop	0079C660	36	_s_coop
+no reader	bss	s_disp	0079C684	32	_s_disp
+not found in 107	func	FUN_00597b40	00598CC0	245	?ClearBuffers@DirectX7Rasterizer@@UAEXHG@Z
+no reader	bss	s_flip	0079C728	24	_s_flip
+no reader	bss	s_far	0079C740	47	_s_far
+no reader	bss	s_clr	0079C770	24	_s_clr
+not found in 107	func	FUN_0059e990	0059FAC0	250	?FlushSolid@DirectX7Rasterizer@@UAEXXZ
+no reader	bss	s_solid	0079D284	41	_s_solid
+not found in 107	func	FUN_00597e40	00598FC0	262	?SetDepthFunction@DirectX7Rasterizer@@UAEXI@Z
+not found in 107	func	FUN_005988c0	00599A40	281	?DrawLine@DirectX7Rasterizer@@UAEXPAUV3@@0H@Z
+no reader	bss	s_line	0079C8F8	26	_s_line
+not found in 107	func	FUN_00597c40	00598DC0	290	?SetDepthBufferMode@DirectX7Rasterizer@@UAEXH@Z
+no reader	bss	s_wbuf	0079C788	27	_s_wbuf
+no reader	bss	s_zen	0079C7A4	27	_s_zen
+no reader	bss	s_zdis2	0079C7C0	28	_s_zdis2
+not found in 107	func	FUN_0059eb30	0059FC60	293	?Flush2D@DirectX7Rasterizer@@UAEXXZ
+no reader	bss	s_2d	0079D2E0	38	_s_2d
+not found in 107	func	FUN_00494e20	00494E20	48	?SetColor@DirectX7Fog@@UAEXH@Z
+not found in 107	func	FUN_00494e90	00494E90	38	?Disable@DirectX7Fog@@UAEXXZ
+not found in 107	func	FUN_00494ec0	00494EC0	62	?Resume@DirectX7Fog@@UAEXXZ
+not found in 107	func	FUN_00494e50	00494E50	59	?Enable@DirectX7Fog@@UAEXH@Z
+not found in 107	func	FUN_00494d30	00494D30	114	??0DirectX7Fog@@QAE@H@Z
+no reader	bss	vt	00746888	4	??_7DirectX7Fog@@6B@
+not found in 107	func	FUN_00494b60	00494B60	114	??0DirectX6Fog@@QAE@H@Z
+not found in 107	func	FUN_004ea040	004E9EC0	17	?UpdateRiderPosition@FloatingPlatformSupport@@UAEXUElemSlot@@H@Z
+not found in 107	func	FUN_005e99c0	005EAA40	101	??0K5E99C0@@QAE@PAH@Z
+no reader	bss	vft_K5E99C0	00755668	4	??_7K5E99C0@@6B@
+no reader	bss	uvp_str_5E99C0	007A40E8	4	?g_strUseValveProcess_5E99C0@@3PADA
+not found in 107	func	FUN_00598780	00599900	90	?vf088@K598780@@UAEXHH@Z
+no reader	bss	s_fan_598780	0079C8A0	29	_s_fan_598780
+not found in 107	func	FUN_005954b0	00596620	16	??0Vc_5954B0@@QAE@XZ
+no reader	bss	vt_5954B0	00750C74	4	??_7Vc_5954B0@@6B@
+not found in 107	func	FUN_0053f490	005405A0	50	??0CachedStreamer@@QAE@US_0074DF68@@H@Z
+no reader	bss	vft_0074DF68	0074EF60	4	??_7CachedStreamer@@6B@
+not found in 107	func	FUN_0042be30	0042BE30	104	??0BookRitualEntry@@QAE@PAUOwn_00742BC8@@HH@Z
+not found in 107	func	FUN_0058b0b0	0058C1C0	3283	?ReportError@DirectXRasterizer@@QAEXH@Z
+not found in 107	func	FUN_0058afe0	0058C0F0	25	??0DirectXRasterizer@@QAE@XZ
+not found in 107	func	FUN_0058b030	0058C130	59	?SetMaterial@DirectXRasterizer@@UAEXH@Z
+not found in 107	func	FUN_0058b070	0058C170	59	?Set2DMaterial@DirectXRasterizer@@UAEXH@Z
+no reader	bss	f978_vft	00750970	4	??_7DirectXRasterizer@@6B@
+not found in 107	func	FUN_0065db10	0065EB10	34	?Terminate@SpiritReturn@@UAEXXZ
+not found in 107	func	FUN_00596b40	00597CC0	2486	?CreateAdditionalStateBlocks@Blocks_596B40@@QAEHH@Z
+not found in 107	func	FUN_0059eeb0	0059FFE0	949	?UpdateDebugScreen@Stats_59EEB0@@QAEXXZ
+no reader	bss	gen59EEB0_79C7E8	0079DB3C	5	?s_79C7E8@@3PADA
+no reader	bss	gen59EEB0_79C7F0	0079DB44	6	?s_79C7F0@@3PADA
+no reader	bss	gen59EEB0_79C7F8	0079DB4C	5	?s_79C7F8@@3PADA
+no reader	bss	gen59EEB0_79C800	0079DB54	5	?s_79C800@@3PADA
+no reader	bss	gen59EEB0_79C808	0079DB5C	5	?s_79C808@@3PADA
+no reader	bss	gen59EEB0_79C810	0079DB64	5	?s_79C810@@3PADA
+no reader	bss	gen59EEB0_79C818	0079DB6C	5	?s_79C818@@3PADA
+no reader	bss	gen59EEB0_79C820	0079DB74	5	?s_79C820@@3PADA
+no reader	bss	gen59EEB0_79C828	0079DB7C	5	?s_79C828@@3PADA
+no reader	bss	gen59EEB0_79C830	0079DB84	5	?s_79C830@@3PADA
+no reader	bss	gen59EEB0_79C838	0079DB8C	5	?s_79C838@@3PADA
+no reader	bss	gen59EEB0_79C840	0079DB94	5	?s_79C840@@3PADA
+no reader	bss	gen59EEB0_79C848	0079DB9C	5	?s_79C848@@3PADA
+no reader	bss	gen59EEB0_79C850	0079DBA4	5	?s_79C850@@3PADA
+no reader	bss	gen59EEB0_79C858	0079DBAC	5	?s_79C858@@3PADA
+no reader	bss	gen59EEB0_79C860	0079DBB4	5	?s_79C860@@3PADA
+no reader	bss	gen59EEB0_79C868	0079DBBC	5	?s_79C868@@3PADA
+no reader	bss	gen59EEB0_79C870	0079DBC4	5	?s_79C870@@3PADA
+no reader	bss	gen59EEB0_79C878	0079DBCC	5	?s_79C878@@3PADA
+not found in 107	func	FUN_0059e920	0059FA50	103	?GetMipLevelRange@DirectX7Rasterizer@@UAEXPAXPAH1@Z
+no reader	bss	ar_strmg	007A40E8	24	_str_MonsterGen_5E6860
+no reader	bss	ar_vtmg	00755668	4	??_7MGP_5E6860@@6B@
+not found in 107	func	FUN_005302e0	005313F0	87	?InitHashTable_5302E0@HMap_5302E0@@QAEXIH@Z
+not found in 107	func	FUN_00530340	00531450	102	?RemoveAll@HMap_5302E0@@QAEXXZ
+not found in 107	func	FUN_005303b0	005314C0	103	?NewAssoc@HMap_5302E0@@QAEPAUAssoc_5302E0@@XZ
+not found in 107	func	FUN_00530420	00531530	51	?GetAssocAt@HMap_5302E0@@QAEPAUAssoc_5302E0@@IPAI@Z
+not found in 107	func	FUN_005304c0	005315D0	401	?sweep@Cache_530460@@QAEHXZ
+not found in 107	func	FUN_0052fdc0	00530ED0	80	??1Pool_52FDC0@@QAE@XZ
+no reader	stub	s0052FE10	00530F20	0	??1Map_52F9E0@@QAE@XZ
+not found in 107	func	FUN_0053b040	0053C150	153	?RestartSwappedMusic@Snd_53A960@@QAEXXZ
+not found in 107	func	FUN_00530460	00531570	88	?ReleaseSound@Cache_530460@@QAEHPAURec_530460@@@Z
+not found in 107	func	FUN_00597af0	00598C70	11	?FlushLines@Cls_595E80@@QAEXXZ
+not found in 107	func	FUN_00598040	005991C0	246	?AllocTriangle@Cls_595E80@@QAEPAUBatch_595E80@@XZ
+not found in 107	func	FUN_00598140	005992C0	295	?AllocPolygon@Cls_595E80@@QAEPAUBatch_595E80@@H@Z
+not found in 107	func	FUN_00598270	005993F0	237	?AllocOverbrightTriangle@Cls_595E80@@QAEPAUBatch_595E80@@XZ
+not found in 107	func	FUN_005975f0	00598770	355	?Wake_5975F0@Cls_595E80@@QAEXXZ
+no reader	stub	r598480	00599600	0	?FlushBatches@Cls_595E80@@QAEXXZ
+no reader	stub	auto_005aad90	005ABE40	0	??0Sub3A8_595E80@@QAE@XZ
+no reader	stub	auto_004a0a30	004A09F0	0	?Game_ShowError@@YAXPAUEvGlob_595E80@@HHPBDZZ
+no reader	stub	auto_00494de0	00494DE0	0	?SetDevice_494DE0@Obj0c_595E80@@QAEXH@Z
+no reader	stub	auto_00595aa0	00596C20	0	?CreateChromakeyStateBlock@Cls_595E80@@QAEXXZ
+not found in 107	func	FUN_00596350	005974D0	572	?CreateSpecularStateBlock@Cls_595E80@@QAEPAXD@Z
+not found in 107	func	FUN_00596590	00597710	867	?CreateTexturedStateBlock@Cls_595E80@@QAEPAXD@Z
+not found in 107	func	FUN_00596900	00597A80	572	?CreateSolidColorStateBlock@Cls_595E80@@QAEPAXD@Z
+no reader	stub	auto_00596b40	00597CC0	0	?CreateAdditionalStateBlocks@Cls_595E80@@QAEHH@Z
+no reader	stub	auto_0059c4a0	0059D5C0	0	?CreateDirectDraw@Cls_595E80@@QAEXH@Z
+no reader	bss	auto_0079b2ac	0079C6A4	36	_s_pal_595E80
+not found in 107	func	FUN_0059ec60	0059FD90	51	?DirectX7_MatchZFormatCallback@@YGHPAURec32_59EC60@@0@Z
+not found in 107	func	FUN_0059bfe0	0059D140	593	?DeleteStateBlocks@Dev_59BFE0@@QAEXXZ
+not found in 107	func	FUN_0059ce10	0059DEB0	314	?CreatePrimarySurface@Dev_59BFE0@@QAEDXZ
+not found in 107	func	FUN_0059d6f0	0059E7A0	358	?ReloadTexture@Dev_59BFE0@@UAEPAUBObj_59D6F0@@PAU2@HH@Z
+not found in 107	func	FUN_0059cbd0	0059DC70	565	?CreateDepthBuffer@Dev_59BFE0@@QAEDD@Z
+no reader	stub	auto_004a0a30	004A09F0	0	?Game_ShowError@@YAXPAUEvGlob_59BFE0@@HHPBDZZ
+no reader	stub	auto_0059bf20	0059D080	0	?ReleaseInterfaces@Dev_59BFE0@@QAEXXZ
+no reader	bss	auto_0079baa4	0079CDF8	4	_s_noback_59
+no reader	bss	auto_0079ba70	0079CDC4	4	_s_noprimsys_59
+no reader	bss	auto_0079ba3c	0079CD90	4	_s_noprimvid_59
+not found in 107	func	FUN_0059de30	0059EF30	761	?FillTextureSurface_59DE30@Dev_59BFE0@@QAEXHHPAUBObj_59D6F0@@@Z
+no reader	stub	auto_0059dc40	0059ED10	0	?CreateTextureSurface_59DC40@Dev_59BFE0@@QAEPAUBObj_59D6F0@@HHPAXH@Z
+not found in 107	func	FUN_0059e630	0059F760	684	?CopyAlphaToSurface_59E630@Dev_59BFE0@@QAEXPAXPAUBObj_59D6F0@@@Z
+no reader	stub	auto_0059e100	0059F230	0	?ConvertSurface_59E100@Dev_59BFE0@@QAEXPAUBObj_59D6F0@@0@Z
+not found in 107	func	FUN_0059c650	0059D6F0	1406	?CreateDevice_59C650@Dev_59BFE0@@QAEDXZ
+no reader	stub	auto_0059ec60	0059FD90	0	_cbz_59ec60@8
+no reader	bss	auto_0079ba08	0079CD5C	4	_s_noattach_59
+no reader	bss	auto_0079b9bc	0079CD10	4	_s_nodesc_59
+no reader	bss	auto_0079b9e8	0079CD3C	4	_s_noz_59
+no reader	stub	s0058CB40	0058DC40	0	?SetStage0AddressU@C58D1C0@@QAEXH@Z
+no reader	stub	s0058CB80	0058DC80	0	?SetStage0AddressV@C58D1C0@@QAEXH@Z
+no reader	stub	s0058CC70	0058DD70	0	?SetStage0MagFilter@C58D1C0@@QAEXH@Z
+no reader	stub	s0058CCB0	0058DDB0	0	?SetStage0MinFilter@C58D1C0@@QAEXH@Z
+no reader	stub	s0058CCF0	0058DDF0	0	?SetStage0MipFilter@C58D1C0@@QAEXH@Z
+no reader	stub	s0058D0C0	0058E1C0	0	?SetStage1ColorOp@C58D1C0@@QAEXH@Z
+no reader	stub	s0058D140	0058E240	0	?FUN_0058d140@C58D1C0@@QAEXH@Z
+no reader	stub	s0058DB40	0058EC30	0	?SetStage0ColorArg1@C58D1C0@@QAEXH@Z
+no reader	stub	s0058DB80	0058EC70	0	?SetStage0ColorArg2@C58D1C0@@QAEXH@Z
+no reader	stub	s0058DBC0	0058ECB0	0	?SetStage0ColorOp@C58D1C0@@QAEXH@Z
+not found in 107	func	FUN_0058c7d0	0058D8D0	879	?ProbeTwoStageChromakey@Cls_58C410@@QAEDXZ
+no reader	bss	g990db8	00992118	4	?g_990db8_58C410@@3HA
+no reader	stub	auto_0058cb40	0058DC40	0	?SetStage0AddressU@Cls_58C410@@QAEXH@Z
+no reader	stub	auto_0058cb80	0058DC80	0	?SetStage0AddressV@Cls_58C410@@QAEXH@Z
+no reader	stub	auto_0058cc70	0058DD70	0	?SetStage0MagFilter@Cls_58C410@@QAEXH@Z
+no reader	stub	auto_0058ccb0	0058DDB0	0	?SetStage0MinFilter@Cls_58C410@@QAEXH@Z
+no reader	stub	auto_0058ccf0	0058DDF0	0	?SetStage0MipFilter@Cls_58C410@@QAEXH@Z
+no reader	stub	auto_0058d100	0058E200	0	?SetStage1AlphaArg2@Cls_58C410@@QAEXH@Z
+no reader	stub	auto_0058d140	0058E240	0	?SetStage1AlphaOp@Cls_58C410@@QAEXH@Z
+no reader	stub	auto_0058d180	0058E280	0	?SetStage1AddressU@Cls_58C410@@QAEXH@Z
+no reader	stub	auto_0058de80	0058EF70	0	?SetStage1MipFilter@Cls_58C410@@QAEXH@Z
+not found in 107	func	FUN_005aad60	005ABE10	24	_$E9@DirectX6TextureCache_5A9D50
+not found in 107	func	FUN_005ab650	005AC6D0	246	?InvalidateBitmap@Cache_5AB650@@QAEXH@Z
+not found in 107	func	FUN_005ab910	005AC990	72	?UpdateDebugScreen@Cache_5AB650@@QAEXXZ
+not found in 107	func	FUN_006434f0	006444F0	86	?RollStoneDamage@SpellStone_643350@@QAEHXZ
+not found in 107	func	FUN_00595270	005963E0	24	_$E4@DirectX6Rasterizer_593290
+not found in 107	func	FUN_00586490	005875A0	5	?DrawMesh@Obj_586490@@QAEDH@Z
+not found in 107	func	FUN_004e3c00	004E3A80	265	?Init@Ldr_4E3C00@@QAEXH@Z
+not found in 107	func	FUN_004e3be0	004E3A60	19	??0Ldr_4E3C00@@QAE@H@Z
+no reader	bss	g_98fb84	00990EE4	4	?g_98fb84@@3HA
+no reader	bss	g98fcb4_52B4E0	00991014	4	?g_98fcb4_52B4E0@@3HA
+not found in 107	func	FUN_00598360	005994E0	286	?AllocOverbrightPolygon@Cls_5952A0@@QAEPADH@Z
+not found in 107	func	FUN_005987e0	00599960	87	?DrawLineVertices@Cls_5952A0@@QAEXH@Z
+no reader	bss	sdraw	0079C8C0	26	_s_draw_5987E0
+no reader	stub	Err	004A09F0	0	?Game_ShowError_4A0A30@@YAXPAUEvGlob_5952A0@@HHPBDZZ
+no reader	stub	f480	00599600	0	?FlushBatches@Cls_5952A0@@QAEXXZ
+not found in 107	func	FUN_00595e80	00597000	1228	?CreateTwoStageChromakeyBlock@Cls_595E80@@QAEPAXD@Z
+no reader	stub	t5aaf60	005AC010	0	?GetTexture@Sub3A8_595E80@@QAEHPAX@Z
+no reader	bss	auto_00795308	007966D0	4	?fA_583E30@@3PADA
+no reader	bss	auto_00795338	00796700	4	?fB_583E30@@3PADA
+no reader	bss	auto_00795368	00796730	4	?fC_583E30@@3PADA
+no reader	bss	auto_00795398	00796760	4	?fD_583E30@@3PADA
+no reader	bss	auto_007953fc	007967C4	4	?fE_583E30@@3PADA
+no reader	bss	auto_00795430	007967F8	4	?fF_583E30@@3PADA
+no reader	bss	auto_00795324	007966EC	4	?tA_583E30@@3PADA
+no reader	bss	auto_00795354	0079671C	4	?tB_583E30@@3PADA
+no reader	bss	auto_00795384	0079674C	4	?tC_583E30@@3PADA
+no reader	bss	auto_007953b4	0079677C	4	?tD_583E30@@3PADA
+no reader	bss	auto_00795418	007967E0	4	?tE_583E30@@3PADA
+no reader	bss	auto_0079544c	00796814	4	?tF_583E30@@3PADA
+no reader	bss	auto_007953c8	00796790	4	?tG_583E30@@3PADA
+no reader	bss	auto_007953dc	007967A4	4	??_C@_0BN@GDAE@Can?8t?5get?5movie?5window?5size?$CB?$AA@
+no reader	bss	auto_00795464	0079682C	4	??_C@_0CL@OCAB@Unable?5to?5create?5graphbuilder?5fo@
+no reader	bss	auto_00795490	00796858	4	??_C@_0O@JGHE@Playing?5Movie?$AA@
+not found in 107	func	FUN_005aad90	005ABE40	186	??0DirectX7TextureCache@@QAE@XZ
+no reader	bss	auto_0074ffb0	00750F78	4	??_7DirectX7TextureCache@@6B@
+no reader	bss	c74ffb0_g131c708	0131DA68	4	?g_131c708@@3PAVDirectX7TextureCache@@A
+no reader	bss	auto_0074fbb8	00750B90	4	??_7DirectX7Rasterizer@@6B@
+no reader	stub	auto_0058b0b0	0058C1C0	0	?ReportError@DirectX7Rasterizer@@UAEXH@Z
+no reader	bss	auto_0074ffa8	00750F70	4	??_7DirectX6TextureCache@@6B@
+no reader	bss	g131c708_A8	0131DA68	4	?g_131c708_A8@@3PAVDirectX6TextureCache@@A
+no reader	stub	auto_0058b020	0058C1B0	0	??1DirectXRasterizeri@@UAE@XZ
+not found in 107	func	FUN_004945b0	004945B0	11	??1C4945B0@@UAE@XZ
+not found in 107	func	FUN_00494dd0	00494DD0	11	??1C494DD0@@UAE@XZ
+no reader	bss	vt_494DD0	00746888	4	??_7C494DD0@@6B@
+not found in 107	func	FUN_004a0a30	004A09F0	135	?Game_ShowError@@YAXPAUC_4A0990@@HHPBDZZ
+no reader	bss	err_buf	00850D68	4	?g_errbuf_4A0990@@3PADA
+no reader	bss	err_cap	007888D4	4	?g_errcap_4A0990@@3PADA
+not found in 107	func	FUN_0058b020	0058C1B0	7	??1X58B020@@UAE@XZ
+not found in 107	func	FUN_0059dc40	0059ED10	536	?CreateTextureSurface@DirectX7Rasterizer@@QAEPAXHHPAXH@Z
+no reader	bss	s_crsrc_59DC40	0079CE20	33	_s_crsrc_59DC40
+no reader	bss	s_pal_59DC40	0079CE44	43	_s_pal_59DC40
+no reader	bss	s_key_59DC40	0079CE70	44	_s_key_59DC40
+not found in 107	func	FUN_00595aa0	00596C20	113	?CreateChromakeyStateBlock@Cls_595620@@QAE_NXZ
+not found in 107	func	FUN_0059c4a0	0059D5C0	299	?CreateDirectDraw@Cls_595620@@QAE_NPAD@Z
+no reader	stub	a1	00597000	0	?CreateTwoStageChromakeyBlock@Cls_595620@@QAEHH@Z
+no reader	stub	a2	00596CA0	0	?CreateOneStageChromakeyBlock@Cls_595620@@QAEHH@Z
+no reader	bss	a3	00992118	4	?g_990db8@@3HA
+no reader	stub	a1	004A09F0	0	?Game_ShowError@@YAXPAUEvGlob_595620@@HHPBDZZ
+no reader	stub	a2	0059D080	0	?ReleaseInterfaces@Cls_595620@@QAEXXZ
+no reader	bss	s_createfail	0079CC20	4	?s_createfail_595620@@3PADA
+no reader	bss	s_fullfail	0079CC48	4	?s_fullfail_595620@@3PADA
+no reader	bss	s_d3dfail	0079CC74	4	?s_d3dfail_595620@@3PADA
+no reader	bss	iid1	00754160	16	?g_iid_dd7_595620@@3PAHA
+no reader	bss	iid2	00753F50	16	?g_iid_d3d7_595620@@3PAHA
+no reader	stub	cb	0059DFF0	0	?DirectX7_FindDeviceByNameCallback@@YGHPAX0000@Z
+not found in 107	func	FUN_0052fe10	00530F20	102	??1Map_52FE10@@QAE@XZ
+no reader	stub	auto_0053b040	0053C150	0	?RestartSwappedMusic@SndEng_536970@@QAEXXZ
+no reader	stub	auto_0058b020	0058C1B0	0	??1DirectXRasterizer@@UAE@XZ
+not found in 107	func	FUN_0042e520	0042E520	56	?Books_Close@@YAXXZ
+not found in 107	func	FUN_005ab3f0	005AC470	4	?BeginFrame@Cnt_5AB3F0@@QAEXXZ
+not found in 107	func	FUN_005952a0	00596410	501	??0Cls_5952A0@@QAE@H@Z
+no reader	stub	b58b020	0058C1B0	0	??1Base_5952A0@@QAE@XZ
+no reader	stub	e5954b0	00596620	0	??0Batch_5952A0@@QAE@XZ
+no reader	stub	c59d010	0059E0B0	0	?InitTextureFormats@Cls_5952A0@@QAEXXZ
+no reader	bss	vt5952A0	00750B90	4	??_7Cls_5952A0@@6B@
+no reader	bss	sgetd	0079D144	4	_s_getd_59E630
+no reader	bss	slockm	0079D174	4	_s_lockm_59E630
+no reader	bss	sunlm	0079D1AC	4	_s_unlm_59E630
+no reader	bss	satt	0079D1E4	4	_s_att_59E630
+no reader	bss	slock	0079D224	4	_s_lock_59E630
+no reader	bss	sunl	0079D254	4	_s_unl_59E630
+no reader	stub	t597760s	005AC010	0	?GetTexture@Sub3A8_597760@@QAEPAUTex_597760@@PAX@Z
+no reader	bss	s597lost	0079C6C8	4	_s_lost_597760
+no reader	bss	s597setcur	0079C6E8	4	_s_setcur_597760
+no reader	bss	s597stage1	0079C708	4	_s_stage1_597760
+not found in 107	func	FUN_00595500	00596670	274	??1DirectX7Rasterizer@@UAE@XZ
+no reader	stub	auto_0042e3c0	0042E3C0	0	?Books_Open@@YGXXZ
+not found in 107	func	FUN_0053f4f0	00540600	80	??1D53F4F0@@UAE@XZ
+no reader	bss	auto_0074df68	0074EF60	4	??_7D53F4F0@@6B@
+not found in 107	func	FUN_00595620	00596790	1162	?Initialize@Cls_5952A0@@QAEDHHH@Z
+not found in 107	func	FUN_005989e0	00599B60	2096	?EmitTriangle@K_5989E0@@QAEXPAUIn_5989E0@@00M@Z
+not found in 107	func	FUN_00599210	0059A390	1650	?EmitPolygon@K_599210@@QAEXHPAUIn_599210@@MD@Z
+not found in 107	func	FUN_0059b600	0059C760	1059	?SaveScreenshot@Cls_59A9A0@@UAEXPBD@Z
+no reader	bss	sf1	0079C4F0	44	_s_fmt1_5952A0
+no reader	bss	sf2	0079C51C	44	_s_fmt2_5952A0
+no reader	bss	spal	0079C570	28	_s_pal_5952A0
+no reader	bss	schr	0079C590	38	_s_chroma_5952A0
+no reader	bss	stex	0079C5B8	37	_s_tex_5952A0
+no reader	bss	sspec	0079C5E0	37	_s_spec_5952A0
+no reader	bss	ssol	0079C608	40	_s_solid_5952A0
+no reader	bss	sadd	0079C634	40	_s_add_5952A0
+no reader	stub	c59c2a0	0059D400	0	?ChooseDevice@Cls_5952A0@@SGPBDXZ
+no reader	stub	c59c4a0	0059D5C0	0	?CreateDirectDraw@Cls_5952A0@@QAEDPBD@Z
+no reader	stub	c595aa0	00596C20	0	?CreateChromakeyStateBlock@Cls_5952A0@@QAEDXZ
+no reader	stub	c596350	005974D0	0	?CreateSpecularStateBlock@Cls_5952A0@@QAEPAXH@Z
+no reader	stub	c596590	00597710	0	?CreateTexturedStateBlock@Cls_5952A0@@QAEPAXH@Z
+no reader	stub	c596900	00597A80	0	?CreateSolidColorStateBlock@Cls_5952A0@@QAEPAXH@Z
+no reader	stub	c596b40	00597CC0	0	?CreateAdditionalStateBlocks@Cls_5952A0@@QAEHH@Z
+no reader	stub	c494d30	00494D30	0	??0Obj0c_5952A0@@QAE@H@Z
+no reader	stub	c494de0	00494DE0	0	?SetDevice_494DE0@Obj0c_5952A0@@QAEXPAUDev_5952A0@@@Z
+no reader	stub	c5aad90	005ABE40	0	??0Sub3A8_5952A0@@QAE@XZ
+no reader	bss	O1e_79b4c8	0079C8C0	4	_s_wire_599210
+no reader	bss	O1e_79b4e4	0079C8DC	4	_s_wire2_599210
+no reader	bss	s_lf59B7CC	0079CBC4	4	_s_lockfail_59B7CC
+no reader	bss	auto_0079b998	0079CCEC	4	_s_noalpha_59
+no reader	bss	auto_0079b96c	0079CCC0	4	_s_nockey_59
+no reader	bss	auto_0079b944	0079CC98	4	_s_noopq_59
+not found in 107	func	FUN_005aa1d0	005AB290	269	??1DirectX6TextureCache@@UAE@XZ
+not found in 107	func	FUN_005aae50	005ABF00	269	??1DirectX7TextureCache@@UAE@XZ
+not found in 107	func	FUN_005c3460	005C44E0	324	??0GumpDispatcher@@QAE@XZ
+no reader	stub	z27c_5952a0	00596410	0	??0Dev59_Z27c@@QAE@H@Z
+not found in 107	func	FUN_0053f2c0	005403D0	7	??1D53F2C0_O2g@@UAE@XZ
+no reader	bss	auto_00990410	00991770	4	?g_990410_52F5A0@@3HA
+no reader	bss	auto_0099045c	009917BC	4	?g_99045c_52F5A0@@3HA
+no reader	bss	auto_009904a8	00991808	4	?g_9904a8_52F5A0@@3HA
+no reader	bss	auto_009904f4	00991854	4	?g_9904f4_52F5A0@@3HA
+not found in 107	func	FUN_0059ba30	0059CB90	1255	?CaptureScreen@DirectX7Rasterizer@@UAEID@Z
+not found in 107	func	FUN_0059d840	0059E910	1020	?DecodeTexture@DirectX7Rasterizer@@UAEPAIIH@Z
+not found in 107	func	FUN_0059e100	0059F230	1316	?ConvertSurface@K_59E100@@QAEXPAUSurf_O1e@@0@Z
+no reader	bss	s_lf59B7EC	0079CBE4	4	_s_lockfail_59B7EC
+no reader	stub	X1a_f59d580	0059E630	0	?CreateDecompressedSurface@DirectX7Rasterizer@@QAEPAUDDS2_X1b@@HH@Z
+no reader	bss	O1e_getdesc_59E100	0079CF00	49	_s_getdesc_59E100
+no reader	bss	O1e_blt_59E100	0079CF34	26	_s_blt_59E100
+no reader	bss	O1e_lsm_59E100	0079CF50	38	_s_lsm_59E100
+no reader	bss	O1e_ldm_59E100	0079CF78	43	_s_ldm_59E100
+no reader	bss	O1e_usm_59E100	0079CFA4	40	_s_usm_59E100
+no reader	bss	O1e_udm_59E100	0079CFD0	45	_s_udm_59E100
+no reader	bss	O1e_gas_59E100	0079D000	45	_s_gas_59E100
+no reader	bss	O1e_gad_59E100	0079D030	51	_s_gad_59E100
+no reader	bss	O1e_blt1_59E100	0079D064	45	_s_blt1_59E100
+no reader	bss	O1e_ls_59E100	0079D094	38	_s_ls_59E100
+no reader	bss	O1e_ld_59E100	0079D0BC	43	_s_ld_59E100
+no reader	bss	O1e_us_59E100	0079D0E8	40	_s_us_59E100
+no reader	bss	O1e_ud_59E100	0079D114	45	_s_ud_59E100
+no reader	bss	S_s_78F6D4	00790A9C	4	?s_78F6D4_51D250@@3PADA
+no reader	bss	S_s_78F6F0	00790AB8	4	?s_78F6F0_51D250@@3PADA
+no reader	stub	auto_0042be30	0042BE30	0	??0D90_O5c@@QAE@PAVWin_O5c@@HH@Z
+no reader	bss	auto_00990efc	0099225C	4	?g_990efc@@3PADA
+not found in 107	func	FUN_0061a920	0061B950	1003	?GiveItemQuantity@Conv_61A920@@QAEXPAUEv_61A920@@HH@Z
+not found in 107	func	FUN_0059a9a0	0059BB20	2120	?DrawMesh@K_O6k@@UAE_NPAUObj_O6k@@@Z
+not found in 107	func	FUN_0059a120	0059B2A0	2169	?ClassifyMeshBounds@K_O6k@@QAEHPAUObj_O6k@@@Z
+no reader	bss	O6k_fog	00AF7440	12000	_g_fog_O6k
+no reader	bss	O6k_inv	00AFA320	12000	_g_inv_O6k
+not found in 107	func	FUN_004eaa80	004EA900	2568	?vf00c@Mv_4EB490@@UAEHUP3_4EB490@@UQ_4EB490@@@Z
+not found in 107	func	FUN_00598480	00599600	672	?FlushBatches@Dev_598480@@QAEXXZ
+not found in 107	func	FUN_0059c2a0	0059D400	434	?ChooseDevice_59C2A0@@YGPADXZ
+not found in 107	func	FUN_0059cf50	0059DFF0	190	?DirectX7_FindDeviceByNameCallback@@YGHPAUG4_59CF50@@PBD1PAUDDCtx_59CF50@@H@Z
+no reader	bss	o10b_598480_s1	0079C820	30	_s_tri1_598480
+no reader	bss	o10b_598480_s2	0079C840	30	_s_tri2_598480
+no reader	bss	o10b_598480_s3	0079C860	30	_s_tri3_598480
+no reader	stub	o10b_598480_err	004A09F0	0	?Game_ShowError_4A0A30@@YAXPAUEvGlob_598480@@HHPBDZZ
+no reader	bss	s_getsrc	0079CE9C	4	_s_getsrc_59DE30
+no reader	bss	s_lockmip	0079CEC8	4	_s_lockmip_59DE30
+no reader	bss	o10b_0079bac4	0079CE18	8	?s_fmt_59CF50@@3PADA
+no reader	bss	o10b2_0079b854	0079CC04	4	_s_choosedev_59
+not found in 107	func	FUN_0044d6a0	0044D6A0	591	?Item_TryPlaceInView@@YIDPAUEs_O10c@@PAUP3_O10c@@PAUQ_O10c@@1@Z
+no reader	bss	auto_00788c48	00789C48	4	??_C@_0DH@BEIE@Too?5many?5nearby?5items?5?9?9?5unrecov@
+no reader	stub	auto_004a0a30	004A09F0	0	?Game_ShowError@@YAXPAUEv_4C2630@@HHPBDZZ
+no reader	stub	553b80j_s1	004E3A60	0	??0LdA_553B80j@@QAE@H@Z
+not found in 107	func	FUN_0042e3c0	0042E3C0	345	?Books_Open@@YIXXZ
+not found in 107	func	FUN_005ab400	005AC480	580	?EndFrame@Cache_5AB400@@QAEXXZ
+no reader	stub	auto_005ab650	005AC6D0	0	?InvalidateBitmap@Cache_5AB400@@QAEXH@Z
+not found in 107	func	FUN_005aaf60	005AC010	1119	?GetTexture@Cache_5AAA50@@QAEPAUSurf_5AAF60@@PAUReq_5AAF60@@@Z
+not found in 107	func	FUN_00595b20	00596CA0	854	?CreateOneStageChromakeyBlock@Cls_5952A0@@QAEHD@Z
+no reader	stub	err	004A09F0	0	?Game_ShowError@@YAXPAUGlob_5AAF60@@HHPBDZZ
+no reader	bss	sun	0079E6D0	35	_s_unable_5AAF60
+no reader	stub	s3a8	005AC010	0	?GetTexture@Sub3A8_5952A0@@QAEHPAX@Z
+not found in 107	func	FUN_00599910	0059AA90	1550	?SetDisplayMode_599910@K_599910@@QAEXHHH@Z
+no reader	bss	v119a_lit_007951dc	007965A4	4	??_C@_0BK@DPOI@Couldn?8t?5get?5display?5mode?$AA@_007951DC
+no reader	bss	v119a_lit_0079520c	007965D4	4	??_C@_0BO@GHNH@Couldn?8t?5set?5CooperativeLevel?$AA@_0079520C
+no reader	bss	v119a_lit_00795240	00796608	4	??_C@_0CO@ELNO@Couldn?8t?5create?5DirectDraw?5Surfa@_00795240
+no reader	bss	v119a_lit_00795284	0079664C	4	??_C@_0DA@ODAF@Couldn?8t?5set?5display?5mode?5to?5640@_00795284
+no reader	bss	v119a_lit_007952c8	00796690	4	??_C@_0DJ@FNE@DirectDraw?5surface?5went?5away?5whi@_007952C8
+no reader	bss	v119a_lit_007951c8	00796590	4	??_C@_0BB@FPGF@DirectDraw?5Error?$AA@_007951C8
+no reader	bss	v119a_lit_007951f8	007965C0	4	??_C@_0BB@FPGF@DirectDraw?5Error?$AA@_007951F8
+no reader	bss	v119a_lit_0079522c	007965F4	4	??_C@_0BB@PJMM@Ultima?5IX?5Error?$CB?$AA@_0079522C
+no reader	bss	v119a_lit_00795270	00796638	4	??_C@_0BB@PJMM@Ultima?5IX?5Error?$CB?$AA@_00795270
+no reader	bss	v119a_lit_007952b4	0079667C	4	??_C@_0BB@PJMM@Ultima?5IX?5Error?$CB?$AA@_007952B4
+no reader	stub	O1e_bfe0_599910	0059D140	0	?DeleteStateBlocks@K_599910@@QAEXXZ
+no reader	stub	O1e_ce10_599910	0059DEB0	0	?CreatePrimarySurface@K_599910@@QAEDXZ
+no reader	stub	O1e_cbd0_599910	0059DC70	0	?CreateDepthBuffer@K_599910@@QAEDD@Z
+no reader	stub	O1e_c650_599910	0059D6F0	0	?CreateDevice_59C650@K_599910@@QAEDXZ
+no reader	bss	v119a_lit_0079b584	0079C97C	4	??_C@_0BI@BBL@Unable?5to?5set?5Viewport?$CB?$AA@_0079B584
+no reader	bss	v119a_lit_0079b5c0	0079C9B8	4	??_C@_0BK@JNHF@Unable?5to?5set?5shade?5mode?$CB?$AA@_0079B5C0
+no reader	bss	v119a_lit_0079b668	0079CA60	4	??_C@_0BL@DJCA@Unable?5to?5set?5Z?5Bias?5to?50?$CB?$AA@_0079B668
+no reader	bss	v119a_lit_0079b568	0079C960	4	??_C@_0BL@HOBE@Unable?5to?5create?5Z?5Buffer?$CB?$AA@_0079B568
+no reader	bss	v119a_lit_0079b5dc	0079C9D4	4	??_C@_0BM@JBID@Unable?5to?5set?5Culling?5mode?$CB?$AA@_0079B5DC
+no reader	bss	v119a_lit_0079b684	0079CA7C	4	??_C@_0BN@MLNJ@Unable?5to?5disable?5Color?5Key?$CB?$AA@_0079B684
+no reader	bss	v119a_lit_0079b6c4	0079CABC	4	??_C@_0BO@CIDK@Unable?5to?5disable?5Alpha?5Test?$CB?$AA@_0079B6C4
+no reader	bss	v119a_lit_0079b6a4	0079CA9C	4	??_C@_0BO@NHJF@Unable?5to?5enable?5Alpha?5Blend?$CB?$AA@_0079B6A4
+no reader	bss	v119a_lit_0079b730	0079CB28	4	??_C@_0CA@NLM@Unable?5to?5disable?5D3D?5Lighting?$CB?$AA@_0079B730
+no reader	bss	v119a_lit_0079b710	0079CB08	4	??_C@_0CA@NMNH@Unable?5to?5disable?5D3D?5Clipping?$CB?$AA@_0079B710
+no reader	bss	v119a_lit_0079b59c	0079C994	4	??_C@_0CB@GNNL@Unable?5to?5set?5Projection?5Matrix?$CB@_0079B59C
+no reader	bss	v119a_lit_0079b778	0079CB70	4	??_C@_0CC@DFOK@Unable?5to?5create?5Direct3D?5Device@_0079B778
+no reader	bss	v119a_lit_0079b644	0079CA3C	4	??_C@_0CC@ENJH@Unable?5to?5set?5ZFunc?5to?5LESSEQUAL@_0079B644
+no reader	bss	v119a_lit_0079b620	0079CA18	4	??_C@_0CC@FAMK@Unable?5to?5enable?5Z?5Buffer?5Writes@_0079B620
+no reader	bss	v119a_lit_0079b750	0079CB48	4	??_C@_0CH@IHDF@Unable?5to?5set?5Update?5Extents?5to?5@_0079B750
+no reader	bss	v119a_lit_0079b540	0079C938	4	??_C@_0CI@BKGO@Unable?5to?5set?5Display?5Mode?5to?5?$CFd@_0079B540
+no reader	bss	v119a_lit_0079b5f8	0079C9F0	4	??_C@_0CI@EHE@Unable?5to?5set?5Perspective?5Textur@_0079B5F8
+no reader	bss	v119a_lit_0079b6e4	0079CADC	4	??_C@_0CK@MKHN@Unable?5to?5set?5Alpha?5Reference?5va@_0079B6E4
+not found in 107	func	FUN_00494de0	00494DE0	61	?SetDevice_494DE0@Obj0c_494C10@@QAEXPAUCom7_494C10@@@Z
+not found in 107	func	FUN_0052fef0	00531000	999	?GetSound@Cache_530460@@QAEHIPAPAX@Z
+no reader	stub	auto_0053f490	005405A0	0	??0Handle_52FEF0@@QAE@UVal_52FEF0@@PAX@Z
+no reader	stub	O12e_58d0c0	0058E1C0	0	?SetStage1ColorOp@R_58CE40@@QAEXH@Z
+no reader	stub	O12e_58d140	0058E240	0	?SetStage1AlphaOp@R_58CE40@@QAEXH@Z
+no reader	bss	auto_0098fbd0	00990F30	4	?g_98fbd0@@3HA
+not found in 107	func	FUN_004e3bc0	004E3A40	18	??0Ldr_D2c@@QAE@XZ
+not found in 107	func	FUN_004e3f70	004E3DF0	26	?IsMeshLoaded@@YGHH@Z
+no reader	stub	D2c_004E3C00_f4e3c00Ldr_D2cQAEXHZ	004E3A80	0	?Init_4E3C00@Ldr_D2c@@QAEXH@Z
+not found in 107	func	FUN_0052f810	00530920	42	??0Ref_D2f@@QAE@ABV0@@Z
+not found in 107	func	FUN_0052f840	00530950	43	??0Ref_D2f@@QAE@ABUSb_D2f@@PAX@Z
+not found in 107	func	FUN_0052f870	00530980	16	?Clear_52F870@Ref_D2f@@QAEXXZ
+not found in 107	func	FUN_0052f880	00530990	42	??4Ref_D2f@@QAEAAV0@ABV0@@Z
+not found in 107	func	FUN_0052f8b0	005309C0	22	?IsSameSound@Ref_D2f@@QBE_NABV1@@Z
+not found in 107	func	FUN_0052f8d0	005309E0	15	?IsLowerThan@Ref_D2f@@QBE_NABV1@@Z
+not found in 107	func	FUN_0052f8e0	005309F0	17	?AddTime@Ref_D2f@@QAEHH@Z
+not found in 107	func	FUN_0052f900	00530A10	8	?AddUser@Ref_D2f@@QAEHXZ
+not found in 107	func	FUN_0052f910	00530A20	8	?RemoveUser@Ref_D2f@@QAEHXZ
+not found in 107	func	FUN_0053f280	00540390	23	??0RecM_D2gb@@QAE@XZ
+no reader	bss	D2g_0074DF38__7RecM_D2gb6B	0074EF30	4	??_7RecM_D2gb@@6B@
+not found in 107	func	FUN_0058bff0	0058D0F0	19	?DirectX6_ShowDebugScreen@@YAXXZ
+not found in 107	func	FUN_0058c010	0058D110	19	?DirectX6_HideDebugScreen@@YAXXZ
+not found in 107	func	FUN_00597a20	00598BA0	23	?ApplySolidColorState@Dev_597A20_D3c@@QAEXXZ
+not found in 107	func	FUN_00598840	005999C0	125	?DrawLineFromTwoVertices@Dev_597A20_D3c@@QAEXPBUVtx_58BFF0_D3c@@0@Z
+not found in 107	func	FUN_0059c240	0059D3A0	91	?DirectX7_BitDepthFromFlags@@YGHI@Z
+no reader	stub	D3c_004A0A30_Err4a0a30_D3cYAXPAUEv_58	004A09F0	0	?Game_ShowError@@YAXPAUEv_58BFF0_D3c@@HHPBDZZ
+no reader	bss	D3c_0079B4E4_s_79B4E4_D3c3PADA	0079C8DC	4	?s_79B4E4_D3c@@3PADA
+not found in 107	func	FUN_0065f7e0	006607E0	1	?Usecode_UseMalchir@@YAXXZ
+not found in 107	func	FUN_005a9e30	005AAEF0	15	?TextureCache_ShowDebugScreen@@YAXXZ
+not found in 107	func	FUN_005a9e40	005AAF00	16	?TextureCache_HideDebugScreen@@YAXXZ
+no reader	bss	D3d_0131C708_g_131c708_D3d3PAUDev_5A9	0131DA68	4	?g_131c708_D3d@@3PAUDev_5A9E30_D3d@@A
+not found in 107	func	FUN_00595290	00596400	10	_$E2@DirectX6Rasterizer_593290
+no reader	stub	imp_ddcreateex118	005C4238	0	_DirectDrawCreateEx@16
+no reader	bss	lit118_0079C4C8	0079C4C8	37	??_C@_0CF@v118@Unable?5to?5initialize?5Direct3D?5De@_0079C4C8
+no reader	bss	lit118_0079C548	0079C548	37	??_C@_0CF@v118b@Unable?5to?5initialize?5Direct3D?5De@_0079C548

@@ -1,0 +1,140 @@
+# conversation of Meranthon as a state machine with 22 states; changes the maximum mana, sets 7 story flags. Out of your own copy of the game: do not publish this file.
+conversation Meranthon
+program 6A97B0
+person Meranthon = 54
+person Liselle = 157
+
+step 102            # started by the game
+    Liselle aside: @7E9804
+    end
+
+step 103            # started by the game
+    Meranthon aside: @7E97EC
+    end
+
+step 1              # spoken to
+    if flag 96 ({F96}) and flag 97 ({F97})
+        if flag 95 ({F95})
+            go 4
+        go 6
+    go 5
+
+step 5              # from 1
+    if flag 147 ({F147})
+        Meranthon: @7E9794
+        reply [negate_a] @7E9758 -> 10
+        reply [nod] @7E9778 -> 11
+        ask
+    go 15
+
+step 15             # from 5
+    Meranthon: @7E9748
+    Avatar [bow]: @7E9728
+    Meranthon: @7E9704
+    set flag 96 ({F96})
+    reply [wave] @7E9134 -> 7
+    reply [nod_c] @7E92B4 -> 12
+    reply [shrug] @7E96EC -> 9
+    ask
+
+step 8              # from 9, 12
+    Meranthon: @7E96A8
+    Meranthon: @7E9638
+    Meranthon: @7E95E0
+    Meranthon: @7E954C
+    Meranthon: @7E94B8
+    journal: @7E9418
+    reply [negate_a] @7E9758 -> 10
+    reply [nod] @7E9778 -> 11
+    ask
+
+step 10             # from 5, 8
+    set flag 147 ({F147})
+    Meranthon: @7E93DC
+    end
+
+step 11             # from 5, 8
+    set flag 97 ({F97})
+    Meranthon: @7E93A8
+    end
+
+step 9              # from 12, 15
+    Meranthon: @7E9338
+    Meranthon: @7E92E4
+    reply [wave] @7E9134 -> 7
+    reply [nod_c] @7E92B4 -> 12
+    reply [worry] @7E92D0 -> 8
+    ask
+
+step 12             # from 9, 15
+    Meranthon: @7E9268
+    Meranthon: @7E9210
+    journal once 704: @7E916C
+    reply [wave] @7E9134 -> 7
+    reply [shrug] @7E9150 -> 8
+    reply [shrug] @7E96EC -> 9
+    ask
+
+step 4              # from 1
+    Liselle [bow]: @7E909C
+    Meranthon: @7E9080
+    if not flag 511
+        set flag 511
+        change mana of Avatar for good by 1
+        end
+    end
+
+step 6              # from 1
+    Liselle [insist_c]: @7E9054
+    Avatar [insist]: @7E9024
+    Liselle [negate]: @7E8FA0
+    Avatar: @7E8F38
+    Avatar: @7E8EC8
+    Liselle [insist_c]: @7E8E48
+    reply [negate] @7E8E24 -> 14
+    reply @7E8E3C -> 13
+    ask
+
+step 13             # from 6
+    set flag 111 ({F111})
+    end
+
+step 100            # started by the game
+    Liselle: @7E8DD0
+    Liselle [excited]: @7E8D6C
+    Meranthon [negate]: @7E8CF0
+    same as step 101
+
+step 101            # from 100
+    set flag 95 ({F95})
+    go 26
+
+step 14             # from 6
+    Liselle [anger]: @7E8CC8
+    set flag 94 ({F94})
+    end
+
+step 26             # from 101
+    run trigger 2 of Meranthon
+    end
+
+step 104            # started by the game
+    Meranthon aside: @7E8CAC
+    end
+
+step 105            # started by the game
+    Liselle aside: @7E8C70
+    Liselle aside: @7E8C10
+    Liselle aside [cry]: @7E8BFC
+    journal: @7E8B98
+    go 25
+
+step 25             # from 105
+    run trigger 1 of Meranthon
+    end
+
+step 7              # from 9, 12, 15
+    end
+
+step 106            # started by the game
+    end

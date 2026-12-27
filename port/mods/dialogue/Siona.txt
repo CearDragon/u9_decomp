@@ -1,0 +1,144 @@
+# conversation of Siona as a state machine with 23 states; gives Stones Music, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Siona
+program 6E65A0
+person Siona = 283
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        if flag 280 ({F280})
+            go 10
+        Siona: @812620
+        end
+    Siona: @7D2670
+    go 4
+
+step 4              # from 1
+    reply [bow] @7B3E24 -> 5
+    reply [shrug] @8125FC -> 7
+    if not flag 404 ({F404})
+        reply @7AF3F4 -> 6
+    ask
+
+step 5              # from 4, 6, 7, 12, 14, 15, 19, 21 ..
+    Siona: @7F3F38
+    end
+
+step 6              # from 4, 7
+    set flag 404 ({F404})
+    Siona [introduce]: @812598
+    reply [bow] @7B3E24 -> 5
+    reply [shrug] @8125FC -> 7
+    ask
+
+step 7              # from 4, 6
+    Siona [nod]: @81252C
+    Avatar: @812500
+    Siona [nod_b]: @8124B4
+    reply [bow] @7B3E24 -> 5
+    if flag 404 ({F404})
+        reply @7AF3F4 -> 6
+    ask
+
+step 100            # started by the game
+    if flag 2 ({F2})
+        go 8
+    go 9
+
+step 10             # from 1
+    if flag 281 ({F281})
+        go 19
+    if flag 282 ({F282})
+        go 11
+    go 12
+
+step 12             # from 10
+    Siona [greet]: @812484
+    reply [bow] @7B3E24 -> 5
+    reply [nod_c] @812458 -> 13
+    reply [shrug] @812470 -> 14
+    if not flag 404 ({F404})
+        reply @7AF3F4 -> 23
+    ask
+
+step 23             # from 12
+    set flag 404 ({F404})
+    Siona [introduce]: @812598
+    reply [bow] @7B3E24 -> 5
+    reply [nod_c] @812458 -> 13
+    reply [shrug] @812470 -> 14
+    ask
+
+step 14             # from 12, 23
+    Siona [negate_a]: @8123C0
+    Siona: @812394
+    reply [bow] @7B3E24 -> 5
+    reply [nod] @81236C -> 13
+    ask
+
+step 13             # from 12, 14, 23
+    Siona: @8122E4
+    Siona [nod_c]: @8122B0
+    go 20
+
+step 20             # from 13
+    run trigger 1 of Siona
+    go 21
+
+step 21             # from 20
+    reply [bow] @7B3E24 -> 5
+    reply [negate_a] @811E4C -> 15
+    reply [nod_c] @812214 -> 16
+    ask
+
+step 15             # from 19, 21
+    Siona [insist_a]: @812230
+    set flag 281 ({F281})
+    reply [bow] @7B3E24 -> 5
+    reply [nod_c] @812214 -> 16
+    ask
+
+step 16             # from 15, 19, 21
+    Siona [nod]: @812170
+    give Avatar item 5467 ({I5467}) quality 213
+    set flag 282 ({F282})
+    if flag 281 ({F281})
+        clear flag 281 ({F281})
+    go 22
+
+step 22             # from 16
+    run trigger 2 of Siona
+    end
+
+step 101            # started by the game
+    if flag 283 ({F283})
+        go 17
+    go 18
+
+step 17             # from 101
+    Siona: @81213C
+    Siona [take]: @812098
+    Avatar [give]: @803968
+    journal once 596: @811F98
+    end
+
+step 18             # from 101
+    Siona [take]: @811EFC
+    Avatar [give]: @803968
+    end
+
+step 19             # from 10
+    Siona [greet]: @811E7C
+    reply [bow] @7B3E24 -> 5
+    reply [negate_a] @811E4C -> 15
+    reply [nod_c] @812214 -> 16
+    ask
+
+step 11             # from 10
+    Siona [greet]: @811DCC
+    end
+
+step 8              # from 100
+    end
+
+step 9              # from 100
+    end

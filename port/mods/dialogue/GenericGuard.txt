@@ -1,0 +1,61 @@
+# conversation of GenericGuard as a state machine with 5 states. Out of your own copy of the game: do not publish this file.
+conversation GenericGuard
+program 68C2D0
+person GenericGuard = 302
+
+step 4              # from 1
+    random
+        option
+            GenericGuard: @7D2B20
+            end
+        option
+            GenericGuard: @7D2B0C
+            end
+        option
+            GenericGuard: @7D2AF4
+            end
+        option
+            if flag 2 ({F2})
+                GenericGuard: @7D2AD4
+                end
+            GenericGuard: @7D2ABC
+            end
+        option
+            GenericGuard: @7D2A90
+            end
+
+step 2              # started by the game
+    random
+        option
+            if flag 2 ({F2})
+                GenericGuard aside: @7D2A30
+                end
+            GenericGuard aside: @7D2A20
+            end
+        option
+            if flag 2 ({F2})
+                GenericGuard aside: @7D2A54
+                end
+            GenericGuard aside: @7D2A44
+            end
+        option
+            if flag 2 ({F2})
+                if hour >= 1700
+                    GenericGuard aside: @7D2A78
+                    end
+                GenericGuard aside: @7D2A64
+                end
+            if hour >= 1700
+                GenericGuard aside: @7D2478
+                end
+            GenericGuard aside: @7D2468
+            end
+
+step 1              # spoken to
+    if speaker in region 42
+        if not flag 78 ({F78})
+            GenericGuard: @7D29D8
+            end
+        GenericGuard: @7D29A0
+        end
+    go 4

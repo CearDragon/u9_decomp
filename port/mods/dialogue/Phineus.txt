@@ -1,0 +1,216 @@
+# conversation of Phineus as a state machine with 31 states; takes Gold, trains, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Phineus
+program 6D9150
+person Phineus = 344
+
+step 100            # started by the game
+    Phineus aside: @80ADBC
+    end
+
+step 1              # spoken to
+    if flag 768
+        go 26
+    if flag 160 ({F160})
+        if flag 161 ({F161})
+            if flag 162 ({F162})
+                go 4
+            go 5
+        go 6
+    go 7
+
+step 7              # from 1
+    if flag 370 ({F370})
+        Phineus: @80AD80
+        reply [negate_a] @7B5060 -> 8
+        reply [nod] @80AD64 -> 9
+        ask
+    set flag 370 ({F370})
+    Phineus [greet]: @80AD08
+    reply [negate_a] @7B5060 -> 8
+    reply [shrug] @80ACAC -> 14
+    reply [insist_a] @80ACCC -> 13
+    ask
+
+step 6              # from 1
+    Phineus [greet]: @80AC50
+    reply [negate_a] @80ABFC -> 10
+    reply [nod] @80AD64 -> 9
+    ask
+
+step 5              # from 1
+    Phineus [greet]: @80AC24
+    reply [negate_a] @80ABFC -> 10
+    reply [nod] @80AD64 -> 9
+    ask
+
+step 8              # from 7, 13
+    Phineus [nod]: @80ABB4
+    end
+
+step 13             # from 7
+    Phineus [shrug]: @80AB2C
+    reply [negate_a] @7B5060 -> 8
+    reply [shrug] @80ACAC -> 14
+    ask
+
+step 14             # from 7, 13
+    Phineus [nod_c]: @80AA98
+    Phineus [lecture]: @80A9CC
+    reply [negate_a] @80ABFC -> 10
+    reply [nod] @80AD64 -> 9
+    ask
+
+step 10             # from 5, 6, 14
+    Phineus [shrug]: @80A954
+    end
+
+step 9              # from 5, 6, 7, 14, 24, 25, 26
+    if flag 160 ({F160})
+        if flag 161 ({F161})
+            if Avatar dexterity < 3
+                go 28
+            go 27
+        if Avatar dexterity < 2
+            go 28
+        go 27
+    if Avatar dexterity < 1
+        go 28
+    go 27
+
+step 28             # from 9
+    random
+        option
+            Phineus [apology]: @80A844
+            end
+        option
+            Phineus [negate_a]: @80A8F4
+            end
+
+step 27             # from 9
+    if flag 160 ({F160})
+        if flag 161 ({F161})
+            Phineus: @80A82C
+            if Avatar amount of item 908 ({I908}) >= 5000
+                reply @80A7EC -> 15
+                reply @80A80C -> 19
+                ask
+            Avatar: @80A7CC
+            Phineus: @80A790
+            end
+        Phineus: @80A778
+        if Avatar amount of item 908 ({I908}) >= 2000
+            reply @80A7EC -> 15
+            reply @80A80C -> 18
+            ask
+        Avatar: @80A7CC
+        Phineus: @80A790
+        end
+    Phineus: @80A760
+    if Avatar amount of item 908 ({I908}) >= 300
+        reply [negate_a] @80A7EC -> 15
+        reply [nod_a] @80A80C -> 17
+        ask
+    Avatar: @80A7CC
+    Phineus: @80A790
+    end
+
+step 17             # from 27
+    Phineus: @80A744
+    Avatar [nod]: @80A724
+    Phineus [insist_a]: @80A684
+    reply [negate_a] @80A7EC -> 15
+    reply [nod_b] @80A670 -> 21
+    ask
+
+step 18             # from 27
+    Phineus [nod]: @80A630
+    reply [negate_a] @80A7EC -> 15
+    reply [nod_b] @80A670 -> 22
+    ask
+
+step 19             # from 27
+    Phineus [nod]: @80A5FC
+    reply [negate_a] @80A7EC -> 15
+    reply [nod_b] @80A670 -> 23
+    ask
+
+step 21             # from 17
+    gesture Phineus give
+    gesture Avatar take
+    take from Avatar amount 300 of item 908 ({I908})
+    special function 12 0
+    Phineus: @80A5B0
+    Phineus: @80A5A0
+    go 29
+
+step 22             # from 18
+    gesture Phineus give
+    gesture Avatar take
+    take from Avatar amount 2000 of item 908 ({I908})
+    special function 12 0
+    Phineus: @80A5B0
+    Phineus: @80A594
+    go 29
+
+step 23             # from 19
+    gesture Phineus give
+    gesture Avatar take
+    take from Avatar amount 5000 of item 908 ({I908})
+    special function 12 0
+    Phineus: @80A5B0
+    Phineus: @80A594
+    go 29
+
+step 29             # from 21, 22, 23
+    set flag 768
+    run trigger 1 of Phineus
+    end
+
+step 15             # from 17, 18, 19, 27
+    Phineus [shrug]: @80A4FC
+    end
+
+step 24, 101        # started by the game
+    Phineus [nod]: @80A464
+    Phineus: @80A400
+    clear flag 768
+    special function 13 0
+    raise unarmed skill
+    reply [negate_a] @80A3B8 -> 11
+    reply [nod] @80A3E4 -> 9
+    ask
+
+step 11             # from 24, 25
+    Phineus [shrug]: @80A328
+    end
+
+step 25, 102        # started by the game
+    Phineus [nod]: @80A284
+    clear flag 768
+    special function 13 0
+    raise unarmed skill
+    reply [negate_a] @80A3B8 -> 11
+    reply [nod] @80A3E4 -> 9
+    ask
+
+step 4, 103         # from 1
+    Phineus [nod]: @80A1E4
+    Avatar: @7D2E70
+    Phineus [shrug]: @80A184
+    clear flag 768
+    special function 13 0
+    raise unarmed skill
+    end
+
+step 26, 104        # from 1
+    Phineus: @80A138
+    run trigger 3 of Phineus
+    clear flag 768
+    special function 13 0
+    reply [negate_a] @80A118 -> 12
+    reply [nod] @80A3E4 -> 9
+    ask
+
+step 12             # from 26
+    Phineus: @80A0B8
+    end

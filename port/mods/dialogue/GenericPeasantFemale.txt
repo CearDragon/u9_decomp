@@ -1,0 +1,47 @@
+# conversation of GenericPeasantFemale as a state machine with 6 states. Out of your own copy of the game: do not publish this file.
+conversation GenericPeasantFemale
+program 68B250
+person GenericPeasantFemale = 303
+
+step 2              # started by the game
+    random
+        option
+            if hour >= 1700
+                GenericPeasantFemale aside: @7D267C
+                end
+            GenericPeasantFemale aside: @7D2454
+            end
+        option
+            GenericPeasantFemale aside: @7D2670
+            end
+        option
+            if hour >= 1700
+                GenericPeasantFemale aside: @7D2654
+                end
+            GenericPeasantFemale aside: @7D263C
+            end
+        option
+            GenericPeasantFemale aside: @7D2624
+            end
+    end
+
+step 1              # spoken to
+    random
+        option
+            if rain
+                GenericPeasantFemale: @7D25FC
+                next 0
+            else
+                GenericPeasantFemale: @7D25D4
+                next 0
+        option
+            GenericPeasantFemale: @7D25A4
+            next 0
+        option
+            if flag 2 ({F2})
+                GenericPeasantFemale: @7D2588
+                next 0
+            else
+                GenericPeasantFemale: @7D255C
+                next 0
+    end

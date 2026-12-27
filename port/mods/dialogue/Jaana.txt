@@ -1,0 +1,49 @@
+# conversation of Jaana as a state machine with 7 states. Out of your own copy of the game: do not publish this file.
+conversation Jaana
+program 684780
+person Jaana = 53
+
+before
+    if Jaana dead
+        next 0
+
+step 2              # started by the game
+    if not flag 222 ({F222})
+        Jaana aside: @7CAD38
+        end
+    end
+
+step 1              # spoken to
+    if flag 222 ({F222})
+        go 4
+    go 5
+
+step 5              # from 1
+    Jaana [greet]: @7CACCC
+    reply [bow] @7CAC84 -> 6
+    reply [shrug] @7CAC94 -> 7
+    reply [negate_a] @7CACAC -> 8
+    ask
+
+step 8              # from 5, 7
+    Jaana: @7CABF8
+    Jaana: @7CABC4
+    reply [bow] @7CAC84 -> 6
+    reply [shrug] @7CAC94 -> 7
+    ask
+
+step 7              # from 5, 8
+    Jaana: @7CAB44
+    reply [bow] @7CAC84 -> 6
+    reply [negate_a] @7CACAC -> 8
+    ask
+
+step 6              # from 5, 7, 8
+    Jaana: @7CAB30
+    end
+
+step 4              # from 1
+    Jaana [greet]: @7CAAFC
+    Avatar: @7CAAE0
+    Jaana [insist_a]: @7CAA84
+    end

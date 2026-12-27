@@ -1,0 +1,258 @@
+# conversation of Nicodemus as a state machine with 29 states; gives Orb of the Moons, trades, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Nicodemus
+program 6EEBD0
+person Nicodemus = 259
+
+step 1              # spoken to
+    if flag 83 ({F83})
+        if not Nicodemus in region 18
+            if not flag 326 ({F326})
+                go 31
+            Nicodemus aside: @819E28
+            end
+        go 8
+    Nicodemus: @7F2530
+    end
+
+step 100            # started by the game
+    if not Avatar has item 5492 ({I5492})
+        if flag 84 ({F84})
+            go 10
+        go 9
+    go 22
+
+step 8              # from 1
+    Nicodemus [greet]: @819DDC
+    if flag 86 ({F86})
+        reply [bow] @819D80 -> 11
+        reply [shrug] @819D90 -> 5
+    else
+        reply [bow] @7B3E24 -> 11
+        reply [shrug] @819D3C -> 5
+    reply [nod_c] @819D24 -> 4
+    ask
+
+step 4              # from 5, 8
+    Nicodemus [nod_c]: @819CA4
+    if flag 86 ({F86})
+        reply [bow] @819D80 -> 11
+        reply [shrug] @819D90 -> 5
+    else
+        reply [bow] @7B3E24 -> 11
+        reply [shrug] @819D3C -> 5
+    reply @819BB4 -> 6
+    ask
+
+step 6              # from 4, 5, 30
+    Nicodemus: @819C80
+    if flag 338 ({F338})
+        Nicodemus: @819BF4
+    go 14
+
+step 14             # from 6
+    open buying list 194
+    go 30
+
+step 7              # from 5, 30
+    open selling list 195
+    go 30
+
+step 30             # from 7, 14
+    Nicodemus: @819BD4
+    if flag 86 ({F86})
+        reply [bow] @819D80 -> 11
+    else
+        reply [bow] @7B3E24 -> 11
+    if something to sell for list 195
+        reply @7B1AE4 -> 7
+    reply [nod] @819BB4 -> 6
+    ask
+
+step 5              # from 4, 8
+    Nicodemus [lecture]: @819B30
+    if flag 86 ({F86})
+        reply [bow] @819D80 -> 11
+    else
+        reply [bow] @7B3E24 -> 11
+    reply [nod_c] @819D24 -> 4
+    if something to sell for list 195
+        reply @7B1AE4 -> 7
+    reply @819BB4 -> 6
+    ask
+
+step 9              # from 100
+    Nicodemus [plead]: @819AF8
+    reply [negate_a] @819A74 -> 12
+    reply [shrug] @819AA8 -> 13
+    reply [nod] @819ADC -> 15
+    ask
+
+step 12             # from 9, 13
+    Nicodemus [plead]: @8199B8
+    if flag 86 ({F86})
+        reply [bow] @81999C -> 16
+    else
+        reply [bow] @819984 -> 16
+        reply [shrug] @819AA8 -> 13
+    reply [nod] @819ADC -> 15
+    ask
+
+step 13             # from 9, 12
+    Nicodemus [introduce]: @8198D4
+    set flag 86 ({F86})
+    reply [bow] @81999C -> 16
+    reply [apology] @819A74 -> 12
+    if not flag 84 ({F84})
+        reply [shrug] @819ADC -> 15
+    ask
+
+step 15             # from 9, 12, 13
+    Nicodemus: @819868
+    set flag 84 ({F84})
+    journal: @8197E0
+    if flag 86 ({F86})
+        reply [bow] @81999C -> 16
+    else
+        reply [bow] @819984 -> 16
+    reply [apology] @819488 -> 17
+    reply [nod_c] @8197B0 -> 18
+    reply @8197CC -> 19
+    ask
+
+step 16             # from 12, 13, 15, 17, 18, 19, 20, 29
+    Nicodemus: @819770
+    end
+
+step 17             # from 15, 18, 19, 20, 29
+    Nicodemus: @819718
+    Nicodemus [negate_a]: @8196A0
+    if flag 86 ({F86})
+        reply [bow] @81999C -> 16
+    else
+        reply [bow] @819984 -> 16
+    reply [nod_c] @8197B0 -> 18
+    reply @819688 -> 20
+    ask
+
+step 20             # from 17, 18, 29
+    Nicodemus [worry]: @819608
+    Nicodemus [insist]: @819550
+    Nicodemus [sigh]: @8194BC
+    if flag 86 ({F86})
+        reply [bow] @81999C -> 16
+    else
+        reply [bow] @819984 -> 16
+    reply [apology] @819488 -> 17
+    reply [nod_c] @8197B0 -> 18
+    ask
+
+step 18             # from 15, 17, 19, 20
+    Nicodemus [nod]: @81942C
+    journal once 585: @8193E8
+    if flag 86 ({F86})
+        reply [bow] @81999C -> 16
+    else
+        reply [bow] @819984 -> 16
+    reply [apology] @819488 -> 17
+    reply @819688 -> 20
+    reply [worry] @8193C8 -> 29
+    ask
+
+step 29             # from 18
+    Nicodemus [accuse]: @81935C
+    if flag 86 ({F86})
+        reply [bow] @81999C -> 16
+    else
+        reply [bow] @819984 -> 16
+    reply [apology] @819488 -> 17
+    reply @819688 -> 20
+    ask
+
+step 19             # from 15
+    Nicodemus [shrug]: @8192E0
+    if flag 86 ({F86})
+        reply [bow] @81999C -> 16
+    else
+        reply [bow] @819984 -> 16
+    reply [apology] @819488 -> 17
+    reply [nod_c] @8197B0 -> 18
+    ask
+
+step 10             # from 100
+    if Avatar has item 5492 ({I5492})
+        go 22
+    go 23
+
+step 22             # from 10, 100
+    if not flag 84 ({F84})
+        Nicodemus aside: @819290
+        Nicodemus aside: @819244
+        end
+    Nicodemus aside: @819214
+    Nicodemus aside: @819244
+    end
+
+step 101            # started by the game
+    Nicodemus [bow]: @8191E0
+    if flag 86 ({F86})
+        reply [bow] @819D80 -> 11
+        reply [negate_a] @8191A0 -> 24
+        ask
+    reply [bow] @7B3E24 -> 11
+    reply [negate_a] @819164 -> 24
+    ask
+
+step 31             # from 1
+    Nicodemus [bow_b]: @8190EC
+    reply [bow] @7B3E24 -> 11
+    reply [nod_c] @8190C8 -> 28
+    ask
+
+step 24             # from 101
+    Nicodemus [nod_c]: @8190B0
+    if flag 87 ({F87})
+        Avatar [sigh]: @81904C
+        Nicodemus [relief]: @818FCC
+    else
+        Avatar: @818F78
+        Nicodemus [negate_a]: @818EF0
+    Nicodemus [bow_b]: @8190EC
+    reply [bow] @7B3E24 -> 11
+    reply [nod_c] @8190C8 -> 28
+    ask
+
+step 28             # from 24, 31
+    Nicodemus [lecture]: @818E70
+    Nicodemus [take]: @818DE0
+    gesture Avatar give
+    Nicodemus [insist_a]: @818D74
+    Nicodemus: @818CC0
+    Nicodemus: @818C1C
+    Nicodemus [nod_c]: @818B98
+    give Avatar item 5525 ({I5525}) quality 0
+    set flag 326 ({F326})
+    teach Avatar spell 40
+    journal once 586: @818A04
+    reply [introduce] @7B68C0 -> 26
+    reply [shrug] @8189E8 -> 27
+    ask
+
+step 26             # from 28
+    Nicodemus [nod_c]: @818980
+    Nicodemus [shrug]: @8188EC
+    Nicodemus [nod]: @8188B0
+    end
+
+step 27             # from 28
+    Nicodemus [nod_c]: @818864
+    Nicodemus [shrug]: @818800
+    Nicodemus [nod]: @8187CC
+    journal once 587: @81875C
+    end
+
+step 23             # from 10
+    Nicodemus: @818708
+    end
+
+step 11             # from 4, 5, 8, 24, 30, 31, 101
+    end

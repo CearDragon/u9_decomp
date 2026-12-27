@@ -1,0 +1,32 @@
+# conversation of TrinsicGenericFemale as a state machine with 2 states. Out of your own copy of the game: do not publish this file.
+conversation TrinsicGenericFemale
+program 6ACEA0
+person TrinsicGenericFemale = 211
+
+step 1              # spoken to
+    if not flag 117 ({F117})
+        if hour >= 1700
+            random
+                option
+                    TrinsicGenericFemale: @7EB5D0
+                option
+                    TrinsicGenericFemale: @7EB5E8
+                option
+                    TrinsicGenericFemale: @7EB5F4
+        else if chance 1 in 2
+            TrinsicGenericFemale: @7EB5BC
+        else
+            TrinsicGenericFemale: @7EB590
+    else if hour >= 1700
+        random
+            option
+                TrinsicGenericFemale: @7EB554
+            option
+                TrinsicGenericFemale: @7EB56C
+            option
+                TrinsicGenericFemale: @7EB580
+    else if chance 2 in 3
+        TrinsicGenericFemale: @7D267C
+    else
+        TrinsicGenericFemale: @7EB538
+    end

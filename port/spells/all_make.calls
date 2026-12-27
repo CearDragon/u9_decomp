@@ -1,0 +1,9 @@
+# All spells known (the game's own cheat command), circle 8, mana 200 of 200, on the land of Britannian (worldsaves.sh: invulnerable already; the cheat is a switch, a second call would end it), with creature 503 (75 hit points) 460 units from the Avatar.
+9 51DD30 ecx=*AD126C 5
+12 42DDA0 0 0 0 0 0 0x20 0 0
+12 poke 10000700 0x00C800C8
+12 7118D0 &98F31C+38 0x10000700 4
+18 show *98F31C+38
+18 show *98F31C+118
+18 show *98F31C+11C
+19 51D250 ecx=*AD126C 4 "allspells" "x"

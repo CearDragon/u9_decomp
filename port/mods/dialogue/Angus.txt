@@ -1,0 +1,162 @@
+# conversation of Angus as a state machine with 19 states; sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Angus
+program 708090
+person Dara = 101
+person Angus = 116
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        if not flag 73 ({F73})
+            set flag 73 ({F73})
+            Angus aside: @82D878
+            end
+        end
+    Angus aside: @82D85C
+    end
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        Angus [greet]: @82D828
+        Avatar [nod_c]: @82D7FC
+        go 4
+    if flag 12 ({F12})
+        if flag 444 ({F444})
+            go 24
+        go 12
+    Angus: @82D7C4
+    end
+
+step 100            # started by the game
+    if not flag 2 ({F2})
+        if flag 25 ({F25})
+            end
+        go 5
+    if flag 13 ({F13})
+        Angus aside [cheer]: @82D784
+        Dara aside [nod_c]: @82D76C
+        Angus aside [conspire]: @82D718
+        Dara aside [excited]: @7FB6CC
+        Angus aside: @82D6E0
+        end
+    if not flag 26 ({F26})
+        set flag 26 ({F26})
+        Dara aside [excited]: @82D6AC
+        Angus aside [insist_a]: @82D670
+        Dara aside [nod]: @82D5DC
+        Angus aside [apology]: @82D588
+        Dara aside [conspire]: @82D544
+        end
+    end
+
+step 4              # from 1
+    reply [wave] @82D4A4 -> 10
+    reply [shrug] @82D4C4 -> 7
+    reply [nod_c] @82D4E8 -> 8
+    reply @82D514 -> 9
+    ask
+
+step 7              # from 4, 8, 9, 13
+    Angus [nod]: @82D44C
+    Avatar [worry]: @82D444
+    Angus [nod_a]: @82D410
+    Angus: @82D3B0
+    reply [wave] @82D4A4 -> 10
+    reply [nod_c] @82D4E8 -> 8
+    reply @82D514 -> 9
+    ask
+
+step 8              # from 4, 7, 9, 13
+    Angus [shrug]: @82D370
+    reply [wave] @82D4A4 -> 10
+    reply [shrug] @82D4C4 -> 7
+    reply @82D514 -> 9
+    ask
+
+step 9              # from 4, 7, 8
+    Angus [nod]: @82D2D0
+    reply [wave] @82D4A4 -> 10
+    reply [shrug] @82D4C4 -> 7
+    reply [nod_c] @82D4E8 -> 8
+    reply @82D2C0 -> 13
+    ask
+
+step 13             # from 9
+    Angus: @82D24C
+    Dara [sarcasm]: @82D1E4
+    reply [wave] @82D4A4 -> 10
+    reply [shrug] @82D4C4 -> 7
+    reply [nod_c] @82D4E8 -> 8
+    ask
+
+step 10             # from 4, 7, 8, 9, 13
+    Angus [wave]: @82D1CC
+    end
+
+step 5              # from 100
+    set flag 25 ({F25})
+    Dara aside [anger]: @82D190
+    Angus aside [negate]: @82D110
+    Dara aside [anger]: @82D0F8
+    Dara aside [lecture]: @82D0A0
+    Dara aside [anger]: @82D074
+    Angus aside [worry]: @82D000
+    go 11
+
+step 11             # from 5
+    run trigger 1 of Angus
+    end
+
+step 12             # from 1
+    Angus [greet]: @82CF84
+    reply [wave] @7B3E24 -> 14
+    reply [negate_a] @82CF60 -> 15
+    reply [worry] @8169FC -> 16
+    ask
+
+step 14             # from 12, 15, 16, 17, 18, 19
+    Angus: @7DDA0C
+    end
+
+step 15             # from 12
+    Angus: @82CF08
+    reply [wave] @7B3E24 -> 14
+    reply [worry] @8169FC -> 16
+    ask
+
+step 16             # from 12, 15
+    Angus [nod_c]: @82CE94
+    Dara [accuse]: @82CE74
+    Angus [nod]: @82CE10
+    reply [wave] @7B3E24 -> 14
+    if not flag 444 ({F444})
+        reply [shrug] @82CDBC -> 17
+        reply [negate_a] @82CDFC -> 18
+    if flag 11 ({F11})
+        reply [negate_a] @82CD88 -> 19
+    ask
+
+step 19             # from 16, 18
+    set flag 444 ({F444})
+    Angus: @82CD3C
+    Angus [nod_c]: @82CCD8
+    reply [wave] @7B3E24 -> 14
+    ask
+
+step 18             # from 16
+    Angus [conspire]: @82CC90
+    reply [wave] @7B3E24 -> 14
+    if not flag 444 ({F444})
+        reply [shrug] @82CDBC -> 17
+    if flag 11 ({F11})
+        reply [negate_a] @82CD88 -> 19
+    ask
+
+step 17             # from 16, 18
+    Angus: @82CC48
+    reply [wave] @7B3E24 -> 14
+    ask
+
+step 24             # from 1
+    Angus: @82CBDC
+    Angus [shrug]: @82CB68
+    end

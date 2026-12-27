@@ -1,0 +1,92 @@
+# conversation of Omar as a state machine with 14 states; takes Gold, may fight, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Omar
+program 6DAAD0
+person Omar = 350
+person Gabe = 351
+
+step 2              # started by the game
+    if not flag 170 ({F170})
+        if flag 521
+            go 13
+        Gabe everywhere [accuse]: @80B24C
+        Omar everywhere: @80B238
+        Gabe everywhere [negate]: @80B1E4
+        Omar everywhere [anger]: @80B1BC
+        Gabe everywhere [anger]: @80B1A8
+        go 1
+    end
+
+step 1              # spoken to; from 2
+    if flag 170 ({F170})
+        go 15
+    if flag 521
+        go 13
+    go 16
+
+step 15             # from 1
+    Omar everywhere [anger]: @80B188
+    Avatar: @80B164
+    end
+
+step 16             # from 1
+    Omar everywhere [accuse]: @80B148
+    reply [negate_a] @80B164 -> 14
+    reply [nod] @80B10C -> 4
+    reply [shrug] @80B128 -> 5
+    ask
+
+step 4              # from 11, 16
+    set flag 170 ({F170})
+    gesture Avatar take
+    gesture Omar give
+    take from Avatar amount 50 of item 908 ({I908})
+    give Omar amount 50 of item 908 ({I908})
+    Omar everywhere [excited]: @80B104
+    Gabe everywhere [cheer]: @80B104
+    end
+
+step 5              # from 16
+    Gabe everywhere [anger]: @80B0E8
+    reply [negate_a] @80B164 -> 14
+    reply [nod_c] @80B090 -> 6
+    reply [anger] @80B0A8 -> 7
+    reply [nod] @80B0C0 -> 8
+    ask
+
+step 6              # from 5
+    Omar everywhere [anger]: @80B030
+    reply [negate_a] @80B164 -> 14
+    reply [insist_a] @80AFC8 -> 9
+    reply [apology] @80AFFC -> 10
+    ask
+
+step 11             # from 7, 9
+    Gabe everywhere [insist_a]: @80AF9C
+    reply [negate_a] @80B164 -> 14
+    reply [accuse] @80AF64 -> 13
+    reply [nod] @80AF8C -> 4
+    ask
+
+step 13, 14         # from 1, 2, 5, 6, 11, 16
+    set flag 521
+    fight Omar against Avatar
+    fight Gabe against Avatar
+    end
+
+step 7              # from 5
+    Omar everywhere [insist_c]: @80AF40
+    Avatar: @80AFFC
+    go 11
+
+step 9, 10          # from 6
+    go 11
+
+step 8              # from 5
+    set flag 170 ({F170})
+    gesture Avatar take
+    gesture Omar give
+    take from Avatar amount 50 of item 908 ({I908})
+    give Omar amount 50 of item 908 ({I908})
+    Omar everywhere [cheer]: @80B104
+    Gabe everywhere [excited]: @80B104
+    end

@@ -1,0 +1,165 @@
+# conversation of ShrineCompassion as a state machine with 20 states; cleansing, reward and meditation, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation ShrineCompassion
+program 6E74D0
+person ShrineCompassion = 291
+
+step 101            # started by the game
+    camera held
+    ShrineCompassion: @7AC218
+    let number = Avatar strength points
+    let number2 = Avatar dexterity points
+    let number3 = Avatar intelligence points
+    if number >= 3 and number2 >= 3 and number3 >= 3
+        raise largest mana of Avatar by 10
+        go 9
+    if number < 3
+        if number2 < 3
+            if number3 < 3
+                question ShrineCompassion: @7DCF94
+                reply @7AC1C8 -> 6
+                reply @7AC1D4 -> 7
+                reply @7AC1E0 -> 8
+                ask
+            question ShrineCompassion: @7DCF94
+            reply @7AC1C8 -> 6
+            reply @7AC1D4 -> 7
+            ask
+        if number3 < 3
+            question ShrineCompassion: @7DCF94
+            reply @7AC1C8 -> 6
+            reply @7AC1E0 -> 8
+            ask
+        go 6
+    if number2 < 3
+        if number3 < 3
+            question ShrineCompassion: @7DCF94
+            reply @7AC1D4 -> 7
+            reply @7AC1E0 -> 8
+            ask
+        go 7
+    go 8
+
+step 6              # from 101
+    set flag 2 ({F2})
+    mark object of ShrineCompassion with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise strength of Avatar by 1
+    ShrineCompassion: @7AC1AC
+    go 10
+
+step 7              # from 101
+    set flag 2 ({F2})
+    mark object of ShrineCompassion with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise dexterity of Avatar by 1
+    ShrineCompassion: @7AC190
+    go 10
+
+step 8              # from 101
+    set flag 2 ({F2})
+    mark object of ShrineCompassion with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise intelligence of Avatar by 1
+    ShrineCompassion: @7AC170
+    go 10
+
+step 9              # from 101
+    set flag 2 ({F2})
+    mark object of ShrineCompassion with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    ShrineCompassion: @7AC158
+    go 10
+
+step 10             # from 6, 7, 8, 9
+    finish shrine flight
+    end
+
+step 100            # started by the game
+    begin silently
+    go 19
+
+step 19             # from 100
+    camera beside the speakers
+    input ShrineCompassion: @812D08 answer @812D2C -> 4 wrong -> 5
+    wait
+
+step 4              # from 19
+    camera stays after the talk
+    mark object of ShrineCompassion with bits 16384
+    journal: @812C58
+    end
+
+step 5              # from 19
+    if not flag 2 ({F2})
+        ShrineCompassion: @812BD4
+    else
+        ShrineCompassion: @812B58
+    mark object of ShrineCompassion with bits 32768
+    end
+
+step 1              # spoken to
+    if object of ShrineCompassion has all bits 196608
+        camera stays after the talk
+        run trigger 2 of ShrineCompassion
+        end
+    camera beside the speakers
+    begin silently
+    go 20
+
+step 20             # from 1
+    input ShrineCompassion: @812D08 answer @812D2C -> 17 wrong -> 18
+    wait
+
+step 18             # from 20
+    if not flag 2 ({F2})
+        ShrineCompassion: @812BD4
+        end
+    ShrineCompassion: @812B58
+    end
+
+step 17             # from 20
+    if flag 2 ({F2})
+        go 12
+    go 11
+
+step 11             # from 17
+    ShrineCompassion: @812B40
+    ShrineCompassion: @812AC0
+    ShrineCompassion: @812A38
+    ShrineCompassion: @8129EC
+    ShrineCompassion: @812990
+    ShrineCompassion: @81292C
+    ShrineCompassion: @8128F4
+    teach Avatar spell 37
+    journal once 595: @81274C
+    end
+
+step 12             # from 17
+    ShrineCompassion: @8126C0
+    ShrineCompassion: @7ABE9C
+    reply @7ABE90 -> 14
+    reply @7ABE94 -> 13
+    ask
+
+step 13             # from 12, 16
+    input ShrineCompassion: @7ABE58 answer @7ABE80 -> 15 wrong -> 16
+    wait
+
+step 14             # from 12
+    ShrineCompassion: @8126A4
+    end
+
+step 15             # from 13
+    mana ritual of speaker
+    end
+
+step 16             # from 13
+    if tries before < 2
+        ShrineCompassion: @7ABD98
+        go 13
+    ShrineCompassion: @7ABD44
+    end

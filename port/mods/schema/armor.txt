@@ -1,0 +1,30 @@
+# Bytes 14 and 15 of a row are not used.
+table    armor
+title    Armour of the Avatar
+about    One row for each piece: 6 places on the body times 12 levels (sets). Only the Avatar uses it; the armour of others is one number of the person.
+about    Read at every blow, and once at the start of a game for the length of the defence bar.
+about    At each blow every worn piece takes a random number from min to max from the damage.
+about    Slot and level decide the place of the row; do not change them. Level 0 is "no armour": its rows must stay 0.
+about    Pieces of level 7 have magic that belongs to the level, not to the type: helmet light, gauntlets 5 more damage, leggings high jumps, arms cheap spells, chest healing, boots walking on swamp.
+address  780C70
+rows     72
+size     16
+key      slot level
+column   type   0  u32  Item type number. 0 = this set has no such piece. One type may stand in several slots.
+column   slot   4  u32  Place on the body.
+values   slot   0=helmet 1=gauntlets 2=leggings 3=arms 4=chest 5=boots
+column   level  8  u32  Number of the set, 0 to 11. Higher is not always better; the numbers in min and max decide.
+column   min    12 u8   Lowest defence, 0 to 255. 0 in the whole original table.
+column   max    13 u8   Highest defence, 0 to 255. Must not be smaller than min.
+end
+
+table    armor_looks
+title    Armour: appearance of each set
+about    Which body model is used for the pieces of a set. The row is the level of the armour.
+about    Read when a piece is put on. The model must have the same body parts as the Avatar.
+address  7A12C0
+rows     12
+size     2
+key      row
+column   appearance  0  u16  Number of the appearance.
+end

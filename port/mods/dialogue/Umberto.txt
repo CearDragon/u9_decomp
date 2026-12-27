@@ -1,0 +1,105 @@
+# conversation of Umberto as a state machine with 15 states. Out of your own copy of the game: do not publish this file.
+conversation Umberto
+program 66FAA0
+person Umberto = 324
+
+step 2              # started by the game
+    if not flag 117 ({F117})
+        Umberto aside [nod_c]: @7B8510
+    else
+        Umberto aside [wave]: @7B8508
+    if flag 117 ({F117})
+        go 16
+    go 4
+
+step 1              # spoken to
+    if flag 117 ({F117})
+        go 16
+    go 4
+
+step 4              # from 1, 2
+    Umberto: @7B84F8
+    reply @7B3E24 -> 6
+    reply [nod_c] @7B84E0 -> 8
+    reply @7AF3F4 -> 10
+    ask
+
+step 5              # from 7, 14
+    Umberto [nod_c]: @7B8450
+    Umberto: @7B8414
+    Umberto [lecture]: @7B837C
+    Avatar [nod_c]: @7B834C
+    Umberto [nod]: @7B82FC
+    end
+
+step 6              # from 4, 7, 8, 10, 12, 13, 14, 15
+    Umberto: @7B82F0
+    end
+
+step 7              # from 14
+    Umberto: @7B8268
+    reply [wave] @7B3E24 -> 6
+    reply [nod_c] @7B824C -> 5
+    ask
+
+step 8              # from 4
+    Umberto [shrug]: @7B8214
+    reply [wave] @7B3E24 -> 6
+    reply @7AF3F4 -> 10
+    ask
+
+step 9              # from 10
+    Umberto: @7B81BC
+    reply [nod] @7B817C -> 15
+    reply [negate_a] @7B819C -> 12
+    ask
+
+step 10             # from 4, 8
+    Umberto [nod_c]: @7B8134
+    reply [wave] @7B3E24 -> 6
+    reply [shrug] @7B8108 -> 11
+    reply [shrug] @7B8124 -> 9
+    ask
+
+step 11             # from 10
+    Umberto [worry]: @7B80A4
+    reply [nod] @7B817C -> 15
+    reply [negate_a] @7B819C -> 12
+    ask
+
+step 12             # from 9, 11
+    Umberto [relief]: @7B8008
+    reply [wave] @7B3E24 -> 6
+    reply [accuse] @7B7FC0 -> 13
+    reply [apology] @7B7FEC -> 14
+    ask
+
+step 13             # from 12, 15
+    Umberto [shrug]: @7B7F58
+    reply [wave] @7B3E24 -> 6
+    reply [apology] @7B7FEC -> 14
+    ask
+
+step 14             # from 12, 13, 15
+    Umberto [nod_c]: @7B7ED8
+    Umberto: @7B7E54
+    reply [wave] @7B3E24 -> 6
+    reply [nod_c] @7B824C -> 5
+    reply [negate_a] @7B7E1C -> 7
+    ask
+
+step 15             # from 9, 11
+    Umberto [worry]: @7B7DA0
+    reply [wave] @7B3E24 -> 6
+    reply [accuse] @7B7FC0 -> 13
+    reply [apology] @7B7FEC -> 14
+    ask
+
+step 16             # from 1, 2
+    Umberto [greet]: @7B7D54
+    Umberto [nod_c]: @7B7CB8
+    Umberto [nod_a]: @7B7C3C
+    Umberto [gusto]: @7B7C08
+    Avatar: @7B7BD4
+    Umberto [shrug]: @7B7B4C
+    end

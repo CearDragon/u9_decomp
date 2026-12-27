@@ -1,0 +1,13 @@
+# conversation of Elva as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation Elva
+program 7037C0
+person Elva = 227
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        Elva [conspire]: @82A1E0
+        if rain
+            Elva [negate_b]: @82A1B8
+    else
+        Elva [greet]: @82A154
+    end

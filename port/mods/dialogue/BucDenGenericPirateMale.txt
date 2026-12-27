@@ -1,0 +1,14 @@
+# conversation of BucDenGenericPirateMale as a state machine with 2 states. Out of your own copy of the game: do not publish this file.
+conversation BucDenGenericPirateMale
+program 6E11A0
+person BucDenGenPirateMale = 168
+
+step 1              # spoken to
+    random
+        option
+            BucDenGenPirateMale: @80EF74
+        option
+            BucDenGenPirateMale: @80EF84
+        option
+            BucDenGenPirateMale: @80EFC4
+    end

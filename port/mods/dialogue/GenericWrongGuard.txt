@@ -1,0 +1,47 @@
+# conversation of GenericWrongGuard as a state machine with 6 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation GenericWrongGuard
+program 68A7F0
+person GenericWrongGuard = 74
+
+step 4              # from 1, 100
+    fight against Avatar
+    end
+
+step 2              # started by the game
+    random
+        option
+            GenericWrongGuard aside: @7D2230
+            GenericWrongGuard aside: @7D21D4
+            end
+        option
+            GenericWrongGuard aside: @7D21D4
+            end
+
+step 1              # spoken to
+    random
+        option
+            GenericWrongGuard: @7D210C
+            next 4
+        option
+            GenericWrongGuard: @7D214C
+            next 4
+        option
+            if flag 333 ({F333})
+                GenericWrongGuard: @7D21A4
+            else
+                GenericWrongGuard: @7D2178
+            next 4
+    same as step 100
+
+step 100            # from 1
+    random
+        option
+            GenericWrongGuard aside: @7D20CC
+            next 4
+        option
+            GenericWrongGuard aside: @7D20E4
+            next 4
+    end
+
+step 101            # started by the game
+    end

@@ -1,0 +1,144 @@
+# conversation of Dayla as a state machine with 19 states; takes Dayla's Doll, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Dayla
+program 6D3EB0
+person Dayla = 41
+
+step 2              # started by the game
+    if flag 234 ({F234})
+        go 5
+    go 4
+
+step 1              # spoken to
+    if flag 234 ({F234})
+        go 7
+    go 6
+
+step 4              # from 2
+    Dayla aside [wave]: @806E70
+    end
+
+step 6              # from 1
+    Dayla [nod]: @806DF8
+    reply [wave] @806D6C -> 8
+    reply [nod_c] @806D98 -> 9
+    reply [shrug] @806DC0 -> 10
+    reply @806B0C -> 11
+    ask
+
+step 11             # from 6, 17
+    Dayla: @806DD8
+    reply [wave] @806D6C -> 8
+    reply [nod_c] @806D98 -> 9
+    reply [shrug] @806DC0 -> 10
+    ask
+
+step 18             # from 10
+    Dayla: @806DD8
+    reply [wave] @806D6C -> 8
+    reply [nod_c] @806D98 -> 9
+    reply [apology] @806D44 -> 12
+    ask
+
+step 19             # from 14
+    Dayla: @806DD8
+    reply [wave] @806D6C -> 8
+    reply [negate_a] @806CDC -> 15
+    reply [nod_c] @806D98 -> 9
+    reply [nod] @806D18 -> 16
+    ask
+
+step 20             # from 9
+    Dayla: @806DD8
+    reply [wave] @806D6C -> 8
+    reply @806CBC -> 17
+    reply [shrug] @806DC0 -> 10
+    ask
+
+step 10             # from 6, 9, 11, 17, 20
+    Dayla [sigh]: @806C14
+    Dayla [shiver]: @806B74
+    Dayla: @806B2C
+    reply [wave] @806D6C -> 8
+    reply [nod_c] @806D98 -> 9
+    reply [apology] @806D44 -> 12
+    reply @806B0C -> 18
+    ask
+
+step 12             # from 10, 18
+    set flag 234 ({F234})
+    Dayla [sulk]: @806AF0
+    Avatar: @806AE4
+    Dayla [worry]: @806A38
+    journal once 612: @806998
+    if Avatar has item 5432 ({I5432})
+        go 13
+    go 14
+
+step 13             # from 7, 12
+    Avatar: @80697C
+    Dayla: @7C5EAC
+    Avatar: @806954
+    gesture Avatar take
+    gesture Dayla give
+    take from Avatar item 5432 ({I5432})
+    give Dayla item 5432 ({I5432}) quality 0
+    set flag 418 ({F418})
+    Dayla: @8068E8
+    end
+
+step 14             # from 7, 12
+    if flag 400 ({F400})
+        reply [wave] @806D6C -> 8
+        reply [apology] @806CDC -> 15
+        reply @8068B8 -> 16
+        ask
+    reply [wave] @806D6C -> 8
+    reply [apology] @806CDC -> 15
+    reply [nod_c] @806D98 -> 9
+    reply [nod] @806D18 -> 16
+    reply @806B0C -> 19
+    ask
+
+step 16             # from 14, 19
+    Dayla: @8068A4
+    set flag 400 ({F400})
+    end
+
+step 15             # from 14, 19
+    Dayla [sulk]: @80686C
+    end
+
+step 8              # from 6, 9, 10, 11, 14, 17, 18, 19 ..
+    Dayla: @80685C
+    end
+
+step 9              # from 6, 10, 11, 14, 17, 18, 19
+    Dayla [nod]: @8067E4
+    Dayla: @806798
+    Dayla [sigh]: @806710
+    Dayla [shrug]: @80668C
+    journal once 613: @8065E4
+    reply [wave] @806D6C -> 8
+    reply @806CBC -> 17
+    reply [shrug] @806DC0 -> 10
+    reply @806B0C -> 20
+    ask
+
+step 17             # from 9, 20
+    Dayla [nod]: @806544
+    Dayla [shrug]: @8064C4
+    reply [wave] @806D6C -> 8
+    reply [nod_c] @806D98 -> 9
+    reply [shrug] @806DC0 -> 10
+    reply @806B0C -> 11
+    ask
+
+step 5              # from 2
+    Dayla aside [wave]: @8064B8
+    end
+
+step 7              # from 1
+    Dayla: @806494
+    if Avatar has item 5432 ({I5432})
+        go 13
+    go 14

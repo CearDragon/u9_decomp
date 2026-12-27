@@ -1,0 +1,82 @@
+# conversation of Markus as a state machine with 14 states. Out of your own copy of the game: do not publish this file.
+conversation Markus
+program 6C1460
+person Markus = 95
+person Tommy = 275
+
+step 1              # spoken to
+    if not flag 49 ({F49})
+        Markus [excited]: @7F8AB4
+        Tommy [excited]: @7F8A64
+        Markus: @7F8A24
+        go 4
+    go 11
+
+step 4              # from 1
+    reply [wave] @7F89A8 -> 13
+    reply [shrug] @7F89E0 -> 6
+    reply [nod_c] @7F8A08 -> 14
+    ask
+
+step 14             # from 4
+    Markus: @7F8984
+    Markus [insist_a]: @7F8964
+    Tommy [nod]: @7F8924
+    reply [wave] @7F88AC -> 12
+    reply [nod_a] @7F88C8 -> 13
+    reply [shrug] @7F88EC -> 6
+    ask
+
+step 13             # from 4, 14
+    Markus [nod_c]: @7F88A0
+    Avatar: @7F8890
+    Markus [negate_a]: @7F8860
+    Tommy [laugh]: @7F8844
+    Markus [wave]: @7F8838
+    end
+
+step 7              # started by the game
+    Markus: @7F882C
+    Markus [laugh]: @7F8814
+    Tommy [shrug]: @7F87D8
+    end
+
+step 6              # from 4, 14
+    Markus: @7F8798
+    Tommy [negate_a]: @7F8790
+    Tommy: @7F8774
+    end
+
+step 11             # from 1
+    Markus [worry]: @7F8758
+    Tommy [sigh]: @7F8708
+    Markus [lecture]: @7F86A8
+    Tommy [nod]: @7F8658
+    Avatar [negate_a]: @7F8628
+    Markus [nod]: @7F860C
+    Tommy [apology]: @7F85EC
+    Avatar: @7F85B4
+    Markus: @7F8598
+    Tommy [wave]: @7F8584
+    end
+
+step 2              # started by the game
+    end
+
+step 3              # started by the game
+    end
+
+step 5              # started by the game
+    end
+
+step 8              # started by the game
+    end
+
+step 9              # started by the game
+    end
+
+step 10             # started by the game
+    end
+
+step 12             # from 14
+    end

@@ -1,0 +1,12 @@
+# conversation of Ella as a state machine with 3 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Ella
+program 6C5CE0
+person Ella = 146
+
+step 4              # from 1
+    fight Ella against Avatar
+    end
+
+step 1, 2           # spoken to
+    Ella aside [accuse]: @7FB920
+    go 4

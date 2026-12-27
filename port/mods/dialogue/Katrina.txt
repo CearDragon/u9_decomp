@@ -1,0 +1,237 @@
+# conversation of Katrina as a state machine with 27 states; gives Crook of Humility, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Katrina
+program 662120
+person Katrina = 148
+
+step 2              # started by the game
+    if flag 164 ({F164})
+        if flag 222 ({F222})
+            go 19
+        go 15
+    if flag 165 ({F165})
+        go 10
+    go 11
+
+step 100            # started by the game
+    if flag 164 ({F164})
+        if flag 222 ({F222})
+            go 19
+        go 15
+    if flag 165 ({F165})
+        go 10
+    go 11
+
+step 1              # spoken to
+    if flag 164 ({F164})
+        if flag 222 ({F222})
+            go 20
+        go 12
+    if flag 412 ({F412})
+        go 27
+    go 13
+
+step 27             # from 1
+    Katrina: @7AD6D8
+    Katrina: @7AD6A8
+    reply [negate_a] @7AD65C -> 18
+    reply [shrug] @7AD680 -> 21
+    let number = flag 373 ({F373})
+    if not number
+        reply [nod_c] @7AD624 -> 4
+    ask
+
+step 11             # from 2, 100
+    if flag 166 ({F166})
+        Katrina aside everywhere: @7ACB4C
+        end
+    Katrina aside everywhere [pleased]: @7ACB04
+    end
+
+step 13             # from 1
+    if flag 168 ({F168})
+        go 14
+    go 16
+
+step 14             # from 13
+    if flag 165 ({F165})
+        if flag 167 ({F167}) and flag 212 ({F212})
+            Katrina [nod_a]: @7ACAB4
+            if not flag 373 ({F373})
+                reply [nod] @7ACA94 -> 18
+                reply [shrug] @7AD680 -> 21
+                reply @7AD624 -> 4
+                ask
+            end
+        Katrina [plead]: @7ACA10
+        end
+    Katrina: @7AC9D0
+    reply [negate_a] @7AD178 -> 7
+    reply [nod] @7AD198 -> 6
+    ask
+
+step 16             # from 13
+    Katrina [greet]: @7AC95C
+    Katrina: @7AC8E8
+    reply [negate_a] @7AD65C -> 18
+    if not flag 373 ({F373})
+        reply [nod] @7AD624 -> 4
+    if not flag 412 ({F412}) and (not flag 212 ({F212}) or not flag 167 ({F167}))
+        reply [shrug] @7ACEE0 -> 5
+    reply [nod_b] @7AD3AC -> 25
+    reply [nod_c] @7AD3C8 -> 26
+    ask
+
+step 25             # from 4, 6, 16, 26
+    Katrina: @7AC888
+    Katrina: @7AC7F8
+    Katrina [lecture]: @7AC794
+    journal once 677: @7AC680
+    reply @7AD3F0 -> 18
+    if not flag 373 ({F373})
+        reply [nod] @7AD624 -> 4
+    if not flag 412 ({F412}) and (not flag 212 ({F212}) or not flag 167 ({F167}))
+        reply [shrug] @7ACEE0 -> 5
+    reply [nod_c] @7AD3C8 -> 26
+    ask
+
+step 26             # from 4, 6, 16, 25
+    Katrina: @7AC5DC
+    Katrina: @7AC544
+    reply @7AD3F0 -> 18
+    if not flag 373 ({F373})
+        reply [nod] @7AD624 -> 4
+    if not flag 412 ({F412}) and (not flag 212 ({F212}) or not flag 167 ({F167}))
+        reply [shrug] @7ACEE0 -> 5
+    reply [nod_a] @7AD3AC -> 25
+    ask
+
+step 18             # from 4, 6, 14, 16, 21, 22, 23, 24 ..
+    Katrina: @7AC4F0
+    end
+
+step 4              # from 6, 14, 16, 21, 23, 25, 26, 27 ..
+    Katrina: @7AC44C
+    journal once 373 ({F373}): @7AC418
+    reply @7AD3F0 -> 18
+    reply @7AD680 -> 22
+    if not flag 412 ({F412}) and (not flag 212 ({F212}) or not flag 167 ({F167}))
+        reply [shrug] @7ACEE0 -> 5
+    reply [nod_a] @7AD3AC -> 25
+    reply [nod_b] @7AD3C8 -> 26
+    ask
+
+step 10             # from 2, 100
+    if flag 167 ({F167}) and flag 212 ({F212})
+        if not flag 412 ({F412})
+            Avatar: @7AC3D0
+            Katrina [take]: @7AC338
+            gesture Avatar give
+            go 28
+        Katrina aside everywhere: @7AD6D8
+        end
+    Katrina: @7AC308
+    Avatar: @7AC2F8
+    Katrina: @7AC260
+    end
+
+step 28             # from 10
+    give Avatar item 5496 ({I5496}) quality 0
+    set flag 412 ({F412})
+    go 29
+
+step 29             # from 28
+    Katrina: @7AD6A8
+    reply [negate_a] @7AD65C -> 18
+    reply [shrug] @7AD680 -> 21
+    let number = flag 373 ({F373})
+    if not number
+        reply [nod_c] @7AD624 -> 4
+    ask
+
+step 6              # from 5, 14
+    Katrina: @7AD5D4
+    Katrina: @7AD574
+    Katrina: @7AD50C
+    Katrina: @7AD49C
+    journal once 165 ({F165}): @7AD410
+    reply @7AD3F0 -> 18
+    reply @7AD680 -> 21
+    if not flag 373 ({F373})
+        reply [shrug] @7AD624 -> 4
+    reply [nod_a] @7AD3AC -> 25
+    reply [nod_b] @7AD3C8 -> 26
+    ask
+
+step 7              # from 5, 14
+    Katrina: @7AD368
+    set flag 166 ({F166})
+    end
+
+step 5              # from 4, 16, 22, 24, 25, 26
+    Katrina [nod]: @7AD344
+    Avatar: @7AD31C
+    Katrina: @7AD284
+    Katrina: @7AD264
+    journal once 168 ({F168}): @7AD1B0
+    reply [negate_a] @7AD178 -> 7
+    reply [nod] @7AD198 -> 6
+    ask
+
+step 21             # from 6, 14, 27, 29
+    Katrina: @7AD0D8
+    Katrina: @7AD070
+    journal once 678: @7ACFFC
+    reply @7AD3F0 -> 18
+    if not flag 373 ({F373})
+        reply [shrug] @7AD624 -> 4
+    reply [nod_c] @7ACFE0 -> 23
+    ask
+
+step 23             # from 21
+    Katrina: @7ACF6C
+    journal once 679: @7ACF18
+    reply @7AD3F0 -> 18
+    if not flag 373 ({F373})
+        reply @7AD624 -> 4
+    ask
+
+step 24             # from 22
+    Katrina: @7ACF6C
+    journal once 679: @7ACF18
+    reply @7AD3F0 -> 18
+    if not flag 412 ({F412}) and (not flag 212 ({F212}) or not flag 167 ({F167}))
+        reply [nod] @7ACEE0 -> 5
+    ask
+
+step 22             # from 4
+    Katrina: @7ACE50
+    Katrina: @7AD070
+    journal once 678: @7ACFFC
+    reply @7AD3F0 -> 18
+    if not flag 412 ({F412}) and (not flag 212 ({F212}) or not flag 167 ({F167}))
+        reply [nod] @7ACEE0 -> 5
+    reply [shrug] @7ACFE0 -> 24
+    ask
+
+step 15             # from 2, 100
+    Katrina aside everywhere: @7ACE34
+    end
+
+step 12             # from 1
+    Katrina: @7ACDA8
+    Katrina [negate_a]: @7ACD58
+    Katrina: @7ACCC0
+    end
+
+step 19             # from 2, 100
+    Katrina aside everywhere: @7ACC94
+    end
+
+step 20             # from 1
+    Katrina [pleased_b]: @7ACC20
+    Katrina [insist_a]: @7ACBC4
+    Katrina [nod]: @7ACB6C
+    end
+
+step 17             # started by the game
+    end

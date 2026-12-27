@@ -1,0 +1,17 @@
+# conversation of Kyra as a state machine with 2 states. Out of your own copy of the game: do not publish this file.
+conversation Kyra
+program 6C45F0
+person Kyra = 280
+
+step 2              # started by the game
+    Kyra aside: @7FAD40
+    end
+
+step 1              # spoken to
+    if not flag 49 ({F49})
+        Kyra [accuse]: @7FACCC
+        Kyra [insist_b]: @7FAC68
+    else
+        Kyra [apology]: @7FAC04
+        Kyra [laugh]: @7FAB7C
+    end

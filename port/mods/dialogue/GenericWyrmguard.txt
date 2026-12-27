@@ -1,0 +1,26 @@
+# conversation of GenericWyrmguard as a state machine with 6 states. Out of your own copy of the game: do not publish this file.
+conversation GenericWyrmguard
+program 68A1E0
+person GenericWyrmguard = 332
+
+step 2              # started by the game
+    random
+        option
+            GenericWyrmguard aside: @7D2054
+            next 0
+        option
+            GenericWyrmguard aside: @7D203C
+            next 0
+        option
+            GenericWyrmguard aside: @7D2020
+            next 0
+        option
+            GenericWyrmguard aside: @7D1FF8
+            next 0
+        option
+            GenericWyrmguard aside: @7D1FB4
+            next 0
+        option
+            GenericWyrmguard aside: @7D1F9C
+            next 0
+    end

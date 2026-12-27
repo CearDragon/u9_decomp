@@ -1,0 +1,87 @@
+# conversation of Tyson as a state machine with 17 states; sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Tyson
+program 6E5000
+person Tyson = 256
+
+step 2              # started by the game
+    go 10
+
+step 104            # started by the game
+    go 10
+
+step 10             # from 2, 104
+    run trigger 1 of Tyson
+    go 12
+
+step 12             # from 10
+    Tyson aside [accuse]: @8118D4
+    if flag 756
+        set flag 756
+        go 8
+    end
+
+step 3              # started by the game
+    go 11
+
+step 11             # from 3
+    run trigger 2 of Tyson
+    end
+
+step 1              # spoken to
+    if flag 250 ({F250})
+        if flag 251 ({F251})
+            go 9
+        go 7
+    go 8
+
+step 8              # from 1, 12
+    Tyson [nod_c]: @81186C
+    reply [wave] @7B5060 -> 6
+    reply [shrug] @811828 -> 4
+    reply @811850 -> 5
+    ask
+
+step 6              # from 4, 5, 8
+    Tyson: @8117F4
+    end
+
+step 5              # from 4, 8
+    Tyson [gusto]: @8117E0
+    set flag 250 ({F250})
+    reply [wave] @7B5060 -> 6
+    reply [shrug] @811828 -> 4
+    ask
+
+step 4              # from 5, 8
+    Tyson [shrug]: @81175C
+    Tyson: @8116F4
+    Tyson [negate_a]: @8116A0
+    reply [wave] @7B5060 -> 6
+    reply @811850 -> 5
+    ask
+
+step 100            # started by the game
+    Tyson [accuse]: @811608
+    end
+
+step 101            # started by the game
+    Tyson [anger]: @811594
+    Tyson [worry]: @81152C
+    end
+
+step 102            # started by the game
+    Tyson [anger]: @8114C4
+    set flag 251 ({F251})
+    end
+
+step 103            # started by the game
+    Tyson: @811470
+    end
+
+step 9              # from 1
+    Tyson [insist_c]: @811458
+    end
+
+step 7              # from 1
+    Tyson: @7D2A30
+    end

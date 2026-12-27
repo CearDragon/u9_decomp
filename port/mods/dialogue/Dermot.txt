@@ -1,0 +1,104 @@
+# conversation of Dermot as a state machine with 10 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Dermot
+program 703AF0
+person Dermot = 166
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        Dermot aside [anger]: @82AF2C
+        end
+    Dermot aside [wave]: @82AEEC
+    end
+
+step 1              # spoken to
+    if this is region 6
+        if not flag 2 ({F2})
+            Dermot [sarcasm]: @82AE84
+            Dermot [anger]: @82AE58
+            go 4
+        if flag 12 ({F12}) and flag 407 ({F407})
+            Dermot [greet]: @82ADBC
+            Dermot: @82AD84
+            end
+        if flag 12 ({F12}) and not flag 407 ({F407})
+            go 7
+        Dermot [sigh]: @82AD00
+        Dermot: @82AC98
+        Dermot [worry]: @82AC7C
+        end
+    if this is region 8
+        Dermot: @82AC24
+        end
+    Dermot: @82ABE8
+    end
+
+step 4              # from 1
+    reply [nod] @82AB80 -> 6
+    reply [shrug] @82ABB4 -> 5
+    reply @823DA0 -> 8
+    ask
+
+step 8              # from 4
+    set flag 406 ({F406})
+    Dermot [introduce]: @82AB24
+    reply [nod] @82AB80 -> 6
+    reply [shrug] @82ABB4 -> 5
+    ask
+
+step 5              # from 4, 8
+    Dermot [point]: @82AAE8
+    Dermot [lecture]: @82AA5C
+    Dermot [anger]: @82AA00
+    Avatar: @82A9BC
+    end
+
+step 7              # from 1
+    Dermot: @82A980
+    reply [wave] @82A7D8 -> 9
+    reply [nod_c] @82A940 -> 10
+    reply [shrug] @82A958 -> 11
+    ask
+
+step 10             # from 7
+    Dermot [worry]: @82A8D0
+    Dermot [sigh]: @82A86C
+    reply [wave] @82A7D8 -> 9
+    reply [accuse] @82A7E8 -> 12
+    reply [shrug] @82A828 -> 13
+    ask
+
+step 11             # from 7
+    Dermot [worry]: @82A760
+    Dermot [sigh]: @82A86C
+    reply [wave] @82A7D8 -> 9
+    reply [accuse] @82A7E8 -> 12
+    reply [negate_a] @82A828 -> 13
+    ask
+
+step 13             # from 10, 11
+    Dermot [relief]: @82A704
+    Dermot [nod]: @82A6C8
+    Avatar: @82A6B4
+    Dermot [lecture]: @82A604
+    Avatar: @82A5E4
+    Dermot [nod_b]: @82A574
+    journal once 562: @82A4C8
+    end
+
+step 12             # from 10, 11
+    Dermot [worry]: @82A434
+    Dermot [nod]: @82A3EC
+    Avatar: @82A3E0
+    Dermot [nod_c]: @82A3A4
+    Avatar: @82A388
+    Dermot [nod_a]: @82A328
+    Avatar: @82A314
+    Dermot [shrug]: @82A2B0
+    Avatar: @82A2A0
+    Dermot [nod_c]: @82A23C
+    journal once 563: @82A4C8
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 6, 9           # from 4, 7, 8, 10, 11
+    end

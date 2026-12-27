@@ -1,0 +1,82 @@
+# conversation of GenericChildMale as a state machine with 13 states. Out of your own copy of the game: do not publish this file.
+conversation GenericChildMale
+program 68CC70
+person GenericChildMale = 318
+
+step 2              # started by the game
+    random
+        option
+            GenericChildMale aside: @7B8508
+            end
+        option
+            GenericChildMale aside: @7D2ED4
+            end
+        option
+            GenericChildMale aside: @7D2EBC
+            end
+        option
+            GenericChildMale aside: @7D2EB0
+            end
+        option
+            GenericChildMale aside: @7D2E8C
+            end
+        option
+            GenericChildMale aside: @7D2E80
+            end
+        option
+            GenericChildMale aside: @7D2E70
+            end
+        option
+            GenericChildMale aside: @7D2E5C
+            end
+        option
+            GenericChildMale aside: @7D2E44
+            end
+        option
+            GenericChildMale aside: @7D2DF4
+            end
+
+step 1              # spoken to
+    random
+        option
+            GenericChildMale aside: @7D2DD4
+            end
+        option
+            GenericChildMale aside: @7D2DB8
+            end
+        option
+            GenericChildMale aside: @7D2D8C
+            end
+        option
+            GenericChildMale aside: @7D2D70
+            end
+        option
+            GenericChildMale aside: @7D2D5C
+            end
+        option
+            GenericChildMale aside: @7D2D40
+            end
+        option
+            GenericChildMale aside: @7D2D2C
+            end
+        option
+            GenericChildMale aside: @7D2D0C
+            end
+        option
+            GenericChildMale aside: @7D2CE4
+            end
+        option
+            GenericChildMale aside: @7D2CAC
+            end
+        option
+            GenericChildMale aside: @7D2CA0
+            end
+        option
+            GenericChildMale aside: @7D2C94
+            end
+        option
+            GenericChildMale aside: @7D2C64
+            end
+        option
+            GenericChildMale aside: @7D2C54
+            end

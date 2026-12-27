@@ -1,0 +1,70 @@
+# conversation of Ugh as a state machine with 12 states; takes Gold, may fight. Out of your own copy of the game: do not publish this file.
+conversation Ugh
+program 6B7850
+person Ugh = 269
+
+before
+    camera distance 300
+
+step 100            # started by the game
+    if not flag 755
+        Ugh everywhere [anger]: @7F2784
+        Ugh everywhere [accuse]: @7F2740
+        reply [negate_a] @7F26D8 -> 6
+        reply [shrug] @7F26FC -> 5
+        reply [nod] @7F2720 -> 4
+        ask
+    end
+
+step 5              # from 100
+    Ugh everywhere [worry]: @7F26B0
+    go 10
+
+step 101            # started by the game
+    Ugh aside everywhere [nod_c]: @7F2690
+    end
+
+step 102            # started by the game
+    Ugh aside everywhere [rubhands]: @7F2664
+    end
+
+step 103            # started by the game
+    Ugh aside everywhere [worry]: @7F2644
+    end
+
+step 104            # started by the game
+    Ugh aside everywhere [negate_a 6000]: @7F2614
+    end
+
+step 105            # started by the game
+    Ugh aside everywhere [worry 10500]: @7F25D8
+    end
+
+step 4              # from 100
+    if Avatar amount of item 908 ({I908}) >= 10
+        Avatar [take]: @7F25B4
+        Ugh everywhere [give]: @7F258C
+        take from Avatar amount 10 of item 908 ({I908})
+        give Ugh amount 10 of item 908 ({I908})
+        go 11
+    Avatar: @7F256C
+    Ugh everywhere [anger]: @7F255C
+    go 9
+
+step 11             # from 4
+    run trigger 1 of Ugh
+    end
+
+step 9              # from 4, 6
+    run trigger 2 of Ugh
+    fight Ugh against Avatar
+    end
+
+step 10             # from 5
+    run trigger 3 of Ugh
+    end
+
+step 6              # from 100
+    run trigger 1 of Avatar
+    Ugh everywhere [anger]: @7F255C
+    go 9

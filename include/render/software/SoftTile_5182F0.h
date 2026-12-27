@@ -1,0 +1,24 @@
+#pragma once
+extern int g_78f568, g_78f56c, g_99327c, g_993280, g_993288, g_99328c, g_993290, g_993298, g_ad0f44;
+extern int g_ad0f1c, g_ad0f20, g_ad0f24, g_ad0f28, g_ad0f4c, g_ad0f48, g_ad0f50;
+extern unsigned g_ad0f54, g_ad0f58;
+extern char g_9932a0[];
+typedef void (*RastFn_518B20)();
+extern RastFn_518B20 g_78f510[];
+extern RastFn_518B20 g_78f550;
+void __stdcall F519650();
+void __stdcall F519700();
+void __stdcall SoftTile_StoreToBackground();
+void __stdcall F51b740();
+void __stdcall F519790();
+void __stdcall F51b680();
+void __stdcall F519850();
+void __stdcall F51b7f0();
+void __stdcall F519900();
+void __stdcall F51b8a0();
+void __stdcall SoftTile_SelectCopyRoutine();
+void __fastcall SoftTile_BeginFrame(int, unsigned);
+void __stdcall SoftTile_NextColumn();
+extern int g_993284;
+extern int g_99329c;
+extern int g_993278;

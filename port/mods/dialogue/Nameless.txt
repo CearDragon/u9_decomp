@@ -1,0 +1,97 @@
+# conversation of Nameless as a state machine with 14 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Nameless
+program 667200
+person Nameless = 21
+
+step 2              # started by the game
+    if flag 187 ({F187}) and flag 189 ({F189})
+        Nameless: @7B11D8
+        go 14
+    end
+
+step 14             # from 2
+    run trigger 2 of Nameless
+    end
+
+step 1              # spoken to
+    if not flag 189 ({F189})
+        if Nameless in region 39
+            go 16
+        go 5
+    end
+
+step 5              # from 1
+    Nameless: @7B11A8
+    reply [insist_a] @7B1018 -> 6
+    reply [shrug] @7B118C -> 7
+    reply [apology] @7AEDD4 -> 8
+    ask
+
+step 7              # from 5, 8, 10
+    Nameless: @7B1144
+    Nameless: @7B10F4
+    journal once 729: @7B106C
+    reply [insist_a] @7B1018 -> 6
+    reply [nod_c] @7B1044 -> 9
+    reply [apology] @7AEDD4 -> 8
+    ask
+
+step 8              # from 5, 7
+    Nameless: @7B0FC8
+    reply [insist_a] @7B1018 -> 6
+    reply [shrug] @7B118C -> 7
+    reply @7B0FAC -> 10
+    ask
+
+step 10             # from 8
+    go 7
+
+step 9              # from 7
+    Nameless: @7B0F2C
+    reply [insist_a] @7B1018 -> 6
+    reply [apology] @7B0EF4 -> 11
+    reply @7B0F08 -> 12
+    ask
+
+step 11             # from 9
+    Nameless: @7B0E88
+    Nameless: @7B0E60
+    reply [insist_a] @7B1018 -> 6
+    reply @7B0F08 -> 12
+    ask
+
+step 12             # from 9, 11
+    Nameless: @7B0E0C
+    Nameless: @7B0DCC
+    reply [insist_a] @7B1018 -> 6
+    reply [nod] @7B0DA8 -> 13
+    ask
+
+step 13             # from 12
+    Nameless: @7B0D20
+    Nameless: @7B0CF4
+    journal once 730: @7B0BF4
+    go 15
+
+step 15             # from 13
+    run trigger 1 of Nameless
+    end
+
+step 4              # started by the game
+    if not not flag 188 ({F188})
+        end
+    same as step 16
+
+step 16             # from 1, 4
+    if not flag 382 ({F382})
+        set flag 382 ({F382})
+        Nameless: @7B0B8C
+        Nameless: @7B0B14
+        journal: @7B0A70
+        end
+    Nameless: @7B0A38
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 6              # from 5, 7, 8, 9, 11, 12
+    end

@@ -1,0 +1,99 @@
+# conversation of SirArtos as a state machine with 8 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation SirArtos
+program 6A5BA0
+person SirArtos = 180
+
+step 1              # spoken to
+    if flag 93 ({F93})
+        if not flag 123 ({F123})
+            SirArtos aside [greet]: @7E66A0
+            go 4
+        go 12
+    if flag 107 ({F107}) and flag 98 ({F98})
+        SirArtos aside [point]: @7E660C
+        end
+    if flag 108 ({F108})
+        if flag 104 ({F104})
+            if not flag 103 ({F103})
+                SirArtos: @7E6588
+                SirArtos: @7E6520
+                end
+            go 5
+    else
+        go 6
+    same as step 6
+
+step 6              # from 1
+    set flag 108 ({F108})
+    SirArtos [apology]: @7E649C
+    reply @7E62E4 -> 7
+    reply [apology] @7E647C -> 10
+    reply @7AEDD4 -> 11
+    ask
+
+step 9              # from 10, 11
+    SirArtos [sigh]: @7E63F8
+    reply @7E62E4 -> 7
+    reply [apology] @7E647C -> 10
+    reply @7AEDD4 -> 11
+    ask
+
+step 10             # from 6, 9, 11
+    SirArtos: @7E6378
+    SirArtos [plead]: @7E632C
+    reply @7E62E4 -> 7
+    reply [apology] @7E6308 -> 9
+    reply @7AEDD4 -> 11
+    ask
+
+step 11             # from 6, 9, 10
+    SirArtos [shrug]: @7E6298
+    SirArtos: @7E6240
+    SirArtos [negate_a]: @7E621C
+    reply @7E62E4 -> 7
+    reply [apology] @7E6308 -> 9
+    reply @7E647C -> 10
+    ask
+
+step 5              # from 1
+    Avatar [insist_a]: @7E61B8
+    SirArtos: @7E6150
+    Avatar [anger]: @7E60F8
+    SirArtos [anger]: @7E60F0
+    Avatar [apology]: @7E60D0
+    SirArtos [anger]: @7E60BC
+    Avatar [accuse]: @7E6058
+    Avatar: @7E5FDC
+    SirArtos [anger]: @7E5F24
+    set flag 107 ({F107})
+    if not flag 98 ({F98})
+        SirArtos: @7E5EC4
+        journal once 711: @7E5E58
+    else
+        journal once 711: @7E5DCC
+    end
+
+step 4              # from 1
+    SirArtos: @7E5D58
+    SirArtos [nod]: @7E5CD8
+    Avatar: @7E5C98
+    SirArtos: @7E5C20
+    SirArtos [conspire]: @7E5BD4
+    Avatar [bow]: @7E5BC4
+    journal once 376 ({F376}): @7E5B80
+    SirArtos: @7E5AE4
+    SirArtos [bow]: @7E5AC4
+    Avatar [worry]: @7E5A84
+    SirArtos [insist_a]: @7E59EC
+    end
+
+step 12             # from 1
+    SirArtos [greet]: @7E596C
+    SirArtos: @7E58EC
+    SirArtos [gusto]: @7E5870
+    SirArtos [bow]: @7E5838
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 7              # from 6, 9, 10, 11
+    end

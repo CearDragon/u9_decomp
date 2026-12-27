@@ -1,0 +1,101 @@
+# conversation of Lyssa as a state machine with 14 states; trains, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Lyssa
+program 6816B0
+person Lyssa = 104
+
+step 1              # spoken to
+    if flag 466 ({F466})
+        if one-handed skill < 3
+            go 4
+        Lyssa: @7C896C
+        end
+    go 5
+
+step 5              # from 1
+    Lyssa [greet]: @7C8904
+    reply [nod_c] @7C889C -> 6
+    reply [shrug] @7C88C8 -> 7
+    reply @7C88E8 -> 8
+    ask
+
+step 8              # from 5, 6, 7
+    Lyssa [introduce]: @7C886C
+    reply [bow] @7B3E24 -> 9
+    reply [shrug] @7C88C8 -> 7
+    reply [nod_c] @7C889C -> 6
+    ask
+
+step 9              # from 6, 7, 8
+    if Avatar has item 920
+        Lyssa: @7C8860
+        end
+    go 10
+
+step 10             # from 9
+    Lyssa: @7C8838
+    journal once 626: @7C87C4
+    reply [bow] @7C87B0 -> 14
+    reply [shrug] @7C88C8 -> 7
+    reply [nod_c] @7C889C -> 6
+    ask
+
+step 14             # from 10
+    end
+
+step 7              # from 5, 8, 10
+    Lyssa [nod]: @7C8760
+    Lyssa [lecture]: @7C86C8
+    Lyssa [sigh]: @7C866C
+    reply [bow] @7B3E24 -> 9
+    reply @7C88E8 -> 8
+    reply [nod_c] @7C889C -> 6
+    ask
+
+step 6              # from 5, 7, 8, 10
+    set flag 466 ({F466})
+    Lyssa [nod]: @7C85C8
+    Lyssa [insist_a]: @7C8564
+    Lyssa: @7C84F4
+    if one-handed skill >= 3
+        Lyssa: @7C84D4
+    journal once 626: @7C87C4
+    reply [bow] @7B3E24 -> 9
+    if one-handed skill >= 3
+        reply [shrug] @7C84BC -> 12
+    reply @7C88E8 -> 8
+    ask
+
+step 12             # from 6
+    Lyssa [lecture]: @7C840C
+    journal once 627: @7C8364
+    reply [negate_a] @7C8318 -> 11
+    reply [nod] @7C8334 -> 13
+    ask
+
+step 11             # from 4, 12
+    Lyssa [nod]: @7C82C0
+    end
+
+step 13             # from 4, 12
+    if Avatar dexterity >= 3 and one-handed skill = 2
+        Lyssa [nod]: @7C8224
+        Lyssa [lecture]: @7C8184
+        go 15
+    Lyssa [negate_a]: @7C810C
+    Lyssa: @7C80BC
+    end
+
+step 15             # from 13
+    run trigger 1 of Lyssa
+    go 16
+
+step 16             # from 15
+    raise one-handed skill
+    Lyssa: @7C8068
+    end
+
+step 4              # from 1
+    Lyssa [greet]: @7C8034
+    reply [negate_a] @7C8318 -> 11
+    reply [nod] @7C8334 -> 13
+    ask

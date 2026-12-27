@@ -1,0 +1,25 @@
+# conversation of Robison as a state machine with 3 states; may fight, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Robison
+program 6E9C20
+person Robison = 115
+
+step 100            # started by the game
+    if Robison dead
+        end
+    if not flag 175 ({F175}) and not flag 732
+        Robison aside everywhere [anger]: @7D2F28
+        end
+    Robison aside everywhere: @814924
+    go 4
+
+step 4              # from 1, 100
+    set flag 732
+    fight Robison against Avatar
+    end
+
+step 1              # spoken to
+    if not flag 732
+        Robison: @8148BC
+        Robison [anger]: @814868
+        end
+    go 4

@@ -1,0 +1,137 @@
+# conversation of Lothar as a state machine with 20 states; may fight, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Lothar
+program 682210
+person Lothar = 306
+
+step 100            # started by the game
+    Lothar [accuse]: @7C9AA8
+    go 14
+
+step 14             # from 2, 100
+    set flag 484
+    fight Lothar against Avatar
+    end
+
+step 21             # from 2, 10, 17, 19
+    set flag 744
+    fight Lothar against Avatar
+    end
+
+step 2              # started by the game
+    if flag 484
+        go 14
+    if flag 744
+        go 21
+    if flag 143 ({F143})
+        go 4
+    if Avatar has item 5217 ({I5217})
+        set flag 143 ({F143})
+        go 15
+    go 5
+
+step 5              # from 2
+    Lothar [accuse]: @7C9A68
+    reply @7C9A24 -> 9
+    reply [accuse] @7C9A4C -> 18
+    reply [shrug] @7AEDD4 -> 20
+    ask
+
+step 18             # from 5
+    go 8
+
+step 20             # from 5
+    Lothar [gusto]: @7C9A04
+    Lothar [insist_a]: @7C9980
+    reply @7C991C -> 6
+    reply [nod_c] @7C994C -> 7
+    reply [boast] @7C9968 -> 8
+    ask
+
+step 6              # from 7, 20
+    Lothar [negate_a]: @7C9884
+    Lothar: @7C9860
+    reply @7C9844 -> 9
+    reply [nod_c] @7C994C -> 7
+    reply [boast] @7C9968 -> 8
+    ask
+
+step 7              # from 6, 20
+    Lothar [boast]: @7C9794
+    reply @7C9844 -> 9
+    reply @7C975C -> 6
+    reply [boast] @7C9968 -> 8
+    ask
+
+step 9              # from 5, 6, 7
+    Lothar: @7C9748
+    end
+
+step 8              # from 6, 7, 18, 20
+    Lothar [insist_a]: @7C96CC
+    Lothar: @7C9658
+    reply @7C95FC -> 10
+    reply [shrug] @7C961C -> 11
+    reply [gusto] @7C9644 -> 12
+    ask
+
+step 10             # from 8, 11, 13
+    Lothar [negate_a]: @7C9584
+    go 21
+
+step 11             # from 8
+    Lothar: @7C9510
+    Lothar [lecture]: @7C94C4
+    reply @7C95FC -> 10
+    reply [insist_a] @7C9480 -> 13
+    reply [gusto] @7C9644 -> 12
+    ask
+
+step 13             # from 11
+    Lothar [negate_a]: @7C93E4
+    Lothar: @7C9388
+    reply @7C95FC -> 10
+    reply [gusto] @7C9644 -> 12
+    ask
+
+step 12             # from 8, 11, 13
+    Lothar [accuse]: @7C92F4
+    Lothar: @7C9264
+    Lothar [gusto]: @7C91F0
+    set flag 143 ({F143})
+    journal: @7C908C
+    end
+
+step 4              # from 2
+    Lothar: @7C9078
+    if Avatar has item 5217 ({I5217})
+        go 15
+    go 16
+
+step 15             # from 2, 4
+    Lothar [nod]: @7C8FFC
+    Lothar [lecture]: @7C8F68
+    Lothar: @7C8EBC
+    journal: @7C8E50
+    reply [insist_a] @7C8E10 -> 17
+    reply @7C8E34 -> 19
+    ask
+
+step 17             # from 15
+    Lothar [negate_a]: @7C8DBC
+    Lothar [shrug]: @7C8D68
+    go 21
+
+step 19             # from 15
+    Lothar: @7C8CC4
+    Lothar [insist_a]: @7C8C5C
+    Avatar: @7C8C1C
+    Lothar [negate_a]: @7C8BB8
+    Lothar [gusto]: @7C8B50
+    Lothar [boast]: @7C8AF4
+    set flag 142 ({F142})
+    journal: @7C8A38
+    go 21
+
+step 16             # from 4
+    Lothar [negate_a]: @7C89C0
+    end

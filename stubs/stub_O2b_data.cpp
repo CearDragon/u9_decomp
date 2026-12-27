@@ -1,0 +1,27 @@
+/* globals no file defines (linkfix.py) */
+struct SplMgr_747E28; struct SplMgr_747E28 * g_spl_747E28;
+struct NpcMgr_747E28; struct NpcMgr_747E28 * g_npc_747E28;
+struct Rec_747E28; struct Rec_747E28 * g_recs_747E28;
+struct M851334_4AAD10; struct M851334_4AAD10 * g_851334_4AAD10;
+struct M84f804_4AAD10; struct M84f804_4AAD10 * g_84f804_4AAD10;
+char g_s17_4AA480[64];
+char g_s16_4AA480[64];
+char g_s15_4AA480[64];
+char g_s14_4AA480[64];
+char g_s13_4AA480[64];
+char g_s12_4AA480[64];
+char g_s11_4AA480[64];
+char g_s10_4AA480[64];
+char g_s9_4AA480[64];
+char g_s8_4AA480[64];
+char g_s7_4AA480[64];
+char g_s6_4AA480[64];
+char g_s5_4AA480[64];
+char g_s4_4AA480[64];
+char g_s3_4AA480[64];
+char g_s2_4AA480[64];
+char g_s1_4AA480[64];
+char g_s0_4AA480[64];
+char g_s_7884a8[64];
+char const * * g_names_4AA480;
+struct Con_4AA480 { int _[64]; }; struct Con_4AA480 g_con_4AA480;

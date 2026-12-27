@@ -1,0 +1,51 @@
+# conversation of Colando as a state machine with 7 states; may fight, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Colando
+program 68EFE0
+person Colando = 235
+
+step 2              # started by the game
+    if not flag 485
+        if flag 516
+            go 8
+        if not Colando dead
+            Colando aside everywhere [boast]: @7D4180
+            go 1
+        end
+    end
+
+step 1              # spoken to; from 2
+    if not Colando dead and not flag 485
+        if flag 516
+            go 8
+        Colando [accuse]: @7D4114
+        gesture Colando gusto after 3000
+        reply [anger_b] @7D40D8 -> 4
+        reply [point] @7D4100 -> 5
+        reply [shrug] @7AEDD4 -> 6
+        ask
+    end
+
+step 4              # from 1, 6
+    Colando [anger_a]: @7D4094
+    gesture Colando accuse
+    set flag 516
+    go 7
+
+step 6              # from 1
+    Colando [lecture 3000]: @7D4034
+    reply [anger_b] @7D40D8 -> 4
+    reply [point] @7D4100 -> 5
+    ask
+
+step 5              # from 1, 6
+    Colando [rubhands 1000]: @7D3FE4
+    set flag 516
+    go 7
+
+step 7              # from 4, 5
+    run trigger 1 of Colando
+    go 8
+
+step 8              # from 1, 2, 7
+    fight Colando against Avatar
+    end

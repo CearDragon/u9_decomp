@@ -1,0 +1,11 @@
+# conversation of Gabe as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation Gabe
+program 6E0680
+person Gabe = 351
+
+step 1              # spoken to
+    if flag 170 ({F170})
+        Gabe [insist]: @80EA74
+    else
+        Gabe [insist]: @80B24C
+    end

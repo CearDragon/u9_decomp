@@ -1,0 +1,36 @@
+# Functions counted as ASSEMBLY, never as C++ matches (user decisions: 5E20E0 on 2026-12-22, the 17 software blitters on 2026-12-22, option 1).
+# mixed = written as C++ with long inline asm (the 30-line gate does not apply); pure = hand-written assembly in match/asm. Each must match completely before it counts.
+005E20E0	mixed
+005182F0	mixed
+00518CF0	mixed
+00519240	mixed
+00519490	mixed
+005199A0	mixed
+0051A110	mixed
+0051B1E0	mixed
+0051B940	mixed
+00519650	pure
+00519700	pure
+00519790	pure
+0051B0B0	pure
+0051B310	pure
+0051B400	pure
+0051B540	pure
+0051B680	pure
+0051B740	pure
+# 7 more blitters (user 2026-12-22 ~16:20). member = the asm sits in the member function itself (gate0 allows that for these only).
+005E1730	mixed	member
+005E19A0	mixed	member
+005E1C70	mixed	member
+005E2600	mixed
+005E2BA0	mixed
+005E3240	mixed	member
+005E3480	mixed	member
+004E1FD0	mixed	member
+005E57D0	mixed	member
+# 519850 and 51B7F0: unused hand-written blitters, two routines each (second at 519900 / 51B8A0); user yes 2026-12-23
+00519850	pure
+0051B7F0	pure
+# 51AFB0: unused, clears one 16x16 block; C++ around a 25-line asm block; user yes 2026-12-23
+0051AFB0	mixed
+# At the END of the decomp one worker reviews every assembly part independently: assembly or compiled C++? (user 2026-12-22)

@@ -1,0 +1,61 @@
+#pragma once
+struct SP_5DF6C0 { int a; int b; int bad() { return b == -1; } int off() { return a; } operator int() { return a; } };
+struct Rec_5DF6C0 { int k0, k1; };
+class VB_5DF6C0 {                      // virtual base (file object, vftable 0x740578 family)
+public:
+    virtual void v000(); virtual void v004();
+    virtual void v008();
+    virtual char v00C();
+    virtual int  v010(int, int);
+    virtual int  v014();
+    virtual int  v018();
+    virtual int  Read(void *, int, int);
+    virtual void v020(); virtual void v024(); virtual void v028();
+    virtual int  v02C(void *, int, int);
+    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03C();
+    virtual int  v040(int, int, int, VB_5DF6C0 *);
+    virtual void v044(); virtual void v048(); virtual void v04C();
+    virtual void v050(int);
+    virtual void v054();
+    virtual void v058();
+    char _body[0x11c];
+};
+class Strm_5DF6C0 : public virtual VB_5DF6C0 {
+public:
+    virtual void o000() = 0; virtual void o004() = 0;
+    virtual SP_5DF6C0 o008(int) = 0;
+    virtual void o00C(int, SP_5DF6C0 *) = 0;
+    virtual void o010() = 0; virtual void o014() = 0;
+    virtual int  o018(int, int *, int, int, int) = 0;
+    virtual void o01C(int, int) = 0;
+    virtual void o020() = 0; virtual void o024() = 0; virtual void o028() = 0; virtual void o02C() = 0;
+    virtual void o030() = 0;
+    virtual void o034() = 0; virtual void o038() = 0;
+    virtual SP_5DF6C0 o03C(int, int, int) = 0;
+    virtual void o040() = 0;
+    virtual int  o044() = 0;
+    virtual void o048() = 0;
+    char  hdr[0x4c];
+    int   pad54, cnt58, f5c, f60, f64, f68, f6c;
+    char  pad70[0x18];
+    Rec_5DF6C0 *f88;
+    Rec_5DF6C0 **f8c;
+    char BeginRecord(int, int);
+    char SeekToRecord(int);
+    char SetTitle(const char *);
+    char GetTitle(void *);
+    char SetUserValue(int);
+    char GetUserValue(void *);
+    char WriteHeader();
+    void SortIndex(int);
+    char ResizeRecord(int, int, int);
+    char CopyRecordTo(int, Strm_5DF6C0 *, int);
+    int  ComputeChecksum();
+    char VerifyChecksum(int *);
+    void Finalize();
+    void GetUsedFlags(char *, int, int);
+};
+void *operator new(unsigned);
+void operator delete(void *);
+extern "C" void *memset(void *, int, unsigned);
+extern "C" char *strncpy(char *, const char *, unsigned);

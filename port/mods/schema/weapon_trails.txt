@@ -1,0 +1,31 @@
+# Bytes 54 and 55 of a row are not used.
+table    weapon_trails
+title    Light trails behind weapons
+about    The coloured ribbon that a swung weapon draws. Read when the weapon is put in the hand or a game is loaded.
+about    A weapon that is not in the list uses the first row, so keep that row plain. An item type must stand in only one row.
+about    Rows 62 to 64 are free (type 0): use them, by row number, for weapons that have no row yet.
+address  79FE28
+rows     65
+size     64
+key      type
+column   type          0  u32  Item type of the weapon.
+column   taper         4  i32  How the ribbon gets narrower at its fading end.
+values   taper         0=no 1=both-edges 2=one-edge 3=other-edge
+column   segments      8  i32  Number of pieces of the ribbon; more is longer. At least 2: with 1 the program divides by zero.
+column   fade_in       12 i32  Number of pieces over which it fades in.
+column   fade_out      16 i32  Number of pieces over which it fades out.
+column   red_1         20 f32  Colour at the first edge of the weapon (its marker 1): red, 0 to 255.
+column   green_1       24 f32  Green, 0 to 255.
+column   blue_1        28 f32  Blue, 0 to 255.
+column   strength_1    32 f32  Opacity at the first edge, 0 (not to be seen) to 255.
+column   red_2         36 f32  Colour at the second edge (its marker 2): red, 0 to 255.
+column   green_2       40 f32  Green, 0 to 255.
+column   blue_2        44 f32  Blue, 0 to 255.
+column   strength_2    48 f32  Opacity at the second edge, 0 to 255.
+column   use_fade_in   52 u8   Whether fade_in is used.
+values   use_fade_in   0=no 1=yes
+column   use_fade_out  53 u8   Whether fade_out is used.
+values   use_fade_out  0=no 1=yes
+column   texture       56 i32  Picture on the ribbon. -1 = none, only the colours; -2 = the standard one (3052).
+column   unknown_60    60 i32  Not read by the game; always 1.
+end

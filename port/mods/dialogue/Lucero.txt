@@ -1,0 +1,205 @@
+# conversation of Lucero as a state machine with 29 states. Out of your own copy of the game: do not publish this file.
+conversation Lucero
+program 6B2E60
+person Lucero = 112
+person DupreGhost = 244
+
+step 100            # started by the game
+    Lucero aside: @7F00D4
+    end
+
+step 101            # started by the game
+    Lucero [worry]: @7F00AC
+    end
+
+step 1              # spoken to
+    if not flag 135 ({F135})
+        if flag 121 ({F121})
+            go 20
+        go 18
+    if not flag 290 ({F290})
+        if flag 456 ({F456})
+            Lucero: @7F006C
+            end
+        go 17
+    go 16
+
+step 18             # from 1
+    Lucero: @7F0044
+    reply @7B3E24 -> 7
+    reply [shrug] @7F0020 -> 8
+    reply @7AEDD4 -> 9
+    ask
+
+step 7              # from 8, 9, 10, 17, 18, 20, 21, 22 ..
+    end
+
+step 8              # from 9, 18, 22
+    Lucero [sigh]: @7EFFD4
+    Lucero [remember]: @7EFF58
+    Lucero [negate_a]: @7EFEB0
+    reply @7B3E24 -> 7
+    reply [nod_c] @7EFE88 -> 10
+    reply @7AEDD4 -> 9
+    if flag 436 ({F436})
+        reply [apology] @7EFE60 -> 21
+    ask
+
+step 21             # from 8
+    Lucero [negate_a]: @7EFE00
+    reply @7B3E24 -> 7
+    reply [nod_c] @7EFE88 -> 10
+    reply @7AEDD4 -> 9
+    ask
+
+step 9              # from 8, 10, 18, 21, 23
+    Lucero [introduce]: @7EFD90
+    Lucero [sigh]: @7EFD34
+    reply @7B3E24 -> 7
+    reply [shrug] @7F0020 -> 8
+    reply [nod_c] @7EFE88 -> 10
+    if flag 436 ({F436})
+        reply [apology] @7EFE60 -> 22
+    ask
+
+step 22             # from 9, 10, 23
+    Lucero [negate_a]: @7EFE00
+    reply @7B3E24 -> 7
+    reply [shrug] @7F0020 -> 8
+    reply [nod_c] @7EFE88 -> 10
+    ask
+
+step 10             # from 8, 9, 21, 22, 23
+    Lucero [lecture]: @7EFC8C
+    Lucero [sigh]: @7EFC38
+    Lucero [shrug]: @7EFBDC
+    Lucero: @7EFB3C
+    journal once 692: @7EFA00
+    reply @7B3E24 -> 7
+    reply @7EF9C4 -> 23
+    if flag 436 ({F436})
+        reply [apology] @7EFE60 -> 22
+    reply @7AEDD4 -> 9
+    ask
+
+step 23             # from 10
+    Lucero [nod]: @7EF948
+    Lucero [shrug]: @7EF8C8
+    Lucero [sigh]: @7EF864
+    reply @7B3E24 -> 7
+    reply [nod_c] @7EFE88 -> 10
+    if flag 436 ({F436})
+        reply [apology] @7EFE60 -> 22
+    reply @7AEDD4 -> 9
+    ask
+
+step 17             # from 1
+    Lucero [greet]: @7EF834
+    reply @7B3E24 -> 7
+    reply @7EF7D0 -> 11
+    reply [shrug] @7EF7FC -> 12
+    ask
+
+step 11             # from 17
+    Lucero [negate_a]: @7EF74C
+    reply [insist_c] @7EF69C -> 13
+    reply [anger] @7EF6E4 -> 14
+    reply [plead] @7EF724 -> 15
+    ask
+
+step 13             # from 11, 12, 15
+    Lucero [sigh]: @7EF648
+    reply [anger] @7EF6E4 -> 14
+    reply [plead] @7EF724 -> 15
+    ask
+
+step 14             # from 11, 12, 13, 15
+    Lucero [negate_a 1000]: @7EF5B4
+    reply [insist_a] @7EF538 -> 24
+    reply [accuse] @7EF580 -> 25
+    ask
+
+step 24             # from 14
+    Lucero [worry]: @7EF520
+    go 26
+
+step 25             # from 14
+    Lucero [nod]: @7EF4F8
+    go 26
+
+step 26             # from 24, 25
+    run trigger 2 of Lucero
+    end
+
+step 102            # started by the game
+    DupreGhost: @7EF488
+    DupreGhost: @7EF440
+    go 30
+
+step 30             # from 102
+    run trigger 3 of Lucero
+    go 31
+
+step 31             # from 30
+    Lucero [excited]: @7EF3F0
+    Lucero [plead]: @7EF3B8
+    Avatar [lecture]: @7EF32C
+    Lucero [nod]: @7EF2B4
+    journal once 456 ({F456}): @7EF19C
+    end
+
+step 15             # from 11, 12, 13
+    Lucero [sigh]: @7EF148
+    reply [insist_c] @7EF69C -> 13
+    reply [anger] @7EF6E4 -> 14
+    ask
+
+step 12             # from 17
+    Lucero [apology]: @7EF0C0
+    reply [insist_c] @7EF69C -> 13
+    reply [anger] @7EF6E4 -> 14
+    reply [plead] @7EF724 -> 15
+    ask
+
+step 16             # from 1
+    Lucero: @7EE5AC
+    Avatar: @7EF0B8
+    Lucero: @7EF064
+    Lucero: @7EEFF0
+    Avatar: @7EEFD0
+    Lucero: @7EEF34
+    Lucero [plead]: @7EEF04
+    go 19
+
+step 19             # from 16
+    run trigger 1 of Lucero
+    end
+
+step 20             # from 1
+    Lucero [greet]: @7DE608
+    reply @7B3E24 -> 7
+    reply [nod] @7EEEAC -> 27
+    reply [shrug] @7EEED4 -> 29
+    ask
+
+step 27             # from 20, 29
+    Lucero: @7EEE94
+    Lucero: @7EEDF8
+    gesture Avatar proffer
+    gesture Lucero negate_a
+    reply @7B3E24 -> 7
+    reply [insist_a] @7EEDA4 -> 28
+    reply [shrug] @7EEED4 -> 29
+    ask
+
+step 29             # from 20, 27, 28
+    Lucero: @7EED38
+    reply @7B3E24 -> 7
+    reply @7EEEAC -> 27
+    ask
+
+step 28             # from 27
+    Lucero [sigh]: @7EEC8C
+    reply @7B3E24 -> 7
+    reply @7EEED4 -> 29
+    ask

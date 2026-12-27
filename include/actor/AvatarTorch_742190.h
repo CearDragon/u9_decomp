@@ -1,0 +1,125 @@
+#ifndef C742190_H
+#define C742190_H
+struct Npc_Z27a { void ReplaceEquipModel(int, int); };
+struct Ent_Z27a;
+struct Obj_Z27a { char _p[0xa]; short w0a; char _q[0xe8 - 0xc]; Ent_Z27a *GetActorControl(); Npc_Z27a *GetNpcRecord(); };
+struct Rec12 { int a, b; Obj_Z27a *id; };
+extern Rec12 *g_Recs;
+struct StreamSaver { void Write(void *, int, int, int); void Read(void *, int, int, int); };
+extern StreamSaver *g_saver;
+extern "C" { extern unsigned long (__stdcall *g_GetTickCount)(void); }
+struct ElemSlot {
+    int v;
+    ElemSlot() { v = 0; }
+    void Release(int);
+    void touch();
+    ElemSlot(const ElemSlot &);
+    void snd(int, int);
+    void AddReference(int);
+    unsigned getprop(int);
+    void SetType(int);
+    void Save(int);
+    void Load(int);
+    ~ElemSlot() { Release(v); v = 0; }
+};
+struct Cat_Z27a;
+struct Vc_Z27a {
+ virtual void v0();
+ virtual void v1();
+ virtual void v2();
+ virtual void v3();
+ virtual void v4();
+ virtual void v5();
+ virtual void v6();
+ virtual void v7();
+ virtual void v8();
+ virtual void v9();
+ virtual void v10();
+ virtual void v11();
+ virtual void v12();
+ virtual void v13();
+ virtual void v14();
+ virtual void v15();
+ virtual void v16();
+ virtual void v17();
+ virtual void v18();
+ virtual void v19();
+ virtual void v20();
+ virtual void v21();
+ virtual void v22();
+ virtual void v23();
+ virtual void v24();
+ virtual void v25();
+ virtual void v26();
+ virtual void v27();
+ virtual void v28();
+ virtual void v29();
+ virtual void v30();
+ virtual void v31();
+ virtual void v32();
+ virtual void v33();
+ virtual void v34();
+ virtual void v35();
+ virtual void v36();
+ virtual void v37();
+ virtual void v38();
+ virtual void v39();
+ virtual void v40();
+ virtual void v41();
+ virtual void v42();
+ virtual void v43();
+ virtual void v44();
+ virtual void v45();
+ virtual void v46();
+ virtual void v47();
+ virtual void v48();
+ virtual void v49();
+ virtual void v50();
+ virtual void v51();
+ virtual void v52();
+ virtual void v53();
+ virtual void v54();
+ virtual void v55();
+ virtual void v56();
+ virtual void v57();
+ virtual void v58();
+ virtual int v3B();
+};
+struct Ent_Z27a { char _p[0xe8]; Vc_Z27a *m; };
+struct Cat_Z27a { void RemoveLightOfObjectByColor(ElemSlot, int, int, int, int); int FindLightOfObject(ElemSlot, int, int, int); };
+extern Cat_Z27a g_cat_Z27a;
+void __fastcall Effect_StopByKey(int, char);
+struct Base_Z27a {
+    Base_Z27a();
+    virtual ~Base_Z27a();
+    virtual void Run(); virtual int Save(int); virtual int Load(int); virtual int vf010();
+    virtual void vf014(); virtual int vf018(); virtual int vf01C(); virtual int vf020();
+    virtual int vf024(); virtual int vf028(); virtual void vf02C(); virtual int vf030();
+    virtual int vf034(); virtual int vf038(); virtual void vf03C(int); virtual int vf040();
+    virtual int vf044(); virtual int vf048(); virtual int vf04C(); virtual void vf050();
+    void SetName(const char *);
+    char _04[0x14];
+    int m18;
+    char _1c[0xd8 - 0x1c];
+};
+extern "C" const char str_Z27a_torch[];
+class AvatarTorch_742190 : public Base_Z27a {
+public:
+    AvatarTorch_742190();
+    virtual ~AvatarTorch_742190();
+    virtual void Run();
+    virtual int Save(int);
+    virtual int Load(int);
+    ElemSlot d8;
+    ElemSlot dc;
+    int e0;
+    float e4;
+    unsigned e8;
+    int ec;
+    unsigned char f0, f1, f2, f3, f4, f5;
+    int f8;
+    void UpdateLight(int);
+    void RemoveLight();
+    void StartBurning(ElemSlot a, ElemSlot b, int c);
+};
+#endif

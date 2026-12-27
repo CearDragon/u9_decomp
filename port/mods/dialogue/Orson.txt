@@ -1,0 +1,105 @@
+# conversation of Orson as a state machine with 14 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Orson
+program 6EC4E0
+person Orson = 132
+
+step 2              # started by the game
+    Orson aside: @8170B0
+    end
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        if Avatar has item 4883 ({I4883})
+            go 9
+        go 4
+    if not flag 12 ({F12})
+        go 10
+    if flag 11 ({F11})
+        go 12
+    go 11
+
+step 4              # from 1
+    Orson [gusto]: @817078
+    reply [bow] @7C4924 -> 6
+    reply [shrug] @817030 -> 5
+    reply [nod] @81704C -> 8
+    ask
+
+step 8              # from 4, 5
+    Orson [nod_c]: @816FB4
+    reply [bow] @7C4924 -> 6
+    reply [shrug] @817030 -> 5
+    reply @816F78 -> 7
+    ask
+
+step 5              # from 4, 7, 8
+    Orson: @816EF0
+    journal once 590: @816E6C
+    reply [bow] @7C4924 -> 6
+    reply [nod_c] @81704C -> 8
+    ask
+
+step 6              # from 4, 5, 7, 8, 11, 13, 14, 15
+    if flag 52 ({F52})
+        set flag 52 ({F52})
+        Orson [lecture]: @816E0C
+        Orson: @816D88
+        end
+    end
+
+step 7              # from 8
+    Orson [insist_a]: @816D04
+    Orson [lecture]: @816C8C
+    Orson: @816C54
+    reply [bow] @7C4924 -> 6
+    reply [shrug] @817030 -> 5
+    ask
+
+step 9              # from 1
+    Orson: @816C18
+    end
+
+step 10             # from 1
+    Orson [excited]: @816B94
+    Orson [nod]: @816B30
+    Orson: @816AD4
+    Orson [point]: @816AB8
+    end
+
+step 11             # from 1
+    Orson: @816A60
+    Orson [conspire]: @816A2C
+    reply @7C4924 -> 6
+    reply [worry] @8169FC -> 15
+    reply [shrug] @816A18 -> 14
+    ask
+
+step 15             # from 11
+    Orson: @81697C
+    Orson [nod]: @816948
+    reply @7C4924 -> 6
+    reply [shrug] @816A18 -> 14
+    reply [negate_a] @816910 -> 13
+    ask
+
+step 14             # from 11, 13, 15
+    Orson: @8168E4
+    Avatar [negate_a]: @8168AC
+    Orson [nod_c]: @816800
+    Orson [nod_b]: @816778
+    journal once 591: @81664C
+    reply @7C4924 -> 6
+    reply [insist_a] @816910 -> 13
+    ask
+
+step 13             # from 14, 15
+    Orson [shrug]: @8165B4
+    Orson [insist_a]: @816558
+    reply @7C4924 -> 6
+    reply [shrug] @816A18 -> 14
+    ask
+
+step 12             # from 1
+    Orson [nod]: @8164C0
+    Orson [wave]: @81649C
+    end

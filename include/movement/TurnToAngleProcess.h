@@ -1,0 +1,102 @@
+#ifndef TURNTOANGLE_H
+#define TURNTOANGLE_H
+struct NpcRecord { char _p[0x53]; unsigned char cnt; char _q[0x13c-0x54]; };
+extern NpcRecord *g_NpcTable;
+extern unsigned g_tick;
+struct StreamSaver { void Write(void *, int, int, int); void Read(void *, int, int, int); };
+extern StreamSaver *g_saver;
+struct Sub_TurnToAngleProcess {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1c();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2c();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3c();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4c();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5c();
+    virtual void v60();
+    virtual void v64();
+    virtual void v68();
+    virtual void v6c();
+    virtual void v70();
+    virtual void v74();
+    virtual void v78();
+    virtual void v7c();
+    virtual void v80();
+    virtual void v84();
+    virtual void v88();
+    virtual void v8c();
+    virtual int v90(float,int,int);
+    virtual void v94();
+    virtual void v98();
+    virtual void v9c();
+    virtual void va0();
+    virtual void va4();
+    virtual void va8();
+    virtual void vac();
+    virtual void vb0();
+    virtual void vb4();
+    virtual void vb8();
+    virtual void vbc();
+    virtual void vc0();
+    virtual void vc4();
+    virtual void vc8();
+    virtual float vcc();
+    char _p[0x1f4 - 4];
+    float f1f4;
+    float getf1f4() { return f1f4; }
+    void setf1f4(float f) { f1f4 = f; }
+};
+struct Mid_TurnToAngleProcess { char _p[0xe8]; Sub_TurnToAngleProcess *e8; };
+struct Obj_TurnToAngleProcess { char _p[0x14]; unsigned char fl14; Mid_TurnToAngleProcess *GetActorControl(); };
+struct ObjTbl_TurnToAngleProcess { int _0; Obj_TurnToAngleProcess *objs[1]; };
+extern ObjTbl_TurnToAngleProcess *g_ObjTbl_TurnToAngleProcess;
+float __stdcall Angle_Difference_4E8EF0_2(float, float);
+float __stdcall Math_MinMagnitude_4E8F40(float, float);
+struct Base_TurnToAngleProcess {
+    Base_TurnToAngleProcess();
+    virtual ~Base_TurnToAngleProcess();
+    virtual void Run(); virtual int Save(int); virtual int Load(int); virtual int vf010();
+    virtual void Terminate(); virtual int vf018(); virtual int vf01C(); virtual int vf020();
+    virtual int vf024(); virtual int vf028(); virtual void vf02C(); virtual int vf030();
+    virtual int vf034();
+    void SetName(const char *);
+    void SetRunMask(int);
+    char _04[0x14];
+    int m18;
+    char _1c[0xa8 - 0x1c];
+};
+extern char g_strTurnToAngleProcess[];
+class TurnToAngleProcess : public Base_TurnToAngleProcess {
+public:
+    TurnToAngleProcess(int, float, int *, int *, int);
+    virtual ~TurnToAngleProcess();
+    virtual void Run();
+    virtual int Save(int);
+    virtual int Load(int);
+    virtual void Terminate();
+    int m_a8;
+    float m_ac;
+    int *m_b0;
+    int *m_b4;
+    int m_b8;
+    float m_bc;
+    float m_c0;
+};
+#endif

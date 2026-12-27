@@ -1,0 +1,12 @@
+# GENERATED: rows of 119 without a place in 118
+not found in 118	func	FUN_00640160	00640160	13	?vf05C@SpellManaBreath@@UAEXH@Z
+not found in 118	func	FUN_00640170	00640170	56	?vf060@SpellManaBreath@@UAEXH@Z
+no reader	bss	s_797E0C	00797E0C	32	?s_797E0C@@3PADA
+not found in 118	func	FUN_0049c0c0	0049C0C0	21	?Command_MouseSensitivityIncrease@@YGXHHHHHIHH@Z
+not found in 118	func	FUN_0049c0e0	0049C0E0	21	?Command_MouseSensitivityDecrease@@YGXHHHHHIHH@Z
+no reader	bss	s_ddraw	0079B870	4	?s_ddraw_595620@@3PADA
+no reader	bss	s_loaderr	0079B87C	4	?s_loaderr_595620@@3PADA
+no reader	bss	s_createx	0079B8A0	4	?s_createx_595620@@3PADA
+no reader	bss	s_enumex	0079B8B4	4	?s_enumex_595620@@3PADA
+no reader	bss	o10b2_0079b83c	0079B83C	4	_s_ddenumex_59
+no reader	bss	o10b2_0079b818	0079B818	4	_s_ddrawerr_59

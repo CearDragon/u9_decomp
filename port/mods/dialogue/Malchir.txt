@@ -1,0 +1,97 @@
+# conversation of Malchir as a state machine with 15 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Malchir
+program 65F9A0
+person Shamino = 6
+person Malchir = 126
+
+step 1              # spoken to
+    Malchir [anger]: @7AAEBC
+    reply [plead] @7AADF4 -> 4
+    reply [bow_b] @7AAE38 -> 5
+    reply [insist_a] @7AAE80 -> 6
+    ask
+
+step 4, 5, 6        # from 1
+    Malchir [accuse]: @7AADB0
+    Shamino everywhere [plead]: @7AAD64
+    reply [insist_a] @7AAD08 -> 7
+    reply [nod] @7AAD3C -> 8
+    ask
+
+step 7              # from 4
+    Shamino everywhere [negate_a]: @7AACC8
+    Avatar: @7AACB8
+    Avatar [gusto]: @7AAC74
+    Malchir [negate_a]: @7AABF0
+    Malchir [anger]: @7AABB4
+    go 17
+
+step 8              # from 4
+    Shamino everywhere [nod]: @7AAB90
+    Avatar [plead]: @7AAB40
+    Malchir: @7AAACC
+    Malchir [insist_a]: @7AAA84
+    reply [plead] @7AA9F4 -> 9
+    reply [accuse] @7AAA2C -> 10
+    reply @7AAA58 -> 12
+    ask
+
+step 10             # from 8
+    Malchir [negate_a]: @7AA9A4
+    Malchir [accuse]: @7AA928
+    Shamino everywhere [sigh]: @7AA8BC
+    go 17
+
+step 17             # from 7, 10, 16
+    set flag 489
+    run trigger 1 of Malchir
+    end
+
+step 9              # from 8
+    Malchir [insist_b]: @7AA84C
+    reply [accuse] @7AAA2C -> 11
+    reply @7AAA58 -> 12
+    ask
+
+step 11             # from 9
+    go 13
+
+step 12             # from 8, 9
+    Malchir: @7AA7EC
+    Malchir [negate_a]: @7AA744
+    Malchir: @7AA720
+    Shamino everywhere: @7AA6C8
+    Malchir: @7AA694
+    reply [negate_a] @7AA654 -> 13
+    reply [nod] @7AA674 -> 14
+    ask
+
+step 13             # from 11, 12
+    Shamino everywhere: @7AA5D8
+    reply [negate_a] @7AA5A4 -> 15
+    reply [nod] @7AA5C0 -> 16
+    ask
+
+step 16             # from 13
+    Avatar: @7AA568
+    Malchir: @7AA518
+    go 17
+
+step 15             # from 13
+    go 14
+
+step 14             # from 12, 15
+    Shamino everywhere [nod]: @7AA4B0
+    Shamino everywhere [insist_b]: @7AA420
+    Shamino everywhere: @7AA3E8
+    Malchir: @7AA348
+    Shamino everywhere [introduce]: @7AA2C4
+    Malchir: @7AA228
+    Malchir [lecture]: @7AA1C8
+    Malchir [insist_a]: @7AA174
+    Malchir: @7AA13C
+    Shamino everywhere [bow_b]: @7AA120
+    Malchir [negate_a]: @7AA0A8
+    journal: @7A9FC4
+    teach Avatar spell 43
+    end

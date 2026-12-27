@@ -1,0 +1,12 @@
+# conversation of GenericDemonTriumvirate as a state machine with 2 states. Out of your own copy of the game: do not publish this file.
+conversation GenericDemonTriumvirate
+program 6AAF20
+person GenericDemonTriumvirate = 107
+
+step 100            # started by the game
+    GenericDemonTriumvirate aside: @7E9E2C
+    end
+
+step 4              # started by the game
+    GenericDemonTriumvirate aside: @7E9DBC
+    end

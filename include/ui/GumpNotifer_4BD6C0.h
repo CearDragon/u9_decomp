@@ -1,0 +1,38 @@
+struct Obj_GumpNotifer { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void vf04C(); char _4[0x9c]; int m_a0; };
+struct Mgr_ADP { Obj_GumpNotifer* FindGumpByPath(void*, int); };
+extern Mgr_ADP* g_Mgr_ADP;
+class GN_Proc { public: virtual ~GN_Proc(); char _body[0xd4]; };
+class GN_Wait : public GN_Proc { public: };
+class GumpNotifer : public GN_Wait {
+public:
+    virtual ~GumpNotifer();
+    virtual void vf004_GN();
+    virtual void vf008_GN();
+    virtual void vf00C_GN();
+    virtual void vf010_GN();
+    virtual void vf014_GN();
+    virtual void vf018_GN();
+    virtual void vf01C_GN();
+    virtual void vf020_GN();
+    virtual void vf024_GN();
+    virtual void vf028_GN();
+    virtual void vf02C_GN();
+    virtual void vf030_GN();
+    virtual void vf034_GN();
+    virtual void vf038_GN();
+    virtual void vf03C_GN();
+    virtual void vf040_GN();
+    virtual void vf044_GN();
+    virtual void vf048_GN();
+    virtual void vf04C_GN();
+    virtual void vf050_GN();
+    virtual void OnTimeUp();
+    void Restart();
+    int m_d8, m_dc, m_e0;
+    char pad2[4];
+    char m_e8[0x78];
+    short m_160;
+    char pad3;
+    char m_163;
+    int m_164;
+};

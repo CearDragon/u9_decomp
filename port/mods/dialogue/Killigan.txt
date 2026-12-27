@@ -1,0 +1,143 @@
+# conversation of Killigan as a state machine with 13 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Killigan
+program 6F94C0
+person Killigan = 216
+
+step 100            # started by the game
+    if not flag 2 ({F2})
+        Killigan aside: @7D2F10
+        end
+    Killigan [sarcasm]: @822668
+    end
+
+step 1              # spoken to
+    if not Avatar has item 5597
+        if not flag 2 ({F2})
+            if not flag 403 ({F403})
+                set flag 403 ({F403})
+                Killigan: @822618
+                Avatar: @822600
+                Killigan [laugh]: @8225E4
+                Killigan [insist_a]: @8225A0
+                go 4
+            Killigan: @822570
+            go 4
+        if flag 23 ({F23})
+            Killigan [anger]: @822524
+            Killigan [sarcasm]: @822508
+            end
+        Killigan [anger]: @822498
+        go 9
+    Avatar: @822464
+    Killigan [nod_c]: @822430
+    Avatar: @822404
+    Killigan [worry]: @8223D0
+    Avatar: @8223A4
+    Killigan [plead]: @822330
+    Killigan [insist_a]: @8222D8
+    go 14
+
+step 4              # from 1
+    if flag 3 ({F3})
+        reply @82225C -> 6
+        reply [shrug] @822270 -> 5
+        reply [nod_c] @822290 -> 7
+        reply @8222C4 -> 8
+        ask
+    reply @7C4924 -> 6
+    reply [shrug] @822270 -> 5
+    reply [nod_c] @822290 -> 7
+    ask
+
+step 5              # from 4, 7, 8
+    Killigan [lecture]: @822210
+    Killigan [point]: @8221F4
+    Avatar: @8221CC
+    Killigan [anger]: @822184
+    Killigan [point]: @822164
+    if flag 3 ({F3})
+        reply @82225C -> 6
+        reply [nod_c] @822290 -> 7
+        reply @8222C4 -> 8
+        ask
+    reply @7C4924 -> 6
+    reply [nod_c] @822290 -> 7
+    ask
+
+step 7              # from 4, 5, 8
+    Killigan [nod_a]: @822118
+    Avatar: @8220FC
+    Killigan [insist_c]: @8220A4
+    reply @7C4924 -> 6
+    reply [shrug] @822270 -> 5
+    if flag 76 ({F76})
+        reply @8222C4 -> 8
+    ask
+
+step 8              # from 4, 5, 7
+    Killigan [anger]: @82208C
+    Killigan [pleased]: @822024
+    Avatar [anger]: @822008
+    Killigan [negate]: @821FC0
+    Killigan: @821FAC
+    journal once 570: @821F64
+    reply @82225C -> 6
+    reply [nod_c] @822270 -> 5
+    reply [nod_c] @822290 -> 7
+    ask
+
+step 9              # from 1
+    if flag 7 ({F7})
+        reply @821E90 -> 11
+        reply [shrug] @821EAC -> 10
+        reply [anger] @821EC0 -> 12
+        reply [accuse] @821F20 -> 13
+        ask
+    reply @821E90 -> 11
+    reply [shrug] @821EAC -> 10
+    ask
+
+step 10             # from 9, 12, 13
+    Killigan [anger]: @821DFC
+    if flag 7 ({F7})
+        reply @821E90 -> 11
+        reply [anger] @821EC0 -> 12
+        reply [accuse] @821F20 -> 13
+        ask
+    reply @821E90 -> 11
+    ask
+
+step 12             # from 9, 10, 13
+    Killigan [plead]: @821DB8
+    if flag 7 ({F7})
+        reply @821E90 -> 11
+        reply [shrug] @821EAC -> 10
+        reply [accuse] @821F20 -> 13
+        ask
+    reply @821E90 -> 11
+    reply [shrug] @821EAC -> 10
+    ask
+
+step 13             # from 9, 10, 12
+    Killigan [anger]: @821D70
+    Killigan [accuse]: @821CF0
+    set flag 441 ({F441})
+    Killigan [sigh]: @821CD4
+    journal once 571: @821C60
+    if flag 7 ({F7})
+        reply @821E90 -> 11
+        reply [shrug] @821EAC -> 10
+        reply [anger] @821EC0 -> 12
+        ask
+    reply @821E90 -> 11
+    ask
+
+step 14             # from 1
+    run trigger 1 of Killigan
+    end
+
+step 6              # from 4, 5, 7, 8
+    end
+
+step 11             # from 9, 10, 12, 13
+    end

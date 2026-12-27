@@ -1,0 +1,57 @@
+# conversation of Olwyn as a state machine with 7 states; trades. Out of your own copy of the game: do not publish this file.
+conversation Olwyn
+program 6EBCB0
+person Olwyn = 38
+
+step 100            # started by the game
+    Olwyn aside [greet]: @816450
+    end
+
+step 1              # spoken to
+    Olwyn [greet]: @81640C
+    reply [negate_a] @8163F0 -> 7
+    reply [shrug] @7B85E0 -> 5
+    if not flag 12 ({F12}) and something to sell for list 190 or flag 12 ({F12}) and something to sell for list 191
+        reply @7B1AE4 -> 6
+    reply [nod] @8163DC -> 4
+    ask
+
+step 8              # from 4, 6
+    Olwyn: @8163B4
+    reply [negate_a] @8163F0 -> 7
+    if not flag 12 ({F12}) and something to sell for list 190 or flag 12 ({F12}) and something to sell for list 191
+        reply @7B1AE4 -> 6
+    reply [nod] @8163DC -> 4
+    ask
+
+step 6              # from 1, 5, 8
+    let number = 190
+    if flag 12 ({F12})
+        let number = 191
+    open selling list number
+    go 8
+
+step 4              # from 1, 5, 8
+    let number2 = 188
+    if flag 12 ({F12})
+        let number2 = 189
+    open buying list number2
+    go 8
+
+step 5              # from 1
+    Olwyn [nod]: @816340
+    Olwyn [shrug]: @8162FC
+    reply [wave] @8163F0 -> 7
+    if not flag 12 ({F12}) and something to sell for list 190 or flag 12 ({F12}) and something to sell for list 191
+        reply @7B1AE4 -> 6
+    reply [nod] @8163DC -> 4
+    ask
+
+step 7              # from 1, 5, 8
+    if not flag 750
+        Olwyn [nod_b]: @81625C
+        Olwyn: @816208
+        Olwyn [nod]: @8161CC
+        end
+    Olwyn: @7B3E24
+    end

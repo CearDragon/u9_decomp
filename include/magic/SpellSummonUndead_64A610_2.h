@@ -1,0 +1,88 @@
+#pragma once
+#include "magic/SpellSummonUndead_64A610.h"
+extern "C" const char str_SpellSummonUndead[];
+struct IV_SSU;
+struct V3_SSU { float x, y, z; void AssignFromPoint(IV_SSU *); };
+struct IV_SSU { int x, y; short z; void f4dcd80(V3_SSU *); IV_SSU() {} IV_SSU(V3_SSU *); };
+struct Q_SSU { float x, y, z, w; };
+struct SlotI_SSU { int v; void AddReference(int); SlotI_SSU(const SlotI_SSU &o) { v = o.v; AddReference(v); } };
+struct Ent_SSU {
+    virtual void vfpad00();
+    virtual void vfpad04();
+    virtual void vfpad08();
+    virtual void vfpad0c();
+    virtual void vfpad10();
+    virtual void vfpad14();
+    virtual void vfpad18();
+    virtual void vfpad1c();
+    virtual void vfpad20();
+    virtual void vfpad24();
+    virtual void vfpad28();
+    virtual void vfpad2c();
+    virtual void vfpad30();
+    virtual void vfpad34();
+    virtual void vfpad38();
+    virtual void vfpad3c();
+    virtual void vfpad40();
+    virtual void vfpad44();
+    virtual void vfpad48();
+    virtual void vfpad4c();
+    virtual void vfpad50();
+    virtual void vf054(SlotI_SSU);
+    virtual void vfpad58();
+    virtual void vfpad5c();
+    virtual void vfpad60();
+    virtual void vfpad64();
+    virtual void vfpad68();
+    virtual void vfpad6c();
+    virtual void vfpad70();
+    virtual void vfpad74();
+    virtual void vfpad78();
+    virtual void vfpad7c();
+    virtual void vfpad80();
+    virtual void vfpad84();
+    virtual void vfpad88();
+    virtual void vfpad8c();
+    virtual void vfpad90();
+    virtual void vfpad94();
+    virtual void vfpad98();
+    virtual void vfpad9c();
+    virtual void vfpada0();
+    virtual void vfpada4();
+    virtual void vfpada8();
+    virtual void vfpadac();
+    virtual void vfpadb0();
+    virtual void vfpadb4();
+    virtual void vfpadb8();
+    virtual void vfpadbc();
+    virtual void vfpadc0();
+    virtual void vfpadc4();
+    virtual void vfpadc8();
+    virtual float vf0cc();
+    virtual void vfpadd0();
+    virtual void vfpadd4();
+    virtual void vfpadd8();
+    virtual void vfpaddc();
+    virtual void vfpade0();
+    virtual void vfpade4();
+    virtual void vf0e8(float *, float, int);
+};
+struct Obj2_SSU { char _0[0xe8]; Ent_SSU *me8; };
+struct Obj_SSU {
+    char _0[0xa]; unsigned short w0a;
+    IV_SSU *GetPosition(IV_SSU *);
+    Q_SSU *GetRotation(Q_SSU *);
+    void AddFlags(int);
+    void GetAppearance();
+    Obj2_SSU *GetActorControl();
+};
+struct SlotX_SSU {
+    int v;
+    void Release(int); void AddReference(int); void AssertValid(); void SetProperty(int, int);
+    void operator=(const ElemSlot &o) { Release(v); v = o.v; AddReference(v); }
+    Obj_SSU *obj() { AssertValid(); return (Obj_SSU *)g_Recs[v].id; }
+};
+struct NpcMgr_SSU { int GetAI(int); void FreezeNpc(int, int, int); };
+extern NpcMgr_SSU *g_Npc_SSU;
+ElemSlot __fastcall Object_CreateByType(unsigned short, IV_SSU *, Q_SSU *, int);
+int __fastcall Random_Range_5E88A0_10_5E88A0_11_5E88A0_12_5E88A0_13_5E88A0_14_5E88A0_15(int, int);

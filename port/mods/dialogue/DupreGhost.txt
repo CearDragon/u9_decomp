@@ -1,0 +1,71 @@
+# conversation of DupreGhost as a state machine with 5 states; sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation DupreGhost
+program 660760
+person MariahGhost = 93
+person JaanaGhost = 153
+person GeoffreyGhost = 177
+person JuliaGhost = 178
+person IoloGhost = 200
+person DupreGhost = 244
+
+step 100            # started by the game
+    camera beside the speakers
+    camera distance 400
+    DupreGhost: @7ABCEC
+    DupreGhost: @7ABCA8
+    DupreGhost: @7ABC44
+    DupreGhost: @7ABBF0
+    Avatar: @7ABB94
+    DupreGhost: @7ABB2C
+    DupreGhost: @7ABAB0
+    Avatar: @7ABA8C
+    DupreGhost: @7ABA00
+    DupreGhost: @7AB96C
+    Avatar: @7AB930
+    DupreGhost: @7AB8F4
+    set flag 350 ({F350})
+    set flag 126 ({F126})
+    set flag 286 ({F286})
+    set flag 287 ({F287})
+    journal once 375 ({F375}): @7AB7F8
+    end
+
+step 101            # started by the game
+    DupreGhost: @7AB7AC
+    Avatar: @7AB770
+    DupreGhost: @7AB70C
+    DupreGhost: @7AB6C8
+    DupreGhost: @7AB674
+    DupreGhost: @7AB5F0
+    Avatar: @7AB5DC
+    DupreGhost: @7AB5A0
+    DupreGhost: @7AB508
+    DupreGhost: @7AB4A0
+    DupreGhost: @7AB41C
+    Avatar: @7AB400
+    DupreGhost: @7AB3A8
+    journal once 689: @7AB238
+    go 4
+
+step 4              # from 101
+    run trigger 1 of DupreGhost
+    end
+
+step 2              # started by the game
+    DupreGhost aside: @7AB218
+    end
+
+step 1              # spoken to
+    if flag 269 ({F269})
+        if not IoloGhost in region 34 and not JaanaGhost in region 34 and not MariahGhost in region 34 and not JuliaGhost in region 34 and not GeoffreyGhost in region 34
+            DupreGhost: @7AB1C4
+            DupreGhost: @7AB138
+            DupreGhost: @7AB124
+            journal once 690: @7AB0AC
+            end
+        DupreGhost: @7AB048
+        DupreGhost: @7AAFDC
+        DupreGhost: @7AAFB4
+        journal once 690: @7AAF20
+        end
+    end

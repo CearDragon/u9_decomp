@@ -1,0 +1,175 @@
+# conversation of Elizabeth as a state machine with 24 states; takes Elizabeth's Baby, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Elizabeth
+program 68DE50
+person Elizabeth = 117
+
+step 2              # from 1
+    if Avatar has item 5451 ({I5451})
+        Elizabeth: @7D3FA4
+        go 19
+    Elizabeth aside: @7D3F78
+    end
+
+step 1              # spoken to
+    if flag 264 ({F264})
+        if Avatar has item 5451 ({I5451})
+            go 2
+        Elizabeth: @7D3F4C
+        end
+    go 5
+
+step 5              # from 1
+    Elizabeth [rubhands]: @7D3F00
+    reply [bow] @7AEE0C -> 17
+    reply [negate_a] @7D3E88 -> 6
+    reply [shrug] @7D3EC0 -> 7
+    reply @7D3EE0 -> 8
+    ask
+
+step 6              # from 5, 9
+    Elizabeth [sigh]: @7D3E20
+    Elizabeth: @7D3DF8
+    reply [bow] @7AEE0C -> 17
+    reply @7D3DA8 -> 9
+    reply [shrug] @7D3DC8 -> 7
+    reply @7D3DE4 -> 10
+    reply @7D3EE0 -> 8
+    ask
+
+step 9              # from 6
+    Elizabeth [shrug]: @7D3D44
+    reply [bow] @7AEE0C -> 17
+    reply [shrug] @7D3DC8 -> 7
+    reply [negate_a] @7D3E88 -> 6
+    reply @7D3DE4 -> 10
+    reply @7D3EE0 -> 8
+    ask
+
+step 7              # from 5, 6, 8, 9, 10
+    Elizabeth [shiver]: @7D3CC0
+    Elizabeth: @7D3C58
+    Elizabeth [sigh]: @7D3BE0
+    Elizabeth [negate_a]: @7D3B70
+    reply [bow] @7AEE0C -> 17
+    reply [lecture] @7D3B1C -> 11
+    reply [nod_c] @7D3B50 -> 10
+    reply @7D3EE0 -> 8
+    ask
+
+step 10             # from 6, 7, 9
+    Elizabeth: @7D3AA8
+    set flag 265 ({F265})
+    reply [bow] @7AEE0C -> 17
+    reply [lecture] @7D3B1C -> 11
+    reply [shrug] @7D3DC8 -> 7
+    reply @7D3EE0 -> 8
+    ask
+
+step 11             # from 7, 10
+    Elizabeth [worry]: @7D3A60
+    reply [bow] @7AEE0C -> 17
+    reply [negate_a] @7D399C -> 12
+    reply [nod_b] @7D39D8 -> 13
+    reply [insist_a] @7D3A24 -> 14
+    ask
+
+step 13             # from 11
+    Elizabeth: @7D3950
+    reply [bow] @7AEE0C -> 17
+    reply [negate_a] @7D399C -> 12
+    reply [insist_a] @7D3A24 -> 27
+    ask
+
+step 26             # from 14
+    Elizabeth: @7D3950
+    reply [bow] @7AEE0C -> 17
+    reply [negate_a] @7D399C -> 12
+    ask
+
+step 14             # from 11
+    Elizabeth [negate_a]: @7D38F8
+    reply [bow] @7AEE0C -> 17
+    reply [shrug] @7D399C -> 12
+    reply [nod_b] @7D39D8 -> 26
+    ask
+
+step 27             # from 13
+    Elizabeth [negate_a]: @7D38F8
+    reply [bow] @7AEE0C -> 17
+    reply [shrug] @7D399C -> 12
+    ask
+
+step 12             # from 11, 13, 14, 26, 27
+    Elizabeth [shrug]: @7D38D0
+    reply [apology] @7D3878 -> 15
+    reply [insist_a] @7D38A4 -> 16
+    ask
+
+step 16             # from 12
+    Elizabeth [nod]: @7D3840
+    set flag 264 ({F264})
+    end
+
+step 15             # from 8, 12
+    Elizabeth [nod]: @7D37E8
+    go 4
+
+step 4              # from 15
+    reply [negate_a] @7D3790 -> 17
+    reply [nod] @7D37C0 -> 18
+    ask
+
+step 18             # from 4
+    Elizabeth: @7D3774
+    journal once 264 ({F264}): @7D3704
+    end
+
+step 8              # from 5, 6, 7, 9, 10
+    Elizabeth: @7D36E8
+    reply [bow] @7D36D8 -> 15
+    reply @7D3DC8 -> 7
+    ask
+
+step 23             # started by the game
+    if Avatar has item 5451 ({I5451})
+        go 19
+    go 20
+
+step 19             # from 2, 23
+    gesture Avatar take
+    gesture Elizabeth give
+    take from Avatar item 5451 ({I5451})
+    give Elizabeth item 5451 ({I5451}) quality 0
+    Elizabeth: @7D3660
+    Elizabeth: @7D35DC
+    Avatar: @7D35C4
+    Elizabeth: @7D3554
+    Elizabeth: @7D3508
+    set flag 275 ({F275})
+    reply @7D3480 -> 24
+    reply [nod] @7D34C0 -> 21
+    reply [nod_c] @7D34E8 -> 22
+    ask
+
+step 21             # from 19
+    Elizabeth: @7D3450
+    go 25
+
+step 25             # from 21, 22, 24
+    run trigger 1 of Elizabeth
+    end
+
+step 24             # from 19
+    Elizabeth [nod]: @7D33F8
+    go 25
+
+step 22             # from 19
+    Elizabeth [lecture]: @7D339C
+    Elizabeth [shrug]: @7D3348
+    Elizabeth: @7D3300
+    journal: @7D327C
+    go 25
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 17, 20         # from 4, 5, 6, 7, 9, 10, 11, 13 ..
+    end

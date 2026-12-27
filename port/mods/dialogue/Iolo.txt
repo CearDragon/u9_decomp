@@ -1,0 +1,100 @@
+# conversation of Iolo as a state machine with 13 states; gives Iolo's bow, trains, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Iolo
+program 6FDD60
+person Iolo = 55
+
+step 2              # started by the game
+    if flag 17 ({F17})
+        Iolo aside: @825A38
+        end
+    end
+
+step 1              # spoken to
+    if flag 222 ({F222})
+        go 5
+    if flag 17 ({F17})
+        Iolo: @825A14
+        if not flag 18 ({F18})
+            if not flag 62 ({F62})
+                set flag 62 ({F62})
+                go 4
+            Iolo: @8259E0
+            go 6
+        end
+    end
+
+step 4              # from 1
+    Iolo [excited]: @8259A0
+    reply [tapfoot] @825934 -> 8
+    reply [negate_a] @82594C -> 7
+    reply [worry] @82596C -> 9
+    ask
+
+step 7              # from 4
+    Iolo [insist_a]: @8258E4
+    go 10
+
+step 9              # from 4
+    Iolo [lecture]: @825844
+    Iolo [worry]: @8257F4
+    Iolo [worry]: @825774
+    Iolo: @8256F4
+    Iolo [anger]: @82567C
+    Avatar: @825654
+    go 10
+
+step 8              # from 4
+    go 10
+
+step 10             # from 7, 8, 9
+    Iolo: @825618
+    Iolo: @8255E0
+    journal: @825568
+    reply @82552C -> 11
+    reply [pleased] @825554 -> 6
+    ask
+
+step 6              # from 1, 10
+    if Avatar dexterity >= 3
+        if ranged skill = 2
+            go 12
+        if ranged skill >= 3
+            Iolo: @8254FC
+            end
+        Iolo: @8254BC
+        end
+    Iolo: @82547C
+    if ranged skill < 2
+        Iolo: @825430
+        end
+    end
+
+step 12             # from 6
+    Iolo [conspire]: @8253B8
+    go 13
+
+step 13             # from 12
+    run trigger 1 of Iolo
+    end
+
+step 100            # started by the game
+    Iolo [excited]: @825388
+    Iolo: @825360
+    raise ranged skill
+    give Avatar item 5689 ({I5689}) quality 0
+    gesture Iolo take
+    gesture Avatar give
+    Iolo [wave]: @825340
+    set flag 18 ({F18})
+    end
+
+step 5              # from 1
+    Iolo: @8252E8
+    Iolo [remember]: @825260
+    Avatar [nod]: @7BFA40
+    Iolo [insist_a]: @8251F4
+    Iolo [bow_b]: @82517C
+    end
+
+step 11             # from 10
+    end

@@ -1,0 +1,71 @@
+# conversation of Renald as a state machine with 10 states; takes Gold, changes the maximum mana, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Renald
+program 6EA650
+person Renald = 171
+
+step 99             # started by the game
+    Renald aside: @815424
+    end
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        if not flag 33 ({F33})
+            set flag 33 ({F33})
+            Renald aside: @815424
+            end
+        end
+    Renald aside [pleased]: @81539C
+    end
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        Renald [plead]: @81531C
+        if Avatar amount of item 908 ({I908}) >= 10
+            go 4
+        Avatar [negate_a]: @8152F4
+        Renald: @8152DC
+        end
+    Renald [plead]: @8152BC
+    if Avatar amount of item 908 ({I908}) >= 10
+        go 5
+    Avatar [negate_a]: @8152F4
+    end
+
+step 4              # from 1
+    reply [apology] @815214 -> 8
+    reply [take] @815244 -> 6
+    reply [accuse] @815268 -> 7
+    reply [worry] @81529C -> 10
+    ask
+
+step 10             # from 4
+    Renald [shrug]: @815198
+    Renald [sigh]: @815140
+    reply [apology] @815214 -> 8
+    reply [take] @815244 -> 6
+    reply [accuse] @815268 -> 7
+    ask
+
+step 5              # from 1
+    reply [apology] @815214 -> 8
+    reply [take] @815244 -> 6
+    reply [negate_a] @815118 -> 9
+    ask
+
+step 6              # from 4, 5, 10
+    gesture Renald give
+    take from Avatar amount 10 of item 908 ({I908})
+    Renald [bow]: @8150F8
+    if not flag 758
+        change mana of Avatar for good by 1
+        set flag 758
+    end
+
+step 7              # from 4, 10
+    end
+
+step 8              # from 4, 5, 10
+    end
+
+step 9              # from 5
+    end

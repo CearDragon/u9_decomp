@@ -1,0 +1,102 @@
+# conversation of Bane as a state machine with 15 states; takes Destard Key, changes the maximum mana, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Bane
+program 66C170
+person Bane = 249
+
+step 100            # started by the game
+    Bane aside: @7B528C
+    end
+
+step 101            # started by the game
+    if not flag 288 ({F288})
+        if flag 417 ({F417})
+            end
+        go 14
+    end
+
+step 1              # spoken to
+    if flag 288 ({F288}) and not flag 417 ({F417})
+        go 13
+    if flag 417 ({F417})
+        Bane: @7B5204
+        end
+    end
+
+step 14             # from 101
+    Bane [plead]: @7B51D4
+    reply [negate_a] @7B5188 -> 15
+    reply [apology] @7B51B0 -> 5
+    ask
+
+step 5              # from 14
+    Bane [negate]: @7B50E4
+    Bane [point]: @7B50B0
+    reply @7B5060 -> 4
+    reply [apology] @7B5070 -> 7
+    reply [apology] @7B509C -> 8
+    ask
+
+step 7              # from 4, 5, 15
+    Bane [anger]: @7B4FAC
+    Bane [insist_a]: @7B4F40
+    journal once 230 ({F230}): @7B4E64
+    reply @7B5060 -> 4
+    reply [apology] @7B509C -> 8
+    ask
+
+step 8              # from 5, 7
+    Bane [nod]: @7B4DA8
+    Bane [regret]: @7B4CE8
+    journal once 602: @7B4C58
+    reply @7B5060 -> 4
+    reply [nod] @7B4C40 -> 12
+    ask
+
+step 4              # from 5, 7, 8
+    Bane [plead]: @7B4BBC
+    reply [insist_b] @7B4B9C -> 9
+    if not flag 230 ({F230})
+        reply @7B5070 -> 7
+    reply [nod] @7B4C40 -> 12
+    ask
+
+step 15             # from 14
+    Bane [plead]: @7B4BBC
+    reply [insist_b] @7B4B9C -> 9
+    reply [shrug] @7B4B78 -> 7
+    reply [nod] @7B4C40 -> 12
+    ask
+
+step 12             # from 4, 8, 15
+    Bane [pleased]: @7B4B40
+    set flag 288 ({F288})
+    end
+
+step 9              # from 4, 15
+    Bane [anger]: @7B4AFC
+    change mana of Avatar for good by -1
+    end
+
+step 13             # from 1
+    Bane [apology]: @7B4AE4
+    if Avatar has item 5491 ({I5491})
+        Avatar [nod]: @7B4AAC
+        go 11
+    Avatar [negate_a]: @7ADB60
+    go 10
+
+step 11             # from 13
+    run trigger 1 of Bane
+    go 103
+
+step 103            # from 11
+    set flag 417 ({F417})
+    Bane [pleased]: @7B49FC
+    Bane [insist_a]: @7B499C
+    take from Avatar item 5491 ({I5491}) quality 8
+    change mana of Avatar for good by 1
+    end
+
+step 10             # from 13
+    Bane [plead]: @7B495C
+    end

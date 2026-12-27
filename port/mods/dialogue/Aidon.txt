@@ -1,0 +1,405 @@
+# conversation of Aidon as a state machine with 49 states; gives Heart of Compassion, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Aidon
+program 70E360
+person Aidon = 27
+person Leon = 42
+person PegLegJoe = 84
+person Margery = 261
+person Bailey = 284
+
+step 100            # started by the game
+    if flag 3 ({F3})
+        end
+    go 29
+
+step 1              # spoken to
+    if flag 3 ({F3})
+        if flag 2 ({F2})
+            if not flag 7 ({F7})
+                go 37
+            if flag 7 ({F7})
+                go 38
+        else
+            if flag 114 ({F114})
+                go 30
+            if flag 6 ({F6})
+                Aidon [plead]: @83406C
+                end
+            go 34
+    else
+        go 32
+    same as step 37
+
+step 37             # from 1
+    Aidon [greet]: @833FDC
+    Aidon [first excited]: @833F9C
+    reply [wave] @833D90 -> 9
+    reply @833F48 -> 39
+    reply [worry] @833F60 -> 40
+    ask
+
+step 39             # from 37, 40
+    Aidon [nod_b]: @833ED4
+    Aidon [boast]: @833E88
+    reply [wave] @833D90 -> 9
+    reply [worry] @833E4C -> 40
+    ask
+
+step 40             # from 37, 39
+    Aidon [nod]: @833DA4
+    gesture Aidon negate after 5000
+    reply [wave] @833D90 -> 9
+    reply @833F48 -> 39
+    ask
+
+step 38             # from 1
+    Aidon [greet]: @833D60
+    reply [wave] @833D90 -> 9
+    reply @833F48 -> 41
+    if not flag 402 ({F402})
+        reply @833D0C -> 42
+    ask
+
+step 42             # from 38, 41
+    Aidon [worry]: @833CAC
+    journal once 543: @833C30
+    reply [wave] @833D90 -> 9
+    reply @833F48 -> 41
+    reply @833BE4 -> 43
+    reply [accuse] @833C0C -> 44
+    ask
+
+step 43             # from 42, 44
+    Aidon [sigh]: @833B6C
+    Aidon [shrug 4000]: @833AD4
+    reply [wave] @833D90 -> 9
+    reply [accuse] @833C0C -> 44
+    ask
+
+step 44             # from 42, 43
+    Aidon [nod]: @833A5C
+    reply [wave] @833D90 -> 9
+    reply @833BE4 -> 43
+    ask
+
+step 41             # from 38, 42
+    Aidon [nod_a]: @833ED4
+    Aidon [boast]: @833E88
+    reply [wave] @833D90 -> 9
+    reply @833D0C -> 42
+    ask
+
+step 32             # from 1
+    if flag 361 ({F361})
+        go 46
+    go 35
+
+step 35             # from 32
+    set flag 361 ({F361})
+    Aidon [greet]: @833A1C
+    Aidon [apology]: @8339AC
+    Aidon [gusto]: @833978
+    Aidon [boast]: @833904
+    reply [wave] @833D90 -> 9
+    reply [nod_c] @8338B4 -> 4
+    reply @8338D8 -> 5
+    if flag 64 ({F64})
+        reply @833888 -> 6
+    else
+        reply [shrug] @83386C -> 8
+    ask
+
+step 46             # from 32
+    Aidon [greet]: @833844
+    reply [wave] @833D90 -> 9
+    if flag 401 ({F401})
+        reply @83382C -> 45
+    if flag 63 ({F63})
+        reply @8337FC -> 25
+    if flag 403 ({F403})
+        reply [insist_a] @8337C0 -> 47
+    reply @833778 -> 48
+    reply [shrug] @833794 -> 8
+    reply @831918 -> 24
+    ask
+
+step 47             # from 46
+    Aidon: @833710
+    Aidon [negate_a]: @833690
+    reply [wave] @833D90 -> 9
+    if flag 401 ({F401})
+        reply @83382C -> 45
+    if flag 63 ({F63})
+        reply @8337FC -> 25
+    reply @833778 -> 5
+    reply [shrug] @833794 -> 8
+    reply @831918 -> 24
+    ask
+
+step 4              # from 6, 8, 26, 35
+    Aidon [pleased_b]: @833644
+    Aidon [lecture]: @8335C8
+    reply [wave] @833D90 -> 9
+    reply @833208 -> 11
+    reply [plead] @8334F8 -> 20
+    reply [shrug] @83359C -> 21
+    ask
+
+step 11             # from 4, 20, 21, 22
+    Aidon [102]: @833520
+    reply [wave] @833D90 -> 9
+    reply [plead] @8334F8 -> 20
+    reply [shrug] @83359C -> 21
+    ask
+
+step 20             # from 4, 11, 21, 22
+    Aidon [plead]: @83346C
+    Aidon [lecture]: @833400
+    Aidon [insist_a]: @83335C
+    gesture Aidon insist_b after 5500
+    Aidon [apology]: @83332C
+    journal once 544: @833228
+    reply [wave] @833D90 -> 9
+    reply @833208 -> 11
+    reply [shrug] @83359C -> 21
+    ask
+
+step 22             # started by the game
+    Aidon: @833184
+    Aidon [anger]: @833124
+    reply [wave] @833D90 -> 9
+    reply @833208 -> 11
+    reply [plead] @8334F8 -> 20
+    reply @8338D8 -> 5
+    ask
+
+step 21             # from 4, 11, 20
+    Aidon: @833080
+    reply [wave] @833D90 -> 9
+    reply @833208 -> 11
+    reply [plead] @8334F8 -> 20
+    reply @8338D8 -> 5
+    ask
+
+step 5              # from 6, 8, 21, 22, 26, 35, 45, 47 ..
+    Aidon [gusto]: @83304C
+    reply [wave] @833D90 -> 9
+    reply @831918 -> 24
+    if flag 63 ({F63})
+        reply @8337FC -> 25
+    reply [nod_c] @833020 -> 26
+    ask
+
+step 48             # from 46
+    Aidon [gusto]: @83304C
+    reply [wave] @833D90 -> 9
+    reply @831918 -> 24
+    if flag 63 ({F63})
+        reply @8337FC -> 25
+    reply [nod_c] @833020 -> 49
+    ask
+
+step 24             # from 5, 25, 46, 47, 48
+    Aidon [worry]: @832FAC
+    reply [wave] @833D90 -> 9
+    if flag 63 ({F63})
+        reply @8337FC -> 25
+    reply [nod_c] @833020 -> 26
+    ask
+
+step 25             # from 5, 24, 46, 47, 48
+    Aidon [shrug]: @832F54
+    Aidon [apology]: @832EFC
+    journal once 545: @832E74
+    reply [wave] @833D90 -> 9
+    reply @831918 -> 24
+    reply [nod_c] @833020 -> 26
+    ask
+
+step 26             # from 5, 24, 25
+    Aidon [remember]: @832DE8
+    Aidon [nod_b]: @832D6C
+    reply [wave] @833D90 -> 9
+    reply @832D34 -> 4
+    reply @8338D8 -> 5
+    ask
+
+step 49             # from 48
+    Aidon [remember]: @832DE8
+    Aidon [nod_b]: @832D6C
+    reply [wave] @833D90 -> 9
+    reply @8338D8 -> 5
+    ask
+
+step 6              # from 35
+    Aidon [gusto]: @832CD4
+    reply [wave] @833D90 -> 9
+    reply @832D34 -> 4
+    reply @8338D8 -> 5
+    ask
+
+step 8              # from 35, 46, 47
+    Aidon [lecture]: @832C28
+    reply [wave] @833D90 -> 9
+    reply @832D34 -> 4
+    reply @8338D8 -> 5
+    ask
+
+step 9              # from 4, 5, 6, 8, 11, 20, 21, 22 ..
+    Aidon [bow_a]: @832BE0
+    end
+
+step 30             # from 1
+    if not Avatar in region 2
+        Aidon [relief]: @832BA4
+        go 28
+    Aidon [greet]: @832B80
+    Aidon [nod_a]: @832B00
+    reply [wave] @832A64 -> 10
+    reply @832A74 -> 12
+    reply [nod] @832AB0 -> 13
+    ask
+
+step 10             # from 12, 13, 14, 15, 18, 28, 30, 34 ..
+    Aidon [wave_a]: @7F5C68
+    end
+
+step 12             # from 13, 30
+    Aidon [nod_c]: @8329DC
+    reply [wave] @832A64 -> 10
+    reply [nod] @832AB0 -> 13
+    ask
+
+step 13             # from 12, 30
+    Aidon [shrug]: @832978
+    reply [wave] @832A64 -> 10
+    reply @832A74 -> 12
+    ask
+
+step 34             # from 1
+    Aidon [plead]: @832930
+    Avatar: @832908
+    Aidon [negate_a]: @832880
+    journal once 546: @8327E4
+    reply [wave] @832A64 -> 10
+    reply [shrug] @832758 -> 14
+    reply @832790 -> 15
+    reply [nod_c] @8327C4 -> 19
+    ask
+
+step 19             # from 14, 15, 17, 34
+    Aidon: @832710
+    Aidon [plead]: @8326E0
+    set flag 6 ({F6})
+    reply @8326B4 -> 36
+    reply @832758 -> 14
+    reply @832790 -> 15
+    ask
+
+step 36             # from 17, 19
+    Aidon: @832694
+    end
+
+step 15             # from 14, 17, 19, 34
+    Aidon [cry]: @832628
+    Aidon [plead]: @8325D4
+    reply [wave] @832A64 -> 10
+    reply [shrug] @832758 -> 14
+    reply [nod_c] @8327C4 -> 19
+    ask
+
+step 14             # from 15, 17, 19, 34
+    Aidon [sigh]: @832554
+    Aidon: @8324F8
+    reply [wave] @832A64 -> 10
+    reply [insist_a] @8324B8 -> 17
+    reply @832790 -> 15
+    reply [nod_c] @8327C4 -> 19
+    ask
+
+step 17             # from 14
+    Aidon [nod]: @832430
+    Aidon: @8323E0
+    reply [nod] @8326B4 -> 36
+    reply [shrug] @832758 -> 14
+    reply @832790 -> 15
+    reply [nod_c] @8327C4 -> 19
+    ask
+
+step 28             # from 30
+    Aidon: @83234C
+    reply [wave] @832A64 -> 10
+    if not flag 757
+        reply @832790 -> 16
+    reply [accuse] @832318 -> 18
+    ask
+
+step 16             # from 18, 28
+    Aidon: @8322A0
+    Avatar: @832270
+    Aidon [take]: @832224
+    Avatar [give]: @832208
+    go 50
+
+step 50             # from 16
+    take from Aidon item 4956 ({I4956})
+    give Avatar item 4956 ({I4956}) quality 0
+    set flag 757
+    go 10
+
+step 18             # from 28
+    Aidon [nod]: @832180
+    reply [wave] @832A64 -> 10
+    if not flag 757
+        reply @832790 -> 16
+    ask
+
+step 33             # started by the game
+    Aidon [bow]: @832150
+    end
+
+step 45             # from 46, 47
+    Aidon [gusto]: @832114
+    Avatar: @8320F8
+    Aidon [worry]: @8320B0
+    reply [wave] @833D90 -> 9
+    reply @833778 -> 5
+    ask
+
+step 29             # from 100
+    Aidon aside [insist_a]: @83205C
+    Aidon aside: @831FFC
+    Aidon aside [lecture]: @831FAC
+    Aidon aside: @831F54
+    Aidon aside [lecture]: @831EFC
+    if Bailey in region 4
+        Bailey aside [insist_a]: @831EEC
+    Aidon aside: @831E70
+    Aidon aside [insist]: @831E24
+    if Leon in region 4
+        Leon aside [gusto]: @831E10
+    if Bailey in region 4
+        Bailey aside [gusto]: @831DF8
+    if Margery in region 4
+        Margery aside [nod]: @831DD0
+    go 7
+
+step 7              # from 29
+    run trigger 1 of Aidon
+    end
+
+step 101            # started by the game
+    Aidon aside [19]: @831DB4
+    end
+
+step 102            # started by the game
+    Aidon aside everywhere [worry]: @831D90
+    PegLegJoe aside everywhere [excited]: @831D80
+    end
+
+step 103            # started by the game
+    PegLegJoe aside everywhere [boast]: @831D50
+    Aidon aside everywhere: @831D38
+    Aidon aside everywhere [plead]: @831D24
+    Aidon aside everywhere: @831CC8
+    end

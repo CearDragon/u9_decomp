@@ -1,0 +1,80 @@
+# conversation of Yastar as a state machine with 10 states; takes Nightshade, Silk, Ginseng, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Yastar
+program 6639C0
+person Yastar = 128
+
+step 1              # spoken to
+    if not flag 123 ({F123})
+        if not flag 447 ({F447})
+            go 8
+        if not flag 448 ({F448})
+            if Avatar has item 2197 ({I2197}) and Avatar has item 2195 ({I2195}) and Avatar has item 2198 ({I2198}) and Avatar has item 2653 ({I2653}) quality 8 and Avatar has item 2653 ({I2653}) quality 9 and Avatar has item 2653 ({I2653}) quality 10
+                go 10
+            go 9
+        go 11
+    go 12
+
+step 8              # from 1
+    Yastar: @7ADED4
+    reply [apology] @7ADE88 -> 4
+    reply @7ADEB8 -> 6
+    ask
+
+step 6              # from 8
+    Yastar [insist_a]: @7ADE20
+    Yastar [lecture]: @7ADD8C
+    gesture Yastar 500 after 41
+    Yastar: @7ADD74
+    reply [apology] @7ADE88 -> 4
+    reply [nod_c] @7ADD58 -> 5
+    ask
+
+step 5              # from 6
+    Yastar [nod_b]: @7ADD24
+    reply @7ADCDC -> 4
+    reply [lecture] @7ADD00 -> 7
+    ask
+
+step 7              # from 5
+    Yastar [remember]: @7ADC64
+    Yastar [nod_b]: @7ADC1C
+    journal: @7ADB94
+    set flag 447 ({F447})
+    end
+
+step 9              # from 1
+    Yastar: @7ADB6C
+    Avatar [negate_a]: @7ADB60
+    Yastar [nod_c]: @7ADB10
+    end
+
+step 10             # from 1
+    Yastar [excited]: @7ADA6C
+    Yastar [nod_a]: @7ADA28
+    Avatar [nod_c]: @7AD9FC
+    Yastar [negate_a]: @7AD9AC
+    Avatar [plead]: @7AD984
+    Yastar [shrug]: @7AD8F4
+    Avatar [bow_a 1000]: @7AD8D8
+    set flag 448 ({F448})
+    take from Avatar amount 1 of item 2197 ({I2197})
+    take from Avatar amount 1 of item 2198 ({I2198})
+    take from Avatar amount 1 of item 2195 ({I2195})
+    go 13
+
+step 13             # from 10
+    run trigger 1 of Yastar
+    end
+
+step 11             # from 1
+    Yastar: @7AD878
+    end
+
+step 12             # from 1
+    Yastar [greet]: @7AD800
+    Yastar [nod]: @7AD75C
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 4              # from 5, 6, 8
+    end

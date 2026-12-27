@@ -1,0 +1,119 @@
+# conversation of Guardian as a state machine with 23 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Guardian
+program 686E90
+person Samhayne = 36
+person Guardian = 160
+person Blackthorn = 161
+
+step 100            # started by the game
+    Guardian aside everywhere: @7CEF50
+    end
+
+step 113            # started by the game
+    Samhayne aside everywhere: @7CEF24
+    last line stays 6 seconds
+    end
+
+step 119            # started by the game
+    Avatar aside everywhere: @7CEF14
+    last line stays 4 seconds
+    end
+
+step 120            # started by the game
+    Samhayne aside everywhere: @7CEF04
+    last line stays 4 seconds
+    end
+
+step 114            # started by the game
+    Guardian aside everywhere: @7CEEA0
+    journal: @7CEDAC
+    end
+
+step 115            # started by the game
+    Guardian aside everywhere: @7CED58
+    Blackthorn aside everywhere: @7CED44
+    last line stays 6 seconds
+    end
+
+step 121            # started by the game
+    Guardian aside everywhere: @7CED30
+    last line stays 6 seconds
+    end
+
+step 122            # started by the game
+    Blackthorn aside everywhere: @7CED20
+    last line stays 4 seconds
+    end
+
+step 116            # started by the game
+    Guardian aside everywhere: @7CECB8
+    Guardian aside everywhere: @7CEC7C
+    go 5
+
+step 101            # started by the game
+    Guardian aside everywhere: @7CEC40
+    Guardian aside everywhere: @7CEBD8
+    Guardian aside everywhere: @7CEBA0
+    end
+
+step 102            # started by the game
+    Guardian aside everywhere: @7CEB60
+    Guardian aside everywhere: @7CEAFC
+    end
+
+step 117            # started by the game
+    Guardian aside everywhere: @7CEA70
+    Guardian aside everywhere: @7CE9D0
+    end
+
+step 103            # started by the game
+    Guardian aside everywhere: @7CE92C
+    journal: @7CE894
+    end
+
+step 111            # started by the game
+    Guardian aside everywhere: @7CE860
+    Guardian aside everywhere: @7CE7FC
+    end
+
+step 105            # started by the game
+    Guardian aside everywhere: @7CE7AC
+    end
+
+step 107            # started by the game
+    Guardian aside everywhere: @7CE784
+    Avatar aside everywhere: @7CE754
+    end
+
+step 118            # started by the game
+    Guardian aside everywhere: @7CE6D4
+    Guardian aside everywhere: @7CE674
+    Guardian aside everywhere: @7CE614
+    go 4
+
+step 4              # from 108, 109, 118
+    fight Guardian against Avatar
+    end
+
+step 5              # from 116
+    fight Guardian against Avatar
+    end
+
+step 108            # started by the game
+    Avatar aside everywhere: @7CE588
+    Guardian aside everywhere: @7CE51C
+    go 4
+
+step 109            # started by the game
+    Avatar aside everywhere: @7CE480
+    Guardian aside everywhere: @7CE42C
+    Guardian aside everywhere: @7CE3DC
+    go 4
+
+step 110            # started by the game
+    Avatar aside everywhere: @7CE3AC
+    Guardian aside everywhere: @7CE354
+    end
+
+step 106            # started by the game
+    end

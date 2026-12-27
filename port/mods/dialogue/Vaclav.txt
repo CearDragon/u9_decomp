@@ -1,0 +1,157 @@
+# conversation of Vaclav as a state machine with 23 states; trades, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Vaclav
+program 6CA150
+person Vaclav = 23
+
+step 31             # started by the game
+    if flag 236 ({F236})
+        go 4
+    if rain
+        Vaclav aside: @7FF678
+        go 5
+    go 5
+
+step 5              # from 31
+    Vaclav aside: @7FF65C
+    end
+
+step 1              # spoken to
+    if flag 236 ({F236})
+        go 6
+    go 7
+
+step 7              # from 1
+    Vaclav [greet]: @7FF5E8
+    Vaclav: @7FF5B0
+    Vaclav [conspire]: @7FF580
+    reply @7C7D5C -> 8
+    reply [shrug] @7FF548 -> 13
+    if something to sell for list 343
+        reply @7FF528 -> 27
+    reply [nod] @7FF500 -> 28
+    ask
+
+step 28             # from 7, 11, 13, 22
+    open buying list 216
+    go 22
+
+step 27             # from 7, 11, 13, 22
+    open selling list 343
+    go 22
+
+step 22             # from 27, 28
+    Vaclav: @7FF4C4
+    reply @7C7D5C -> 8
+    if something to sell for list 343
+        reply @7FF528 -> 27
+    reply [nod] @7FF474 -> 28
+    reply [negate_a] @7FF49C -> 11
+    ask
+
+step 11             # from 22
+    Vaclav [laugh]: @7FF430
+    reply @7C7D5C -> 8
+    if something to sell for list 343
+        reply @7FF528 -> 27
+    reply [nod] @7FF418 -> 28
+    reply [shrug] @7FF548 -> 13
+    ask
+
+step 13             # from 7, 11
+    Vaclav [anger]: @7FF3D4
+    reply @7C7D5C -> 8
+    if something to sell for list 343
+        reply @7FF528 -> 27
+    reply @7FF3B4 -> 28
+    if not flag 477 ({F477})
+        Vaclav: @7FF3A0
+        Vaclav: @7FF324
+        Vaclav [proffer]: @7FF2DC
+        reply [negate_a] @7FF2A0 -> 12
+        reply [nod] @7FF2BC -> 21
+    ask
+
+step 9              # started by the game
+    reply [negate_a] @7FF2A0 -> 12
+    reply [nod] @7FF2BC -> 10
+    ask
+
+step 21             # from 13
+    open buying list 418
+    go 24
+
+step 24             # from 21
+    if Avatar has item 5493 ({I5493})
+        set flag 477 ({F477})
+        journal once 618: @7FF22C
+        end
+    end
+
+step 4              # from 31
+    Vaclav [greet]: @7FF1FC
+    end
+
+step 6              # from 1
+    Vaclav: @7FF1D8
+    reply [negate_a] @7FF174 -> 19
+    reply [shrug] @7FF1AC -> 15
+    if something to sell for list 225
+        reply @7FF528 -> 29
+    reply @7FF154 -> 30
+    ask
+
+step 15             # from 6
+    Vaclav: @7FF0A4
+    if flag 477 ({F477})
+        go 16
+    Vaclav: @7FF068
+    reply [negate_a] @7FF174 -> 19
+    if something to sell for list 225
+        reply @7FF528 -> 29
+    reply [nod] @7FF154 -> 30
+    ask
+
+step 30             # from 6, 15, 23
+    open buying list 218
+    Vaclav [bow_b]: @7FF028
+    go 23
+
+step 29             # from 6, 15, 23
+    open selling list 225
+    go 23
+
+step 23             # from 29, 30
+    Vaclav: @7DDCDC
+    reply [negate_a] @7FF174 -> 19
+    if something to sell for list 225
+        reply @7FF528 -> 29
+    reply [nod] @7FF154 -> 30
+    ask
+
+step 16             # from 15
+    Vaclav [sigh]: @7FEFF0
+    Vaclav: @7FEF64
+    Vaclav [apology]: @7FEF30
+    reply [negate_a] @7FEEFC -> 20
+    reply [nod] @7FEF20 -> 26
+    ask
+
+step 20             # from 16
+    Vaclav [shrug]: @7FEED8
+    end
+
+step 26             # from 16
+    run trigger 1 of Vaclav
+    go 25
+
+step 25             # from 26
+    Avatar: @7FEEB8
+    end
+
+step 19             # from 6, 15, 23
+    Vaclav: @7FEEB0
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 8, 10, 12      # from 7, 9, 11, 13, 22
+    end

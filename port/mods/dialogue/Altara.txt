@@ -1,0 +1,123 @@
+# conversation of Altara as a state machine with 16 states; changes the maximum mana, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Altara
+program 70B7E0
+person Altara = 91
+
+step 2              # started by the game
+    if flag 271 ({F271})
+        Altara aside: @7D2A30
+        end
+    Altara aside: @8302AC
+    end
+
+step 1              # spoken to
+    if flag 271 ({F271})
+        if flag 2 ({F2})
+            go 4
+        Altara: @83027C
+        end
+    go 5
+
+step 5              # from 1
+    Altara [gusto]: @830228
+    set flag 271 ({F271})
+    reply @83021C -> 6
+    reply [nod_c] @7B85E0 -> 7
+    if not flag 272 ({F272})
+        reply [apology] @8301FC -> 8
+    ask
+
+step 7              # from 5, 8, 9, 10, 11
+    Altara [nod]: @830188
+    reply @83021C -> 6
+    if not flag 272 ({F272})
+        reply [apology] @8301FC -> 8
+    reply [shrug] @830174 -> 9
+    ask
+
+step 9              # from 7
+    Altara [insist_a]: @8300E8
+    Altara [negate_b]: @830044
+    reply @83021C -> 6
+    if not flag 272 ({F272})
+        reply [apology] @8301FC -> 8
+    reply [nod_c] @7B85E0 -> 7
+    ask
+
+step 8              # from 5, 7, 9
+    Altara [nod]: @82FFB8
+    Altara [insist_a]: @82FF6C
+    set flag 272 ({F272})
+    reply @83021C -> 6
+    reply [nod_c] @7B85E0 -> 7
+    reply [shrug] @82FF54 -> 10
+    ask
+
+step 10             # from 8
+    Altara [lecture]: @82FEF8
+    Altara: @82FE80
+    Altara [apology]: @82FE48
+    reply @83021C -> 6
+    reply [apology] @7B85E0 -> 7
+    reply [negate_a] @82FDFC -> 12
+    reply [nod] @82FE28 -> 11
+    ask
+
+step 11             # from 10, 15
+    Altara [lecture]: @82FD78
+    Altara [insist_a]: @82FCBC
+    Altara [insist_a]: @82FC2C
+    set flag 273 ({F273})
+    reply @83021C -> 6
+    reply [apology] @7B85E0 -> 7
+    reply [bow] @82FC00 -> 13
+    ask
+
+step 12             # from 10, 15
+    Altara [nod]: @82FBB0
+    Altara [insist_a]: @82FB34
+    Altara [lecture]: @82FCBC
+    Altara [insist_a]: @82FC2C
+    set flag 273 ({F273})
+    reply @83021C -> 6
+    reply [bow] @82FC00 -> 13
+    reply [insist_a] @82FB18 -> 14
+    ask
+
+step 14             # from 12
+    Altara [nod]: @82FB00
+    change mana of Avatar for good by -1
+    end
+
+step 13             # from 11, 12
+    Altara [lecture]: @82FA9C
+    change mana of Avatar for good by 1
+    end
+
+step 6              # from 5, 7, 8, 9, 10, 11, 12
+    if not flag 273 ({F273})
+        go 15
+    Altara: @82FA74
+    end
+
+step 15             # from 6
+    Altara [insist_a]: @82FA18
+    reply [insist_a] @82FDFC -> 12
+    reply [apology] @82FE28 -> 11
+    ask
+
+step 4              # from 1
+    Altara [nod]: @82F9C8
+    reply [negate_a] @82F9A8 -> 16
+    reply [nod_b] @7FEF20 -> 17
+    ask
+
+step 17             # from 4
+    Altara [insist_a]: @82F940
+    Altara [lecture]: @82F8E4
+    Altara: @7F5C68
+    end
+
+step 16             # from 4
+    Altara [nod]: @82F8B0
+    end

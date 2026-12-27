@@ -1,0 +1,27 @@
+# conversation of GeoffreyGhost as a state machine with 4 states; changes the maximum mana. Out of your own copy of the game: do not publish this file.
+conversation GeoffreyGhost
+program 687910
+person GeoffreyGhost = 177
+
+step 1              # spoken to
+    GeoffreyGhost [greet]: @7CF2D4
+    reply @7CF238 -> 4
+    reply [accuse] @7CF274 -> 5
+    reply [apology] @7CF2A8 -> 6
+    ask
+
+step 6              # from 1
+    GeoffreyGhost [negate_a]: @7CF1C8
+    GeoffreyGhost [lecture]: @7CF150
+    GeoffreyGhost [bow_a]: @7CF11C
+    end
+
+step 4              # from 1
+    GeoffreyGhost [nod]: @7CF0EC
+    end
+
+step 5              # from 1
+    GeoffreyGhost [sigh]: @7CF0A0
+    GeoffreyGhost [shrug]: @7CEFF4
+    change mana of Avatar for good by -1
+    end

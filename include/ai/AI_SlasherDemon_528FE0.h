@@ -1,0 +1,191 @@
+#ifndef AREA_528FE0_H
+#define AREA_528FE0_H
+#include "u9assert.h"
+struct Rec12_528FE0 { int a, b, id; };
+extern Rec12_528FE0 *g_Recs_528FE0;
+struct P3_528FE0;
+struct ES_528FE0 {
+    int v;
+    ES_528FE0() { v = 0; }
+    ES_528FE0(const ES_528FE0 &);
+    void Release(int);
+    int *acquire(int);
+    void AddReference(int);
+    void AssertValid();
+    struct Obj_528FE0 *obj() { AssertValid(); return (struct Obj_528FE0 *)g_Recs_528FE0[v].id; }
+    int MoveOrPushTo(struct P3_528FE0 *, int, int);
+    ES_528FE0 &operator=(const ES_528FE0 &o) { Release(v); v = o.v; AddReference(v); return *this; }
+    void set(int id) { Release(v); v = (int)acquire(id); }
+    int live() { return v != 0 && g_Recs_528FE0[v].id != 0; }
+    ~ES_528FE0() { Release(v); v = 0; }
+};
+struct Rec_528FE0 { char _0[0x10]; unsigned char b10; unsigned char b11; char _12[6]; unsigned char b18; };
+struct Node_528FE0 { int _0; Node_528FE0 *next; Rec_528FE0 *rec; };
+struct List_528FE0 { int _0; Node_528FE0 *head; unsigned GetCount(); };
+struct Hold_528FE0 { char _0[0x34]; unsigned short w34; unsigned short w36; char _38[2]; unsigned short w3a; char _3c[8]; int m44; };
+struct Ev0c_528FE0 { int GetObject_4F1D90(); };
+struct NpcP_528FE0 { char _0[0xc]; Ev0c_528FE0 *m_c; };
+struct Mgr_528FE0 { void CastSpell(ES_528FE0, int, ES_528FE0, int, int, int); };
+struct P3_528FE0 { int x; int y; short z; P3_528FE0(const float *); P3_528FE0(const struct V3_528FE0 &); P3_528FE0() {} };
+struct V3_528FE0 { float x, y, z; V3_528FE0(float, float, float); V3_528FE0(int, int, int); V3_528FE0(const V3_528FE0 &); void Assign(const V3_528FE0 &); void AssignFromPoint(const struct P3_528FE0 &); void m38a0(const V3_528FE0 &); V3_528FE0 operator-(const V3_528FE0 &); V3_528FE0 Times(float); void Subtract(const V3_528FE0 &); float GetLength(); };
+struct Row_528FE0 { void CopyFrom(float *); };
+struct Obj_528FE0 { P3_528FE0 GetPosition(); };
+struct Av_528FE0 { Obj_528FE0 *Avatar_GetObject(); };
+struct Clk_528FE0 { char _0[0xa8]; unsigned a8; unsigned ac; };
+struct Ev14_528FE0 { virtual void e000(); virtual void e004(); virtual void e008(); virtual void e00c(); virtual void e010(); virtual void e014(); virtual void e018(); virtual void e01c(); virtual void e020(); virtual void e024(); virtual void e028(); virtual void e02c(); virtual void e030(); virtual void e034(); virtual void e038(); virtual void e03c(); virtual void e040(); virtual void e044(); virtual void e048(); virtual void e04c(); virtual void e050(); virtual void e054(); virtual void e058(); virtual void e05c(); virtual void e060(); virtual void e064(); virtual void e068(); virtual void e06c(); virtual void e070(); virtual void e074(); virtual void e078(); virtual void e07c(); virtual void e080(); virtual void e084(); virtual void e088(); virtual void v8c(V3_528FE0 *, int); virtual void e090(); virtual void e094(); virtual void e098(); virtual void e09c(); virtual void e0a0(); virtual void e0a4(); virtual void e0a8(); virtual void e0ac(); virtual void e0b0(); virtual void e0b4(); virtual void e0b8(); virtual void e0bc(); virtual void e0c0(); virtual void e0c4(); virtual void e0c8(); virtual void e0cc(); virtual void e0d0(); virtual V3_528FE0 *vd4(); virtual void e0d8(); virtual void e0dc(); virtual void e0e0(); virtual void e0e4(); virtual void e0e8(); virtual int vec(); };
+extern "C" int __cdecl rand(void);
+inline void add3_528FE0(P3_528FE0 *r, const P3_528FE0 &c, const P3_528FE0 &a, const P3_528FE0 &b) { r->z = c.z + a.z + b.z; r->y = c.y + a.y + b.y; r->x = a.x + b.x + c.x; }
+inline void add2_528FE0(P3_528FE0 *r, const P3_528FE0 &c, const P3_528FE0 &b) { r->z = c.z + b.z; r->y = c.y + b.y; r->x = b.x + c.x; }
+class C_528FE0 {
+public:
+    virtual void s000();
+    virtual void v004();
+    virtual void s008();
+    virtual void s00c();
+    virtual void s010();
+    virtual void s014();
+    virtual void s018();
+    virtual void s01c();
+    virtual void s020();
+    virtual void s024();
+    virtual void s028();
+    virtual void s02c();
+    virtual void s030();
+    virtual void s034();
+    virtual void s038();
+    virtual void s03c();
+    virtual void s040();
+    virtual void s044();
+    virtual void s048();
+    virtual void s04c();
+    virtual void s050();
+    virtual void s054();
+    virtual void s058();
+    virtual void s05c();
+    virtual void s060();
+    virtual void s064();
+    virtual void s068();
+    virtual void s06c();
+    virtual void s070();
+    virtual void s074();
+    virtual void s078();
+    virtual void s07c();
+    virtual void s080();
+    virtual void s084();
+    virtual void s088();
+    virtual void s08c();
+    virtual void s090();
+    virtual void s094();
+    virtual void s098();
+    virtual char v09c();
+    virtual char v0a0();
+    virtual void s0a4();
+    virtual void s0a8();
+    virtual void s0ac();
+    virtual void s0b0();
+    virtual void s0b4();
+    virtual void s0b8();
+    virtual void s0bc();
+    virtual void s0c0();
+    virtual void s0c4();
+    virtual void s0c8();
+    virtual void s0cc();
+    virtual void s0d0();
+    virtual void s0d4();
+    virtual void s0d8();
+    virtual void s0dc();
+    virtual void s0e0();
+    virtual void s0e4();
+    virtual void s0e8();
+    virtual void s0ec();
+    virtual void v0f0();
+    virtual void s0f4();
+    virtual void s0f8();
+    virtual void s0fc();
+    virtual void s100();
+    virtual void s104();
+    virtual void s108();
+    virtual void s10c();
+    virtual void s110();
+    virtual void s114();
+    virtual void s118();
+    virtual char v11c();
+    virtual void s120();
+    virtual void s124();
+    virtual int v128(int, int);
+    virtual void s12c();
+    virtual void s130();
+    virtual void v134();
+    virtual void s138();
+    virtual void s13c();
+    virtual void s140();
+    virtual void s144();
+    virtual void s148();
+    virtual void s14c();
+    virtual void s150();
+    virtual void s154();
+    virtual void s158();
+    virtual void s15c();
+    virtual void s160();
+    virtual void s164();
+    virtual void s168();
+    virtual void s16c();
+    virtual void v170();
+    virtual void v174();
+    virtual void s178();
+    virtual void s17c();
+    virtual void s180();
+    virtual void s184();
+    virtual void s188();
+#if U9_VER < 107
+    virtual void onHit105_99();   // 1.05: OnHit of the derived class is a new slot here
+#endif
+    virtual void v18c();
+    virtual void s190();
+    virtual int v194();
+    virtual void s198();
+    virtual void s19c();
+    virtual void s1a0();
+    virtual void v1a4();
+    virtual void s1a8();
+    virtual void v1ac();
+    virtual void s1b0();
+    virtual void s1b4();
+    virtual void s1b8();
+    virtual void s1bc();
+    virtual void s1c0();
+    virtual void s1c4();
+    virtual void s1c8();
+    virtual void s1cc();
+    virtual void s1d0();
+    virtual void s1d4();
+    virtual void s1d8();
+    virtual void s1dc();
+    virtual void s1e0();
+    virtual void s1e4();
+    virtual void s1e8();
+    virtual void s1ec();
+    char _04[8]; Hold_528FE0 *m_0c; char _10[8]; ES_528FE0 m_18; char _1c[0x24]; int m_40; char _44[0x104 - 0x44]; int m_104; char _108[0x1bc - 0x108];
+    Row_528FE0 m_1bc; char _1c0[0x214 - 0x1c0]; int m_214; char _218[0x228 - 0x218];
+    unsigned m_228; unsigned m_22c; char _230[0x29c - 0x230]; float m_29c; Ev14_528FE0 *m_2a0; ES_528FE0 m_2a4; Obj_528FE0 *m_2a8; V3_528FE0 m_2ac; char _2b8[0x2c4 - 0x2b8]; unsigned m_2c4; char _2c8[0x2d0 - 0x2c8];
+    char m_2d0; char m_2d1; char m_2d2; char _2d3; int m_2d4; char _2d8[4]; float m_2dc; char m_2e0; char m_2e1; int m_2e4; unsigned m_2e8; unsigned m_2ec; unsigned m_2f0; int m_2f4; unsigned m_2f8; unsigned m_2fc;
+    List_528FE0 m_300; char _308[0x360 - 0x308]; Node_528FE0 *m_360; char _364[0x37c - 0x364]; ES_528FE0 m_37c; int m_380; char _384[4]; V3_528FE0 m_388; V3_528FE0 m_394;
+    void PlaySound_43FD30(int);
+    void Update_528FE0();
+    void OnAnimEnd(int);
+    void OnAnimEvent(unsigned, int);
+};
+extern int g_78fda8_528FE0;
+extern int g_74cc60_528FE0;
+extern Av_528FE0 *g_Av_528FE0;
+extern Clk_528FE0 *g_Clk_528FE0;
+extern float g_84f0c8_528FE0[];
+void __fastcall CombatMult_CopyKindRow_449FD0(int, Row_528FE0 *);
+void __fastcall Object_DeleteFromMap_4C4DE0_3(int, int);
+ES_528FE0 __fastcall Object_CreateAt_413810(int, const P3_528FE0 &, int);
+void __fastcall f5f59d0_528FE0(void *, int, ES_528FE0, ES_528FE0, int, int, int, int, int);
+extern NpcP_528FE0 **g_Npc_528FE0;
+extern Mgr_528FE0 *g_Mgr_528FE0;
+int __fastcall Random_Range_5E88A0_9(int, int);
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
+#endif

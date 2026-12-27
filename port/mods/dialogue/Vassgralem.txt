@@ -1,0 +1,231 @@
+# conversation of Vassgralem as a state machine with 28 states; takes Queen Egg, gives Red Lens, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Vassgralem
+program 6981C0
+person Vassgralem = 172
+
+step 2              # started by the game
+    if not Vassgralem in region 55
+        if flag 358 ({F358})
+            end
+        if flag 195 ({F195})
+            Vassgralem: @7DC53C
+            go 354
+        if not flag 2 ({F2})
+            Vassgralem aside: @7DC518
+            end
+        end
+    end
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        if flag 289 ({F289})
+            go 12
+        if flag 358 ({F358})
+            Vassgralem: @7DC4F4
+            end
+        if flag 301 ({F301})
+            Vassgralem: @7DC4B4
+            go 16
+        end
+    go 19
+
+step 6              # from 354
+    Vassgralem: @7DC428
+    Vassgralem: @7DC3F8
+    reply [negate_a] @7DC394 -> 18
+    reply [plead] @7DC3C0 -> 7
+    ask
+
+step 7              # from 6, 354
+    go 8
+
+step 8              # from 7
+    take from Avatar item 5521 ({I5521})
+    set flag 301 ({F301})
+    gesture Avatar take
+    Vassgralem: @7DC2FC
+    Vassgralem: @7DC2B0
+    Avatar: @7DC214
+    go 9
+
+step 9              # from 8
+    Vassgralem: @7DC178
+    Vassgralem: @7DC144
+    Vassgralem: @7DC0A4
+    Vassgralem: @7DC06C
+    journal once 722: @7DBFA8
+    go 16
+
+step 17             # from 16
+    run trigger 3 of Vassgralem
+    end
+
+step 16             # from 1, 9, 14, 15, 32
+    if flag 355 ({F355}) and flag 356 ({F356}) and flag 357 ({F357})
+        Vassgralem: @7DBF44
+        Vassgralem: @7DBEC0
+        Avatar: @7DBE9C
+        journal once 358 ({F358}): @7DBDF4
+        go 17
+    reply [bow] @7B22A0 -> 10
+    if not flag 355 ({F355})
+        reply [shrug] @7DBDAC -> 13
+    if not flag 356 ({F356})
+        reply [nod_c] @7DBD74 -> 15
+    if not flag 357 ({F357})
+        reply @7DBD50 -> 14
+    ask
+
+step 13             # from 16
+    Vassgralem: @7DBCC0
+    gesture Vassgralem take
+    gesture Avatar give
+    go 32
+
+step 32             # from 13
+    give Avatar item 5450 ({I5450}) quality 1
+    journal once 355 ({F355}): @7DBC74
+    go 16
+
+step 14             # from 16
+    Vassgralem: @7DBC08
+    journal once 357 ({F357}): @7DBBA4
+    go 16
+
+step 15             # from 16
+    Vassgralem: @7DBB28
+    journal: @7DBAB8
+    set flag 334 ({F334})
+    set flag 356 ({F356})
+    go 16
+
+step 10             # from 16
+    Vassgralem: @7DBA7C
+    end
+
+step 12             # from 1
+    Vassgralem: @7DBA30
+    Avatar [nod]: @7DB9E0
+    Vassgralem: @7DB960
+    end
+
+step 19             # from 1
+    Vassgralem: @7DB928
+    reply [bow] @7B22A0 -> 20
+    reply @7DB8F4 -> 29
+    reply [nod_c] @7DB908 -> 22
+    ask
+
+step 29             # from 19
+    Vassgralem: @7DB894
+    Vassgralem: @7DB850
+    reply [bow] @7B22A0 -> 20
+    reply [nod_c] @7DB908 -> 22
+    ask
+
+step 22             # from 19, 29
+    Vassgralem: @7DB7E0
+    reply [bow] @7B22A0 -> 20
+    reply [shrug] @7DB78C -> 21
+    reply [apology] @7DB7A8 -> 30
+    ask
+
+step 30             # from 22
+    Vassgralem: @7DB710
+    Vassgralem: @7DB6A4
+    reply [bow] @7B22A0 -> 20
+    reply [shrug] @7DB78C -> 21
+    ask
+
+step 21             # from 22, 30
+    Vassgralem: @7DB648
+    Vassgralem: @7DB5C4
+    Vassgralem: @7DB594
+    reply [bow] @7B22A0 -> 20
+    reply @7DB520 -> 23
+    reply @7DB540 -> 31
+    reply [worry] @7DB564 -> 24
+    ask
+
+step 31             # from 21, 24
+    Vassgralem: @7DB48C
+    Vassgralem: @7DB410
+    Vassgralem: @7DB3CC
+    reply [bow] @7B22A0 -> 20
+    reply @7DB520 -> 23
+    reply [worry] @7DB564 -> 24
+    ask
+
+step 23             # from 21, 24, 28, 31
+    Vassgralem: @7DB364
+    Vassgralem: @7DB2EC
+    Vassgralem: @7DB2B8
+    journal once 725: @7DB1EC
+    reply [bow] @7B22A0 -> 20
+    reply @7DB1AC -> 26
+    reply [worry] @7DB564 -> 25
+    reply @7DB1CC -> 27
+    ask
+
+step 27             # from 23, 25
+    Vassgralem: @7DB110
+    Vassgralem: @7DB0B4
+    journal once 726: @7DB030
+    reply [bow] @7B22A0 -> 20
+    reply @7DB1AC -> 26
+    reply [worry] @7DB564 -> 25
+    ask
+
+step 24             # from 21, 31
+    Vassgralem: @7DAFD4
+    Vassgralem: @7DAF54
+    Vassgralem: @7DAED0
+    journal once 727: @7DAE3C
+    reply [bow] @7B22A0 -> 20
+    reply @7DB520 -> 23
+    reply @7DB540 -> 31
+    reply [sigh] @7DAE24 -> 28
+    ask
+
+step 25             # from 23, 27
+    Vassgralem: @7DAFD4
+    Vassgralem: @7DAF54
+    Vassgralem: @7DAED0
+    Vassgralem: @7DB2B8
+    reply [bow] @7B22A0 -> 20
+    reply [nod] @7DB1AC -> 26
+    reply @7DB1CC -> 27
+    ask
+
+step 26             # from 23, 25, 27
+    Vassgralem: @7DADBC
+    end
+
+step 28             # from 24
+    Vassgralem: @7DAD60
+    reply [bow] @7B22A0 -> 20
+    reply @7DB520 -> 23
+    ask
+
+step 101            # started by the game
+    Vassgralem: @7DACF0
+    Vassgralem: @7DAC40
+    Avatar: @7DAC14
+    Vassgralem: @7DABDC
+    journal once 723: @7DAACC
+    end
+
+step 354            # from 2
+    Vassgralem: @7DAA80
+    Avatar: @7DAA68
+    Vassgralem: @7DAA18
+    Vassgralem: @7DA9C4
+    Vassgralem: @7DA970
+    Vassgralem: @7DA944
+    reply [anger] @7DA91C -> 6
+    reply [plead] @7DC3C0 -> 7
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 18, 20         # from 6, 19, 21, 22, 23, 24, 25, 27 ..
+    end

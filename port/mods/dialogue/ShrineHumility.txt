@@ -1,0 +1,166 @@
+# conversation of ShrineHumility as a state machine with 21 states; cleansing, reward and meditation, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation ShrineHumility
+program 661250
+person ShrineHumility = 60
+
+step 101            # started by the game
+    camera held
+    ShrineHumility: @7AC218
+    let number = Avatar strength points
+    let number2 = Avatar dexterity points
+    let number3 = Avatar intelligence points
+    if number >= 3 and number2 >= 3 and number3 >= 3
+        raise largest mana of Avatar by 10
+        go 12
+    if number < 3
+        if number2 < 3
+            if number3 < 3
+                question ShrineHumility: @7AC1F0
+                reply @7AC1C8 -> 9
+                reply @7AC1D4 -> 10
+                reply @7AC1E0 -> 11
+                ask
+            question ShrineHumility: @7AC1F0
+            reply @7AC1C8 -> 9
+            reply @7AC1D4 -> 10
+            ask
+        if number3 < 3
+            question ShrineHumility: @7AC1F0
+            reply @7AC1C8 -> 9
+            reply @7AC1E0 -> 11
+            ask
+        go 9
+    if number2 < 3
+        if number3 < 3
+            question ShrineHumility: @7AC1F0
+            reply @7AC1D4 -> 10
+            reply @7AC1E0 -> 11
+            ask
+        go 10
+    go 11
+
+step 9              # from 101
+    set flag 164 ({F164})
+    mark object of ShrineHumility with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise strength of Avatar by 1
+    ShrineHumility: @7AC1AC
+    go 13
+
+step 10             # from 101
+    set flag 164 ({F164})
+    mark object of ShrineHumility with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise dexterity of Avatar by 1
+    ShrineHumility: @7AC190
+    go 13
+
+step 11             # from 101
+    set flag 164 ({F164})
+    mark object of ShrineHumility with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise intelligence of Avatar by 1
+    ShrineHumility: @7AC170
+    go 13
+
+step 12             # from 101
+    set flag 164 ({F164})
+    mark object of ShrineHumility with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    ShrineHumility: @7AC158
+    go 13
+
+step 13             # from 9, 10, 11, 12
+    finish shrine flight
+    end
+
+step 100            # started by the game
+    begin silently
+    go 21
+
+step 21             # from 100
+    camera beside the speakers
+    input ShrineHumility: @7AC130 answer @7AC154 -> 7 wrong -> 8
+    wait
+
+step 7              # from 21
+    mark object of ShrineHumility with bits 16384
+    camera stays after the talk
+    journal: @7AC0D0
+    end
+
+step 8              # from 21
+    if not flag 164 ({F164})
+        ShrineHumility: @7AC050
+    else
+        ShrineHumility: @7ABFD4
+    mark object of ShrineHumility with bits 32768
+    end
+
+step 1              # spoken to
+    if object of ShrineHumility has all bits 196608
+        camera stays after the talk
+        run trigger 2 of ShrineHumility
+        end
+    camera beside the speakers
+    begin silently
+    go 22
+
+step 22             # from 1
+    input ShrineHumility: @7AC130 answer @7AC154 -> 18 wrong -> 19
+    wait
+
+step 18             # from 22
+    if flag 164 ({F164})
+        go 4
+    go 5
+
+step 19             # from 22
+    if not flag 164 ({F164})
+        ShrineHumility: @7AC050
+        end
+    ShrineHumility: @7ABFD4
+    end
+
+step 5              # from 18
+    ShrineHumility: @7ABF9C
+    ShrineHumility: @7ABF44
+    ShrineHumility: @7ABF10
+    go 20
+
+step 20             # from 5
+    if not flag 765
+        set flag 765
+        run trigger 3 of ShrineHumility
+        end
+    end
+
+step 4              # from 18
+    ShrineHumility: @7ABED4
+    ShrineHumility: @7ABE9C
+    reply @7ABE90 -> 14
+    reply @7ABE94 -> 15
+    ask
+
+step 15             # from 4, 17
+    input ShrineHumility: @7ABE58 answer @7ABE80 -> 16 wrong -> 17
+    wait
+
+step 14             # from 4
+    ShrineHumility: @7ABE08
+    end
+
+step 16             # from 15
+    mana ritual of speaker
+    end
+
+step 17             # from 15
+    if tries before < 2
+        ShrineHumility: @7ABD98
+        go 15
+    ShrineHumility: @7ABD44
+    end

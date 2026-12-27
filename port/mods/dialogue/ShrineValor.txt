@@ -1,0 +1,158 @@
+# conversation of ShrineValor as a state machine with 20 states; cleansing, reward and meditation, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation ShrineValor
+program 6A6810
+person ShrineValor = 68
+
+step 101            # started by the game
+    camera held
+    ShrineValor: @7AC218
+    let number = Avatar strength points
+    let number2 = Avatar dexterity points
+    let number3 = Avatar intelligence points
+    if number >= 3 and number2 >= 3 and number3 >= 3
+        raise largest mana of Avatar by 10
+        go 11
+    if number < 3
+        if number2 < 3
+            if number3 < 3
+                question ShrineValor: @7DCF94
+                reply @7AC1C8 -> 8
+                reply @7AC1D4 -> 9
+                reply @7AC1E0 -> 10
+                ask
+            question ShrineValor: @7DCF94
+            reply @7AC1C8 -> 8
+            reply @7AC1D4 -> 9
+            ask
+        if number3 < 3
+            question ShrineValor: @7DCF94
+            reply @7AC1C8 -> 8
+            reply @7AC1E0 -> 10
+            ask
+        go 8
+    if number2 < 3
+        if number3 < 3
+            question ShrineValor: @7DCF94
+            reply @7AC1D4 -> 9
+            reply @7AC1E0 -> 10
+            ask
+        go 9
+    go 10
+
+step 8              # from 101
+    set flag 123 ({F123})
+    mark object of ShrineValor with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise strength of Avatar by 1
+    ShrineValor: @7AC1AC
+    go 12
+
+step 9              # from 101
+    set flag 123 ({F123})
+    mark object of ShrineValor with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise dexterity of Avatar by 1
+    ShrineValor: @7AC190
+    go 12
+
+step 10             # from 101
+    set flag 123 ({F123})
+    mark object of ShrineValor with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise intelligence of Avatar by 1
+    ShrineValor: @7AC170
+    go 12
+
+step 11             # from 101
+    set flag 123 ({F123})
+    mark object of ShrineValor with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    ShrineValor: @7AC158
+    go 12
+
+step 12             # from 8, 9, 10, 11
+    finish shrine flight
+    end
+
+step 100            # started by the game
+    begin silently
+    go 19
+
+step 19             # from 100
+    camera beside the speakers
+    input ShrineValor: @7E6A7C answer @7E6A9C -> 6 wrong -> 7
+    wait
+
+step 6              # from 19
+    mark object of ShrineValor with bits 16384
+    camera stays after the talk
+    end
+
+step 7              # from 19
+    if not flag 123 ({F123})
+        ShrineValor: @7E6A20
+    else
+        ShrineValor: @7E69A8
+    mark object of ShrineValor with bits 32768
+    end
+
+step 1              # spoken to
+    if object of ShrineValor has all bits 196608
+        camera stays after the talk
+        run trigger 2 of ShrineValor
+        end
+    camera beside the speakers
+    begin silently
+    go 20
+
+step 20             # from 1
+    input ShrineValor: @7E6A7C answer @7E6A9C -> 17 wrong -> 18
+    wait
+
+step 18             # from 20
+    if not flag 123 ({F123})
+        ShrineValor: @7E6A20
+        end
+    ShrineValor: @7E69A8
+    end
+
+step 17             # from 20
+    if flag 123 ({F123})
+        go 5
+    go 4
+
+step 4              # from 17
+    ShrineValor: @7E6948
+    ShrineValor: @7E68DC
+    ShrineValor: @7E6834
+    end
+
+step 5              # from 17
+    ShrineValor: @7E67D4
+    ShrineValor: @7ABE9C
+    reply @7ABE90 -> 14
+    reply @7ABE94 -> 13
+    ask
+
+step 13             # from 5, 16
+    input ShrineValor: @7ABE58 answer @7ABE80 -> 15 wrong -> 16
+    wait
+
+step 14             # from 5
+    ShrineValor: @7E6764
+    end
+
+step 15             # from 13
+    mana ritual of speaker
+    end
+
+step 16             # from 13
+    if tries before < 2
+        ShrineValor: @7E66F4
+        go 13
+    ShrineValor: @7ABD44
+    end

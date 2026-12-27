@@ -1,0 +1,63 @@
+# conversation of Luc as a state machine with 7 states. Out of your own copy of the game: do not publish this file.
+conversation Luc
+program 69D340
+person Luc = 181
+
+step 100            # started by the game
+    if not flag 249 ({F249})
+        Luc: @7DECE0
+        end
+    Luc: @7D2A54
+    end
+
+step 1              # spoken to
+    if not flag 195 ({F195})
+        go 8
+    if not flag 249 ({F249})
+        Luc: @7DEC8C
+        Luc [gusto]: @7DEC24
+        end
+    Luc [nod_c]: @7DEB80
+    Avatar: @7DEB64
+    Luc [apology]: @7DEAFC
+    Luc [sigh]: @7DEAA8
+    end
+
+step 8              # from 1
+    Luc [greet]: @7DEA40
+    Luc: @7DE998
+    Luc [insist]: @7DE97C
+    journal once 721: @7DE908
+    reply [wave] @7DE884 -> 5
+    reply [nod_c] @7DE8A0 -> 7
+    reply [shrug] @7DE8C0 -> 4
+    reply @7DE8EC -> 6
+    ask
+
+step 6              # from 4, 7, 8
+    Luc [introduce]: @7DE854
+    reply [wave] @7B3E24 -> 5
+    reply [nod_c] @7DE8A0 -> 7
+    reply [shrug] @7DE8C0 -> 4
+    ask
+
+step 7              # from 4, 6, 8
+    Luc [remember]: @7DE7CC
+    Avatar: @7DE7C4
+    Luc [nod]: @7DE784
+    reply [wave] @7DE768 -> 5
+    reply [shrug] @7DE8C0 -> 4
+    reply @7DE8EC -> 6
+    ask
+
+step 4              # from 6, 7, 8
+    Luc [anger]: @7DE6C4
+    Luc [insist]: @7DE650
+    reply [wave] @7DE884 -> 5
+    reply [nod_c] @7DE8A0 -> 7
+    reply @7DE8EC -> 6
+    ask
+
+step 5              # from 4, 6, 7, 8
+    Luc: @7DE640
+    end

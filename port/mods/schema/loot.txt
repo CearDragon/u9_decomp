@@ -1,0 +1,108 @@
+table    loot
+title    Loot of dead creatures
+about    What a creature drops besides the things it carries. One row for each creature, with up to 8 entries.
+about    Read when a creature dies. The table is full (42 creatures); another creature must take over a row.
+about    Each entry is rolled by itself: with its chance the item appears, and its number is random from min to max.
+about    Only the first "entries" entries count; what stands behind them is ignored. More than 8 entries break the table.
+about    Item 908 is gold and 5652 arrows: there min and max are the amount in one heap.
+address  790D50
+rows     42
+size     200
+key      creature
+column   creature  0  i32  Creature number (its type, the same number as in monster_generators).
+column   entries   4  i32  Number of entries that are used, 0 to 8.
+column   item1    8  i32  Entry 1: item type. random = one of the items of the list in list1.
+values   item1    -1=random
+column   list1    12  hex32  Entry 1: address of a list, only for item = random. 0 = none. Use only addresses named in loot_lists and loot_list_long.
+column   chance1  16  i32  Entry 1: chance in percent, 0 (never) to 100 (always).
+column   min1     20  i32  Entry 1: smallest number of items or amount of gold.
+column   max1     24  i32  Entry 1: largest number. Must not be smaller than min.
+column   hidden1  28  i32  Entry 1: yes = the item is there but not drawn.
+values   hidden1  0=no 1=yes
+column   item2    32  i32  Entry 2: item type. random = one of the items of the list in list2.
+values   item2    -1=random
+column   list2    36  hex32  Entry 2: address of a list, only for item = random. 0 = none. Use only addresses named in loot_lists and loot_list_long.
+column   chance2  40  i32  Entry 2: chance in percent, 0 (never) to 100 (always).
+column   min2     44  i32  Entry 2: smallest number of items or amount of gold.
+column   max2     48  i32  Entry 2: largest number. Must not be smaller than min.
+column   hidden2  52  i32  Entry 2: yes = the item is there but not drawn.
+values   hidden2  0=no 1=yes
+column   item3    56  i32  Entry 3: item type. random = one of the items of the list in list3.
+values   item3    -1=random
+column   list3    60  hex32  Entry 3: address of a list, only for item = random. 0 = none. Use only addresses named in loot_lists and loot_list_long.
+column   chance3  64  i32  Entry 3: chance in percent, 0 (never) to 100 (always).
+column   min3     68  i32  Entry 3: smallest number of items or amount of gold.
+column   max3     72  i32  Entry 3: largest number. Must not be smaller than min.
+column   hidden3  76  i32  Entry 3: yes = the item is there but not drawn.
+values   hidden3  0=no 1=yes
+column   item4    80  i32  Entry 4: item type. random = one of the items of the list in list4.
+values   item4    -1=random
+column   list4    84  hex32  Entry 4: address of a list, only for item = random. 0 = none. Use only addresses named in loot_lists and loot_list_long.
+column   chance4  88  i32  Entry 4: chance in percent, 0 (never) to 100 (always).
+column   min4     92  i32  Entry 4: smallest number of items or amount of gold.
+column   max4     96  i32  Entry 4: largest number. Must not be smaller than min.
+column   hidden4  100  i32  Entry 4: yes = the item is there but not drawn.
+values   hidden4  0=no 1=yes
+column   item5    104  i32  Entry 5: item type. random = one of the items of the list in list5.
+values   item5    -1=random
+column   list5    108  hex32  Entry 5: address of a list, only for item = random. 0 = none. Use only addresses named in loot_lists and loot_list_long.
+column   chance5  112  i32  Entry 5: chance in percent, 0 (never) to 100 (always).
+column   min5     116  i32  Entry 5: smallest number of items or amount of gold.
+column   max5     120  i32  Entry 5: largest number. Must not be smaller than min.
+column   hidden5  124  i32  Entry 5: yes = the item is there but not drawn.
+values   hidden5  0=no 1=yes
+column   item6    128  i32  Entry 6: item type. random = one of the items of the list in list6.
+values   item6    -1=random
+column   list6    132  hex32  Entry 6: address of a list, only for item = random. 0 = none. Use only addresses named in loot_lists and loot_list_long.
+column   chance6  136  i32  Entry 6: chance in percent, 0 (never) to 100 (always).
+column   min6     140  i32  Entry 6: smallest number of items or amount of gold.
+column   max6     144  i32  Entry 6: largest number. Must not be smaller than min.
+column   hidden6  148  i32  Entry 6: yes = the item is there but not drawn.
+values   hidden6  0=no 1=yes
+column   item7    152  i32  Entry 7: item type. random = one of the items of the list in list7.
+values   item7    -1=random
+column   list7    156  hex32  Entry 7: address of a list, only for item = random. 0 = none. Use only addresses named in loot_lists and loot_list_long.
+column   chance7  160  i32  Entry 7: chance in percent, 0 (never) to 100 (always).
+column   min7     164  i32  Entry 7: smallest number of items or amount of gold.
+column   max7     168  i32  Entry 7: largest number. Must not be smaller than min.
+column   hidden7  172  i32  Entry 7: yes = the item is there but not drawn.
+values   hidden7  0=no 1=yes
+column   item8    176  i32  Entry 8: item type. random = one of the items of the list in list8.
+values   item8    -1=random
+column   list8    180  hex32  Entry 8: address of a list, only for item = random. 0 = none. Use only addresses named in loot_lists and loot_list_long.
+column   chance8  184  i32  Entry 8: chance in percent, 0 (never) to 100 (always).
+column   min8     188  i32  Entry 8: smallest number of items or amount of gold.
+column   max8     192  i32  Entry 8: largest number. Must not be smaller than min.
+column   hidden8  196  i32  Entry 8: yes = the item is there but not drawn.
+values   hidden8  0=no 1=yes
+end
+
+table    loot_lists
+title    Loot: random items
+about    Lists for entries with item = random in the table loot. One item of the list is chosen, each with the same chance.
+about    The address of row 0 is 00790CD0, of row 1 00790CE0, of row 2 00790CF0, of row 3 00790D00, of row 4 00790D10 and of row 5 00790D20.
+address  790CD0
+rows     6
+size     16
+key      row
+column   items  0  i32  Number of items in the list, 1 to 3. 0 or more than 3 breaks it.
+column   item1  4  i32  Item type.
+column   item2  8  i32  Item type.
+column   item3  12 i32  Item type.
+end
+
+table    loot_list_long
+title    Loot: random items, long list
+about    One more list for the table loot, with room for 6 items. Its address is 00790D30.
+address  790D30
+rows     1
+size     28
+key      row
+column   items  0  i32  Number of items in the list, 1 to 6. 0 or more than 6 breaks it.
+column   item1  4  i32  Item type.
+column   item2  8  i32  Item type.
+column   item3  12 i32  Item type.
+column   item4  16 i32  Item type.
+column   item5  20 i32  Item type.
+column   item6  24 i32  Item type.
+end

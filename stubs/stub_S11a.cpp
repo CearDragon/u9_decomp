@@ -1,0 +1,17 @@
+float g_745558;
+float g_745550;
+char g_787b54[8];
+char g_787b5c[8];
+char g_787b64[8];
+char g_787b6c[8];
+char g_787b74[8];
+char g_787b7c[8];
+char g_787b84[8];
+char g_787b8c[8];
+char g_787b94[8];
+char g_787b9c[8];
+char g_787ba4[8];
+char g_787bac[8];
+char g_787bcc[20];
+char g_787be0[20];
+float g_745518;

@@ -1,0 +1,147 @@
+# conversation of Mariah as a state machine with 21 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Mariah
+program 6C22C0
+person Mariah = 65
+person MariahGhost = 93
+
+step 2              # started by the game
+    if flag 222 ({F222})
+        go 4
+    if flag 381 ({F381})
+        go 20
+    end
+
+step 1              # spoken to
+    if flag 222 ({F222})
+        go 5
+    if flag 381 ({F381})
+        go 20
+    end
+
+step 100            # started by the game
+    if not flag 515
+        set flag 515
+        go 11
+    end
+
+step 11             # from 100
+    Mariah [pleased_b]: @7FA100
+    Avatar [apology]: @7FA0A8
+    Avatar: @7FA074
+    Mariah [worry]: @7FA04C
+    Avatar [nod_b]: @7F9FF0
+    Mariah: @7F9FC8
+    Avatar [nod_c]: @7F9F90
+    Mariah [negate_a]: @7F9F30
+    Avatar [apology]: @7F9EDC
+    Mariah [nod]: @7F9E84
+    Mariah [shrug]: @7F9E24
+    Mariah: @7F9DE8
+    journal: @7F9CAC
+    reply @7F9C04 -> 12
+    reply [nod] @7F9C40 -> 17
+    reply [negate_a] @7F9C84 -> 18
+    ask
+
+step 12             # from 11
+    Mariah: @7F9BAC
+    reply [nod] @7F9C40 -> 17
+    reply [negate_a] @7F9C84 -> 18
+    ask
+
+step 17             # from 11, 12
+    Mariah [admonish]: @7F9B40
+    Mariah: @7F9AC4
+    reply [negate_a] @7F9988 -> 13
+    reply [nod] @7F9A90 -> 19
+    ask
+
+step 18             # from 11, 12
+    Mariah: @7F99E4
+    reply [negate_a] @7F9988 -> 13
+    reply [nod] @7F99B0 -> 19
+    ask
+
+step 19             # from 17, 18
+    Mariah [shrug]: @7F98D0
+    Mariah [insist_a]: @7F9858
+    go 26
+
+step 27             # from 13
+    run trigger 1 of Mariah
+    end
+
+step 13             # from 17, 18
+    Mariah [nod]: @7F97D4
+    Mariah [lecture]: @7F9714
+    Mariah [nod]: @7F9664
+    Mariah [insist_a]: @7F9608
+    Avatar: @7F95F4
+    Mariah [nod]: @7F9574
+    Mariah [insist_a]: @7F9858
+    set flag 329 ({F329})
+    teach Avatar spell 39
+    journal: @7F9484
+    go 27
+
+step 26             # from 19
+    run trigger 1 of Mariah
+    end
+
+step 4              # from 2
+    MariahGhost aside: @7CAD38
+    end
+
+step 5              # from 1
+    Mariah: @7F93F0
+    Mariah [remember]: @7F93A0
+    Mariah [sigh]: @7F9300
+    Mariah [insist]: @7F92B4
+    reply @7F925C -> 15
+    reply [nod_c] @7F9288 -> 16
+    reply [bow] @7F92A0 -> 14
+    ask
+
+step 14             # from 5
+    Mariah: @7F9244
+    end
+
+step 15             # from 5
+    Mariah: @7F91E8
+    end
+
+step 16             # from 5
+    Mariah: @7F91C4
+    end
+
+step 20             # from 1, 2
+    Mariah [greet]: @7F9138
+    Mariah: @7F90E0
+    reply [bow] @7F904C -> 21
+    reply [nod] @7F9070 -> 22
+    reply [negate_a] @7F90A0 -> 23
+    ask
+
+step 21             # from 20, 22, 23, 25
+    Mariah: @7F9038
+    end
+
+step 22             # from 20
+    Mariah [nod]: @7F8FD0
+    Mariah: @7F8F7C
+    reply @7F904C -> 21
+    ask
+
+step 23             # from 20
+    Mariah: @7F8F0C
+    Mariah [lecture]: @7F8E88
+    reply [shrug] @7F8E5C -> 25
+    reply [bow] @7F904C -> 21
+    ask
+
+step 25             # from 23
+    Mariah [shrug]: @7F8DEC
+    Mariah [nod_c]: @7F8D7C
+    Mariah: @7F8D44
+    reply [bow] @7F904C -> 21
+    ask

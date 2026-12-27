@@ -1,0 +1,159 @@
+# conversation of ShrineJustice as a state machine with 20 states; cleansing, reward and meditation, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation ShrineJustice
+program 69A4D0
+person ShrineJustice = 51
+
+step 101            # started by the game
+    camera held
+    ShrineJustice: @7AC218
+    let number = Avatar strength points
+    let number2 = Avatar dexterity points
+    let number3 = Avatar intelligence points
+    if number >= 3 and number2 >= 3 and number3 >= 3
+        raise largest mana of Avatar by 10
+        go 11
+    if number < 3
+        if number2 < 3
+            if number3 < 3
+                question ShrineJustice: @7DCF94
+                reply @7AC1C8 -> 8
+                reply @7AC1D4 -> 9
+                reply @7AC1E0 -> 10
+                ask
+            question ShrineJustice: @7DCF94
+            reply @7AC1C8 -> 8
+            reply @7AC1D4 -> 9
+            ask
+        if number3 < 3
+            question ShrineJustice: @7DCF94
+            reply @7AC1C8 -> 8
+            reply @7AC1E0 -> 10
+            ask
+        go 8
+    if number2 < 3
+        if number3 < 3
+            question ShrineJustice: @7DCF94
+            reply @7AC1D4 -> 9
+            reply @7AC1E0 -> 10
+            ask
+        go 9
+    go 10
+
+step 8              # from 101
+    set flag 249 ({F249})
+    mark object of ShrineJustice with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise strength of Avatar by 1
+    ShrineJustice: @7AC1AC
+    go 12
+
+step 9              # from 101
+    set flag 249 ({F249})
+    mark object of ShrineJustice with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise dexterity of Avatar by 1
+    ShrineJustice: @7AC190
+    go 12
+
+step 10             # from 101
+    set flag 249 ({F249})
+    mark object of ShrineJustice with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise intelligence of Avatar by 1
+    ShrineJustice: @7AC170
+    go 12
+
+step 11             # from 101
+    set flag 249 ({F249})
+    mark object of ShrineJustice with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    ShrineJustice: @7AC158
+    go 12
+
+step 12             # from 8, 9, 10, 11
+    finish shrine flight
+    end
+
+step 100            # started by the game
+    begin silently
+    go 19
+
+step 19             # from 100
+    camera beside the speakers
+    input ShrineJustice: @7DCF6C answer @7DCF90 -> 6 wrong -> 7
+    wait
+
+step 6              # from 19
+    mark object of ShrineJustice with bits 16384
+    camera stays after the talk
+    journal: @7DCE8C
+    end
+
+step 7              # from 19
+    if not flag 249 ({F249})
+        ShrineJustice: @7DCE28
+    else
+        ShrineJustice: @7DCDAC
+    mark object of ShrineJustice with bits 32768
+    end
+
+step 1              # spoken to
+    if object of ShrineJustice has all bits 196608
+        camera stays after the talk
+        run trigger 2 of ShrineJustice
+        end
+    camera beside the speakers
+    begin silently
+    go 20
+
+step 20             # from 1
+    input ShrineJustice: @7DCF6C answer @7DCF90 -> 17 wrong -> 18
+    wait
+
+step 18             # from 20
+    if not flag 249 ({F249})
+        ShrineJustice: @7DCE28
+        end
+    ShrineJustice: @7DCDAC
+    end
+
+step 17             # from 20
+    if flag 249 ({F249})
+        go 5
+    go 4
+
+step 4              # from 17
+    ShrineJustice: @7DCD34
+    ShrineJustice: @7DCCD8
+    ShrineJustice: @7DCC68
+    end
+
+step 5              # from 17
+    ShrineJustice: @7DCBE4
+    ShrineJustice: @7ABE9C
+    reply @7ABE90 -> 14
+    reply @7ABE94 -> 13
+    ask
+
+step 13             # from 5, 16
+    input ShrineJustice: @7ABE58 answer @7ABE80 -> 15 wrong -> 16
+    wait
+
+step 14             # from 5
+    ShrineJustice: @7DCB84
+    end
+
+step 15             # from 13
+    mana ritual of speaker
+    end
+
+step 16             # from 13
+    if tries before < 2
+        ShrineJustice: @7ABD98
+        go 13
+    ShrineJustice: @7DCB2C
+    end

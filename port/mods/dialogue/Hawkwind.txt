@@ -1,0 +1,464 @@
+# conversation of Hawkwind as a state machine with 98 states; trains, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Hawkwind
+program 684D40
+person Hawkwind = 215
+
+step 99             # started by the game
+    Hawkwind aside: @7CDF24
+    journal: @7CDECC
+    Hawkwind aside: @7CDE54
+    Hawkwind aside: @7CDDB8
+    Hawkwind aside: @7CDD7C
+    Hawkwind aside: @7CDD20
+    go 163
+
+step 163            # from 99
+    set flag 213 ({F213})
+    end
+
+step 100            # started by the game
+    Hawkwind aside: @7CDCA4
+    Hawkwind aside: @7CDC24
+    Hawkwind aside: @7CDB7C
+    Hawkwind aside: @7CDB34
+    end
+
+step 150            # started by the game
+    Hawkwind aside: @7CDAE4
+    end
+
+step 151            # started by the game
+    Hawkwind aside: @7CDA6C
+    end
+
+step 156            # started by the game
+    Hawkwind aside: @7CD9E8
+    end
+
+step 152            # started by the game
+    Hawkwind aside: @7CD998
+    end
+
+step 103            # started by the game
+    Hawkwind aside: @7CD8E0
+    Hawkwind aside: @7CD88C
+    Hawkwind aside: @7CD7F4
+    Hawkwind aside: @7CD794
+    end
+
+step 110            # started by the game
+    Hawkwind aside: @7CD704
+    Hawkwind aside: @7CD678
+    end
+
+step 104            # started by the game
+    Hawkwind aside: @7CD5E4
+    end
+
+step 153            # started by the game
+    if interface there
+        if not interface part 9 on
+            Hawkwind aside: @7CD58C
+            end
+        if not interface part 6 on
+            Hawkwind aside: @7CD530
+            end
+        if not interface part 5 on
+            Hawkwind aside: @7CD4E0
+            end
+        if not journal carried
+            Hawkwind aside: @7CD498
+            end
+        wait
+    set flag 214 ({F214})
+    end
+
+step 154            # started by the game
+    Hawkwind aside: @7CD41C
+    end
+
+step 107            # started by the game
+    Hawkwind aside: @7CD3AC
+    Hawkwind aside: @7CD304
+    end
+
+step 159            # started by the game
+    Hawkwind aside: @7CD29C
+    Hawkwind aside: @7CD1CC
+    end
+
+step 111            # started by the game
+    Hawkwind aside: @7CD14C
+    Hawkwind aside: @7CD0EC
+    Hawkwind aside: @7CD0BC
+    end
+
+step 157            # started by the game
+    Hawkwind aside: @7CD05C
+    Hawkwind aside: @7CCFAC
+    Hawkwind aside: @7CCF7C
+    end
+
+step 108            # started by the game
+    Hawkwind aside: @7CCEDC
+    end
+
+step 109            # started by the game
+    Hawkwind aside: @7CCE74
+    end
+
+step 113            # started by the game
+    Hawkwind aside: @7CCE00
+    Hawkwind aside: @7CCD90
+    end
+
+step 120            # started by the game
+    Hawkwind aside: @7CCD00
+    Hawkwind aside: @7CCCA4
+    end
+
+step 114            # started by the game
+    Hawkwind aside: @7CCBDC
+    Hawkwind aside: @7CCB24
+    end
+
+step 115            # started by the game
+    Hawkwind aside: @7CCA8C
+    Hawkwind aside: @7CC9D4
+    Hawkwind aside: @7CC98C
+    end
+
+step 117            # started by the game
+    Hawkwind aside: @7CC918
+    Hawkwind aside: @7CC8A4
+    end
+
+step 116            # started by the game
+    Hawkwind aside: @7CC828
+    end
+
+step 118            # started by the game
+    Hawkwind aside: @7CC798
+    Hawkwind aside: @7CC708
+    end
+
+step 121            # started by the game
+    Hawkwind aside: @7CC69C
+    end
+
+step 122            # started by the game
+    Hawkwind aside: @7CC644
+    end
+
+step 123            # started by the game
+    Hawkwind aside: @7CC5EC
+    end
+
+step 124            # started by the game
+    Hawkwind aside: @7CC584
+    end
+
+step 125            # started by the game
+    Hawkwind aside: @7CC50C
+    end
+
+step 126            # started by the game
+    Hawkwind aside: @7CC4B4
+    end
+
+step 127            # started by the game
+    Hawkwind aside: @7CC450
+    end
+
+step 128            # started by the game
+    Hawkwind aside: @7CC3F8
+    end
+
+step 129            # started by the game
+    Hawkwind aside: @7CC3A4
+    end
+
+step 130            # started by the game
+    Hawkwind aside: @7CC340
+    end
+
+step 131            # started by the game
+    Hawkwind aside: @7CC2D0
+    end
+
+step 132            # started by the game
+    Hawkwind aside: @7CC268
+    end
+
+step 133            # started by the game
+    Hawkwind aside: @7CC204
+    end
+
+step 134            # started by the game
+    Hawkwind aside: @7CC1A4
+    end
+
+step 135            # started by the game
+    Hawkwind aside: @7CC14C
+    end
+
+step 136            # started by the game
+    Hawkwind aside: @7CC100
+    end
+
+step 137            # started by the game
+    Hawkwind aside: @7CC0A0
+    end
+
+step 138            # started by the game
+    Hawkwind aside: @7CC040
+    end
+
+step 139            # started by the game
+    Hawkwind aside: @7CBFE8
+    end
+
+step 140            # started by the game
+    Hawkwind aside: @7CBF94
+    end
+
+step 141            # started by the game
+    Hawkwind aside: @7CBF40
+    end
+
+step 142            # started by the game
+    Hawkwind aside: @7CBEF0
+    end
+
+step 143            # started by the game
+    Hawkwind aside: @7CBE9C
+    end
+
+step 144            # started by the game
+    Hawkwind aside: @7CBE3C
+    end
+
+step 145            # started by the game
+    Hawkwind aside: @7CBDF4
+    end
+
+step 146            # started by the game
+    Hawkwind aside: @7CBDB0
+    end
+
+step 147            # started by the game
+    Hawkwind aside: @7CBD60
+    end
+
+step 158            # started by the game
+    random
+        option
+            Hawkwind aside: @7CBD3C
+            next 0
+        option
+            Hawkwind aside: @7CBCF4
+            next 0
+        option
+            Hawkwind aside: @7CBCB0
+            next 0
+        option
+            Hawkwind aside: @7CBC6C
+            next 0
+        option
+            Hawkwind aside: @7CBC30
+            next 0
+        option weight 5
+            next 0
+    end
+
+step 160            # started by the game
+    Hawkwind aside: @7CBB98
+    journal: @7CBB54
+    end
+
+step 161            # started by the game
+    Hawkwind aside: @7CBAD4
+    Hawkwind aside: @7CBA74
+    end
+
+step 162            # started by the game
+    Hawkwind aside: @7CBA08
+    Hawkwind aside: @7CB990
+    end
+
+step 164            # started by the game
+    journal: @7CB974
+    end
+
+step 165            # started by the game
+    journal: @7CB944
+    end
+
+step 166            # started by the game
+    journal: @7CB920
+    end
+
+step 167            # started by the game
+    journal: @7CB8FC
+    end
+
+step 168            # started by the game
+    journal: @7CB8D4
+    end
+
+step 169            # started by the game
+    journal: @7CB8AC
+    end
+
+step 170            # started by the game
+    journal: @7CB884
+    end
+
+step 171            # started by the game
+    journal: @7CB85C
+    end
+
+step 172            # started by the game
+    journal: @7CB834
+    end
+
+step 173            # started by the game
+    journal: @7CB810
+    end
+
+step 174            # started by the game
+    journal: @7CB7E8
+    end
+
+step 175            # started by the game
+    journal: @7CB7B8
+    end
+
+step 176            # started by the game
+    journal: @7CB798
+    end
+
+step 177            # started by the game
+    journal: @7CB770
+    end
+
+step 178            # started by the game
+    journal: @7CB744
+    end
+
+step 179            # started by the game
+    journal: @7CB71C
+    end
+
+step 180            # started by the game
+    journal: @7CB6F8
+    end
+
+step 181            # started by the game
+    journal: @7CB6CC
+    end
+
+step 182            # started by the game
+    journal: @7CB6A8
+    end
+
+step 183            # started by the game
+    journal: @7CB688
+    end
+
+step 184            # started by the game
+    Hawkwind aside everywhere: @7CB65C
+    Hawkwind aside everywhere: @7CB618
+    end
+
+step 185            # started by the game
+    Hawkwind aside: @7CB588
+    Hawkwind aside: @7CB560
+    end
+
+step 186            # started by the game
+    Hawkwind aside: @7CB4C8
+    Hawkwind aside: @7CB454
+    end
+
+step 187            # started by the game
+    Hawkwind aside: @7CB3CC
+    end
+
+step 188            # started by the game
+    if Avatar dexterity = 3 and two-handed skill = 2
+        raise two-handed skill
+        end
+    end
+
+step 189            # started by the game
+    teach Avatar spell 44
+    end
+
+step 190            # started by the game
+    teach Avatar spell 45
+    end
+
+step 191            # started by the game
+    Hawkwind aside everywhere: @7CB3B8
+    end
+
+step 192            # started by the game
+    Hawkwind aside everywhere: @7CB32C
+    end
+
+step 193            # started by the game
+    random
+        option
+            Hawkwind aside: @7CB308
+            next 0
+        option
+            Hawkwind aside: @7CB2E0
+            next 0
+        option
+            Hawkwind aside: @7CB2BC
+            next 0
+        option
+            Hawkwind aside: @7CB288
+            next 0
+        option
+            Hawkwind aside: @7CB258
+            next 0
+    same as step 194
+
+step 194            # from 193
+    let highest = flag 164 ({F164}) + 7
+    select random highest
+        case 0
+            Hawkwind aside: @7CB198
+        case 1
+            Hawkwind aside: @7CB154
+        case 2
+            Hawkwind aside: @7CB10C
+        case 3
+            Hawkwind aside: @7CB0B4
+        case 4
+            Hawkwind aside: @7CB06C
+        case 5
+            Hawkwind aside: @7CB154
+        case 6
+            Hawkwind aside: @7CB030
+        other
+            Hawkwind aside: @7CAFDC
+    end
+
+step 195            # started by the game
+    journal: @7CAFA8
+    end
+
+step 196            # started by the game
+    journal: @7CAF7C
+    end
+
+step 197            # started by the game
+    journal: @7CAF48
+    end
+
+step 198            # started by the game
+    journal: @7CAD64
+    end

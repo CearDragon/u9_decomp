@@ -1,0 +1,59 @@
+# Single numbers. Each address was checked to serve only the purpose given here.
+table    settings
+title    Single numbers
+about    Numbers that the program uses for one purpose only. Read every time they are needed, unless the text says something else.
+about    Distances are in map units: 128 are one square of the landscape; a person is about 100 high.
+# combat
+cell     bow_range_per_strength          7485C8  f32  A bow shoots at most (strength + 1) times this far, and never farther than its own reach.
+cell     arrow_speed                     74BBEC  f32  Speed factor of all arrows. Twice the number is twice as fast. 0 = arrows hang in the air.
+cell     shield_block_factor_weapon      7485C0  f32  Chance to block a weapon with a shield: (min + max of the shield) times this, in percent. 1 is twice the normal chance.
+cell     shield_block_factor_natural     7485C4  f32  The same for bites, claws and fists.
+cell     shield_defence_share            750A68  f32  Share of the numbers of the shield that is added to the defence of the Avatar.
+cell     serpent_venom_factor_weapon     74AFA8  f32  Damage factor with weapons while serpent venom works.
+cell     serpent_venom_factor_natural    74AFAC  f32  Damage factor without weapons while serpent venom works.
+cell     call_for_help_factor            74AFE0  f32  A creature that is hit calls its friends within its own notice range times this. 0 is not "no help" but the standard range of 4000.
+cell     combat_music_distance           749DF8  f32  Enemies within this distance start the music of a fight (table combat_music).
+# magic things of the Avatar
+cell     regeneration_seconds            741BD0  f32  Seconds for 1 point of health with the magic breastplate.
+cell     magic_arms_mana_share           754770  f32  Share of the mana that spells cost with the magic arm pieces. 1 = no saving. At least 1 point is always taken.
+# movement of the Avatar
+cell     jump_distance                   741F54  f32  How far the Avatar jumps. Read when a game begins or is loaded. Change jump_distance_2 in the same way.
+cell     jump_distance_2                 741BC8  f32  The same number, used again when the magic leggings are taken off.
+cell     jump_height                     741F58  f32  How high the Avatar jumps. Read when a game begins or is loaded. Change jump_height_2 in the same way.
+cell     jump_height_2                   741BCC  f32  The same number, used again when the magic leggings are taken off.
+cell     leggings_jump_distance_bonus    741BD8  f32  What the magic leggings add to the distance: 0.5 = half as much again. Read only at the very start; under Windows a change may come too late.
+cell     leggings_jump_height_bonus      741BD4  f32  What the magic leggings add to the height. Read only at the very start; under Windows a change may come too late.
+cell     fall_damage_largest             74218C  f32  Damage of the worst fall of the Avatar. 0 = falls never hurt.
+cell     fall_speed_harmless             741F5C  f32  Falls slower than this do not hurt. Negative; 1 is 64 map units per second. Must differ from fall_speed_worst.
+cell     fall_speed_worst                741F60  f32  From this speed on a fall does the largest damage. Negative, and below fall_speed_harmless.
+cell     sink_speed_light                74217C  f32  How the Avatar floats or sinks under water without armour. Less = sinks sooner.
+cell     sink_speed_armor                742178  f32  How much a full set of the best armour takes away from sink_speed_light. 0 = armour has no weight in water.
+# creatures
+cell     chicken_flees_at                743B54  f32  A chicken runs away when the Avatar is nearer than this.
+cell     swan_flees_at                   74DF80  f32  A swan swims away when the Avatar is nearer than this.
+cell     peasant_flees_at                749A18  f32  Peasants run away when an enemy is nearer than this.
+cell     archer_steps_back_at            74BC10  f32  An archer steps back when the enemy is nearer than this.
+cell     wolf_runs_from                  750D9C  f32  A wolf runs when its target is farther away than this, else it walks.
+cell     giant_rat_bites_at              747260  f32  A giant rat bites when the target is nearer than this.
+cell     spider_bites_at                 74760C  f32  A spider bites when the target is nearer than this.
+cell     hellhound_bites_at              748080  f32  A hellhound bites when the target is nearer than this, else it breathes fire.
+cell     pirate_nearest                  74B414  f32  A pirate steps back when the target is nearer than this.
+cell     pirate_farthest                 74B418  f32  A pirate comes closer when the target is farther away than this. Must be larger than pirate_nearest.
+cell     goblin_notice_range             747858  f32  Notice range of a goblin whose own record has none.
+cell     goblin_captain_healthy          747C44  f32  Share of health from which a goblin captain counts as healthy.
+cell     goblin_captain_wounded          747C48  f32  Share of health below which he counts as badly wounded.
+cell     pirate_ship_shoots_from         74B610  f32  A pirate ship does not shoot at targets nearer than this.
+cell     pirate_ship_shoots_to           74B614  f32  A pirate ship does not shoot at targets farther away than this.
+cell     pirate_ship_stops_at            74B618  f32  A pirate ship comes no closer than this.
+# things in the world
+cell     explosion_radius_per_power      754ECC  f32  Radius of an explosion for each point of its power.
+cell     explosion_radius_largest        754ED0  f32  Largest radius of an explosion.
+cell     cannonball_flight               75452C  f32  How far a cannonball flies before it begins to fall.
+cell     ship_cannonball_flight          754EBC  f32  The same for the cannons of a ship.
+cell     lightning_storm_radius          7560B0  f32  The spell Lightning Storm looks for targets within this distance.
+cell     watcher_eye_range_squared       756B20  f32  How far a watcher eye sees, multiplied by itself: 250000 = 500 x 500.
+cell     automatic_door_wait             755768  f32  Milliseconds that an automatic door waits longer while the Avatar stands in it. Must be negative: -5000 = 5 seconds.
+cell     platform_sink_time              754FA0  f32  Milliseconds in which a floating platform gives way under a rider.
+cell     shamino_relic_distance          756DF0  f32  How near to the dead Shamino the Book, the Bell and the Candle must be used.
+cell     far_view_standard               74F05C  f32  How far you see when the option is 1. More needs a faster computer.
+end

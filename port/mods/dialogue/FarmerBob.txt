@@ -1,0 +1,150 @@
+# conversation of FarmerBob as a state machine with 19 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation FarmerBob
+program 7019D0
+person FarmerBob = 49
+
+step 2              # started by the game
+    if rain
+        FarmerBob aside: @829250
+        end
+    end
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        go 4
+    if flag 12 ({F12})
+        if flag 11 ({F11})
+            go 18
+        go 17
+    go 11
+
+step 4              # from 1
+    FarmerBob [accuse]: @8291E0
+    FarmerBob [nod_c]: @829168
+    FarmerBob [shrug]: @829104
+    if flag 51 ({F51})
+        FarmerBob: @8290A4
+        reply [wave] @829010 -> 6
+        reply [insist_a] @829024 -> 5
+        reply [worry] @829040 -> 7
+        reply [nod] @829064 -> 19
+        reply [shrug] @829090 -> 20
+        ask
+    reply [wave] @829010 -> 6
+    reply [insist_a] @829024 -> 5
+    reply [worry] @829040 -> 7
+    ask
+
+step 19             # from 4
+    FarmerBob [shrug]: @828FC8
+    reply [wave] @829010 -> 6
+    reply [insist_a] @829024 -> 5
+    reply [worry] @829040 -> 7
+    reply [shrug] @829090 -> 20
+    ask
+
+step 20             # from 4, 5, 7, 9, 19
+    FarmerBob [nod]: @828F24
+    reply [wave] @829010 -> 6
+    reply [insist_a] @829024 -> 5
+    reply [worry] @829040 -> 7
+    ask
+
+step 5              # from 4, 19, 20
+    FarmerBob [anger]: @828ED0
+    FarmerBob: @828E58
+    reply [wave] @829010 -> 6
+    reply [worry] @829040 -> 7
+    if flag 51 ({F51})
+        reply [shrug] @829090 -> 20
+    ask
+
+step 8              # started by the game
+    FarmerBob [anger]: @828ED0
+    FarmerBob: @828DCC
+    set flag 51 ({F51})
+    end
+
+step 6              # from 4, 5, 19, 20
+    FarmerBob: @7C4924
+    set flag 51 ({F51})
+    end
+
+step 7              # from 4, 5, 19, 20
+    FarmerBob [negate_b]: @828D98
+    FarmerBob [lecture]: @828CF8
+    FarmerBob [insist_a]: @828C84
+    reply [wave] @7C4924 -> 10
+    reply [pleased_b] @828C68 -> 9
+    if flag 51 ({F51})
+        reply [shrug] @828C44 -> 20
+    ask
+
+step 9              # from 7
+    FarmerBob [boast]: @828BE0
+    if flag 51 ({F51})
+        reply [wave] @7C4924 -> 10
+        reply [nod_c] @828C44 -> 20
+        ask
+    FarmerBob: @7F5C68
+    set flag 51 ({F51})
+    end
+
+step 10             # from 7, 9
+    set flag 51 ({F51})
+    end
+
+step 11             # from 1
+    FarmerBob [greet]: @828BD4
+    FarmerBob [bow_a]: @828B48
+    FarmerBob: @828AC8
+    reply [wave] @828A50 -> 13
+    reply [nod_a] @828A78 -> 12
+    reply [shrug] @828A98 -> 14
+    ask
+
+step 12             # from 11, 14
+    FarmerBob [regret]: @8289F8
+    FarmerBob [nod]: @82899C
+    FarmerBob [lecture]: @828954
+    reply [wave] @7C4924 -> 15
+    reply [shrug] @828920 -> 16
+    reply [pleased_b] @82893C -> 21
+    ask
+
+step 21             # from 12
+    FarmerBob: @8288F4
+    reply [wave] @7C4924 -> 15
+    reply [shrug] @828920 -> 16
+    ask
+
+step 16             # from 12, 21
+    FarmerBob [apology]: @8288A8
+    FarmerBob [nod]: @828870
+    reply [wave] @7C4924 -> 15
+    ask
+
+step 13             # from 11
+    FarmerBob [lecture]: @828838
+    end
+
+step 14             # from 11
+    FarmerBob [apology]: @8288A8
+    FarmerBob [nod]: @828870
+    reply [wave] @7C4924 -> 15
+    reply [nod_a] @828A78 -> 12
+    ask
+
+step 17             # from 1
+    FarmerBob [anger]: @8287CC
+    FarmerBob: @8287AC
+    journal once 564: @828704
+    end
+
+step 18             # from 1
+    FarmerBob [greet]: @8286A0
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 15             # from 12, 14, 16, 21
+    end

@@ -1,0 +1,162 @@
+# conversation of ShrineSacrifice as a state machine with 20 states; cleansing, reward and meditation, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation ShrineSacrifice
+program 6CB0F0
+person ShrineSacrifice = 58
+
+step 101            # started by the game
+    camera held
+    ShrineSacrifice: @7AC218
+    let number = Avatar strength points
+    let number2 = Avatar dexterity points
+    let number3 = Avatar intelligence points
+    if number >= 3 and number2 >= 3 and number3 >= 3
+        raise largest mana of Avatar by 10
+        go 11
+    if number < 3
+        if number2 < 3
+            if number3 < 3
+                question ShrineSacrifice: @7AC1F0
+                reply @7AC1C8 -> 8
+                reply @7AC1D4 -> 9
+                reply @7AC1E0 -> 10
+                ask
+            question ShrineSacrifice: @7AC1F0
+            reply @7AC1C8 -> 8
+            reply @7AC1D4 -> 9
+            ask
+        if number3 < 3
+            question ShrineSacrifice: @7AC1F0
+            reply @7AC1C8 -> 8
+            reply @7AC1E0 -> 10
+            ask
+        go 8
+    if number2 < 3
+        if number3 < 3
+            question ShrineSacrifice: @7AC1F0
+            reply @7AC1D4 -> 9
+            reply @7AC1E0 -> 10
+            ask
+        go 9
+    go 10
+
+step 8              # from 101
+    set flag 236 ({F236})
+    mark object of ShrineSacrifice with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise strength of Avatar by 1
+    ShrineSacrifice: @7AC1AC
+    go 12
+
+step 9              # from 101
+    set flag 236 ({F236})
+    mark object of ShrineSacrifice with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise dexterity of Avatar by 1
+    ShrineSacrifice: @7AC190
+    go 12
+
+step 10             # from 101
+    set flag 236 ({F236})
+    mark object of ShrineSacrifice with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise intelligence of Avatar by 1
+    ShrineSacrifice: @7AC170
+    go 12
+
+step 11             # from 101
+    set flag 236 ({F236})
+    mark object of ShrineSacrifice with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    ShrineSacrifice: @7AC158
+    go 12
+
+step 12             # from 8, 9, 10, 11
+    finish shrine flight
+    end
+
+step 100            # started by the game
+    begin silently
+    go 19
+
+step 19             # from 100
+    camera beside the speakers
+    input ShrineSacrifice: @7FFBA4 answer @7FFBC8 -> 6 wrong -> 7
+    wait
+
+step 6              # from 19
+    mark object of ShrineSacrifice with bits 16384
+    camera stays after the talk
+    journal: @7FFAE0
+    end
+
+step 7              # from 19
+    if not flag 236 ({F236})
+        ShrineSacrifice: @7FFA90
+        ShrineSacrifice: @7FFA38
+    else
+        ShrineSacrifice: @7FF9BC
+    mark object of ShrineSacrifice with bits 32768
+    end
+
+step 1              # spoken to
+    if object of ShrineSacrifice has all bits 196608
+        camera stays after the talk
+        run trigger 2 of ShrineSacrifice
+        end
+    camera beside the speakers
+    begin silently
+    go 20
+
+step 20             # from 1
+    input ShrineSacrifice: @7FFBA4 answer @7FFBC8 -> 17 wrong -> 18
+    wait
+
+step 18             # from 20
+    if not flag 236 ({F236})
+        ShrineSacrifice: @7FFA90
+        ShrineSacrifice: @7FFA38
+        end
+    ShrineSacrifice: @7FF9BC
+    end
+
+step 17             # from 20
+    if flag 236 ({F236})
+        go 5
+    go 4
+
+step 4              # from 17
+    ShrineSacrifice: @7FF970
+    ShrineSacrifice: @7FF930
+    ShrineSacrifice: @7FF8D0
+    ShrineSacrifice: @7FF840
+    end
+
+step 5              # from 17
+    ShrineSacrifice: @7FF7B4
+    ShrineSacrifice: @7ABE9C
+    reply @7ABE90 -> 14
+    reply @7ABE94 -> 13
+    ask
+
+step 13             # from 5, 16
+    input ShrineSacrifice: @7ABE58 answer @7ABE80 -> 15 wrong -> 16
+    wait
+
+step 14             # from 5
+    ShrineSacrifice: @7FF710
+    end
+
+step 15             # from 13
+    mana ritual of speaker
+    end
+
+step 16             # from 13
+    if tries before < 2
+        ShrineSacrifice: @7ABD98
+        go 13
+    ShrineSacrifice: @7FF6B8
+    end

@@ -1,0 +1,181 @@
+# conversation of Grey as a state machine with 29 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Grey
+program 69FCF0
+person RavenCourt = 92
+person Vassgralem = 172
+person JeanPaul = 230
+person Grey = 233
+
+step 100            # started by the game
+    Grey aside everywhere: @7E1580
+    last line stays 7 seconds
+    end
+
+step 101            # started by the game
+    JeanPaul aside everywhere: @7E1550
+    last line stays 5 seconds
+    end
+
+step 102            # started by the game
+    Grey aside everywhere: @7E1540
+    last line stays 4 seconds
+    end
+
+step 103            # started by the game
+    JeanPaul aside everywhere: @7E1534
+    last line stays 7 seconds
+    end
+
+step 104            # started by the game
+    Grey aside everywhere: @7E1454
+    last line stays 8 seconds
+    Grey aside everywhere: @7E13A0
+    last line stays 20 seconds
+    end
+
+step 105            # started by the game
+    JeanPaul aside everywhere: @7E138C
+    last line stays 4 seconds
+    end
+
+step 106            # started by the game
+    Grey aside everywhere: @7E1318
+    last line stays 12 seconds
+    Grey aside everywhere: @7E12B0
+    last line stays 10 seconds
+    end
+
+step 107            # started by the game
+    JeanPaul aside everywhere: @7E129C
+    last line stays 3 seconds
+    end
+
+step 108            # started by the game
+    Grey aside everywhere: @7E128C
+    last line stays 5 seconds
+    go 4
+
+step 4              # from 108
+    run trigger 1 of Grey
+    end
+
+step 109            # started by the game
+    Grey aside everywhere: @7E123C
+    last line stays 8 seconds
+    end
+
+step 110            # started by the game
+    Vassgralem aside everywhere: @7E1200
+    last line stays 7 seconds
+    end
+
+step 111            # started by the game
+    Grey aside everywhere: @7E11C4
+    last line stays 6 seconds
+    end
+
+step 112            # started by the game
+    Vassgralem aside everywhere: @7E1154
+    last line stays 8 seconds
+    Vassgralem aside everywhere: @7E10A0
+    last line stays 8 seconds
+    Vassgralem aside everywhere: @7E1000
+    last line stays 8 seconds
+    Vassgralem aside everywhere: @7E0F74
+    last line stays 8 seconds
+    Vassgralem aside everywhere: @7E0F14
+    last line stays 7 seconds
+    end
+
+step 113            # started by the game
+    Grey aside everywhere: @7E0E9C
+    last line stays 6 seconds
+    end
+
+step 114            # started by the game
+    Avatar aside everywhere: @7E0E68
+    last line stays 5 seconds
+    end
+
+step 115            # started by the game
+    Grey aside everywhere: @7E0E08
+    last line stays 8 seconds
+    end
+
+step 116            # started by the game
+    RavenCourt aside everywhere: @7E0DE4
+    last line stays 6 seconds
+    end
+
+step 117            # started by the game
+    Grey aside everywhere: @7E0D88
+    last line stays 9 seconds
+    end
+
+step 118            # started by the game
+    RavenCourt aside everywhere: @7E0D58
+    last line stays 6 seconds
+    end
+
+step 119            # started by the game
+    Avatar aside everywhere: @7E0D14
+    last line stays 7 seconds
+    end
+
+step 120            # started by the game
+    Grey aside everywhere: @7E0CC4
+    last line stays 8 seconds
+    Grey aside everywhere: @7E0C4C
+    last line stays 9 seconds
+    Grey aside everywhere: @7E0BD8
+    last line stays 9 seconds
+    Grey aside everywhere: @7E0B4C
+    last line stays 12 seconds
+    set flag 195 ({F195})
+    end
+
+step 121            # started by the game
+    RavenCourt aside everywhere: @7E0B2C
+    last line stays 6 seconds
+    end
+
+step 122            # started by the game
+    Grey aside everywhere: @7E0AD0
+    journal: @7E0A0C
+    last line stays 8 seconds
+    go 5
+
+step 5              # from 122
+    run trigger 3 of Grey
+    go 6
+
+step 6              # from 5
+    run trigger 2 of Vassgralem
+    end
+
+step 1              # spoken to
+    if not flag 249 ({F249})
+        Grey: @7E0988
+        end
+    Grey: @7E08E0
+    Grey: @7E0870
+    Grey: @7E07E4
+    end
+
+step 123            # started by the game
+    Vassgralem: @7E075C
+    Vassgralem: @7E06DC
+    Vassgralem: @7E0650
+    Vassgralem: @7E0624
+    go 124
+
+step 124            # from 123
+    Grey: @7E0590
+    Grey: @7E04F4
+    Grey: @7E0458
+    Grey: @7E03D4
+    Grey: @7E035C
+    Grey: @7E02EC
+    Grey: @7E02CC
+    set flag 289 ({F289})
+    end

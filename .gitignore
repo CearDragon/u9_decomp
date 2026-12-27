@@ -1,0 +1,21 @@
+# never in here: the game, the compiler, anything built
+/build/
+/toolchain
+/u9.exe
+/game/
+/port/out/
+/tools/public/repocheck.local.json
+*.exe
+*.dll
+*.icd
+*.obj
+*.lib
+*.pdb
+*.map
+*.flx
+*.zip
+*.7z
+*.iso
+*.pyc
+__pycache__/
+.venv/

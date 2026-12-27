@@ -1,0 +1,100 @@
+# conversation of Vidos as a state machine with 13 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Vidos
+program 6ABEB0
+person Vidos = 321
+
+step 100            # started by the game
+    if flag 125 ({F125})
+        if flag 126 ({F126})
+            if flag 127 ({F127})
+                Vidos: @7EB348
+                Vidos: @7EB314
+                Vidos: @7EB2AC
+                set flag 120 ({F120})
+                end
+            Vidos [greet]: @7EB1E0
+            end
+        Vidos: @7EB160
+        Vidos [nod]: @7EB0D8
+        end
+    Vidos: @7EB074
+    end
+
+step 1              # spoken to
+    if not flag 117 ({F117})
+        if flag 121 ({F121})
+            if flag 120 ({F120})
+                go 12
+            go 9
+        go 10
+    go 13
+
+step 10             # from 1
+    Avatar: @7EB058
+    Vidos [sigh]: @7EAFD0
+    Vidos [lecture]: @7EAF50
+    journal once 700: @7EAE88
+    reply [negate_a] @7EAE0C -> 4
+    reply [insist_a] @7EAE34 -> 5
+    reply @7EAE50 -> 6
+    reply [shrug] @7EAE60 -> 14
+    ask
+
+step 14             # from 10
+    Vidos [negate_a]: @7EADE0
+    reply [negate_a] @7EAE0C -> 4
+    reply [insist_a] @7EAE34 -> 5
+    reply @7EAE50 -> 6
+    ask
+
+step 5              # from 10, 14
+    Vidos [shrug]: @7EAD8C
+    end
+
+step 6              # from 10, 14
+    Vidos [shrug]: @7EAD44
+    end
+
+step 9              # from 1
+    Vidos [greet]: @7EACC8
+    Vidos: @7EACA0
+    reply [bow] @7B6770 -> 4
+    reply [nod] @7EAC38 -> 7
+    reply [negate_a] @7EAC6C -> 8
+    ask
+
+step 7              # from 9, 11
+    Vidos [nod]: @7EABA4
+    Vidos [negate_a]: @7EAB18
+    journal once 701: @7EAA78
+    reply [bow] @7B6770 -> 4
+    reply [nod_c] @7EAA50 -> 11
+    ask
+
+step 8              # from 9, 11
+    Vidos [sarcasm]: @7EA994
+    Vidos [negate_a]: @7EA91C
+    reply [bow] @7B6770 -> 4
+    reply [nod_c] @7EAA50 -> 11
+    ask
+
+step 11             # from 7, 8
+    Vidos [shrug]: @7EA880
+    journal once 702: @7EA810
+    reply [bow] @7B6770 -> 4
+    reply [nod] @7EAC38 -> 7
+    reply [negate_a] @7EAC6C -> 8
+    ask
+
+step 12             # from 1
+    Vidos [worry]: @7EA774
+    Vidos [shrug]: @7EA6FC
+    end
+
+step 13             # from 1
+    Vidos: @7EA6A0
+    Vidos [nod]: @7EA628
+    end
+
+step 4              # from 7, 8, 9, 10, 11, 14
+    end

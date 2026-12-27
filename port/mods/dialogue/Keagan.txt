@@ -1,0 +1,274 @@
+# conversation of Keagan as a state machine with 31 states; takes Gold, gives Treasure Map, Charts of Britannia, sets 6 story flags. Out of your own copy of the game: do not publish this file.
+conversation Keagan
+program 6DC480
+person Keagan = 343
+
+step 31             # started by the game
+    Keagan aside: @7EC57C
+    end
+
+step 1              # spoken to
+    if flag 199 ({F199})
+        if flag 312 ({F312})
+            if flag 155 ({F155})
+                if flag 164 ({F164})
+                    Keagan: @80CF68
+                    end
+                Keagan [apology]: @80CF10
+                Keagan: @80CEF4
+                end
+            go 7
+        go 8
+    if flag 156 ({F156})
+        go 9
+    go 10
+
+step 10             # from 1
+    Keagan [pleased_b]: @80CE78
+    reply [negate_a] @80453C -> 4
+    reply [nod] @80CE08 -> 11
+    reply [shrug] @80CE30 -> 12
+    if flag 386 ({F386}) and not flag 387 ({F387})
+        reply @80CDDC -> 28
+    ask
+
+step 11             # from 10, 12, 28
+    Keagan [excited]: @80CD34
+    Keagan: @80CC8C
+    Keagan: @80CC78
+    if Avatar amount of item 908 ({I908}) >= 50
+        reply [negate_a] @80453C -> 4
+        reply [nod] @80CC54 -> 5
+        ask
+    Avatar: @7E87BC
+    go 4
+
+step 13             # from 12, 18, 23, 24, 25, 26, 27, 28 ..
+    Keagan: @80CC38
+    go 6
+
+step 5              # from 11
+    Keagan: @80CC28
+    go 18
+
+step 18             # from 5
+    gesture Avatar take
+    gesture Keagan give
+    Keagan: @80CC04
+    take from Avatar amount 50 of item 908 ({I908})
+    give Keagan amount 50 of item 908 ({I908})
+    give Avatar item 5599 ({I5599}) quality 0
+    set flag 156 ({F156})
+    reply [wave] @800A08 -> 13
+    reply [shrug] @80CE30 -> 12
+    if flag 386 ({F386}) and not flag 387 ({F387})
+        reply @80CDDC -> 28
+    ask
+
+step 4              # from 10, 11, 15, 21, 22
+    Keagan: @80CBE4
+    go 6
+
+step 6              # from 4, 13
+    if not flag 150 ({F150}) and not flag 471 ({F471})
+        set flag 471 ({F471})
+        Keagan [conspire]: @80CB54
+        Keagan [lecture]: @80CAC4
+        end
+    end
+
+step 12             # from 10, 18
+    Keagan [nod_c]: @80CA10
+    reply [wave] @800A08 -> 13
+    reply [shrug] @80CE08 -> 11
+    ask
+
+step 9              # from 1
+    if flag 157 ({F157})
+        Keagan [greet]: @80C964
+        Keagan [shrug]: @80C8CC
+        reply [negate_a] @80C884 -> 14
+        reply [nod_a] @80C8AC -> 15
+        if flag 386 ({F386}) and not flag 387 ({F387})
+            reply @80CDDC -> 29
+        ask
+    end
+
+step 16             # from 15
+    Keagan: @80C878
+    go 19
+
+step 19             # from 16
+    gesture Avatar take
+    gesture Keagan give
+    Keagan: @80C864
+    take from Avatar amount 150 of item 908 ({I908})
+    give Keagan amount 150 of item 908 ({I908})
+    give Avatar item 5600 ({I5600}) quality 0
+    set flag 158 ({F158})
+    end
+
+step 15             # from 9, 29
+    Keagan [nod]: @80C7C0
+    if Avatar amount of item 908 ({I908}) >= 150
+        reply [negate_a] @80453C -> 4
+        reply [nod_b] @80C798 -> 16
+        ask
+    Avatar: @7E87BC
+    go 4
+
+step 8              # from 1
+    if flag 157 ({F157})
+        Keagan [greet]: @80C788
+    else
+        Keagan: @7DE608
+    Keagan: @80C768
+    reply @80C884 -> 14
+    reply @80C708 -> 17
+    reply @80C73C -> 21
+    if flag 386 ({F386}) and not flag 387 ({F387})
+        reply @80CDDC -> 26
+    ask
+
+step 20             # from 21
+    gesture Keagan take
+    gesture Avatar give
+    give Avatar item 5507 ({I5507}) quality 0
+    take from Avatar amount 250 of item 908 ({I908})
+    give Keagan amount 250 of item 908 ({I908})
+    set flag 312 ({F312})
+    end
+
+step 17             # from 8
+    Keagan [apology]: @80C6B8
+    reply @80C884 -> 14
+    reply [nod_c] @80C73C -> 21
+    ask
+
+step 21             # from 8, 17, 26
+    Keagan [insist_a]: @80C67C
+    if Avatar amount of item 908 ({I908}) >= 250
+        reply [negate_a] @80C64C -> 4
+        reply [nod] @80C664 -> 20
+        ask
+    Avatar: @80A7CC
+    Keagan: @80C60C
+    end
+
+step 7              # from 1
+    if flag 157 ({F157})
+        Keagan: @80C788
+    else
+        Keagan: @7DE608
+    Keagan: @80C5EC
+    reply @80C884 -> 14
+    reply @80C5A8 -> 22
+    if flag 386 ({F386}) and not flag 387 ({F387})
+        reply @80CDDC -> 27
+    ask
+
+step 22             # from 7, 27
+    Keagan [nod]: @80C530
+    Keagan [shrug]: @80C4A0
+    if Avatar amount of item 908 ({I908}) >= 350
+        reply [negate_a] @80453C -> 4
+        reply [nod] @80C48C -> 30
+        ask
+    Avatar: @7E87BC
+    go 4
+
+step 30             # from 22
+    gesture Avatar take
+    gesture Keagan give
+    Keagan: @80C434
+    take from Avatar amount 350 of item 908 ({I908})
+    give Keagan amount 350 of item 908 ({I908})
+    give Avatar item 5601 ({I5601}) quality 0
+    set flag 155 ({F155})
+    end
+
+step 25             # from 23, 24, 26, 27, 28, 29
+    Keagan [apology]: @80C3B4
+    journal once 598: @80C328
+    reply [wave] @800A08 -> 13
+    reply @80C300 -> 24
+    ask
+
+step 28             # from 10, 18
+    Keagan [nod]: @80C298
+    Keagan [lecture]: @80C21C
+    Keagan [negate_a]: @80C1B0
+    Keagan [nod]: @80C124
+    journal once 599: @80C0A4
+    journal once 601: @80C00C
+    reply [wave] @800A08 -> 13
+    reply @80C300 -> 24
+    reply @80BFE8 -> 25
+    reply @80CE08 -> 11
+    ask
+
+step 26             # from 8
+    Keagan [nod]: @80C298
+    Keagan [lecture]: @80C21C
+    Keagan [negate_a]: @80C1B0
+    Keagan [nod]: @80C124
+    journal once 599: @80C0A4
+    journal once 601: @80C00C
+    reply [wave] @800A08 -> 13
+    reply @80C300 -> 24
+    reply @80BFE8 -> 25
+    reply @80C73C -> 21
+    ask
+
+step 29             # from 9
+    Keagan [nod]: @80C298
+    Keagan [lecture]: @80C21C
+    Keagan [negate_a]: @80C1B0
+    Keagan [nod]: @80C124
+    journal once 599: @80C0A4
+    journal once 601: @80C00C
+    reply [wave] @800A08 -> 13
+    reply @80C300 -> 24
+    reply @80BFE8 -> 25
+    reply @80C8AC -> 15
+    ask
+
+step 27             # from 7
+    Keagan [nod]: @80C298
+    Keagan [lecture]: @80C21C
+    Keagan [negate_a]: @80C1B0
+    Keagan [nod]: @80C124
+    journal once 599: @80C0A4
+    journal once 601: @80C00C
+    reply [wave] @800A08 -> 13
+    reply @80C300 -> 24
+    reply @80BFE8 -> 25
+    reply @80C5A8 -> 22
+    ask
+
+step 24             # from 23, 25, 26, 27, 28, 29
+    Keagan [nod_c]: @80BF70
+    Keagan [nod_b]: @80BEF8
+    Keagan [shrug]: @80BEA8
+    set flag 387 ({F387})
+    journal once 600: @80BE3C
+    reply [wave] @800A08 -> 13
+    reply @80BFE8 -> 25
+    ask
+
+step 23             # started by the game
+    Keagan [nod]: @80C124
+    journal once 601: @80C00C
+    reply [wave] @800A08 -> 13
+    reply @80BE14 -> 24
+    reply @80BFE8 -> 25
+    ask
+
+step 2              # started by the game
+    end
+
+step 3              # started by the game
+    end
+
+step 14             # from 7, 8, 9, 17
+    end

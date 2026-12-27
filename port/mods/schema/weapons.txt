@@ -1,0 +1,140 @@
+# Weapons: numbers, looks and attack modes. The program compares only the low 16 bits of an item type.
+table    weapons
+title    Weapons, first list
+about    One row for each item that can be used as a weapon, a shield or a light.
+about    The table is read at every blow, so a change works at once, also in old saved games.
+about    The number of rows is fixed. A new weapon can only take the place of an old one: change its type.
+about    The row with type 9999 is no real item; it can be used for a new weapon if its class is changed.
+about    An item type must stand in only one row. The first one found counts; the list weapons_bloody is searched after this one.
+about    An attack mode also needs a row for the class in attack_modes, and the player needs the skill for it.
+about    The damage of a blow is a random number from min to max. Then come strength, the weakness of the victim and armour.
+address  79F268
+rows     52
+size     28
+key      type
+column   type     0  u32  Item type number, 0 to 65535.
+column   class    4  u32  Kind of weapon. Decides the hand, the animations and the skill (see weapon_classes).
+values   class    0=fist 1=one-handed 2=two-handed 3=staff 4=bow 5=shield 6=light
+column   min      8  u32  Lowest damage. Must not be larger than max. For a shield see max.
+column   max      12 u32  Highest damage. A roll of exactly this number is a critical hit, which always makes the victim flinch. Shield: the chance to block is (min + max) / 2 percent; a tenth of a roll from min to max is added to the defence; and min to max is the damage of a blow with the shield.
+column   reach    16 f32  How far the weapon reaches, in map units (128 are one square of the landscape). For a bow the flight range, 1000 and more; a weak archer may not reach it (setting bow_range_per_strength).
+column   radius   20 f32  Radius in map units of the ball that is tested for a hit. It is multiplied with the size of the attacker. 0 makes hits nearly impossible.
+column   effect   24 u32  What happens when the Avatar puts it in the hand. Only for the Avatar; other numbers do nothing. "nothing" and "broken-resistance" have no effect in the game.
+values   effect   0=none 1=flames 2=frost 3=burst 4=two-models 5=model-and-glow 6=lightning 7=nothing 8=mana-plus-5 9=broken-resistance 10=glow-and-flag 11=burning-torch
+end
+
+table    weapons_bloody
+title    Weapons, second list (blood-stained versions)
+about    The same columns as the table weapons. A weapon turns into its blood-stained version in a fight (table weapon_pairs), and then these numbers count.
+about    After a change in the table weapons, make the same change here, or the weapon gets other numbers as soon as there is blood on it.
+address  79F818
+rows     13
+size     28
+key      type
+column   type     0  u32  Item type number, 0 to 65535.
+column   class    4  u32  Kind of weapon. Decides the hand, the animations and the skill.
+values   class    0=fist 1=one-handed 2=two-handed 3=staff 4=bow 5=shield 6=light
+column   min      8  u32  Lowest damage. Must not be larger than max.
+column   max      12 u32  Highest damage. A roll of exactly this number is a critical hit.
+column   reach    16 f32  How far the weapon reaches, in map units.
+column   radius   20 f32  Radius in map units of the ball that is tested for a hit, times the size of the attacker.
+column   effect   24 u32  What happens when the Avatar puts it in the hand; see the table weapons.
+values   effect   0=none 1=flames 2=frost 3=burst 4=two-models 5=model-and-glow 6=lightning 7=nothing 8=mana-plus-5 9=broken-resistance 10=glow-and-flag 11=burning-torch
+end
+
+table    weapon_pairs
+title    Weapons and their blood-stained versions
+about    A weapon that stands here becomes the other item when it draws blood, and the clean one again when it is cleaned.
+about    Both types must stand in the weapon tables. A weapon that is not in this list never gets bloody.
+address  79F988
+rows     13
+size     4
+key      row
+column   clean    0  u16  Item type of the clean weapon.
+column   bloody   2  u16  Item type of the blood-stained weapon.
+end
+
+table    weapon_classes
+title    Weapon classes: hands and drawing
+about    One row for each kind of weapon; the row number is the class: 0 fist, 1 one-handed, 2 two-handed, 3 staff, 4 bow, 5 shield, 6 light.
+about    Read every time a weapon is put on, drawn or put away. The slot numbers must be ones the body has (0 to 6); wrong ones make weapons vanish.
+address  79F1F8
+rows     7
+size     16
+key      row
+column   draw_animation     0  i32  Animation for drawing the weapon. -1 = none.
+column   sheathe_animation  4  i32  Animation for putting it away. -1 = none.
+column   hand_slot          8  i32  Equipment slot when it is in the hand. -1 = none.
+column   sheath_slot        12 i32  Equipment slot when it is put away. -1 = none.
+end
+
+table    attack_animations
+title    Attack animations
+about    The animation of each attack. Row = class x 4 + mode: rows 0 to 3 fist, 4 to 7 one-handed, 8 to 11 two-handed, 12 to 15 staff, 16 to 19 bow, 20 to 27 shield and light.
+about    Read at every attack. The moment of the hit is a mark inside the animation, so an animation without such a mark never hits.
+address  79F038
+rows     28
+size     16
+key      row
+column   animation  0  i32  Number of the animation. -1 = this attack does not exist.
+column   unknown_4  4  i32  Not read by the game; always -1.
+column   unknown_8  8  i32  Not read by the game; always -1.
+column   unknown_12 12 i32  Not read by the game; always -1.
+end
+
+table    attack_modes
+title    Attack modes: kind of damage and special effects
+about    A weapon has up to four attack modes. The game first looks for a row with the item type of the weapon, then for a row with its class.
+about    The table is full (53 rows). To give a weapon its own row, change the weapon column of a row that you do not need.
+about    Read at every blow. A row for a single weapon replaces the whole class row for that mode: give it flags and special both.
+address  79FA00
+rows     53
+size     20
+count    79FE24
+key      weapon mode
+column   weapon     0  u32  0 to 6 = class (0 fist, 1 one-handed, 2 two-handed, 3 staff, 4 bow, 5 shield, 6 light); a larger number = item type of one weapon.
+column   mode       4  u32  Attack mode, 0 to 3. The player gets modes 1 to 3 with training.
+column   blockable  8  u32  Whether a shield or a parry can stop it. Only the rows of the classes count; in a row for one weapon it is not read.
+values   blockable  0=no 1=yes
+column   damage     12 flags:32  Kinds of damage. A creature can be weak or strong against each kind. "bit5", "bit6" and "bit10" have no known use.
+values   damage     1=slash 2=blunt 4=thrust 8=arrow 0x10=bit5 0x20=bit6 0x40=fire 0x80=cold 0x100=magic 0x200=bit10 0x400=lightning
+column   special    16 u32  Extra effect. poison: up to the damage as poison. knock-down: the victim falls. push-back: it is thrown back. stun: 3 seconds. flames: only a picture. holy: 10 more damage to undead and demons. mana: takes mana, not health. charm and freeze: chance of 1 in 5. lightning: only a picture. breaks: the glass sword is gone after one hit.
+values   special    0=none 4=poison 5=knock-down 6=push-back 7=flip-over 8=not-used 11=stun 12=flames 13=holy 14=mana 15=charm 16=lightning 17=freeze 18=breaks
+end
+
+table    bow_models
+title    Bows: models while drawing
+about    A bow is shown with other models while it is drawn. A bow that is not in this list uses the first row.
+about    The steps are marks in the shooting animation.
+address  79F9C0
+rows     6
+size     10
+key      bow
+column   bow    0  u16  Item type of the bow; also its look before drawing.
+column   step1  2  u16  Item type of the model at the first mark.
+column   step2  4  u16  Item type of the model at the second mark.
+column   step3  6  u16  Item type of the model at the third mark.
+column   rest   8  u16  Item type of the model at the last mark and when the animation ends.
+end
+
+table    attachments
+title    Place of items on the body
+about    Moves, scales and turns an item when it is put into an equipment slot. Read when the item is put on.
+about    An item without a row sits at the plain place of the slot. The table is full; a new item must take over a row.
+address  79EB38
+rows     23
+size     44
+count    79EF2C
+key      type slot
+column   type     0  i32  Item type number.
+column   slot     4  i32  Equipment slot, 0 to 6.
+column   x        8  f32  Shift along the x axis of the bone, in map units.
+column   y        12 f32  Shift along the y axis.
+column   z        16 f32  Shift along the z axis.
+column   scale_x  20 f32  Size factor along x. 1 = normal, 0 makes it flat.
+column   scale_y  24 f32  Size factor along y.
+column   scale_z  28 f32  Size factor along z.
+column   angle_x  32 f32  Turn round the x axis, in degrees.
+column   angle_y  36 f32  Turn round the y axis, in degrees.
+column   angle_z  40 f32  Turn round the z axis, in degrees.
+end

@@ -1,0 +1,8 @@
+# conversation of Linda as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation Linda
+program 6C3310
+person Linda = 147
+
+step 1              # spoken to
+    Linda: @7FA140
+    end

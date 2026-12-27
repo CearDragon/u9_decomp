@@ -1,0 +1,50 @@
+#pragma once
+#include "render/Surface_754348.h"
+extern "C" void *memcpy(void *, const void *, unsigned);
+void operator delete(void *);
+struct Snd_42BEA0 { void PlayInterfaceTemplate(int, char, char, int *); };
+struct Anim_42BEA0 { void PlayAnimation(int *); };
+struct BMgr_42BEA0 { void FreeMemoryBitmap(int, int); };
+struct G_42BEA0 { int m0, m4, m8; };
+struct Host_42BEA0;
+class Cls_42BEA0 {
+public:
+    char _p0[0x84];
+    Host_42BEA0 *m84;
+    int m88, m8c;
+    int m90, m94;
+    int m98;
+    int m9c, ma0;
+    int ma4[2];
+    char _pac[4];
+    int mb0, mb4;
+    char _pb8[0xc4 - 0xb8];
+    int *mc4;
+    char _pc8[0x124 - 0xc8];
+    int m124, m128, m12c, m130, m134, m138, m13c;
+    char _p140[0x184 - 0x140];
+    Anim_42BEA0 *m184;
+    char _p188[0x198 - 0x188];
+    int m198;
+    char _p19c[0x1b4 - 0x19c];
+    int m1b4;
+    char _p1b8[4];
+    float m1bc;
+    char _p1c0[4];
+    int m1c4;
+    char _p1c8;
+    char m1c9, m1ca;
+    void TurnPageForward();
+    void TurnPageBack();
+    void RenderPage(int, int, int, Surface_754348 *);
+    void GoToPage(int, int);
+    void RestoreTexture(Host_42BEA0 *, int *, int);
+};
+extern char **g_pal_42BEA0;
+extern G_42BEA0 *g_g_42BEA0;
+extern Snd_42BEA0 *g_snd_42BEA0;
+extern BMgr_42BEA0 *g_bm_42BEA0;
+extern int g_a838fb0_42BEA0;
+extern float g_f838fc0_42BEA0;
+extern float g_k25_42BEA0;
+extern float g_k25b_42BEA0;

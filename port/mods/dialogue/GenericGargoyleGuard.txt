@@ -1,0 +1,32 @@
+# conversation of GenericGargoyleGuard as a state machine with 5 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation GenericGargoyleGuard
+program 668680
+person GenericGargoyleGuard = 61
+
+step 2              # started by the game
+    if flag 189 ({F189})
+        go 4
+    GenericGargoyleGuard: @7B1D1C
+    go 9
+
+step 9              # from 2, 4, 100
+    fight against Avatar
+    end
+
+step 7              # started by the game
+    GenericGargoyleGuard: @7B1CF0
+    reply @7B1C78 -> 12
+    reply @7B1CB8 -> 13
+    ask
+
+step 4              # from 2
+    GenericGargoyleGuard: @7B1C08
+    go 9
+
+step 100            # started by the game
+    GenericGargoyleGuard: @7B1BB0
+    go 9
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 12, 13         # from 7
+    end

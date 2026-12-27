@@ -1,0 +1,100 @@
+# conversation of Flann as a state machine with 12 states; takes Serpentwyne, changes the maximum mana, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Flann
+program 700C50
+person Flann = 100
+
+step 2              # started by the game
+    if not flag 427 ({F427})
+        Flann aside: @828564
+        end
+    end
+
+step 1              # spoken to
+    if not flag 427 ({F427})
+        go 10
+    if not flag 59 ({F59})
+        Flann: @828520
+        end
+    if not flag 428 ({F428})
+        go 11
+    if not flag 429 ({F429})
+        if Avatar has item 5592 ({I5592})
+            go 8
+        go 12
+    Flann: @8284E8
+    end
+
+step 10             # from 1
+    Flann [plead]: @82848C
+    Flann [worry]: @828400
+    Flann [apology]: @8283C8
+    journal once 565: @828360
+    if Avatar has item 3130 ({I3130})
+        go 4
+    Avatar [negate_a]: @8282F0
+    Flann [bow_b]: @8282CC
+    end
+
+step 4              # from 10
+    reply [apology] @828270 -> 6
+    reply @8282A0 -> 5
+    reply [shrug] @7C88E8 -> 9
+    ask
+
+step 9              # from 4
+    Flann [introduce]: @82824C
+    reply [apology] @828270 -> 6
+    reply @8282A0 -> 5
+    ask
+
+step 5              # from 4, 9
+    gesture Avatar take
+    Flann [give]: @828228
+    take from Avatar amount 1 of item 3130 ({I3130})
+    give Flann amount 1 of item 3130 ({I3130})
+    if not flag 427 ({F427})
+        set flag 427 ({F427})
+        change mana of Avatar for good by 1
+        end
+    end
+
+step 6              # from 4, 9
+    Flann [cry]: @8281D8
+    end
+
+step 11             # from 1
+    set flag 428 ({F428})
+    Flann [greet]: @82814C
+    Flann [nod_c]: @8280B8
+    Flann [shrug]: @82804C
+    Flann [plead]: @828014
+    journal: @827F80
+    reply [negate_a] @827F50 -> 14
+    reply [nod] @7EC4E8 -> 13
+    ask
+
+step 13             # from 11
+    Flann: @827F0C
+    end
+
+step 14             # from 11
+    if flag 427 ({F427})
+        Flann [sigh]: @827E9C
+        end
+    Flann [sigh]: @827E4C
+    end
+
+step 8              # from 1
+    Flann: @827E34
+    Avatar [apology]: @827DB4
+    Flann [sigh]: @827D3C
+    Flann: @827D18
+    change mana of Avatar for good by 1
+    set flag 429 ({F429})
+    end
+
+step 12             # from 1
+    Flann: @827CF4
+    Avatar [negate_a]: @7ADB60
+    Flann [worry]: @827CDC
+    end

@@ -1,0 +1,212 @@
+# conversation of Irina as a state machine with 28 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Irina
+program 6CF9F0
+person Irina = 11
+
+step 2              # started by the game
+    if flag 235 ({F235})
+        if flag 236 ({F236})
+            Irina aside: @80490C
+            end
+        go 16
+    go 17
+
+step 1              # spoken to
+    if Irina in region 48
+        if flag 236 ({F236})
+            go 23
+        if flag 235 ({F235})
+            go 19
+        go 18
+    Irina aside: @8048D4
+    end
+
+step 17             # from 2
+    Irina aside [rubhands]: @8048BC
+    end
+
+step 18             # from 1
+    Irina [flirt]: @804878
+    reply @804858 -> 21
+    reply [shrug] @804868 -> 5
+    reply @7AEDD4 -> 4
+    ask
+
+step 21             # from 18
+    Irina: @8047F0
+    end
+
+step 4              # from 18
+    Irina [introduce]: @8047C8
+    Irina [flirt]: @8047AC
+    reply @804770 -> 8
+    reply @804790 -> 7
+    reply [shrug] @804868 -> 5
+    ask
+
+step 7              # from 4
+    Irina [giggle]: @7C6B1C
+    go 9
+
+step 5              # from 4, 18
+    go 9
+
+step 9              # from 5, 7
+    Irina [nod]: @804714
+    if Avatar mana > 40
+        Irina [lecture]: @80468C
+    else if Avatar mana <= 40 and Avatar mana >= 20
+        Irina [lecture]: @80464C
+        Irina: @8045FC
+    else if Avatar mana < 20
+        Irina [lecture]: @8045C4
+        Irina: @80455C
+    reply [negate_a] @80453C -> 8
+    reply [nod] @80454C -> 10
+    ask
+
+step 10             # from 9
+    random
+        option
+            Irina [pleased]: @8044D4
+            journal: @804438
+            next 20
+        option
+            Irina [pleased]: @8043D0
+            journal: @804338
+            next 20
+        option
+            Irina [pleased]: @8042F0
+            journal: @804250
+            next 20
+        option
+            Irina [pleased]: @804214
+            journal: @804174
+            next 20
+        option
+            Irina [pleased]: @80410C
+            journal: @804074
+            next 20
+        option
+            Irina [pleased]: @804018
+            journal: @803F7C
+            next 20
+        option
+            Irina [pleased]: @803EF8
+            journal: @803E60
+            next 20
+        option
+            Irina [pleased]: @803DE4
+            journal: @803D40
+            next 20
+        option
+            Irina [worry]: @803CD4
+            journal: @803C34
+            next 20
+        option
+            Irina [pleased]: @803BB4
+            journal: @803B1C
+            next 20
+    same as step 20
+
+step 20             # from 10
+    Irina [flirt]: @803A6C
+    Irina [flirt]: @803A44
+    Irina [worry]: @803A20
+    reply @803968 -> 8
+    reply [apology] @803980 -> 12
+    reply [apology] @8039AC -> 11
+    reply [negate_a] @8039F0 -> 27
+    ask
+
+step 12             # from 11, 20, 27, 28
+    Irina: @80392C
+    reply @803968 -> 8
+    reply @8039AC -> 11
+    reply [negate_a] @8039F0 -> 27
+    ask
+
+step 11             # from 12, 20, 27
+    Irina [negate_a]: @8038A0
+    reply @803968 -> 8
+    reply @803980 -> 12
+    reply @80312C -> 28
+    reply [negate_a] @8039F0 -> 27
+    ask
+
+step 28             # from 11
+    Irina [sigh]: @803830
+    Irina: @803800
+    reply @803968 -> 8
+    reply @803980 -> 12
+    reply [negate_a] @8039F0 -> 27
+    ask
+
+step 27             # from 11, 12, 20, 28
+    Irina [flirt]: @8037D4
+    reply @803968 -> 8
+    reply @8039AC -> 11
+    reply @803980 -> 12
+    ask
+
+step 16             # from 2
+    Irina [cry]: @8037B8
+    end
+
+step 19             # from 1
+    Irina [cry]: @803754
+    reply [apology] @8036C0 -> 13
+    reply [shrug] @8036F4 -> 6
+    reply [lecture] @803708 -> 22
+    ask
+
+step 13             # from 6, 19
+    Irina [anger]: @80369C
+    reply [bow] @80350C -> 8
+    reply @803680 -> 14
+    reply [shrug] @8036F4 -> 6
+    ask
+
+step 14             # from 6, 13
+    Irina [anger]: @8035F8
+    end
+
+step 6              # from 13, 19
+    Irina [gusto]: @803598
+    journal once 616: @803534
+    reply [bow] @80350C -> 8
+    reply [apology] @8036C0 -> 13
+    reply @803680 -> 14
+    ask
+
+step 22             # from 19
+    Irina: @8034C0
+    end
+
+step 23             # from 1
+    if flag 379 ({F379})
+        Irina: @803474
+        end
+    go 26
+
+step 26             # from 23
+    Irina [apology]: @803420
+    reply [bow] @803968 -> 8
+    reply [negate_a] @8033E4 -> 25
+    reply [shrug] @80340C -> 24
+    ask
+
+step 25             # from 26
+    Irina [negate_a]: @8033C4
+    go 24
+
+step 24             # from 25, 26
+    Irina [sigh]: @80333C
+    Irina [lecture]: @8032E4
+    Irina [nod]: @80327C
+    set flag 379 ({F379})
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 8              # from 4, 6, 9, 11, 12, 13, 20, 26 ..
+    end

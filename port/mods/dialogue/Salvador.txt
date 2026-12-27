@@ -1,0 +1,13 @@
+# conversation of Salvador as a state machine with 2 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Salvador
+program 6AFAC0
+person Salvador = 89
+
+step 4              # from 2
+    fight against Avatar
+    end
+
+step 2              # started by the game
+    Salvador aside everywhere [accuse]: @7EC5F8
+    Salvador aside everywhere [anger]: @7EC5A8
+    go 4

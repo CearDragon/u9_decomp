@@ -1,0 +1,57 @@
+# conversation of Agmar as a state machine with 9 states; may fight, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Agmar
+program 696D00
+person Agmar = 316
+
+step 2              # started by the game
+    Agmar aside [anger]: @7DA3F8
+    end
+
+step 1              # spoken to
+    if flag 746
+        go 9
+    Agmar [insist_a]: @7DA38C
+    reply @7DA148 -> 4
+    reply [apology] @7DA33C -> 6
+    reply [negate_a] @7DA360 -> 7
+    ask
+
+step 4              # from 1, 6, 10
+    Agmar [insist_a]: @7DA2CC
+    go 9
+
+step 9              # from 1, 4, 5, 8
+    set flag 746
+    fight Agmar against Avatar
+    end
+
+step 6              # from 1
+    Agmar [accuse]: @7DA284
+    Agmar [108]: @7DA240
+    Agmar: @7DA1F4
+    Agmar [boast]: @7DA1A8
+    reply @7DA148 -> 4
+    reply [accuse] @7DA184 -> 5
+    reply [negate_a] @7DA360 -> 7
+    ask
+
+step 5              # from 6
+    Agmar [anger]: @7DA0E0
+    go 9
+
+step 7              # from 1, 6
+    Agmar [laugh]: @7DA0B0
+    Agmar [insist_b]: @7DA06C
+    go 10
+
+step 10             # from 7
+    gesture Agmar spit
+    Agmar [anger]: @7DA010
+    reply @7DA148 -> 4
+    reply [insist_c] @7D9FE8 -> 8
+    ask
+
+step 8              # from 10
+    Agmar [anger]: @7D9F78
+    Agmar [accuse]: @7D9EF4
+    go 9

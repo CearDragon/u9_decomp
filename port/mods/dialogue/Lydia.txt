@@ -1,0 +1,41 @@
+# conversation of Lydia as a state machine with 5 states; gives Apple. Out of your own copy of the game: do not publish this file.
+conversation Lydia
+program 6F1D80
+person Lydia = 150
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        go 6
+    go 7
+
+step 7              # from 1
+    Lydia [greet]: @81AD38
+    Lydia: @81ACB4
+    reply @81AC64 -> 4
+    reply [worry] @81AC7C -> 5
+    reply [nod_c] @81AC9C -> 8
+    ask
+
+step 8              # from 5, 7
+    Lydia [nod]: @81ABEC
+    reply @81AC64 -> 4
+    reply [worry] @81AC7C -> 5
+    ask
+
+step 5              # from 7, 8
+    Lydia [sigh]: @81AB88
+    Lydia [shrug]: @81AB44
+    reply @81AC64 -> 4
+    reply [nod_c] @81AC9C -> 8
+    ask
+
+step 6              # from 1
+    Lydia [excited]: @81AADC
+    Lydia [take]: @81AA6C
+    gesture Avatar give
+    give Avatar amount 3 of item 743 ({I743})
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 4              # from 5, 7, 8
+    end

@@ -1,0 +1,86 @@
+table    monster_generators
+title    Monster generators: which creature
+about    The hidden generators on the maps have a number for their kind of monster; the row of this table with that number says which creature appears.
+about    Read each time a generator makes a monster. How often and how many is set on the map, not here.
+about    A change works for all generators of this number on all maps.
+address  785BE4
+rows     64
+size     4
+key      row
+column   creature  0  i32  Creature number (its type). 0 and -1 = rows that no generator should use.
+end
+
+table    combat_music
+title    Music in a fight
+about    The row is the danger of the most dangerous enemy within 750 map units: 1 animals and simple monsters, 2 people and stronger ones, 3 very strong ones, 4 and 5 marked in the record of the creature, 6 creature kind 56. Row 0 = no fight, not played.
+about    Read when the danger changes.
+address  78B3F0
+rows     7
+size     8
+key      row
+column   unknown_0  0  i32  Not read by the game.
+column   music      4  i32  Number of the piece of music.
+end
+
+table    rat_food
+title    What small rats eat
+about    Items that small rats look for, within 320 map units. Read each time a rat gets hungry.
+about    The list ends at the first 0. The last row must stay 0.
+address  78FE30
+rows     38
+size     2
+key      row
+column   item  0  u16  Item type. 0 = end of the list.
+end
+
+table    death_blood
+title    Blood on the ground at a death
+about    The blood patches scattered when a creature dies with much blood. One of the three is chosen each time.
+address  7856A0
+rows     3
+size     4
+key      row
+column   item  0  i32  Item type of the patch.
+end
+
+table    hit_blood
+title    Blood on the ground at a hit
+about    The blood patches of a wound. One of the three is chosen each time.
+address  785388
+rows     3
+size     4
+key      row
+column   item  0  i32  Item type of the patch.
+end
+
+table    death_pieces
+title    Pieces left at a death
+about    The extra piece that some deaths leave. One of the three is chosen each time.
+address  785690
+rows     3
+size     4
+key      row
+column   item  0  i32  Item type of the piece.
+end
+
+table    watcher_ignored
+title    What does not hide you from a watcher eye
+about    Items in the line of sight that the magic eye looks through (all kinds but type 5146). Read five times a second or less.
+about    The last row must stay 0: it ends the list.
+address  7A88E8
+rows     9
+size     4
+key      row
+column   item  0  i32  Item type. 0 = end of the list.
+end
+
+table    watcher_ignored_5146
+title    What does not hide you from a watcher eye of type 5146
+about    The same list for the eye with item type 5146. This eye also does not see an invisible Avatar.
+about    The last row must stay 0: it ends the list.
+address  7A88D0
+rows     6
+size     4
+key      row
+column   item  0  i32  Item type. 0 = end of the list.
+end

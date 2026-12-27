@@ -1,0 +1,23 @@
+# conversation of MinocGenericGypsyFemale as a state machine with 2 states. Out of your own copy of the game: do not publish this file.
+conversation MinocGenericGypsyFemale
+program 6CDE80
+person MinocGenGypsyFemale = 169
+
+step 1              # spoken to
+    if not flag 236 ({F236})
+        random
+            option
+                MinocGenGypsyFemale: @80184C
+            option
+                MinocGenGypsyFemale: @80186C
+            option
+                MinocGenGypsyFemale: @801898
+    else
+        random
+            option
+                MinocGenGypsyFemale: @80170C
+            option
+                MinocGenGypsyFemale: @801724
+            option
+                MinocGenGypsyFemale: @80182C
+    end

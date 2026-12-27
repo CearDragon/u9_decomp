@@ -1,0 +1,58 @@
+# conversation of RavenDress as a state machine with 8 states; sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation RavenDress
+program 675870
+person RavenDress = 114
+
+step 100            # started by the game
+    if RavenDress in region 24
+        RavenDress: @7BCD70
+        go 4
+    end
+
+step 4              # from 100
+    RavenDress: @7BCD50
+    Avatar: @7BCD3C
+    RavenDress: @7BCCF0
+    reply [worry] @7BCCC0 -> 5
+    reply [nod] @7BCCE0 -> 6
+    ask
+
+step 5              # from 4
+    RavenDress: @7BCC98
+    reply [negate_a] @7BCC7C -> 7
+    reply [nod] @7BCCE0 -> 6
+    ask
+
+step 7              # from 5
+    RavenDress: @7BCC2C
+    RavenDress: @7BCB74
+    reply [shrug] @7BCAF8 -> 9
+    reply [shrug] @7BCB3C -> 8
+    ask
+
+step 6              # from 4, 5
+    RavenDress: @7BCAB4
+    set flag 201 ({F201})
+    end
+
+step 101            # started by the game
+    RavenDress: @7BCA9C
+    Avatar: @7BCA60
+    RavenDress: @7BCA40
+    Avatar: @7BC9EC
+    RavenDress: @7BC97C
+    RavenDress: @7BC928
+    set flag 338 ({F338})
+    end
+
+step 8              # from 7
+    RavenDress: @7BC8F0
+    RavenDress: @7BC888
+    set flag 339 ({F339})
+    end
+
+step 9              # from 7
+    RavenDress: @7BC83C
+    RavenDress: @7BC888
+    set flag 339 ({F339})
+    end

@@ -1,0 +1,78 @@
+# conversation of Desbet as a state machine with 9 states; may fight, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Desbet
+program 6A2AE0
+person Desbet = 173
+
+step 1, 2           # spoken to
+    if not flag 249 ({F249})
+        if not flag 714
+            set flag 763
+            Desbet [anger]: @7E3AA4
+            reply @7E3A48 -> 5
+            reply [negate_a] @7E3A74 -> 4
+            ask
+        Desbet: @7E39E4
+        Desbet: @7E39B4
+        go 10
+    Desbet [greet]: @7E391C
+    end
+
+step 5              # from 1
+    Desbet: @7E3898
+    reply [anger] @7E37D0 -> 6
+    reply [plead] @7E3864 -> 7
+    ask
+
+step 6              # from 4, 5, 7
+    set flag 737
+    fight Desbet against Avatar
+    end
+
+step 4              # from 1
+    Desbet [anger]: @7E37EC
+    reply [accuse] @7E37D0 -> 6
+    reply [plead] @7E3864 -> 7
+    ask
+
+step 7              # from 4, 5
+    Desbet: @7E3728
+    Desbet: @7E36EC
+    Avatar: @7E36A8
+    Avatar: @7E361C
+    Avatar: @7E35C4
+    Avatar: @7E3548
+    Desbet: @7E34C0
+    if not Avatar has item 5521 ({I5521})
+        Avatar: @7E3478
+        Desbet: @7E344C
+        go 6
+    Avatar: @7E33E8
+    Avatar: @7E3368
+    Desbet: @7E32FC
+    Desbet: @7E32CC
+    journal once 714: @7E3258
+    reply @7E31F0 -> 8
+    reply [nod_c] @7E3204 -> 9
+    reply [shrug] @7E3230 -> 10
+    ask
+
+step 9              # from 7
+    Desbet: @7E39E4
+    Desbet: @7E39B4
+    journal once 715: @7E31B0
+    reply [shrug] @7E3230 -> 10
+    reply @7E31F0 -> 8
+    ask
+
+step 10             # from 1, 7, 9
+    Desbet: @7E3140
+    journal once 716: @7E30EC
+    go 11
+
+step 11             # from 10
+    run trigger 1 of Desbet
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 8              # from 7, 9
+    end

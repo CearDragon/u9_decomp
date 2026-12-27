@@ -1,0 +1,115 @@
+# conversation of James as a state machine with 17 states; trades. Out of your own copy of the game: do not publish this file.
+conversation James
+program 69E420
+person James = 228
+
+step 100            # started by the game
+    James aside: @7DF7FC
+    end
+
+step 1              # spoken to
+    if flag 195 ({F195})
+        go 4
+    go 5
+
+step 5              # from 1
+    James [introduce]: @7DF7A8
+    reply [bow] @7DF768 -> 18
+    reply [shrug] @7DF78C -> 7
+    if something to sell for list 207
+        reply @7B1AE4 -> 13
+    reply @7DF73C -> 6
+    ask
+
+step 7              # from 5
+    James [excited]: @7DF728
+    Avatar [nod_c]: @7DF718
+    James [nod]: @7DF684
+    reply [bow] @7DF768 -> 18
+    if something to sell for list 207
+        reply @7B1AE4 -> 13
+    reply @7DF44C -> 6
+    reply [nod_c] @7DF484 -> 8
+    reply @7DF64C -> 9
+    ask
+
+step 8              # from 7, 10, 11
+    James [nod]: @7DF5EC
+    James [shrug]: @7DF5AC
+    reply [bow] @7DF768 -> 18
+    if something to sell for list 207
+        reply @7B1AE4 -> 13
+    reply @7DF554 -> 6
+    reply [worry] @7DF578 -> 10
+    ask
+
+step 10             # from 8, 9
+    James [lecture]: @7DF4E0
+    James [worry]: @7DF4B8
+    reply [bow] @7DF768 -> 18
+    if something to sell for list 207
+        reply @7B1AE4 -> 13
+    reply @7DF44C -> 6
+    reply [nod_c] @7DF484 -> 8
+    reply @7DF4AC -> 11
+    ask
+
+step 11             # from 10
+    James [worry]: @7DF3D8
+    James [anger]: @7DF354
+    James: @7DF304
+    Avatar: @7DF2E8
+    James [insist_a]: @7DF2AC
+    reply [bow] @7DF768 -> 18
+    if something to sell for list 207
+        reply @7B1AE4 -> 13
+    reply @7DF44C -> 6
+    reply [nod_c] @7DF484 -> 8
+    ask
+
+step 9              # from 7
+    go 10
+
+step 6              # from 5, 7, 8, 10, 11, 19
+    if flag 196 ({F196})
+        James: @7DF250
+        go 12
+    go 12
+
+step 12             # from 6
+    open buying list 177
+    go 19
+
+step 13             # from 5, 7, 8, 10, 11, 19
+    open selling list 207
+    go 19
+
+step 19             # from 12, 13
+    James: @7DF234
+    reply [bow] @7DF768 -> 18
+    if something to sell for list 207
+        reply @7B1AE4 -> 13
+    reply @7DF44C -> 6
+    ask
+
+step 4              # from 1
+    James: @7DF21C
+    reply [nod] @7ABE94 -> 14
+    reply [negate_a] @7C5998 -> 15
+    ask
+
+step 14             # from 4
+    open buying list 177
+    go 16
+
+step 15             # from 4
+    go 16
+
+step 16             # from 14, 15
+    James [pleased]: @7DF188
+    if hour > 1800
+        James: @7DF128
+    end
+
+step 18             # from 5, 7, 8, 10, 11, 19
+    end

@@ -1,0 +1,54 @@
+# conversation of Bella as a state machine with 9 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Bella
+program 6BAD70
+person Bella = 174
+
+step 10             # from 5, 7, 8
+    end
+
+step 2              # started by the game
+    if not flag 112 ({F112})
+        Bella aside: @7F4928
+        end
+    end
+
+step 1              # spoken to
+    if flag 112 ({F112})
+        go 4
+    go 5
+
+step 4              # from 1
+    Bella [apology]: @7F48CC
+    end
+
+step 5              # from 1
+    Bella [negate]: @7F4884
+    reply [wave] @7D5818 -> 10
+    reply @7F4844 -> 6
+    reply [apology] @7F486C -> 7
+    ask
+
+step 6              # from 5, 7
+    if flag 2 ({F2})
+        go 9
+    go 8
+
+step 8              # from 6
+    Bella [negate]: @7F47E4
+    reply [wave] @7D5818 -> 10
+    reply [apology] @7F486C -> 7
+    ask
+
+step 9              # from 6
+    Bella: @7F4784
+    Bella: @7F4738
+    end
+
+step 7              # from 5, 8
+    set flag 19 ({F19})
+    Bella: @7F46E4
+    Bella [shrug]: @7F4670
+    journal once 681: @7F4570
+    reply [wave] @7D5818 -> 10
+    reply [apology] @7F4844 -> 6
+    ask

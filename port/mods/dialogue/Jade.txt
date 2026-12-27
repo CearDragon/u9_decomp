@@ -1,0 +1,55 @@
+# conversation of Jade as a state machine with 10 states; takes Gold. Out of your own copy of the game: do not publish this file.
+conversation Jade
+program 6DF660
+person Jade = 189
+
+step 101            # started by the game
+    if not Jade in region 41
+        Jade aside [wave]: @80E54C
+        end
+    if Jade in region 41
+        go 8
+    go 7
+
+step 1              # spoken to
+    if Jade in region 41
+        go 8
+    go 7
+
+step 8              # from 1, 101
+    Jade [flirt]: @80E53C
+    reply [negate_a] @80E508 -> 5
+    reply [nod] @80E528 -> 13
+    ask
+
+step 13             # from 8
+    Jade [conspire]: @80E470
+    reply [nod_b] @80E430 -> 10
+    reply @80E440 -> 11
+    ask
+
+step 100            # started by the game
+    Jade [flirt]: @80E3CC
+    end
+
+step 9              # from 10
+    run trigger 2 of Jade
+    end
+
+step 11             # from 13
+    Jade [admonish 1500]: @80E34C
+    end
+
+step 10             # from 13
+    if Avatar amount of item 908 ({I908}) >= 100
+        Jade: @80E324
+        take from Avatar amount 100 of item 908 ({I908})
+        go 9
+    Jade [admonish]: @80E290
+    end
+
+step 5              # from 8
+    end
+
+step 7              # from 1, 101
+    end

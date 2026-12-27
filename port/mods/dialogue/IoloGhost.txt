@@ -1,0 +1,27 @@
+# conversation of IoloGhost as a state machine with 4 states. Out of your own copy of the game: do not publish this file.
+conversation IoloGhost
+program 6FD890
+person IoloGhost = 200
+
+step 1              # spoken to
+    IoloGhost: @825138
+    reply [greet] @825080 -> 4
+    reply [apology] @8250B0 -> 5
+    reply @8250F0 -> 6
+    ask
+
+step 6              # from 1
+    IoloGhost [laugh]: @824FF0
+    IoloGhost [negate_a]: @824FB8
+    IoloGhost [lecture]: @824F04
+    end
+
+step 5              # from 1
+    IoloGhost [negate_a]: @824E98
+    IoloGhost [lecture]: @824F04
+    end
+
+step 4              # from 1
+    IoloGhost [nod]: @824E20
+    IoloGhost [lecture]: @824F04
+    end

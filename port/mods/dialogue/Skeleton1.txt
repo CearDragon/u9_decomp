@@ -1,0 +1,19 @@
+# conversation of Skeleton1 as a state machine with 2 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Skeleton1
+program 6E61E0
+person Skeleton = 262
+person Skeleton263 = 263
+
+step 100            # started by the game
+    if not Skeleton dead and not Skeleton263 dead
+        Skeleton: @811D74
+        Skeleton263: @811D3C
+        Skeleton [point]: @811D0C
+        Skeleton263: @811CCC
+        go 4
+    go 4
+
+step 4              # from 100
+    fight Skeleton against Avatar
+    fight Skeleton263 against Avatar
+    end

@@ -1,0 +1,467 @@
+# address	library names with exactly this code (crtnames.py --save, VC5 SP3 LIBCMT)
+007108E0	??3@YAXPAX@Z __unlink __wunlink _atoi _getc _getwc _putchar _putwchar
+007108F0	??2@YAPAXI@Z _iswupper _mktime
+00710900	?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z
+00710970	?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z
+007109D0	___CxxFrameHandler
+00710A10	___CxxLongjmpUnwind@4
+00710A30	?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z
+00710AC0	?_CallSETranslator@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAX2PBU_s_FuncInfo@@H1@Z
+00710C20	?_GetRangeOfTrysToCheck@@YAPBU_s_TryBlockMapEntry@@PBU_s_FuncInfo@@HHPAI1@Z
+00710CA0	__global_unwind2
+00710CE2	__local_unwind2
+00710D3A	__NLG_Return2
+00710D4A	__abnormal_termination
+00710D6D	__NLG_Notify1
+00710D76	__NLG_Notify
+00710D90	__fpmath
+00710DB0	__fpclear
+00710DC0	__cfltcvt_init
+00710E10	__alloca_probe __chkstk
+00710E40	__ftol
+00710E70	??_M@YGXPAXIHP6EX0@Z@Z
+00710F20	?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
+00710FB0	??_L@YGXPAXIHP6EX0@Z1@Z
+00711050	__onexit
+007110E0	_atexit
+00711100	___onexitinit
+00711140	_fflush
+00711180	__fflush_lk
+007111C0	__flush
+00711230	__flushall
+00711300	___initstdio
+007113C0	___endstdio
+007113E0	_printf _wprintf
+00711440	__purecall
+00711450	_sprintf
+007114C0	_sscanf
+00711510	_strstr
+00711590	_free
+00711600	_fclose
+00711640	__fclose_lk
+007116B0	_fread _fwrite
+007116F0	__fread_lk
+00711830	__fsopen __wfsopen
+00711870	__wfopen _fopen
+00711890	__rmdir __wremove __wrmdir _remove
+007118C0	??3@YAXPAX@Z __unlink __wunlink _atoi _getc _getwc _putchar _putwchar
+007118D0	_memcpy _memmove
+00711C10	__strcmpi __stricmp
+00711CE0	__findfirst
+00711E10	__findnext
+00711F30	__findclose
+00711F4E	___init_collate ___init_dummy __matherr
+00711F50	__fpclear
+00711F60	___timet_from_ft
+00711FF0	_strncpy
+007120F0	_srand
+00712100	_rand
+00712130	__CIasin
+00712144	_asin
+00712200	__CIacos
+00712214	_acos
+007122D0	__putenv __wgetenv __wputenv _getenv
+00712300	__getenv_lk
+00712390	_fgetc
+007123E0	??3@YAXPAX@Z __unlink __wunlink _atoi _getc _getwc _putchar _putwchar
+007123F0	_isalpha
+00712420	_isupper
+00712429	??2@YAPAXI@Z _iswupper _mktime
+00712450	_islower
+00712459	_iswlower
+00712480	_isdigit
+00712489	_iswdigit
+007124B0	_isxdigit
+007124E0	_isspace
+007124E9	_iswspace
+00712510	_ispunct
+00712519	_iswpunct
+00712540	_isalnum
+00712570	_isprint
+007125A0	_isgraph
+007125D0	_iscntrl
+007125D9	_iswcntrl
+00712600	___isascii
+00712610	___toascii
+00712620	___iscsymf
+00712670	___iscsym
+007126C0	_strrchr
+007126F0	_fseek
+00712730	__fseek_lk
+007127D0	_ldexp
+00712A30	__CIpow
+00712A49	_pow
+00712C50	_fprintf _fwprintf
+00712CA0	_strcmp
+00712D30	__close
+00712DA0	__close_lk
+00712E30	_strlen
+00712EB0	__open __wopen
+00712ED0	__sopen
+00713270	__mbscpy _strcpy
+00713280	__mbscat _strcat
+00713360	_vsprintf
+007133D0	__cinit
+00713400	_exit
+00713420	__exit
+00713440	__cexit
+00713450	__c_exit
+00713520	__lockexit __unlockexit
+00713530	__lockexit __unlockexit
+00713560	_memset
+007135C0	_memcpy _memmove
+00713900	__strupr
+00713A80	__CxxThrowException@8
+00713AD0	__splitpath
+00713C40	__fpclear
+00713C50	__makepath
+00713D00	_strchr
+00713D06	___from_strstr_to_strchr
+00713DC0	_floor
+00713EC0	_ceil
+00713FC0	__wrename _rename
+00713FEF	___init_collate ___init_dummy __matherr
+00714000	_ftell
+00714030	__ftell_lk
+007141E0	_fread _fwrite
+00714220	__fwrite_lk
+00714370	__chmod __wchmod
+007143C0	_strncmp
+00714400	_qsort
+007145A0	??1__non_rtti_object@@UAE@XZ ??1bad_cast@@UAE@XZ ??1bad_typeid@@UAE@XZ __heapset _getchar _getwchar
+00714640	_atof
+007146B0	_atol
+00714750	??3@YAXPAX@Z __unlink __wunlink _atoi _getc _getwc _putchar _putwchar
+00714760	__atoi64
+00714830	_strtok
+00714920	_WinMainCRTStartup
+00714AD0	__amsg_exit
+00714B30	__toupper
+00714B40	_toupper
+00714BD0	__toupper_lk
+00714CD0	__mbsdup __strdup
+00714D20	_memchr
+00714DD0	_wcscat
+00714E10	_wcscpy
+00714E40	_wcslen
+00714E60	_malloc
+00714E80	__nh_malloc
+00714ED0	__heap_alloc
+00714F30	___InternalCxxFrameHandler
+007153A0	___FrameUnwindToState
+007158A0	__fpclear
+007158B0	?_DestructExceptionObject@@YAXPAUEHExceptionRecord@@E@Z
+00715960	__CallSettingFrame@12
+00715987	__NLG_Return
+007159B0	__mtinit
+00715A10	__mtterm
+00715A30	__fpclear
+00715A40	__initptd
+00715A60	__getptd
+00715AE0	__freeptd
+00715B90	___threadhandle ___threadid __getdrives __getpid
+00715BA0	___threadhandle ___threadid __getdrives __getpid
+00715BB0	?terminate@@YAXXZ
+00715C40	?unexpected@@YAXXZ
+00715C60	?_inconsistency@@YAXXZ
+00715CF0	__setdefaultprecision
+00715D10	__ms_p5_test_fdiv
+00715D60	__ms_p5_mp_test_fdiv
+00715D90	__forcdecpt
+00715DF0	__cropzeros
+00715E60	__positive
+00715E80	__fassign
+00715EE0	__cftoe
+00716060	__cftof
+00716190	__cftog
+00716250	__cfltcvt
+007162F8	__except_handler3
+007163B5	__seh_longjmp_unwind@4
+007163D0	_realloc
+00716580	__msize
+007165F0	__mtinitlocks
+00716620	__mtdeletelocks
+007166A0	__lock
+00716720	__unlock
+00716740	__lock_file __unlock_file
+00716780	__lock_file2 __unlock_file2
+007167B0	__lock_file __unlock_file
+007167F0	__lock_file2 __unlock_file2
+00716820	__lockerr_exit
+00716840	__commit
+007168E0	__lseek __read __write
+00716960	__write_lk
+00716B70	__ioinit
+00716D80	__ioterm
+00716DE0	_calloc
+00716E90	__fcloseall
+00716F30	__stbuf
+00716FF0	__ftbuf
+00717030	__output
+00717AA0	__fpclear
+00717AF0	__flsbuf
+00717C20	__input
+00718A40	__heap_init
+00718A80	__heap_term
+00718AC0	?_query_new_handler@@YAP6AHI@ZXZ ?_query_new_mode@@YAHXZ __get_sbh_threshold __getmaxstdio _localeconv
+00718AD0	__set_sbh_threshold
+00718AF0	___sbh_new_region
+00718C60	___sbh_release_region
+00718CC0	___sbh_decommit_pages
+00718D90	___sbh_find_block
+00718DF0	___sbh_free_block
+00718E50	___sbh_alloc_block
+00719090	___sbh_alloc_block_from_page
+00719210	___sbh_resize_block
+007192E0	___sbh_heap_check
+007194B0	__freebuf
+007194F0	__filbuf
+007195E0	__lseek __read __write
+00719660	__read_lk
+00719890	__openfile
+00719A60	__getstream
+00719B40	__dosmaperr
+00719BC0	__errno
+00719BD0	___doserrno
+00719BE0	_setlocale
+0071A130	__expandlocale
+0071A330	___init_collate ___init_dummy __matherr
+0071A340	__strcats
+0071A390	___lc_strtolc
+0071A4A0	___lc_lctostr
+0071A510	__tolower
+0071A520	_tolower
+0071A5B0	__tolower_lk
+0071A6B0	___loctotime_t
+0071A7A0	__trandisp1
+0071A807	__trandisp2
+0071A893	__rttospopde
+0071A898	__rttospop
+0071A89A	__rtnospop
+0071A89C	__rttosnpop
+0071A89D	__rtnospopde
+0071A8A4	__rtzeropop
+0071A8A6	__rtzeronpop
+0071A8AB	__rtonepop
+0071A8AD	__rtonenpop
+0071A8B2	__tosnan1
+0071A8DD	__nosnan2
+0071A8DF	__tosnan2
+0071A907	__nan2
+0071A946	__rtindfpop
+0071A948	__rtindfnpop
+0071A959	__rttosnpopde
+0071A970	__startTwoArgErrorHandling
+0071A987	__startOneArgErrorHandling
+0071A9D0	__twoToTOS
+0071A9E5	__load_CW
+0071A9FC	__convertTOStoQNaN
+0071AA15	__fload_withFB
+0071AA58	__checkTOS_withFB
+0071AA6E	__fast_exit
+0071AA7B	__math_exit
+0071AAA5	__check_overflow_exit
+0071AAB9	__check_range_exit
+0071AB60	__mbsnbicoll
+0071ABA0	___wtomb_environ
+0071AC20	__isctype
+0071ACC0	__lseek __read __write
+0071AD40	__lseek_lk
+0071ADC0	__set_exp
+0071AE00	__get_exp
+0071AE20	__add_exp
+0071AE50	__set_bexp
+0071AE90	__sptype
+0071AEF0	__decomp
+0071B000	__copysign
+0071B030	__chgsign
+0071B060	__scalb
+0071B080	__logb
+0071B1A0	__nextafter
+0071B4A0	__finite
+0071B4C0	__isnan
+0071B4F0	__fpclass
+0071B590	__handle_qnan1
+0071B5E0	__handle_qnan2
+0071B660	__except1
+0071B720	__except2
+0071B810	__raise_exc
+0071BB50	__handle_exc
+0071BE80	__umatherr
+0071BF30	__set_errno
+0071BF90	__errcode
+0071BFD0	__statfp
+0071BFE0	__clrfp
+0071C000	__ctrlfp
+0071C030	__set_statfp
+0071C0A1	__fFEXP
+0071C108	__rtinfpopse
+0071C10A	__rtinfnpopse
+0071C11A	__fFLN
+0071C1CF	__rtinfpop
+0071C1D1	__rtinfnpop
+0071C1EE	__ffexpm1
+0071C2A0	__powhlp
+0071C4D0	__d_inttype
+0071C560	__alloc_osfhnd
+0071C6D0	__set_osfhnd
+0071C780	__free_osfhnd
+0071C820	__get_osfhandle
+0071C870	__open_osfhandle
+0071C920	__lock_fhandle
+0071C990	__unlock_fhandle
+0071C9C0	__chsize __setmode
+0071CA30	__chsize_lk
+0071CB80	___crtLCMapStringW
+0071CDD0	___crtLCMapStringA
+0071D030	?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z
+0071D090	?__CxxSetUnhandledExceptionFilter@@YAXXZ
+0071D0C0	__setmbcp
+0071D5C0	__getmbcp
+0071D5E0	___initmbctable
+0071D5F0	__mbsnbcpy
+0071D6A0	__mbsdec
+0071D730	__frnd
+0071D750	__fltin2
+0071D7F0	__allmul
+0071D830	__XcptFilter
+0071DA80	__ismbbkalnum __tell
+0071DAA0	__ismbbkprint
+0071DAC0	__ismbbkpunct
+0071DAE0	__ismbbalnum
+0071DB00	__ismbbalpha
+0071DB20	__ismbbgraph
+0071DB40	__ismbbprint
+0071DB60	__ismbbpunct
+0071DB80	__ismbblead
+0071DBA0	__ismbbtrail
+0071DBC0	__ismbbkana
+0071DC30	__setenvp
+0071DD20	__setargv
+0071DFD0	___crtGetEnvironmentStringsW
+0071E1D0	___crtGetEnvironmentStringsA
+0071E330	__FF_MSGBANNER
+0071E370	__NMSG_WRITE
+0071E550	__GET_RTERRMSG
+0071E580	?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z
+0071E5B0	?_query_new_handler@@YAP6AHI@ZXZ ?_query_new_mode@@YAHXZ __get_sbh_threshold __getmaxstdio _localeconv
+0071E5C0	__callnewh
+0071E5E0	?_ValidateRead@@YAHPBXI@Z ?_ValidateWrite@@YAHPAXI@Z
+0071E600	?_ValidateRead@@YAHPBXI@Z ?_ValidateWrite@@YAHPAXI@Z
+0071E620	?_ValidateExecute@@YAHP6GHXZ@Z
+0071E640	_abort
+0071E660	__statusfp
+0071E680	__clearfp
+0071E6A0	__control87
+0071E6E0	__controlfp
+0071E700	__fpreset
+0071E8A0	__ZeroTail
+0071E910	__IncMan
+0071E980	__RoundMan
+0071EA20	__CopyMan
+0071EA40	__FillZeroMan
+0071EA50	__IsZeroMan
+0071EA70	__ShrMan
+0071EB30	__ld12cvt
+0071ED00	__ld12tod __ld12tof
+0071ED20	__ld12tod __ld12tof
+0071ED40	__ld12told
+0071EDC0	__atodbl __atoflt
+0071EE00	__atoldbl
+0071EE40	__atodbl __atoflt
+0071EE80	__fptostr
+0071EF20	__fltout2
+0071EFB0	___dtold
+0071F070	__fptrap
+0071F080	__isatty
+0071F0B0	_wctomb
+0071F120	__wctomb_lk
+0071F1A0	__aulldiv
+0071F210	__aullrem
+0071F290	__getbuf
+0071F2F0	_mbstowcs _mbtowc _wcstombs
+0071F370	__mbtowc_lk
+0071F470	__allshl
+0071F490	_ungetc
+0071F4C0	__ungetc_lk
+0071F550	___init_time
+0071FCC0	___init_numeric
+0071FF00	___init_monetary
+007201F0	___init_ctype
+007204B0	___init_collate ___init_dummy __matherr
+007204C0	_strcspn
+00720500	_strpbrk
+00720540	___get_qualified_locale
+00720DFE	___init_collate ___init_dummy __matherr
+00721080	___tzset
+007210C0	__tzset
+007213C0	__isindst
+00721800	__87except
+00721920	___crtCompareStringW
+00721B70	___crtCompareStringA
+00721E70	___crtsetenv
+0072206E	??1__non_rtti_object@@UAE@XZ ??1bad_cast@@UAE@XZ ??1bad_typeid@@UAE@XZ __heapset _getchar _getwchar
+00722170	___crtGetStringTypeW
+00722300	___crtGetStringTypeA
+00722440	___init_collate ___init_dummy __matherr
+00722450	_fdiv_main_routine
+00722567	__adj_fdiv_r
+00722A06	__fdivp_sti_st
+00722A19	__fdivrp_sti_st
+00722A2C	__adj_fdiv_m32
+00722A78	__adj_fdiv_m64
+00722AC4	__adj_fdiv_m16i
+00722AF8	__adj_fdiv_m32i
+00722B2C	__adj_fdivr_m32
+00722B78	__adj_fdivr_m64
+00722BC4	__adj_fdivr_m16i
+00722BF8	__adj_fdivr_m32i
+00722C2C	__safe_fdiv
+00722C41	__safe_fdivr
+00722C56	__fprem1_common __fprem_common
+00722E5C	__adj_fprem
+00722F0E	__fprem1_common __fprem_common
+00723114	__adj_fprem1
+007231C9	__safe_fprem
+007231CF	__safe_fprem1
+007231E0	__chsize __setmode
+00723250	__setmode_lk
+007232C0	___strgtold12
+00723A50	___STRINGTOLD
+00723AA0	___crtMessageBoxA
+00723B30	_signal
+00723DF0	_raise
+00724040	___fpecode
+00724050	___pxcptinfoptrs
+00724060	___addl
+00724090	___add_12
+00724100	___shl_12
+00724130	___shr_12
+00724160	___mtold12
+00724260	_$I10_OUTPUT
+007245F0	__Getdays
+007246E0	__Getmonths
+007247D0	__Gettnames
+00724B40	_strftime
+00724B60	__Strftime
+007256E0	___getlocaleinfo
+00725890	?_query_new_handler@@YAP6AHI@ZXZ ?_query_new_mode@@YAHXZ __get_sbh_threshold __getmaxstdio _localeconv
+007258A0	__itoa
+00725950	__ltoa
+007259A0	__ultoa
+007259C0	__i64toa
+00725AA0	__ui64toa
+00725AC0	__strnicmp
+00725BD0	_mbstowcs _mbtowc _wcstombs
+00725C50	__wcstombs_lk
+00725E80	__mbschr
+00725F50	___ld12mul
+00726210	___multtenpow12
+007262A0	___crtGetLocaleInfoW
+007263D0	___crtGetLocaleInfoA
+00726850	__strlwr
+007269D0	__mkdir __wmkdir
+00726A00	__getcwd __wgetcwd
+00726A30	__getdcwd __wgetdcwd
+00726A70	__getdcwd_lk
+00726BA0	__validdrive

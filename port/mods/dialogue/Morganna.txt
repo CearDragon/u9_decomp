@@ -1,0 +1,93 @@
+# conversation of Morganna as a state machine with 12 states; sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Morganna
+program 6CD050
+person Morganna = 62
+
+step 1              # spoken to
+    if flag 464 ({F464})
+        end
+    go 18
+
+step 18             # from 1
+    Morganna [greet]: @80166C
+    Morganna [nod]: @801614
+    reply [nod_b] @80155C -> 4
+    reply [shrug] @8015BC -> 5
+    reply @8015F4 -> 16
+    ask
+
+step 16             # from 18
+    Morganna [introduce]: @801504
+    reply [bow] @801264 -> 10
+    reply [nod_b] @80155C -> 4
+    reply [shrug] @8015BC -> 5
+    ask
+
+step 4              # from 16, 18
+    Morganna [anger]: @801464
+    Morganna [worry]: @8013DC
+    Morganna [negate_a]: @801368
+    Morganna: @801314
+    set flag 239 ({F239})
+    reply [bow] @801264 -> 10
+    reply [shrug] @801278 -> 5
+    reply [nod_c] @8012A0 -> 15
+    reply @8012C8 -> 17
+    ask
+
+step 17             # from 4
+    Morganna [negate_a]: @801244
+    reply [bow] @801264 -> 10
+    reply [shrug] @801278 -> 5
+    reply [nod_c] @8012A0 -> 15
+    ask
+
+step 15             # from 4, 17
+    Morganna: @8011D4
+    Morganna [shrug]: @801184
+    Morganna [lecture]: @801118
+    Morganna [insist_a]: @8010CC
+    journal once 617: @800FCC
+    reply [bow] @801264 -> 10
+    reply @800FA4 -> 6
+    reply [shrug] @801278 -> 5
+    ask
+
+step 6              # from 13, 15
+    Morganna [nod]: @800F34
+    set flag 374 ({F374})
+    journal: @800E78
+    go 11
+
+step 11             # from 5, 6
+    Morganna: @800E38
+    Morganna [insist]: @800DB8
+    go 14
+
+step 14             # from 11
+    set flag 464 ({F464})
+    run trigger 1 of Morganna
+    end
+
+step 12             # started by the game
+    reply [bow] @801264 -> 10
+    reply [shrug] @801278 -> 5
+    ask
+
+step 5              # from 4, 12, 15, 16, 17, 18
+    Morganna: @800D24
+    Morganna [lecture]: @800CB0
+    set flag 458 ({F458})
+    journal once 241 ({F241}): @800C28
+    if flag 374 ({F374})
+        go 11
+    go 13
+
+step 13             # from 5
+    reply [bow] @801264 -> 10
+    reply @800FA4 -> 6
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 10             # from 4, 12, 13, 15, 16, 17
+    end

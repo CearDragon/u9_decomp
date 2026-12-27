@@ -1,0 +1,22 @@
+# conversation of SirReynald as a state machine with 3 states; gives Heirloom Shield, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation SirReynald
+program 6A4BD0
+person SirReynald = 64
+
+step 5              # from 4
+    run trigger 1 of SirReynald
+    end
+
+step 4              # from 2
+    give Avatar item 5315 ({I5315}) quality 3
+    go 5
+
+step 2              # started by the game
+    SirReynald: @7E4ED0
+    SirReynald: @7E4E48
+    set flag 478 ({F478})
+    if not flag 100 ({F100})
+        journal once 712: @7E4DA4
+    else
+        journal once 712: @7E4D20
+    go 4

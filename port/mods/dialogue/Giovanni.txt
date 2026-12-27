@@ -1,0 +1,28 @@
+# conversation of Giovanni as a state machine with 2 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Giovanni
+program 700740
+person Giovanni = 40
+
+step 2              # started by the game
+    if this is region 0
+        Giovanni aside: @827CB4
+        end
+    Giovanni aside: @7E9748
+    end
+
+step 1              # spoken to
+    if flag 299 ({F299}) and not flag 461 ({F461})
+        set flag 461 ({F461})
+        Avatar: @827C84
+        Giovanni [negate_a]: @827BEC
+        Giovanni [nod_b]: @827BB4
+        journal: @827B24
+        end
+    if this is region 0
+        Giovanni [greet]: @827B04
+        Giovanni [boast]: @827ACC
+        Giovanni [gusto]: @827A44
+        Giovanni [nod]: @827A08
+        end
+    Giovanni: @8279A4
+    end

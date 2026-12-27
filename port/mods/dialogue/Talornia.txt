@@ -1,0 +1,115 @@
+# conversation of Talornia as a state machine with 20 states; may fight, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Talornia
+program 669A90
+person Talornia = 247
+
+before
+    camera distance 500
+
+step 100            # started by the game
+    Talornia aside everywhere: @7B33D4
+    go 11
+
+step 11             # from 100
+    release camera flight
+    Talornia [dragon_b]: @7B3348
+    Talornia [dragon_c]: @7B32B8
+    Talornia [dragon_a]: @7B3228
+    reply [worry] @7B3178 -> 4
+    reply [insist_a] @7B31C8 -> 14
+    reply [accuse] @7B31EC -> 6
+    ask
+
+step 14             # from 11
+    Talornia: @7B30EC
+    Talornia: @7B30B8
+    reply [worry] @7B3020 -> 4
+    reply [shrug] @7B305C -> 15
+    reply [accuse] @7B3078 -> 16
+    ask
+
+step 16             # from 14
+    Talornia [dragon_a]: @7B2FDC
+    Talornia [dragon_c]: @7B2F90
+    go 12
+
+step 15             # from 14
+    Talornia [dragon_b]: @7B2F20
+    Talornia [dragon_a]: @7B2EB4
+    Talornia [dragon_c]: @7B2E14
+    Talornia [dragon_b]: @7B2D98
+    journal: @7B2CAC
+    reply [accuse] @7B27D8 -> 8
+    reply [nod_a] @7B2814 -> 9
+    ask
+
+step 6              # from 11
+    Talornia [dragon_a]: @7B2C34
+    Talornia [dragon_b]: @7B2BB0
+    reply [negate_a] @7B2B20 -> 7
+    reply [anger] @7B2B68 -> 5
+    ask
+
+step 4              # from 11, 14
+    Talornia [dragon_c]: @7B2A8C
+    go 12
+
+step 5              # from 6
+    Talornia [dragon_c]: @7B2A44
+    go 12
+
+step 7              # from 6
+    Talornia [dragon_b]: @7B29A4
+    Talornia [dragon_a]: @7B2938
+    Talornia [dragon_c]: @7B2898
+    Talornia [dragon_b]: @7B2830
+    reply [accuse] @7B27D8 -> 8
+    reply [nod_a] @7B2814 -> 9
+    ask
+
+step 8              # from 7, 9, 15
+    fight Talornia against Avatar
+    end
+
+step 12             # from 4, 5, 16
+    fight Talornia against Avatar
+    end
+
+step 9              # from 7, 15
+    Talornia [dragon_b]: @7B275C
+    Talornia [dragon_a]: @7B2724
+    reply [accuse] @7B27D8 -> 8
+    reply [nod] @7B2710 -> 10
+    ask
+
+step 10             # from 9
+    set flag 442 ({F442})
+    end
+
+step 101            # started by the game
+    Talornia aside everywhere [dragon_b]: @7B26D4
+    end
+
+step 102            # started by the game
+    Talornia aside everywhere: @7B26BC
+    end
+
+step 103            # started by the game
+    Talornia aside everywhere [dragon_a]: @7B2650
+    end
+
+step 104            # started by the game
+    Talornia aside everywhere [dragon_c]: @7B25D0
+    end
+
+step 105            # started by the game
+    Talornia aside everywhere [dragon_b]: @7B259C
+    same as step 106
+
+step 106            # from 105
+    Talornia aside everywhere [dragon_a]: @7B2584
+    go 13
+
+step 13             # from 106
+    run trigger 1 of Talornia
+    end

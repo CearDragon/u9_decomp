@@ -1,0 +1,56 @@
+# conversation of DemonTriumvirate as a state machine with 8 states; may fight, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation DemonTriumvirate
+program 6AB210
+person SirEris = 63
+person DemonTriumvirate = 333
+
+step 103            # started by the game
+    if flag 738
+        go 6
+    if flag 123 ({F123})
+        go 4
+    go 5
+
+step 5              # from 103
+    DemonTriumvirate aside [gusto]: @7EA0B8
+    DemonTriumvirate aside [insist]: @7EA07C
+    DemonTriumvirate aside: @7EA000
+    DemonTriumvirate aside [worry]: @7E9FF0
+    DemonTriumvirate aside: @7E9FA8
+    go 6
+
+step 1              # spoken to
+    go 6
+
+step 6              # from 1, 5, 103
+    set flag 738
+    fight DemonTriumvirate against Avatar
+    end
+
+step 4              # from 103
+    if flag 93 ({F93})
+        SirEris aside [bow]: @7E852C
+        end
+    end
+
+step 100            # started by the game
+    if flag 109 ({F109}) and flag 108 ({F108}) and flag 96 ({F96})
+        DemonTriumvirate aside everywhere: @7E9F88
+        run trigger 1 of DemonTriumvirate
+        end
+    end
+
+step 101            # started by the game
+    if flag 109 ({F109}) and flag 108 ({F108}) and flag 96 ({F96})
+        DemonTriumvirate aside everywhere: @7E9F4C
+        run trigger 3 of DemonTriumvirate
+        end
+    end
+
+step 102            # started by the game
+    if flag 109 ({F109}) and flag 108 ({F108}) and flag 96 ({F96})
+        DemonTriumvirate aside everywhere: @7E9F08
+        DemonTriumvirate aside everywhere [boast]: @7E9E78
+        set flag 104 ({F104})
+        end
+    end

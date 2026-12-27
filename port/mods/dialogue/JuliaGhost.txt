@@ -1,0 +1,10 @@
+# conversation of JuliaGhost as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation JuliaGhost
+program 6836A0
+person JuliaGhost = 178
+
+step 1              # spoken to
+    JuliaGhost [greet]: @7C9E90
+    JuliaGhost [sigh]: @7C9E44
+    JuliaGhost: @7C9DC8
+    end

@@ -1,0 +1,78 @@
+# conversation of Sasha as a state machine with 9 states; takes Rum, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Sasha
+program 6D76A0
+person Sasha = 340
+
+step 2              # started by the game
+    if flag 163 ({F163}) and not flag 422 ({F422})
+        go 4
+    if not flag 422 ({F422})
+        Sasha aside: @809028
+        end
+    end
+
+step 1              # spoken to
+    if flag 163 ({F163})
+        if flag 422 ({F422})
+            Sasha: @808FD8
+            end
+        go 4
+    go 5
+
+step 5              # from 1
+    Sasha [accuse]: @808FC0
+    reply [apology] @808F98 -> 6
+    reply [shrug] @808FAC -> 7
+    reply [introduce] @7C67EC -> 8
+    ask
+
+step 8              # from 5
+    Sasha [accuse]: @808F34
+    Sasha [anger]: @808ED0
+    reply [apology] @808F98 -> 6
+    reply [shrug] @808FAC -> 7
+    ask
+
+step 7              # from 5, 8
+    Sasha [sigh]: @808E68
+    reply [nod_c] @808E4C -> 9
+    if Avatar has item 5488 ({I5488})
+        reply @808E28 -> 11
+    else
+        reply [nod] @808E04 -> 10
+    ask
+
+step 9              # from 7
+    Sasha [negate_a]: @808D8C
+    Sasha [point]: @808D44
+    set flag 163 ({F163})
+    end
+
+step 10             # from 7
+    set flag 163 ({F163})
+    Sasha: @808D18
+    end
+
+step 4              # from 1, 2
+    Sasha: @808CF4
+    if Avatar has item 5488 ({I5488})
+        Avatar [nod]: @7D790C
+        go 11
+    Avatar [negate_a]: @808CC8
+    end
+
+step 11             # from 4, 7
+    set flag 163 ({F163})
+    set flag 422 ({F422})
+    Sasha [give]: @808CB4
+    gesture Avatar take
+    take from Avatar item 5488 ({I5488})
+    give Sasha item 5488 ({I5488}) quality 0
+    Avatar: @808C94
+    Sasha [lecture]: @808C08
+    Sasha [accuse]: @808BBC
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 6              # from 5, 8
+    end

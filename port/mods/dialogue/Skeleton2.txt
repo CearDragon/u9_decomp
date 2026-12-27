@@ -1,0 +1,6 @@
+# conversation of Skeleton2 as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation Skeleton2
+program 6E5F50
+
+step 1              # spoken to
+    end

@@ -1,0 +1,154 @@
+# conversation of Raxos as a state machine with 23 states; gives Jail Key, may fight, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Raxos
+program 6CBFE0
+person Raxos = 26
+
+step 100            # started by the game
+    Raxos aside everywhere: @800C00
+    end
+
+step 1              # spoken to
+    if not flag 236 ({F236})
+        if flag 745
+            go 15
+        if flag 463 ({F463})
+            go 18
+        go 17
+    go 19
+
+step 17             # from 1
+    set flag 463 ({F463})
+    Raxos [introduce]: @800B8C
+    reply @800AF0 -> 4
+    reply [shrug] @800B18 -> 5
+    reply [accuse] @800B48 -> 6
+    ask
+
+step 18             # from 1
+    Raxos: @800ABC
+    reply @800A08 -> 20
+    reply [shrug] @800A24 -> 5
+    reply [accuse] @800A68 -> 6
+    ask
+
+step 19             # from 1
+    Raxos [relief]: @800990
+    reply [shrug] @800938 -> 21
+    reply [negate_a] @800954 -> 22
+    reply [nod] @800974 -> 23
+    ask
+
+step 21             # from 19, 22, 23
+    Raxos [negate_a]: @800890
+    Raxos [nod]: @8007F0
+    end
+
+step 22             # from 19, 23
+    Raxos [negate_a]: @800744
+    Raxos [insist_a]: @80070C
+    reply [shrug] @800938 -> 21
+    reply [nod] @800974 -> 23
+    ask
+
+step 23             # from 19, 22
+    Raxos [nod]: @8006A8
+    if not flag 83 ({F83})
+        Raxos [proffer]: @800678
+        give Avatar item 5492 ({I5492}) quality 45
+    reply [shrug] @800938 -> 21
+    reply [negate_a] @800954 -> 22
+    ask
+
+step 6              # from 7, 17, 18
+    Raxos [lecture]: @8005F0
+    Raxos [nod]: @8005A8
+    reply @800AF0 -> 4
+    reply [shrug] @800B18 -> 5
+    reply [nod_c] @800580 -> 7
+    ask
+
+step 7              # from 6
+    Raxos [accuse]: @8004F0
+    reply @800AF0 -> 4
+    reply [shrug] @800B18 -> 5
+    reply [accuse] @800B48 -> 6
+    ask
+
+step 5              # from 6, 7, 17, 18
+    Raxos [gusto]: @800468
+    Raxos [boast]: @8003F0
+    reply @800AF0 -> 4
+    if not flag 236 ({F236})
+        reply [nod] @8003C4 -> 11
+    reply [insist_a] @800388 -> 12
+    ask
+
+step 11             # from 5, 12
+    Raxos [insist_b]: @8002E4
+    Raxos [shrug]: @800288
+    Raxos [insist_a]: @8001EC
+    journal once 455 ({F455}): @80010C
+    reply @800068 -> 14
+    reply [worry] @800080 -> 13
+    reply [insist_a] @8000CC -> 12
+    ask
+
+step 13             # from 11
+    Raxos [anger]: @7FFFD8
+    Raxos [accuse]: @7FFF64
+    reply [nod] @7FFEFC -> 24
+    reply [anger] @7FFF3C -> 25
+    reply [insist_a] @8000CC -> 12
+    ask
+
+step 25             # from 13
+    Raxos [anger]: @7FFEB0
+    go 16
+
+step 10             # started by the game
+    Raxos [anger]: @7FFE54
+    go 16
+
+step 9              # started by the game
+    Raxos: @7FFE40
+    Avatar [lecture]: @7FFDB0
+    Raxos [worry]: @7FFD30
+    if not flag 83 ({F83})
+        Raxos [proffer]: @800678
+        give Avatar item 5492 ({I5492}) quality 45
+        end
+    end
+
+step 12             # from 5, 11, 13
+    Raxos [shrug]: @7FFCB0
+    reply [insist_b] @7FFC60 -> 4
+    reply [anger] @7FFC88 -> 15
+    if not flag 236 ({F236})
+        reply @8003C4 -> 11
+    ask
+
+step 16             # from 10, 25
+    set flag 745
+    fight Raxos against Avatar
+    run trigger 1 of Raxos
+    end
+
+step 15             # from 1, 12
+    set flag 745
+    fight Raxos against Avatar
+    run trigger 1 of Raxos
+    end
+
+step 24             # from 13
+    Raxos: @7FFC14
+    end
+
+step 20             # from 18
+    Raxos [nod_a]: @7FFBE8
+    end
+
+step 4              # from 5, 6, 7, 12, 17
+    end
+
+step 14             # from 11
+    end

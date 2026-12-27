@@ -1,0 +1,64 @@
+# conversation of Hans as a state machine with 7 states; gives Gold, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Hans
+program 6FF0C0
+person Hans = 295
+
+step 2              # started by the game
+    if not flag 54 ({F54})
+        Hans aside: @8269C8
+        end
+    end
+
+step 1              # spoken to
+    if flag 55 ({F55}) and flag 56 ({F56}) and flag 57 ({F57})
+        if not flag 58 ({F58})
+            set flag 58 ({F58})
+            Hans: @826978
+            Hans: @82691C
+            gesture Hans take
+            gesture Avatar give
+            give Avatar amount 100 of item 908 ({I908})
+            end
+        Hans: @8268B0
+        end
+    if not flag 53 ({F53})
+        go 4
+    Hans: @826864
+    go 5
+
+step 4              # from 1, 5
+    if not flag 53 ({F53})
+        Hans [pleased_b]: @826830
+    Hans: @8267BC
+    Hans [lecture]: @82671C
+    Hans: @8266D0
+    Hans [insist_a]: @826634
+    Hans [lecture]: @826594
+    journal once 530: @8264A4
+    go 5
+
+step 5              # from 1, 4, 6
+    if not flag 53 ({F53})
+        reply @826430 -> 8
+        reply [nod] @826458 -> 7
+        reply [shrug] @82647C -> 6
+    else
+        reply @8263DC -> 7
+        reply [nod_c] @826404 -> 4
+        reply [shrug] @82647C -> 6
+    ask
+
+step 6              # from 5
+    Hans: @826338
+    Hans [lecture]: @8262DC
+    journal once 531: @826230
+    go 5
+
+step 7              # from 5
+    set flag 53 ({F53})
+    Hans: @80C864
+    end
+
+step 8              # from 5
+    Hans: @7C4924
+    end

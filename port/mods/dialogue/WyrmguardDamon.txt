@@ -1,0 +1,12 @@
+# conversation of WyrmguardDamon as a state machine with 3 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation WyrmguardDamon
+program 66E1E0
+person WyrmguardDamon = 175
+
+step 2              # started by the game
+    WyrmguardDamon aside [anger]: @7B6B18
+    go 4
+
+step 1, 4           # spoken to; from 2
+    fight WyrmguardDamon against Avatar
+    end

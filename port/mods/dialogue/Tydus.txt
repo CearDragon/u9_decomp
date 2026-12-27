@@ -1,0 +1,278 @@
+# conversation of Tydus as a state machine with 42 states; takes Heartstone, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Tydus
+program 6BC380
+person Tydus = 273
+
+step 100            # started by the game
+    if flag 39 ({F39}) and not flag 38 ({F38})
+        go 4
+    if Avatar has item 4937 ({I4937})
+        go 5
+    end
+
+step 1              # spoken to
+    if Avatar has item 4937 ({I4937})
+        go 5
+    if flag 176 ({F176})
+        Tydus [bow_a]: @7F66DC
+    else
+        if flag 38 ({F38})
+            go 11
+        if flag 39 ({F39})
+            go 4
+        if flag 40 ({F40})
+            go 26
+        go 19
+    end
+
+step 19             # from 1
+    set flag 40 ({F40})
+    Tydus [greet]: @7F66B4
+    reply @7D5818 -> 31
+    reply [nod_c] @7F6698 -> 21
+    reply [nod_c] @7AEDD4 -> 20
+    ask
+
+step 20             # from 19
+    Tydus [introduce]: @7F6670
+    go 23
+
+step 21             # from 19
+    Tydus: @7F6670
+    Tydus [introduce]: @7F662C
+    go 23
+
+step 23             # from 20, 21
+    reply @7D5818 -> 31
+    if flag 71 ({F71})
+        reply [nod_a] @7F65FC -> 32
+    reply [accuse] @7F65A0 -> 24
+    reply [shrug] @7F65C0 -> 39
+    reply @7F65DC -> 25
+    ask
+
+step 39             # from 23, 24
+    Tydus: @7F6540
+    Tydus [admonish]: @7F64D0
+    reply @7D5818 -> 31
+    if flag 71 ({F71})
+        reply [nod_a] @7F64A0 -> 32
+    reply [accuse] @7F65A0 -> 24
+    reply @7F65DC -> 25
+    ask
+
+step 32             # from 23, 39
+    Tydus [negate_a]: @7F6438
+    reply @7D5818 -> 31
+    reply [accuse] @7F65A0 -> 43
+    reply @7F65DC -> 25
+    reply [lecture] @7F6410 -> 34
+    ask
+
+step 24             # from 23, 39
+    Tydus [negate_b]: @7F636C
+    Tydus [lecture]: @7F6310
+    reply @7D5818 -> 31
+    reply [shrug] @7F65C0 -> 39
+    reply @7F65DC -> 25
+    ask
+
+step 43             # from 32
+    Tydus [negate_b]: @7F636C
+    Tydus [lecture]: @7F6310
+    reply @7D5818 -> 31
+    reply @7F65DC -> 25
+    reply [lecture] @7F6410 -> 34
+    ask
+
+step 34             # from 32, 43
+    Tydus [anger]: @7F62E8
+    Tydus [insist_a]: @7F62BC
+    reply @7D5818 -> 31
+    reply [accuse] @7F65A0 -> 17
+    reply @7F65DC -> 25
+    ask
+
+step 17             # from 34
+    Tydus: @7F6234
+    Tydus [nod_b]: @7F61F0
+    if flag 71 ({F71})
+        Tydus [insist_a]: @7F61BC
+    else
+        Tydus [insist_a]: @7F6168
+    reply @7D5818 -> 31
+    if not flag 71 ({F71})
+        reply [shrug] @7F6158 -> 33
+    reply @7F65DC -> 25
+    ask
+
+step 33             # from 17
+    Tydus [nod]: @7F60C0
+    set flag 72 ({F72})
+    reply @7D5818 -> 31
+    reply @7F65DC -> 25
+    ask
+
+step 25             # from 17, 23, 24, 32, 33, 34, 39, 43
+    go 26
+
+step 26             # from 1, 25
+    Tydus [lecture]: @7F6048
+    Tydus [shrug]: @7F5FCC
+    Tydus [nod_b]: @7F5F7C
+    go 30
+
+step 30             # from 26
+    reply @7C4924 -> 29
+    reply [nod_b] @7F5F38 -> 27
+    reply [anger] @7F5F4C -> 28
+    ask
+
+step 27             # from 28, 30
+    Tydus [nod]: @7F5ED8
+    journal once 39 ({F39}): @7F5E20
+    go 14
+
+step 14             # from 27
+    reply [nod_a] @7F5D00 -> 18
+    reply [shrug] @7F5C7C -> 15
+    ask
+
+step 15             # from 4, 14, 16
+    Tydus: @7F5D9C
+    journal once 675: @7F5D2C
+    go 38
+
+step 38             # from 15
+    run trigger 2 of Tydus
+    go 44
+
+step 44             # from 38
+    reply [nod_a] @7F5D00 -> 18
+    ask
+
+step 16             # started by the game
+    Tydus [nod]: @7F5CA4
+    reply [nod_a] @7F5D00 -> 18
+    reply [shrug] @7F5C7C -> 15
+    ask
+
+step 18             # from 4, 14, 16, 44
+    Tydus: @7F5C68
+    end
+
+step 28             # from 30
+    Tydus [admonish]: @7F5C2C
+    reply @7C4924 -> 29
+    reply [nod_b] @7F5F38 -> 27
+    ask
+
+step 5              # from 1, 100
+    Tydus [pleased_b]: @7F5C14
+    Tydus [negate_a]: @7F5BCC
+    reply [insist_a] @7F5B68 -> 6
+    reply [accuse] @7F5BB0 -> 7
+    ask
+
+step 6              # from 5, 36
+    Tydus: @7F5B18
+    Tydus [nod_c]: @7F5AB8
+    Tydus [insist_c]: @7F5A60
+    Tydus [insist_a]: @7F5A08
+    reply [shrug] @7F5994 -> 40
+    reply [insist_c] @7F59E4 -> 9
+    ask
+
+step 40             # from 6
+    Tydus [worry]: @7F5950
+    Tydus [plead]: @7F58D4
+    reply [nod] @7F5848 -> 8
+    reply [negate_a] @7F5890 -> 42
+    reply [insist_c] @7F59E4 -> 9
+    ask
+
+step 42             # from 40
+    Tydus [negate_b]: @7F5810
+    Avatar [insist_a]: @7F57A0
+    Tydus [shrug]: @7F5774
+    Avatar [boast]: @7F5754
+    Tydus [sigh]: @7F5728
+    go 46
+
+step 8              # from 40
+    gesture Avatar take
+    gesture Tydus give
+    take from Avatar item 4937 ({I4937})
+    give Tydus item 4937 ({I4937}) quality 0
+    Tydus: @7F56E8
+    go 47
+
+step 9              # from 6, 40
+    Tydus [apology]: @7F56CC
+    Avatar [boast]: @7F56AC
+    go 46
+
+step 46             # from 9, 42
+    journal once 176 ({F176}): @7F5634
+    run trigger 3 of Tydus
+    go 45
+
+step 47             # from 8
+    journal once 176 ({F176}): @7F5634
+    run trigger 3 of Tydus
+    end
+
+step 45             # from 46
+    gesture Avatar take
+    gesture Tydus give
+    take from Avatar item 4937 ({I4937})
+    give Tydus item 4937 ({I4937}) quality 0
+    Avatar: @7F55F8
+    end
+
+step 7              # from 5
+    Tydus [negate_a]: @7F5588
+    reply [insist_a] @7F554C -> 29
+    reply [shrug] @7F5570 -> 36
+    ask
+
+step 36             # from 7
+    go 6
+
+step 4              # from 1, 100
+    Tydus: @7F5528
+    reply [negate_a] @7F54F8 -> 18
+    reply [shrug] @7F5C7C -> 15
+    ask
+
+step 11             # from 1
+    Tydus [excited]: @7F54D0
+    reply [accuse] @7F5480 -> 12
+    reply [negate_a] @7F54B0 -> 13
+    ask
+
+step 12             # from 11
+    go 13
+
+step 13             # from 11, 12
+    Tydus: @7F5450
+    Tydus [shrug]: @7F53DC
+    Tydus [insist_a]: @7F5394
+    journal once 676: @7F52C4
+    go 37
+
+step 37             # from 13
+    run trigger 1 of Tydus
+    end
+
+step 41             # started by the game
+    Tydus [laugh]: @7F5290
+    Tydus: @7F5218
+    end
+
+step 29             # from 7, 28, 30
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 31             # from 17, 19, 23, 24, 32, 33, 34, 39 ..
+    end

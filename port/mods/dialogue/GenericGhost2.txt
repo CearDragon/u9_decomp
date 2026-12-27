@@ -1,0 +1,6 @@
+# conversation of GenericGhost2 as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation GenericGhost2
+program 68BDD0
+
+step 1              # spoken to
+    end

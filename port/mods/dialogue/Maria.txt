@@ -1,0 +1,97 @@
+# conversation of Maria as a state machine with 14 states. Out of your own copy of the game: do not publish this file.
+conversation Maria
+program 67F810
+person Maria = 331
+
+step 2              # started by the game
+    Maria aside: @7C7004
+    end
+
+step 1              # spoken to
+    Maria: @7C6FE0
+    reply [shrug] @7C6F8C -> 4
+    reply @7C6F9C -> 5
+    reply [introduce] @7C6FA8 -> 6
+    ask
+
+step 4              # from 1
+    Maria: @7C6F68
+    reply [nod_c] @7C6F48 -> 5
+    reply [introduce] @7C6FA8 -> 6
+    ask
+
+step 5              # from 1, 4
+    Maria [sigh]: @7C6ECC
+    Maria: @7C6E98
+    reply [worry] @7AEDA0 -> 8
+    reply [introduce] @7C6FA8 -> 6
+    ask
+
+step 6              # from 1, 4, 5
+    Maria [nod_b]: @7C6E30
+    reply @7B5060 -> 7
+    reply [worry] @7AEDA0 -> 8
+    reply [nod_a] @7C6E14 -> 9
+    ask
+
+step 8              # from 5, 6
+    Maria [plead]: @7C6D84
+    Maria [shiver]: @7C6D04
+    Maria: @7C6CCC
+    journal once 533: @7C6BDC
+    reply [nod_c] @7C6B84 -> 10
+    reply [nod] @7C6BAC -> 11
+    reply [negate_a] @7C6BC8 -> 12
+    ask
+
+step 10             # from 8, 9
+    Maria: @7C6B28
+    end
+
+step 11             # from 8, 9, 12, 14
+    Maria [nod_a]: @7C6B1C
+    go 15
+
+step 15             # from 11
+    run trigger 3 of Maria
+    end
+
+step 12             # from 8, 9
+    Maria [plead]: @7C6ABC
+    journal once 533: @7C6BDC
+    reply [negate_a] @7C6A6C -> 13
+    reply [nod] @7C6BAC -> 11
+    reply [insist_a] @7C6A98 -> 14
+    ask
+
+step 14             # from 12
+    Maria [negate_a]: @7C6A00
+    Maria [plead 2000]: @7C69A8
+    journal once 533: @7C6BDC
+    reply [negate_a] @7C6A6C -> 13
+    reply [nod] @7C6BAC -> 11
+    ask
+
+step 9              # from 6
+    Maria [nod_a]: @7C6B1C
+    Maria [sigh]: @7C6920
+    Maria [shiver]: @7C6D04
+    Maria: @7C6CCC
+    journal once 533: @7C6BDC
+    reply [nod_c] @7C6B84 -> 10
+    reply [nod] @7C6BAC -> 11
+    reply [negate_a] @7C6904 -> 12
+    ask
+
+step 13             # from 12, 14
+    Maria [plead]: @7C68C0
+    Avatar [negate_a]: @7C68A4
+    go 16
+
+step 16             # from 13
+    run trigger 1 of Maria
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 7              # from 6
+    end

@@ -1,0 +1,108 @@
+# conversation of Ooli as a state machine with 16 states; may fight, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Ooli
+program 6ED0F0
+person Ooli = 57
+
+step 2              # started by the game
+    if not Ooli dead
+        if not flag 520
+            set flag 520
+            Ooli aside everywhere: @81791C
+        go 1
+    end
+
+step 104            # started by the game
+    if not flag 520
+        Ooli aside everywhere [listen]: @8178D0
+        end
+    end
+
+step 1              # spoken to; from 2
+    if not Ooli dead
+        if flag 518
+            if not flag 17 ({F17})
+                go 10
+            Ooli aside everywhere: @817870
+            end
+        if not flag 17 ({F17})
+            Ooli [accuse]: @8177F8
+            Ooli [anger]: @8177B0
+            reply [anger] @817774 -> 10
+            reply [nod_c] @7ADEB8 -> 9
+            reply @7AEDD4 -> 8
+            ask
+        Ooli aside everywhere: @817870
+        end
+    end
+
+step 8              # from 1
+    Ooli [gusto]: @8176FC
+    reply [anger] @817774 -> 10
+    reply [nod_c] @7ADEB8 -> 9
+    ask
+
+step 9              # from 1, 8
+    Ooli [nod]: @817688
+    Ooli [insist_a]: @81762C
+    set flag 88 ({F88})
+    go 10
+
+step 103            # started by the game
+    if not Ooli dead
+        Ooli [insist_a]: @8175C4
+        go 10
+    end
+
+step 102            # started by the game
+    if not Ooli dead
+        Ooli [worry]: @8175A4
+        go 10
+    end
+
+step 101            # started by the game
+    if not Ooli dead
+        if flag 88 ({F88})
+            Ooli [plead]: @81751C
+        else
+            Ooli [plead]: @8174A0
+        journal: @8173EC
+        reply [shrug] @817380 -> 4
+        reply @8173B0 -> 5
+        reply [negate_a] @8173D0 -> 6
+        ask
+    end
+
+step 4              # from 6, 101
+    Ooli [plead]: @817304
+    Ooli [sigh]: @8172D8
+    go 13
+
+step 13             # from 4
+    run trigger 1 of Ooli
+    go 14
+
+step 14             # from 5, 13
+    reply [nod] @817290 -> 11
+    reply [accuse] @8172B8 -> 12
+    ask
+
+step 11             # from 14
+    Ooli [relief]: @817218
+    Avatar [nod]: @817170
+    Avatar [insist_a]: @817148
+    set flag 17 ({F17})
+    end
+
+step 10, 12         # from 1, 8, 9, 14, 102, 103
+    begin waiting fight of Ooli
+    set flag 518
+    fight against Avatar
+    end
+
+step 5              # from 101
+    Ooli: @8170F0
+    Ooli [plead]: @8170DC
+    go 14
+
+step 6              # from 101
+    go 4

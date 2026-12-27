@@ -1,0 +1,160 @@
+# conversation of ShrineSpirituality as a state machine with 20 states; cleansing, reward and meditation, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation ShrineSpirituality
+program 670F40
+person ShrineSpirituality = 59
+
+step 101            # started by the game
+    camera held
+    ShrineSpirituality: @7AC218
+    let number = Avatar strength points
+    let number2 = Avatar dexterity points
+    let number3 = Avatar intelligence points
+    if number >= 3 and number2 >= 3 and number3 >= 3
+        raise largest mana of Avatar by 10
+        go 11
+    if number < 3
+        if number2 < 3
+            if number3 < 3
+                question ShrineSpirituality: @7AC1F0
+                reply @7AC1C8 -> 8
+                reply @7AC1D4 -> 9
+                reply @7AC1E0 -> 10
+                ask
+            question ShrineSpirituality: @7AC1F0
+            reply @7AC1C8 -> 8
+            reply @7AC1D4 -> 9
+            ask
+        if number3 < 3
+            question ShrineSpirituality: @7AC1F0
+            reply @7AC1C8 -> 8
+            reply @7AC1E0 -> 10
+            ask
+        go 8
+    if number2 < 3
+        if number3 < 3
+            question ShrineSpirituality: @7AC1F0
+            reply @7AC1D4 -> 9
+            reply @7AC1E0 -> 10
+            ask
+        go 9
+    go 10
+
+step 8              # from 101
+    set flag 222 ({F222})
+    mark object of ShrineSpirituality with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise strength of Avatar by 1
+    ShrineSpirituality: @7AC1AC
+    go 12
+
+step 9              # from 101
+    set flag 222 ({F222})
+    mark object of ShrineSpirituality with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise dexterity of Avatar by 1
+    ShrineSpirituality: @7AC190
+    go 12
+
+step 10             # from 101
+    set flag 222 ({F222})
+    mark object of ShrineSpirituality with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    raise intelligence of Avatar by 1
+    ShrineSpirituality: @7AC170
+    go 12
+
+step 11             # from 101
+    set flag 222 ({F222})
+    mark object of ShrineSpirituality with bits 32768
+    raise largest mana of Avatar by 10
+    raise largest health of Avatar by 10
+    ShrineSpirituality: @7AC158
+    go 12
+
+step 12             # from 8, 9, 10, 11
+    finish shrine flight
+    end
+
+step 100            # started by the game
+    begin silently
+    go 19
+
+step 19             # from 100
+    camera beside the speakers
+    input ShrineSpirituality: @7B8F54 answer @7B8F7C -> 6 wrong -> 7
+    wait
+
+step 6              # from 19
+    mark object of ShrineSpirituality with bits 16384
+    camera stays after the talk
+    journal: @7B8EF0
+    end
+
+step 7              # from 19
+    if not flag 222 ({F222})
+        ShrineSpirituality: @7B8EB4
+    else
+        ShrineSpirituality: @7B8E34
+    mark object of ShrineSpirituality with bits 32768
+    end
+
+step 1              # spoken to
+    if object of ShrineSpirituality has all bits 196608
+        camera stays after the talk
+        run trigger 2 of ShrineSpirituality
+        end
+    camera beside the speakers
+    begin silently
+    go 20
+
+step 20             # from 1
+    input ShrineSpirituality: @7B8F54 answer @7B8F7C -> 17 wrong -> 18
+    wait
+
+step 18             # from 20
+    if not flag 222 ({F222})
+        ShrineSpirituality: @7B8DF8
+        end
+    ShrineSpirituality: @7B8E34
+    end
+
+step 17             # from 20
+    if flag 222 ({F222})
+        go 4
+    go 5
+
+step 5              # from 17
+    ShrineSpirituality: @7B8D7C
+    ShrineSpirituality: @7B8D28
+    end
+
+step 4              # from 17
+    ShrineSpirituality: @7B8CA4
+    ShrineSpirituality: @7B8C2C
+    ShrineSpirituality: @7ABE9C
+    reply @7ABE90 -> 14
+    reply @7ABE94 -> 13
+    ask
+
+step 13             # from 4, 16
+    input ShrineSpirituality: @7ABE58 answer @7ABE80 -> 15 wrong -> 16
+    wait
+
+step 14             # from 4
+    ShrineSpirituality: @7B8BB0
+    ShrineSpirituality: @7B8B54
+    end
+
+step 15             # from 13
+    mana ritual of speaker
+    end
+
+step 16             # from 13
+    if tries before < 2
+        ShrineSpirituality: @7ABD98
+        go 13
+    ShrineSpirituality: @7ABD44
+    end

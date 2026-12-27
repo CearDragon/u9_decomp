@@ -1,0 +1,1220 @@
+# conversation of Raven as a state machine with 137 states; gives Raven Key, sets 19 story flags. Out of your own copy of the game: do not publish this file.
+conversation Raven
+program 6760E0
+person Raven = 9
+
+step 2              # started by the game
+    if this is region 28 and flag 146 ({F146}) and flag 106 ({F106}) and not flag 764
+        set flag 764
+        Raven: @7C5028
+        end
+    end
+
+step 1              # spoken to
+    if Raven in region 27
+        if flag 255 ({F255})
+            Raven [lecture]: @7C4FD4
+            Avatar: @7C4FC0
+            Raven [shrug]: @7C4F9C
+            Avatar [negate_a]: @7C4F64
+            Raven: @7C4F58
+            Avatar [insist_a]: @7C4EA0
+            Avatar: @7C4E60
+            Raven [worry]: @7C4E14
+            Avatar [nod]: @7C4DA8
+            Raven: @7C4D8C
+            journal once 306 ({F306}): @7C4D40
+            go 88
+        if flag 222 ({F222}) and not flag 221 ({F221})
+            Raven: @7C4CD0
+            journal once 634: @7C4C88
+            go 88
+        if flag 117 ({F117}) and flag 123 ({F123})
+            if flag 314 ({F314})
+                go 135
+            set flag 309 ({F309})
+            go 136
+        if Avatar has item 5514 ({I5514}) and flag 106 ({F106})
+            go 97
+        if flag 12 ({F12})
+            go 88
+        if flag 315 ({F315}) and flag 49 ({F49})
+            if flag 289 ({F289})
+                if flag 236 ({F236})
+                    go 50
+                go 52
+            set flag 16 ({F16})
+            go 51
+        Raven [greet]: @7C4C54
+        Avatar [nod_b]: @7C4C34
+        Raven [nod]: @7C4C0C
+        Raven: @7C4BE0
+        if flag 89 ({F89})
+            if not Avatar has item 2940 ({I2940}) and not Avatar has item 2941 ({I2941}) and not Avatar has item 2942 ({I2942}) and not Avatar has item 2943 ({I2943}) and not Avatar has item 2944 ({I2944}) and not Avatar has item 2945 ({I2945}) and not Avatar has item 2946 ({I2946}) and not Avatar has item 2947 ({I2947})
+                go 5
+            go 4
+        go 20
+    if Raven in region 23
+        if flag 280 ({F280})
+            if not flag 338 ({F338}) and not flag 339 ({F339})
+                go 31
+            if flag 308 ({F308})
+                go 88
+            go 30
+        if flag 49 ({F49})
+            go 88
+        if flag 197 ({F197})
+            if flag 13 ({F13})
+                go 28
+            Raven: @7C4B68
+            set flag 317 ({F317})
+            end
+        go 29
+    if Raven in region 30
+        if not flag 522
+            go 79
+        if flag 344 ({F344})
+            go 78
+        go 134
+    if Raven in region 37
+        if flag 15 ({F15})
+            go 113
+        Raven: @7C4B58
+        Avatar [nod_c]: @7C4B1C
+        Raven: @7C4AFC
+        Avatar: @7C4ADC
+        journal once 15 ({F15}): @7C4A6C
+        end
+    if Raven in region 38
+        if flag 280 ({F280})
+            go 88
+        if flag 236 ({F236})
+            if flag 289 ({F289})
+                go 53
+            go 52
+        go 124
+    if Raven in region 29
+        if flag 255 ({F255})
+            go 137
+        if flag 319 ({F319})
+            if not flag 338 ({F338}) and not flag 339 ({F339})
+                set flag 280 ({F280})
+                go 54
+            go 88
+        if flag 320 ({F320})
+            go 114
+        set flag 320 ({F320})
+        go 115
+    if Raven in region 24
+        if flag 312 ({F312})
+            go 32
+        go 33
+    if Raven in region 28
+        if flag 146 ({F146})
+            if flag 106 ({F106})
+                if flag 227 ({F227})
+                    if flag 102 ({F102})
+                        if flag 123 ({F123})
+                            if flag 117 ({F117})
+                                go 23
+                            go 24
+                        go 25
+                    go 27
+                go 26
+            Raven: @7C4A24
+            end
+        go 27
+    if Raven in region 31
+        if flag 117 ({F117})
+            if flag 123 ({F123})
+                go 23
+            Raven: @7C49E4
+            go 88
+        Avatar [first nod]: @7C49BC
+        Raven: @7C49A0
+        Avatar [nod_c]: @7C4960
+        Raven [nod]: @7C4930
+        reply [negate_a] @7C4904 -> 88
+        reply @7C4924 -> 149
+        ask
+    if Raven in region 32
+        if not flag 275 ({F275}) and not flag 278 ({F278}) and not flag 327 ({F327})
+            Raven: @7C48C0
+            Avatar [nod_c]: @7C4874
+            Raven: @7C484C
+            Avatar [shrug]: @7C4814
+            Raven [admonish]: @7C47C4
+            Avatar: @7C4788
+            Raven [nod_b]: @7C4780
+            Avatar: @7C4774
+            journal once 633: @7C4728
+            go 88
+        if flag 310 ({F310})
+            Raven: @7C46EC
+            journal once 632: @7C46A4
+            go 88
+        Raven: @7C4688
+        reply @7C4648 -> 48
+        reply @7C4668 -> 44
+        if not flag 322 ({F322})
+            reply [shrug] @7C4620 -> 45
+        if not flag 323 ({F323})
+            reply [nod_c] @7C45F4 -> 46
+        if not flag 324 ({F324})
+            reply [shrug] @7C45D0 -> 47
+        ask
+    if Raven in region 33
+        if flag 269 ({F269})
+            if flag 222 ({F222})
+                if flag 221 ({F221})
+                    go 98
+                Raven: @7C4CD0
+                journal once 634: @7C4C88
+                end
+            Raven: @7C45AC
+            Avatar [nod_c]: @7C4588
+            Raven: @7C4520
+            go 88
+        Raven: @7C44E8
+        Avatar [nod_c]: @7C4498
+        Raven: @7C4470
+        Avatar: @7C442C
+        journal once 635: @7C43D4
+        reply [negate_a] @7C4904 -> 88
+        reply @7C4924 -> 149
+        ask
+    if Raven in region 52
+        Raven [shrug]: @7C43A0
+        end
+    go 88
+
+step 100            # started by the game
+    if not flag 750
+        set flag 750
+        Raven [gusto]: @7C433C
+        reply [relief] @7C42D0 -> 8
+        reply [accuse] @7C4310 -> 9
+        reply @7AEDD4 -> 6
+        ask
+    end
+
+step 6              # from 100
+    Raven [nod_b]: @7C4224
+    go 10
+
+step 8              # from 100
+    Raven [shrug]: @7C41DC
+    Raven: @7C417C
+    Raven [nod]: @7C412C
+    go 10
+
+step 9              # from 100
+    Raven: @7C40A4
+    Raven [nod]: @7C404C
+    go 10
+
+step 10             # from 6, 8, 9
+    set flag 91 ({F91})
+    journal once 90 ({F90}): @7C3FDC
+    reply [shrug] @7C3F34 -> 11
+    reply [nod_c] @7C3F6C -> 12
+    reply [insist_a] @7C3FAC -> 13
+    ask
+
+step 11             # from 10, 12, 13, 15, 17, 77
+    Raven: @7C3EDC
+    Raven [insist_a]: @7C3E68
+    journal once 291 ({F291}): @7C3DFC
+    end
+
+step 12             # from 10, 13
+    Raven [lecture]: @7C3D48
+    reply [negate_a] @7C3C84 -> 11
+    reply [shrug] @7C3CD4 -> 15
+    reply [nod] @7C3D1C -> 16
+    ask
+
+step 13             # from 10
+    Raven [negate_a]: @7C3BA0
+    reply @7C3B44 -> 11
+    reply [negate_a] @7C3B6C -> 17
+    reply [nod_c] @7C3F6C -> 12
+    ask
+
+step 17             # from 13
+    Raven: @7C3AFC
+    Raven [lecture]: @7C3A7C
+    Raven: @7C3A14
+    Raven [insist_a]: @7C3958
+    reply [nod] @7C3D1C -> 16
+    reply [negate_a] @7C392C -> 11
+    ask
+
+step 15             # from 12
+    Raven [negate_a]: @7C38B4
+    Raven: @7C3848
+    Raven [shrug]: @7C43A0
+    reply [negate_a] @7C392C -> 11
+    reply [nod] @7C3D1C -> 16
+    ask
+
+step 16             # from 12, 15, 17, 18
+    Raven [nod_c]: @7C37C0
+    Raven: @7C3714
+    Raven [nod]: @7C36FC
+    journal once 89 ({F89}): @7C3678
+    end
+
+step 4              # from 1
+    Raven: @7C3654
+    Avatar [nod]: @7C360C
+    Raven [nod_a]: @7C35B8
+    set flag 303 ({F303})
+    go 90
+
+step 5              # from 1
+    Raven [negate_a]: @7C3538
+    Raven [insist_b]: @7C34D0
+    end
+
+step 20             # from 1
+    Raven: @7C3470
+    reply [nod] @7C33E8 -> 18
+    reply [negate_a] @7C3428 -> 19
+    ask
+
+step 18             # from 20
+    go 16
+
+step 19             # from 20
+    Raven [insist_a]: @7C3370
+    Raven [shrug]: @7C3338
+    end
+
+step 51             # from 1
+    Raven: @7C32C4
+    Avatar [nod]: @7C32A4
+    Avatar: @7C3214
+    Avatar [nod_c]: @7C31F0
+    Raven: @7C31D4
+    Avatar [shrug]: @7C3198
+    Raven: @7C3180
+    journal once 636: @7C3100
+    end
+
+step 50             # from 1
+    Raven [nod_c]: @7C307C
+    Avatar [nod]: @7C3068
+    journal once 12 ({F12}): @7C0104
+    go 93
+
+step 97             # from 1
+    Raven [nod_c]: @7C3038
+    Avatar: @7C3028
+    Raven [shrug]: @7C2FAC
+    go 88
+
+step 23             # from 1
+    Raven: @7C2F9C
+    Avatar: @7C2F78
+    Raven [nod]: @7C2F2C
+    Avatar [nod_c]: @7C2E88
+    Raven [shrug]: @7C2E0C
+    Raven [worry]: @7C2DB8
+    journal once 637: @7C2D18
+    reply [apology] @7C2CA4 -> 84
+    reply [nod] @7C2CE0 -> 83
+    reply [negate_a] @7C2CFC -> 84
+    ask
+
+step 84             # from 23
+    if flag 351 ({F351})
+        Raven: @7C3068
+    else
+        Raven: @7C2C74
+    go 88
+
+step 83             # from 23
+    Raven: @7C2BFC
+    Avatar: @7C2BE8
+    Raven [shrug]: @7C2B94
+    Raven [worry]: @7C2ADC
+    reply [insist_a] @7C29EC -> 85
+    reply [nod] @7C2A44 -> 86
+    reply [shrug] @7C2A98 -> 87
+    ask
+
+step 86             # from 83
+    Raven [nod]: @7C2974
+    Raven: @7C2940
+    set flag 351 ({F351})
+    go 88
+
+step 85             # from 83
+    Raven [nod]: @7C28B0
+    set flag 351 ({F351})
+    go 88
+
+step 87             # from 83
+    Raven [nod]: @7C2854
+    Raven [insist_a]: @7C27D8
+    Raven [shrug]: @7C2758
+    set flag 351 ({F351})
+    go 88
+
+step 24             # from 1
+    Raven: @7C2730
+    Avatar [nod]: @7C26DC
+    Raven: @7C2624
+    journal once 631: @7C25C4
+    reply [nod] @7C49BC -> 95
+    reply [negate_a] @7C4904 -> 88
+    ask
+
+step 25             # from 1
+    if flag 145 ({F145})
+        Raven [anger]: @7C255C
+        Raven [negate_a]: @7C24D8
+        Raven [sigh]: @7C249C
+        journal once 638: @7C2444
+        end
+    Raven: @7C23E0
+    journal once 639: @7C23A0
+    go 88
+
+step 27             # from 1
+    Raven: @7C2310
+    Raven [nod]: @7C2278
+    journal once 146 ({F146}): @7C21D4
+    end
+
+step 26             # from 1
+    Avatar: @7C21A4
+    Raven [shrug]: @7C217C
+    Avatar: @7C2110
+    Raven [nod_c]: @7C20EC
+    Avatar [nod]: @7C20DC
+    Raven: @7C20C4
+    reply [negate_a] @7C2074 -> 22
+    reply [nod] @7C20A4 -> 21
+    ask
+
+step 21             # from 26
+    Raven: @7C200C
+    go 88
+
+step 22             # from 26
+    Raven: @7C1FC0
+    end
+
+step 29             # from 1
+    Raven: @7C1F6C
+    Raven [shrug]: @7C1F1C
+    journal once 640: @7C1EC0
+    reply [nod] @7C1E3C -> 35
+    reply [negate_a] @7C1E78 -> 36
+    reply [nod_c] @7C1EA8 -> 34
+    ask
+
+step 34             # from 29
+    Raven [negate_a]: @7C1DBC
+    Raven: @7C1D70
+    reply [nod] @7C1E3C -> 35
+    reply [negate_a] @7C1E78 -> 36
+    ask
+
+step 35             # from 29, 34
+    Raven: @7C1D04
+    journal once 641: @7C1BE8
+    end
+
+step 36             # from 29, 34
+    Raven: @7C1C4C
+    journal once 641: @7C1BE8
+    end
+
+step 28             # from 1
+    if flag 164 ({F164})
+        Raven: @7C1B4C
+        end
+    if flag 200 ({F200})
+        Raven [worry]: @7C1AE0
+        reply @7C1AA4 -> 117
+        reply [shrug] @7C1AD0 -> 118
+        ask
+    go 41
+
+step 41             # from 28
+    Raven: @7C1A6C
+    Raven [nod]: @7C19D0
+    reply @7C1974 -> 38
+    reply [nod_c] @7C1988 -> 37
+    if flag 387 ({F387})
+        reply [shrug] @7C1950 -> 40
+    else
+        reply [shrug] @7C1920 -> 42
+    ask
+
+step 42             # from 37, 38, 41
+    Raven [shrug]: @7C1894
+    journal once 642: @7C1820
+    reply [wave] @7C17EC -> 39
+    reply [nod_c] @7C1988 -> 37
+    ask
+
+step 40             # from 41
+    Raven: @7C17A4
+    journal once 200 ({F200}): @7C174C
+    reply @7C1974 -> 39
+    reply [nod_c] @7C1988 -> 37
+    ask
+
+step 37             # from 40, 41, 42
+    Raven [nod_c]: @7C16F0
+    reply @7C1974 -> 38
+    reply [shrug] @7C1920 -> 42
+    ask
+
+step 38             # from 37, 41
+    Raven: @7C16DC
+    go 42
+
+step 39             # from 40, 42
+    Raven: @7C166C
+    journal once 643: @7C1618
+    end
+
+step 31             # from 1
+    Raven: @7C154C
+    Raven [insist_a]: @7C14A8
+    Avatar: @7C1490
+    Raven [shrug]: @7C1458
+    journal once 760: @7C13A0
+    end
+
+step 30             # from 1
+    if flag 338 ({F338})
+        Raven: @7C1380
+        Avatar [nod_c]: @7C1350
+        Raven: @7C132C
+    Raven [lecture]: @7C129C
+    Raven [nod]: @7C121C
+    Raven: @7C11AC
+    set flag 308 ({F308})
+    give Avatar book 5596 ({I5596}) text 169
+    journal once 321 ({F321}): @7C10D4
+    go 88
+
+step 79             # from 1
+    set flag 305 ({F305})
+    set flag 315 ({F315})
+    set flag 304 ({F304})
+    Raven [worry]: @7C10C4
+    reply [accuse] @7C1064 -> 63
+    reply [shrug] @7C10A8 -> 65
+    ask
+
+step 64             # started by the game
+    Raven: @7C1018
+    reply @7C0E84 -> 66
+    reply [shrug] @7C0FA0 -> 69
+    reply [nod] @7C0FF4 -> 68
+    ask
+
+step 68             # from 64
+    go 80
+
+step 69             # from 64
+    go 65
+
+step 63             # from 79
+    Raven [sigh]: @7C0F48
+    journal once 644: @7C0F00
+    reply @7C0E84 -> 66
+    reply [shrug] @7C0EB0 -> 70
+    reply [negate_a] @7C0EDC -> 71
+    ask
+
+step 65             # from 69, 79
+    Raven: @7C0E64
+    Avatar [anger]: @7C0DFC
+    Raven [plead]: @7C0DC4
+    reply @7C0E84 -> 66
+    reply @7C0EB0 -> 70
+    reply [negate_a] @7C0EDC -> 71
+    ask
+
+step 71             # from 63, 65
+    Raven [nod]: @7C0D48
+    Avatar: @7C0D1C
+    Raven [nod_a]: @7C0CA8
+    go 73
+
+step 70             # from 63, 65
+    Raven [lecture]: @7C0C04
+    Raven: @7C0BD8
+    journal once 645: @7C0B30
+    reply @7C0E84 -> 66
+    reply [anger] @7C0AF4 -> 73
+    reply [negate_a] @7C0B18 -> 74
+    ask
+
+step 74             # from 70
+    go 73
+
+step 66             # from 63, 64, 65, 70
+    Raven [sigh]: @7C0AC8
+    go 73
+
+step 76             # started by the game
+    Raven [shrug]: @7C0A80
+    set flag 344 ({F344})
+    set flag 522
+    end
+
+step 75             # started by the game
+    Raven [nod]: @7C09F0
+    Avatar: @7C0D1C
+    Raven [nod_a]: @7C0CA8
+    Avatar [nod_c]: @7C09E8
+    Raven [worry]: @7C0968
+    reply [negate_a] @7C090C -> 72
+    reply [nod] @7C0950 -> 80
+    ask
+
+step 73             # from 66, 70, 71, 74
+    Raven: @7C08D0
+    Raven: @7C08A8
+    gesture Raven take
+    gesture Avatar give
+    special function 13 0
+    reply [insist_a] @7C083C -> 81
+    reply [nod_c] @7C0880 -> 77
+    ask
+
+step 81             # from 73, 78
+    Raven: @7C07C4
+    Raven: @7C0750
+    Raven: @7C0714
+    journal once 646: @7C06A0
+    set flag 344 ({F344})
+    set flag 522
+    end
+
+step 78             # from 1
+    Raven: @7C0674
+    reply [nod] @7C061C -> 81
+    reply [nod] @7C0648 -> 80
+    ask
+
+step 72             # from 75
+    Raven [sigh]: @7C05AC
+    Raven [shrug]: @7C0714
+    set flag 344 ({F344})
+    set flag 522
+    journal once 646: @7C06A0
+    end
+
+step 77             # from 73
+    Raven: @7C053C
+    Avatar: @7C0D1C
+    Raven [nod_a]: @7C0CA8
+    Avatar [nod_c]: @7C09E8
+    Raven [worry]: @7C0968
+    reply [negate_a] @7C090C -> 11
+    reply [nod] @7C0950 -> 80
+    ask
+
+step 80             # from 68, 75, 77, 78
+    Raven [nod]: @7C04CC
+    Avatar [lecture]: @7C0460
+    Raven [nod_c]: @7C03B4
+    Raven [shrug]: @7C0328
+    journal once 647: @7C02A8
+    clear flag 344 ({F344})
+    set flag 522
+    go 88
+
+step 53             # from 1
+    if not Avatar has item 5449 ({I5449})
+        Raven: @7C0260
+        Avatar [nod]: @7C0258
+        Raven [shrug]: @7C01F0
+        Avatar [sarcasm]: @7C01B4
+        Raven: @7C019C
+        journal once 648: @7C0168
+        end
+    Raven [nod_c]: @7C307C
+    Avatar [nod]: @7C3068
+    journal once 12 ({F12}): @7C0104
+    go 93
+
+step 134            # from 1
+    Raven: @7C00D4
+    Avatar: @7C00B8
+    Raven: @7C008C
+    Avatar [nod]: @7C0070
+    Raven: @7C0058
+    reply [nod_a] @7C002C -> 119
+    reply [nod_b] @7C0040 -> 120
+    reply [negate_a] @7C4904 -> 88
+    ask
+
+step 52             # from 1
+    Avatar [nod_c]: @7BFFA4
+    Raven [laugh]: @7BFF38
+    reply [nod_c] @7BFEC8 -> 99
+    reply [nod] @7BFEFC -> 103
+    reply [shrug] @7BFF20 -> 111
+    ask
+
+step 103            # from 52, 111
+    Raven: @7BFE40
+    Raven [nod]: @7BFE04
+    reply [nod_c] @7BFEC8 -> 99
+    reply [shrug] @7BFF20 -> 111
+    ask
+
+step 111            # from 52, 103
+    Raven [shrug]: @7BFD94
+    Raven [lecture]: @7BFCDC
+    journal once 346 ({F346}): @7BFC38
+    reply [nod_c] @7BFEC8 -> 99
+    reply [nod] @7BFEFC -> 103
+    ask
+
+step 99             # from 52, 103, 111
+    Raven [insist_a]: @7BFB9C
+    Avatar [insist_b]: @7BFB0C
+    Raven [nod_c]: @7BFAEC
+    Avatar [nod]: @7BFA90
+    Raven [admonish]: @7BFA54
+    Avatar [sigh]: @7BFA40
+    Raven: @7BF9E0
+    go 88
+
+step 54             # from 1
+    Raven: @7BF9B4
+    Avatar: @7BF9A0
+    Raven: @7BF98C
+    reply [worry] @7BF8F8 -> 56
+    reply [sigh] @7BF93C -> 57
+    reply @7BF964 -> 58
+    ask
+
+step 56             # from 54, 57, 60, 61, 62
+    Raven: @7BF8B8
+    Avatar [shrug]: @7BF854
+    Raven [nod]: @7BF7EC
+    Raven [insist_a]: @7BF75C
+    Raven: @7BF6F8
+    reply [sigh] @7BF93C -> 57
+    reply @7BF964 -> 58
+    reply [shrug] @7BF6D8 -> 59
+    ask
+
+step 57             # from 54, 56, 61
+    Raven: @7BF6B0
+    Avatar: @7BF694
+    Avatar [sigh]: @7BF5D8
+    Raven [negate_a]: @7BF57C
+    reply [worry] @7BF50C -> 56
+    reply [nod_c] @7BF550 -> 60
+    reply @7BF964 -> 58
+    ask
+
+step 60             # from 57
+    Raven: @7BF4C8
+    if flag 346 ({F346})
+        Avatar: @7BF49C
+        Raven [nod]: @7BF470
+    else
+        Avatar: @7BF448
+        Raven [nod_c]: @7BF3F8
+    Avatar: @7BF3D4
+    Raven: @7BF3A8
+    reply [nod] @7BF35C -> 62
+    reply [worry] @7BF50C -> 56
+    reply @7BF964 -> 58
+    ask
+
+step 62             # from 60
+    Raven: @7BF2E4
+    set flag 345 ({F345})
+    reply [worry] @7BF50C -> 56
+    reply @7BF964 -> 58
+    reply [nod] @7BF6D8 -> 59
+    ask
+
+step 58             # from 54, 56, 57, 60, 62
+    if flag 345 ({F345})
+        Raven: @7BF2B4
+    else
+        Raven: @7BF29C
+    Avatar: @7BF274
+    Raven [worry]: @7C2BE8
+    Avatar [first lecture]: @7BF238
+    go 61
+
+step 61             # from 58
+    Raven: @7BF21C
+    Avatar [negate_a]: @7BF1E4
+    Raven [shrug]: @7BF1A8
+    Avatar [sigh]: @7BF16C
+    Raven [insist_a]: @7BF0F8
+    reply [worry] @7BF8F8 -> 56
+    reply [sigh] @7BF93C -> 57
+    reply [nod] @7BF6D8 -> 59
+    ask
+
+step 59             # from 56, 61, 62
+    set flag 199 ({F199})
+    Raven: @7C307C
+    Avatar [nod]: @7C3068
+    go 90
+
+step 33             # from 1
+    Raven: @7BF07C
+    journal once 649: @7BF030
+    end
+
+step 45             # from 1, 46, 47
+    Raven [lecture]: @7BEFA4
+    journal once 650: @7BEF24
+    reply @7C4648 -> 48
+    reply @7C4668 -> 44
+    if not flag 323 ({F323})
+        reply [shrug] @7C45F4 -> 46
+    if not flag 324 ({F324})
+        reply [shrug] @7C45D0 -> 47
+    ask
+
+step 46             # from 1, 45, 47
+    Raven [shrug]: @7BEEBC
+    journal once 651: @7BEE58
+    reply @7C4648 -> 48
+    reply @7C4668 -> 44
+    if not flag 322 ({F322})
+        reply [nod_c] @7C4620 -> 45
+    if not flag 324 ({F324})
+        reply [nod_c] @7C45D0 -> 47
+    ask
+
+step 47             # from 1, 45, 46
+    Raven: @7BEDBC
+    journal once 652: @7BECF0
+    reply @7C4648 -> 48
+    reply [shrug] @7C4668 -> 44
+    if not flag 322 ({F322})
+        reply @7C4620 -> 45
+    if not flag 323 ({F323})
+        reply @7C45F4 -> 46
+    ask
+
+step 44             # from 1, 45, 46, 47
+    Raven: @7BECE4
+    go 88
+
+step 98             # from 1
+    Raven: @7BECCC
+    reply [worry] @7BEC60 -> 104
+    reply [negate_a] @7BEC98 -> 105
+    reply [sigh] @7BECC0 -> 106
+    ask
+
+step 106            # from 98
+    Raven [negate_a]: @7BEBE4
+    reply [worry] @7BEC60 -> 104
+    reply [insist_a] @7BEBB4 -> 107
+    ask
+
+step 107            # from 106
+    Raven [anger]: @7BEB18
+    end
+
+step 104            # from 98, 106
+    Raven: @7BEAE0
+    Avatar [nod]: @7BEAD4
+    if flag 351 ({F351})
+        Avatar [nod_c]: @7BEA7C
+        Raven: @7BEA74
+        Avatar: @7BEA24
+        Raven [shrug]: @7BEA08
+    Avatar [sigh]: @7BE9D0
+    Raven: @7BE9AC
+    Avatar [lecture]: @7BE90C
+    Raven: @7BE8EC
+    reply [shrug] @7BE884 -> 108
+    reply [insist_a] @7BE8B8 -> 109
+    reply [shrug] @7BE8D8 -> 110
+    ask
+
+step 110            # from 104
+    Raven [nod]: @7BE838
+    Avatar: @7BE81C
+    Raven: @7BE800
+    go 88
+
+step 108            # from 104
+    Raven [shrug]: @7BCE18
+    Avatar [negate_a]: @7BCDE8
+    Raven: @7BCDC4
+    Avatar: @7BE81C
+    Raven: @7BE800
+    go 88
+
+step 109            # from 104
+    Raven: @7BE800
+    go 88
+
+step 89             # from 88, 120, 127
+    if Avatar on moving ground
+        set value of flag 292 ({F292}) to 0
+        give interface back
+        run trigger 1 of Raven
+        end
+    end
+
+step 90             # from 4, 59, 88, 128
+    if Avatar on moving ground
+        set value of flag 292 ({F292}) to 1
+        give interface back
+        run trigger 1 of Raven
+        end
+    end
+
+step 91             # from 88, 129
+    if Avatar on moving ground
+        set value of flag 292 ({F292}) to 2
+        give interface back
+        run trigger 1 of Raven
+        end
+    end
+
+step 92             # from 88, 119
+    if Avatar on moving ground
+        set value of flag 292 ({F292}) to 3
+        give interface back
+        run trigger 1 of Raven
+        end
+    end
+
+step 93             # from 50, 53, 88
+    if Avatar on moving ground
+        set value of flag 292 ({F292}) to 4
+        give interface back
+        run trigger 1 of Raven
+        end
+    end
+
+step 94             # from 88
+    if Avatar on moving ground
+        set value of flag 292 ({F292}) to 5
+        give interface back
+        run trigger 1 of Raven
+        end
+    end
+
+step 95             # from 24, 88
+    if Avatar on moving ground
+        set value of flag 292 ({F292}) to 6
+        give interface back
+        run trigger 1 of Raven
+        end
+    end
+
+step 96             # from 88, 141
+    if Avatar on moving ground
+        set value of flag 292 ({F292}) to 7
+        give interface back
+        run trigger 1 of Raven
+        end
+    end
+
+step 112            # from 88
+    if Avatar on moving ground
+        set value of flag 292 ({F292}) to 8
+        give interface back
+        run trigger 1 of Raven
+        end
+    end
+
+step 88             # from 1, 21, 24, 25, 30, 44, 80, 84 ..
+    Raven [nod_c]: @7BE7E4
+    if not Raven in region 27
+        reply @7BE7D8 -> 89
+    if flag 303 ({F303}) and not Raven in region 23
+        reply @7BE7C4 -> 90
+    if flag 304 ({F304}) and not Raven in region 30
+        reply @7BE7B8 -> 91
+    if flag 305 ({F305}) and not Raven in region 38
+        reply @7BE7B0 -> 92
+    if flag 306 ({F306}) and not Raven in region 29
+        reply @7BE7A8 -> 93
+    if flag 321 ({F321}) and not Raven in region 28
+        reply @7BE79C -> 94
+    if flag 308 ({F308}) and not Raven in region 31
+        reply @7BE790 -> 95
+    if flag 309 ({F309}) and not Raven in region 32
+        reply @7BE784 -> 96
+    if flag 310 ({F310}) and not Raven in region 33
+        reply @7BE770 -> 112
+    reply @7BE74C -> 49
+    ask
+
+step 101            # started by the game
+    Raven [worry]: @7BE71C
+    Avatar: @7BE700
+    Raven [shrug]: @7BE660
+    end
+
+step 102            # started by the game
+    run trigger 1 of Raven
+    end
+
+step 113            # from 1
+    Raven: @7BE60C
+    give Avatar item 5783 ({I5783}) quality 40
+    Avatar [negate_a]: @7BE5F4
+    Raven: @7BE59C
+    Avatar [nod_c]: @7BE580
+    Raven [nod]: @7BE51C
+    Raven [insist_a]: @7BE4B4
+    Raven: @7BE458
+    reply [nod] @7BE3E4 -> 121
+    reply [shrug] @7BE418 -> 122
+    reply [wave] @7BE440 -> 123
+    ask
+
+step 121            # from 113
+    Raven: @7BE3A0
+    Raven [nod_c]: @7BE340
+    Avatar: @7BE330
+    Raven [nod]: @7BE31C
+    journal once 653: @7BE208
+    end
+
+step 122            # from 113
+    Raven: @7BE2B4
+    Raven [nod_c]: @7BE340
+    Avatar: @7BE330
+    Raven [nod]: @7BE31C
+    journal once 653: @7BE208
+    end
+
+step 123            # from 113
+    Raven: @7BE25C
+    Raven [nod_c]: @7BE340
+    Avatar: @7BE330
+    Raven [nod]: @7BE31C
+    journal once 653: @7BE208
+    end
+
+step 116            # started by the game
+    Raven: @7C49A0
+    Avatar [nod_c]: @7C4960
+    Raven [nod]: @7C4930
+    end
+
+step 117            # from 28
+    if not flag 373 ({F373})
+        if not Avatar has item 4885 ({I4885})
+            if not Avatar has item 5496 ({I5496})
+                Raven: @7BE1B4
+            else
+                Raven: @7BE16C
+        else if not Avatar has item 5496 ({I5496})
+            Raven: @7BE124
+        else
+            Raven: @7BE0F4
+    else if not Avatar has item 4885 ({I4885})
+        if not Avatar has item 5496 ({I5496})
+            Raven: @7BE0B4
+        else
+            Raven: @7BE084
+    else if not Avatar has item 5496 ({I5496})
+        Raven: @7BE054
+    Raven: @7BE028
+    Avatar: @7BE008
+    end
+
+step 118            # from 28
+    Raven: @7BDFDC
+    end
+
+step 119            # from 134
+    Raven: @7BDFA0
+    go 92
+
+step 120            # from 134
+    Raven: @7BDF20
+    go 89
+
+step 124            # from 1
+    Raven: @7BDED8
+    reply [nod] @7BDE68 -> 125
+    reply [nod_a] @7BDE98 -> 126
+    ask
+
+step 125            # from 124
+    Raven [nod_b]: @7BDE2C
+    end
+
+step 126            # from 124
+    Raven [shrug]: @7BDDA0
+    Raven: @7BDD84
+    journal once 654: @7BDD30
+    reply @7BDCC4 -> 127
+    reply [nod_a] @7BDCD8 -> 128
+    reply [nod_b] @7BDCF4 -> 129
+    reply [nod_c] @7BDD0C -> 130
+    ask
+
+step 127            # from 126
+    Raven: @7BDCB0
+    go 89
+
+step 128            # from 126
+    Raven: @7BDC7C
+    go 90
+
+step 129            # from 126
+    Raven: @7BDC5C
+    Avatar: @7BDC50
+    Raven: @7BDC3C
+    go 91
+
+step 130            # from 126
+    Raven: @7BDBF8
+    end
+
+step 115            # from 1
+    Raven: @7BDBD4
+    reply [nod] @7BDB24 -> 131
+    reply [insist_a] @7BDB74 -> 132
+    reply [shrug] @7BDBB4 -> 132
+    ask
+
+step 131            # from 115
+    Raven: @7BDB04
+    end
+
+step 132            # from 115
+    Raven: @7BDA94
+    end
+
+step 114            # from 1
+    Raven: @7BDA14
+    end
+
+step 133            # started by the game
+    Raven: @7C45AC
+    Avatar [shrug]: @7C4588
+    Raven [nod]: @7C4520
+    end
+
+step 135            # from 1
+    set flag 309 ({F309})
+    Raven: @7BD9E0
+    reply @7C4904 -> 88
+    reply [nod_c] @7BD92C -> 138
+    reply [insist_a] @7BD95C -> 139
+    reply [shrug] @7BD990 -> 140
+    ask
+
+step 138            # from 135
+    if flag 475 ({F475})
+        Raven [negate_a]: @7BD8D0
+    else
+        Raven: @7BD884
+        set flag 475 ({F475})
+        Raven: @7BD868
+        if flag 338 ({F338})
+            Avatar: @7BD834
+        else
+            Avatar: @7BD808
+        Raven: @7BD7BC
+    reply @7C4904 -> 88
+    reply [insist_a] @7BD95C -> 139
+    reply [shrug] @7BD770 -> 140
+    ask
+
+step 139            # from 135, 138
+    Raven [nod_c]: @7BD744
+    Avatar: @7C2BE8
+    Raven [shrug]: @7BD6E8
+    Raven [lecture]: @7BD660
+    journal once 655: @7BD5C0
+    reply @7C4904 -> 88
+    reply @7C3068 -> 141
+    reply [shrug] @7BD990 -> 140
+    ask
+
+step 140            # from 135, 138, 139
+    Raven: @7BD5A4
+    end
+
+step 141            # from 139
+    Raven: @7BD588
+    go 96
+
+step 137            # from 1
+    Raven [sigh]: @7BD548
+    Avatar [nod_c]: @7BD514
+    Raven [insist_a]: @7BD4A4
+    Raven [lecture]: @7BD414
+    Raven [sigh]: @7BD37C
+    Raven [worry]: @7BD2F4
+    Avatar: @7BD2E4
+    Raven [negate_a]: @7BD274
+    Raven: @7BD234
+    journal once 311 ({F311}): @7BD18C
+    reply [worry] @7BD160 -> 142
+    reply [nod_a] @7BD170 -> 143
+    reply [nod_c] @7BD180 -> 144
+    ask
+
+step 142            # from 137
+    Raven: @7BD14C
+    end
+
+step 143            # from 137
+    Raven [negate_a]: @7BD110
+    end
+
+step 144            # from 137
+    Raven: @7BD0F4
+    end
+
+step 136            # from 1
+    Raven: @7BD0A4
+    reply [insist_a] @7BD034 -> 145
+    reply [nod] @7BD054 -> 146
+    reply @7BD074 -> 147
+    ask
+
+step 145            # from 136
+    Raven [negate_a]: @7BCFC8
+    Avatar: @7BCFA4
+    Raven: @7BCF68
+    end
+
+step 146            # from 136
+    Raven: @7BCF30
+    Avatar [nod]: @7BCF1C
+    Raven: @7BCF00
+    end
+
+step 147            # from 136
+    Raven: @7BCED0
+    Avatar [nod]: @7BCEBC
+    Raven: @7BCEA0
+    end
+
+step 148            # started by the game
+    Raven: @7BCE58
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 32, 48, 49, 105, 149# from 1, 45, 46, 47, 88, 98
+    end

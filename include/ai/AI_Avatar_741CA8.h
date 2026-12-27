@@ -1,0 +1,415 @@
+#ifndef CLASS_00741CA8_H
+#define CLASS_00741CA8_H
+#include "ai/ver_ai.h"
+/* AI_Avatar: derived from GoblinGrunt (ctor 0x4B7880) derived from AIBase (0x214 B). vftable 0x741CA8. */
+struct Rec12 { int a, b, id; };
+extern Rec12 *g_Recs;
+struct ElemSlot {
+    int v;
+    void Release(int);
+    void AddReference(int);
+    ElemSlot() { v = 0; }
+#ifdef SLOT_COPY_EXT
+    ElemSlot(const ElemSlot &o);
+#else
+    ElemSlot(const ElemSlot &o) { v = o.v; AddReference(o.v); }
+#endif
+    ~ElemSlot() { Release(v); v = 0; }
+};
+struct V3 { int x, y, z; V3() {} V3(const V3 &); V3 &operator=(const V3 &); };
+struct AnimCtl { void StopAnimation(int a, int b); void ChangeEventMask(int a, int b, int c); };
+struct NpcMgr { void ReleaseTarget(int a); void ApplyEnvironmentDamage(int a, int b, V3 c, int d, int e, int f); };
+extern NpcMgr *g_Npc;
+struct Obj2 { void Play(const char *, int, int); };
+struct Actor {                   /* object at this+0xc */
+    char _00[0x28]; int m28; char _2c[8]; unsigned short m34; char _36[0x12];
+    unsigned int m48; char _4c[0x5c]; int ma8; char _ac[0x18]; unsigned int mc4;
+    void DecreaseMaxMana(int);
+    Obj2 *Find();
+};
+struct P16 { int w[4]; P16(const P16 &); };
+struct Glob { char _[0x1c]; char flag; };
+extern Glob *g_Glob;
+int * __fastcall WeaponClass_GetAttackAnim(int a, int b);
+extern int g_X991040;
+struct Arg { char _00[0x20]; int idx; };
+struct Rec16 { int a; unsigned short id; char _6[10]; };
+extern Rec16 *g_Recs16;
+struct AnimObj {
+    virtual void a000();
+    virtual void a004();
+    virtual void a008();
+    virtual void a00C();
+    virtual void a010();
+    virtual void a014();
+    virtual void a018();
+    virtual void a01C();
+    virtual void a020();
+    virtual void a024();
+    virtual void a028();
+    virtual void a02C();
+    virtual void a030();
+    virtual void a034();
+    virtual void a038();
+    virtual void a03C();
+    virtual void a040();
+    virtual void a044();
+    virtual void a048();
+    virtual void a04C();
+    virtual void a050();
+    virtual void a054();
+    virtual void a058();
+    virtual void a05C();
+    virtual void a060();
+    virtual void a064();
+    virtual void a068();
+    virtual void a06C();
+    virtual void a070();
+    virtual void a074();
+    virtual void a078();
+    virtual void a07C();
+    virtual void a080();
+    virtual void a084();
+    virtual void a088();
+    virtual void a08C();
+    virtual void a090();
+    virtual void a094();
+    virtual void a098();
+    virtual void a09C();
+    virtual void a0A0();
+    virtual void a0A4();
+    virtual void a0A8();
+    virtual void a0AC();
+    virtual void a0B0();
+    virtual void a0B4();
+    virtual void a0B8();
+    virtual void a0BC();
+    virtual void a0C0();
+    virtual void a0C4();
+    virtual void a0C8();
+    virtual void a0CC();
+    virtual void a0D0();
+    virtual void a0D4();
+    virtual void a0D8();
+    virtual void a0DC();
+    virtual void a0E0();
+    virtual void a0E4();
+    virtual void a0E8();
+    virtual void a0EC();
+    virtual void a0F0();
+    virtual void a0F4();
+    virtual void a0F8();
+    virtual void a0FC();
+    virtual void a100();
+    virtual void vf104();
+    virtual void a108();
+    virtual void a10C();
+    virtual void a110();
+    virtual void a114();
+    virtual void a118();
+    virtual void a11C();
+    virtual void a120();
+    virtual void a124();
+    virtual void a128();
+    virtual void a12C();
+    virtual void a130();
+    virtual void a134();
+    virtual void a138();
+    virtual void a13C();
+    virtual void a140();
+    virtual void a144();
+    virtual void a148();
+    virtual void a14C();
+    virtual void a150();
+    virtual void a154();
+    virtual void a158();
+    virtual void a15C();
+    virtual void a160();
+    virtual void a164();
+    virtual void a168();
+    virtual void a16C();
+    virtual void a170();
+    virtual void a174();
+    virtual void a178();
+    virtual void a17C();
+    virtual void a180();
+    virtual void a184();
+    virtual void a188();
+    virtual void a18C();
+    virtual void a190();
+    virtual void a194();
+    virtual void a198();
+    virtual void a19C();
+    virtual void a1A0();
+    virtual void vf1A4(int a);
+    virtual void a1A8();
+    virtual void a1AC();
+    virtual void a1B0();
+    virtual void a1B4();
+    virtual void a1B8();
+    virtual void a1BC();
+    virtual void a1C0();
+    virtual void a1C4();
+    virtual void a1C8();
+    virtual void a1CC();
+    virtual void a1D0();
+    virtual void a1D4();
+    virtual void vf1D8(int a);
+};
+struct Ref248 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void rel(); };
+class AIBase;
+class AIBase {
+public:
+    AIBase(int);
+    virtual ~AIBase();
+    virtual void vf004() = 0;
+    virtual void vf008() = 0;
+    virtual void vf00C() = 0;
+    virtual void vf010() = 0;
+    virtual void vf014() = 0;
+    virtual void vf018() = 0;
+    virtual void vf01C() = 0;
+    virtual void vf020() = 0;
+    virtual void vf024() = 0;
+    virtual void vf028(int a,int b,int c,int d,int e,int f) = 0;
+    virtual void vf02C() = 0;
+    virtual void vf030() = 0;
+    virtual void vf034() = 0;
+    virtual void OnHitLanded(P16 p,AIBase *a4,int a5,int a6,int a7,int a8) = 0;
+    virtual void OnAttackBlocked(P16 p,int a4,int a5) = 0;
+    virtual void vf040() = 0;
+    virtual void vf044() = 0;
+    virtual void OnUsed() = 0;
+    virtual void vf04C() = 0;
+    virtual void vf050() = 0;
+    virtual void vf054() = 0;
+    virtual void vf058() = 0;
+    virtual void vf05C() = 0;
+    virtual void OnKill() = 0;
+    virtual void vf064() = 0;
+    virtual void vf068() = 0;
+    virtual void vf06C() = 0;
+    virtual void vf070() = 0;
+    virtual void vf074() = 0;
+    virtual void vf078() = 0;
+    virtual void vf07C() = 0;
+    virtual void vf080() = 0;
+    virtual void vf084() = 0;
+    virtual void vf088() = 0;
+    virtual void vf08C() = 0;
+    virtual void vf090() = 0;
+    virtual bool vf094() = 0;
+    virtual bool vf098() = 0;
+    virtual bool vf09C() = 0;
+    virtual void vf0A0() = 0;
+    virtual bool IsIdle() = 0;
+    virtual void vf0A8() = 0;
+    virtual bool vf0AC() = 0;
+    virtual void OnAnimEvent(int a,int b) = 0;
+    virtual void OnAnimLoop(int a,int b) = 0;
+    virtual void OnAnimEnd() = 0;
+    virtual void vf0BC() = 0;
+    virtual void vf0C0() = 0;
+    virtual void vf0C4() = 0;
+    virtual void OnSpellFinished(int a,int b) = 0;
+    virtual void vf0CC() = 0;
+    virtual void vf0D0() = 0;
+    virtual void vf0D4() = 0;
+    virtual void vf0D8() = 0;
+    virtual void vf0DC() = 0;
+    virtual void Load() = 0;
+    virtual void Init() = 0;
+    virtual void vf0E8() = 0;
+    virtual void vf0EC() = 0;
+    virtual void vf0F0() = 0;
+    virtual void vf0F4() = 0;
+    virtual void vf0F8() = 0;
+    virtual void vf0FC() = 0;
+    virtual void vf100() = 0;
+    virtual void vf104() = 0;
+    virtual void vf108() = 0;
+    virtual void vf10C() = 0;
+    virtual void vf110() = 0;
+    virtual void vf114() = 0;
+    virtual void vf118() = 0;
+    virtual void vf11C() = 0;
+    virtual void vf120() = 0;
+    virtual void vf124() = 0;
+    virtual void vf128() = 0;
+    virtual void vf12C() = 0;
+    virtual void vf130() = 0;
+    virtual void vf134() = 0;
+    virtual void vf138() = 0;
+    virtual void vf13C() = 0;
+    virtual void vf140() = 0;
+    virtual void vf144() = 0;
+    virtual void vf148() = 0;
+    virtual void vf14C() = 0;
+    virtual void Update() = 0;
+    virtual void vf154() = 0;
+    virtual void vf158() = 0;
+    virtual int vf15C(Arg *a) = 0;
+    virtual void vf160() = 0;
+    virtual void vf164() = 0;
+    virtual void vf168() = 0;
+    virtual void vf16C() = 0;
+    virtual void SetState() = 0;
+#if U9_VER < 107
+    virtual void onHit105_93();   // 1.05: OnHit of the derived class is a new slot here
+#endif
+    virtual bool vf174() = 0;
+    virtual bool vf178() = 0;
+    virtual void vf17C() = 0;
+    virtual void vf180() = 0;
+    virtual void Hover() = 0;
+    virtual void vf188() = 0;
+    virtual void vf18C() = 0;
+    virtual void vf190() = 0;
+    virtual void Phase() = 0;
+    virtual void vf198() = 0;
+    virtual void vf19C(float a) = 0;
+    virtual void vf1A0(float a) = 0;
+    virtual void vf1A4() = 0;
+    virtual void vf1A8() = 0;
+    virtual void vf1AC() = 0;
+    virtual void vf1B0() = 0;
+    virtual void vf1B4() = 0;
+    virtual void vf1B8() = 0;
+    virtual void vf1BC() = 0;
+    virtual void vf1C0() = 0;
+    virtual void vf1C4() = 0;
+    virtual void vf1C8() = 0;
+    virtual void vf1CC() = 0;
+    virtual void vf1D0() = 0;
+    virtual void vf1D4() = 0;
+    virtual void vf1D8() = 0;
+    virtual void SelectSpell(int a,int b) = 0;
+    virtual void CancelSpell() = 0;
+    virtual void ReleaseAttack() = 0;
+    virtual void ClearMoveState() = 0;
+    virtual void RetractAttack() = 0;
+    virtual unsigned short GetDamageBonus() = 0;
+    virtual void vf1F4() = 0;
+    virtual void vf1F8() = 0;
+    virtual void vf1FC() = 0;
+    virtual bool vf200() = 0;
+    virtual void vf204() = 0;
+    virtual bool vf208() = 0;
+    virtual bool vf20C() = 0;
+    virtual void vf210() = 0;
+    virtual void vf214(int a,V3 b,int c,int d) = 0;
+    virtual void vf218() = 0;
+    virtual void vf21C() = 0;
+    int IsTouchingNpc(Arg *a);
+    void Init_43CB00();
+    char _04[8];
+    Actor *m_0c;
+    AnimCtl *m_10;
+    AnimObj *m_14;
+    ElemSlot m_18;
+    char _1c[0x24 - 0x1c];
+    int m_24;
+    int m_28;
+    char _2c[0x34 - 0x2c];
+    int m_34;
+    int m_38;
+    char _3c[4];
+    int m_40;
+    char _44[0x214 - 0x44];
+};
+class GoblinGrunt : public AIBase {
+public:
+    int m_214;
+    int *m_218;
+    int m_21c;
+    int m_220;
+    int m_224;
+    int m_228;
+    float m_22c;
+    int m_230;
+    char m_234;
+    char _235[3];
+    int m_238;
+    GoblinGrunt(int);
+    virtual ~GoblinGrunt();
+    bool IsIdle();
+    void OnHit(int,int,int,int,int HIT6(int));
+#if U9_VER < 107
+    void OnHit(int, int, int, int, int, int);   // no code in 1.05; the placeholder files define it
+#endif
+    void OnHitLanded_4BA9E0(P16,AIBase *,int,int,int,int);
+    void OnAttackBlocked(P16,int,int);
+    void OnAnimLoop(int,int);
+    void OnAnimEvent(int,int);
+    void PlayAttackVoice();
+};
+struct Inner25c { char _[0xc]; float f; void Assign(char *p); Inner25c(char *p) { Assign(p); f = 1.0f; } };
+struct S258 {                    /* 0x6c bytes at this+0x258, zeroed by rep stos */
+    int a;
+    Inner25c in;
+    int h;                       /* +0x14: an ElemSlot-style handle (released manually) */
+    char _18[0x2ac - 0x270];
+    int m_2ac;
+    V3 m_2b0;
+    int m_2bc;
+    int m_2c0;
+    S258(char *p) : in(p) { h = 0; }
+#ifdef DTOR_BUILD
+    ~S258() { ElemSlot *p = (ElemSlot *)&h; p->Release(p->v); p->v = 0; }
+#endif
+};
+class AI_Avatar : public GoblinGrunt {
+public:
+#if U9_VER >= 105
+    ElemSlot m_23c;
+#endif
+    int m_240;
+    int m_244;
+    Ref248 *m_248;
+#if U9_VER < 105
+    ElemSlot m_23c;
+#endif
+    unsigned short m_24c;
+    char m_24e;
+    char m_24f;
+    int m_250;
+    char m_254;
+    char _255[3];
+    S258 m_258;
+    int m_2c4;
+    int m_2c8;
+    int m_2cc;
+    AI_Avatar(int a);
+#ifdef DTOR_BUILD
+    virtual ~AI_Avatar();
+#endif
+    void PickSpellTarget(int);
+    void Update_417150();
+#ifndef CTOR_BUILD
+    virtual void vf028(int a,int b,int c,int d,int e HIT6(int f));
+    virtual void OnHitLanded(P16 p,AIBase *a4,int a5,int a6,int a7,int a8);
+    virtual void OnAttackBlocked(P16 p,int a4,int a5);
+    virtual void OnKill();
+    virtual bool IsIdle();
+    virtual void OnAnimEvent(int a,int b);
+    virtual void OnAnimLoop(int a,int b);
+    virtual void OnSpellFinished(int a,int b);
+    virtual void Init();
+    virtual int vf15C(Arg *a);
+    virtual void vf17C();
+    virtual void vf1D0();
+    virtual void vf1D4();
+    virtual void SelectSpell(int a,int b);
+    virtual void CancelSpell();
+    virtual void ReleaseAttack();
+    virtual void ClearMoveState();
+    virtual void RetractAttack();
+    virtual unsigned short GetDamageBonus();
+    virtual bool vf208();
+    virtual bool vf20C();
+    virtual void vf210();
+    virtual void vf214(int a,V3 b,int c,int d);
+    virtual void vf21C();
+#endif
+};
+#endif

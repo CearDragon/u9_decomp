@@ -1,0 +1,124 @@
+# conversation of ShaminoVoice as a state machine with 12 states; sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation ShaminoVoice
+program 671DD0
+person ShaminoVoice = 239
+
+step 5, 100         # started by the game
+    set flag 258 ({F258})
+    ShaminoVoice: @7BA458
+    Avatar: @7BA43C
+    ShaminoVoice: @7BA39C
+    ShaminoVoice: @7BA2F8
+    ShaminoVoice: @7BA2BC
+    ShaminoVoice: @7BA228
+    ShaminoVoice: @7BA1D8
+    ShaminoVoice: @7BA138
+    ShaminoVoice: @7BA0B4
+    ShaminoVoice: @7BA068
+    ShaminoVoice: @7B9FD4
+    Avatar: @7B9FA0
+    ShaminoVoice: @7B9F78
+    journal: @7B9D90
+    end
+
+step 6, 101         # started by the game
+    set flag 259 ({F259})
+    ShaminoVoice: @7B9D6C
+    Avatar: @7B9D20
+    ShaminoVoice: @7B9CB4
+    ShaminoVoice: @7B9C58
+    ShaminoVoice: @7B9C18
+    Avatar: @7B9C00
+    ShaminoVoice: @7B9B48
+    ShaminoVoice: @7B9A90
+    journal: @7B9934
+    end
+
+step 7, 102         # from 104
+    set flag 260 ({F260})
+    ShaminoVoice: @7B98FC
+    Avatar: @7B98E0
+    ShaminoVoice: @7B986C
+    ShaminoVoice: @7B97F0
+    ShaminoVoice: @7B9784
+    ShaminoVoice: @7B9708
+    ShaminoVoice: @7B96BC
+    journal: @7B9594
+    end
+
+step 4, 103         # from 104
+    if Avatar has item 1678 ({I1678}) and Avatar has item 1646 ({I1646}) and Avatar has item 3128 ({I3128})
+        go 8
+    ShaminoVoice: @7B9504
+    ShaminoVoice: @7B949C
+    journal once 658: @7B9414
+    end
+
+step 8              # from 4
+    ShaminoVoice: @7B93A0
+    ShaminoVoice: @7B9364
+    Avatar: @7B9348
+    ShaminoVoice: @7B92C8
+    ShaminoVoice: @7B9274
+    ShaminoVoice: @7B9224
+    ShaminoVoice: @7B9180
+    ShaminoVoice: @7B9128
+    teach Avatar spell 42
+    journal once 659: @7B8FA0
+    end
+
+step 104            # started by the game
+    if not flag 258 ({F258})
+        go 9
+    if not flag 259 ({F259})
+        go 10
+    if flag 260 ({F260})
+        go 103
+    go 102
+
+step 9              # from 104
+    ShaminoVoice: @7BA458
+    Avatar: @7BA43C
+    ShaminoVoice: @7BA39C
+    ShaminoVoice: @7BA2F8
+    ShaminoVoice: @7BA2BC
+    ShaminoVoice: @7BA228
+    ShaminoVoice: @7BA1D8
+    ShaminoVoice: @7BA138
+    ShaminoVoice: @7BA0B4
+    ShaminoVoice: @7BA068
+    ShaminoVoice: @7B9C58
+    ShaminoVoice: @7B9C18
+    Avatar: @7B9C00
+    ShaminoVoice: @7B9B48
+    ShaminoVoice: @7B986C
+    ShaminoVoice: @7B97F0
+    ShaminoVoice: @7B9784
+    ShaminoVoice: @7B9708
+    ShaminoVoice: @7B9A90
+    journal: @7B9D90
+    journal: @7B9934
+    journal: @7B9594
+    set flag 258 ({F258})
+    set flag 259 ({F259})
+    set flag 260 ({F260})
+    end
+
+step 10             # from 104
+    ShaminoVoice: @7B9D6C
+    Avatar: @7B9D20
+    ShaminoVoice: @7B9CB4
+    ShaminoVoice: @7B9C58
+    ShaminoVoice: @7B9C18
+    Avatar: @7B9C00
+    ShaminoVoice: @7B9B48
+    ShaminoVoice: @7B986C
+    ShaminoVoice: @7B97F0
+    ShaminoVoice: @7B9784
+    ShaminoVoice: @7B9708
+    ShaminoVoice: @7B9A90
+    journal: @7B9934
+    journal: @7B9594
+    set flag 259 ({F259})
+    set flag 260 ({F260})
+    end

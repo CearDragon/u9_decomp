@@ -1,0 +1,110 @@
+# conversation of Bailey as a state machine with 13 states; trades, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Bailey
+program 7073D0
+person Bailey = 284
+
+step 100            # started by the game
+    Bailey aside [greet]: @7C7FF8
+    end
+
+step 1              # spoken to
+    if this is region 16
+        if flag 415 ({F415})
+            go 14
+        go 4
+    if this is region 4 and not flag 27 ({F27})
+        set flag 27 ({F27})
+        go 7
+    go 8
+
+step 4              # from 1
+    Bailey [greet]: @82CB1C
+    reply [negate_a] @82CAFC -> 6
+    if something to sell for list 197
+        reply @7B1AE4 -> 9
+    reply [shrug] @7ED52C -> 10
+    if not flag 399 ({F399})
+        reply [apology] @82CAE4 -> 11
+    ask
+
+step 14             # from 1
+    Bailey [greet]: @82CB1C
+    reply [negate_a] @82CAFC -> 6
+    if something to sell for list 197
+        reply @7B1AE4 -> 9
+    reply [shrug] @82CAC4 -> 5
+    if not flag 399 ({F399})
+        reply [apology] @82CAE4 -> 13
+    ask
+
+step 11             # from 4
+    set flag 399 ({F399})
+    Bailey [nod_c]: @82CA6C
+    gesture Bailey nod after 4000
+    Bailey [conspire]: @82CA10
+    reply [negate_a] @82CAFC -> 6
+    if something to sell for list 197
+        reply @7B1AE4 -> 9
+    reply [shrug] @7ED52C -> 10
+    ask
+
+step 13             # from 10, 12, 14
+    set flag 399 ({F399})
+    Bailey [nod_c]: @82CA6C
+    gesture Bailey nod after 4000
+    Bailey [conspire]: @82CA10
+    reply [negate_a] @82CAFC -> 6
+    if something to sell for list 197
+        reply @7B1AE4 -> 9
+    reply [shrug] @82CAC4 -> 5
+    ask
+
+step 10             # from 4, 11
+    set flag 415 ({F415})
+    Bailey [gusto]: @82C9C4
+    Bailey [boast]: @82C980
+    reply [negate_a] @82CAFC -> 6
+    if something to sell for list 197
+        reply @7B1AE4 -> 9
+    reply [shrug] @82CAC4 -> 5
+    if not flag 399 ({F399})
+        reply [apology] @82CAE4 -> 13
+    ask
+
+step 12             # from 5, 9
+    Bailey [greet]: @81ECA8
+    reply [negate_a] @82CAFC -> 6
+    if something to sell for list 197
+        reply @7B1AE4 -> 9
+    reply [shrug] @82CAC4 -> 5
+    if not flag 399 ({F399})
+        reply [apology] @82CAE4 -> 13
+    ask
+
+step 9              # from 4, 10, 11, 12, 13, 14
+    open selling list 197
+    go 12
+
+step 5              # from 10, 12, 13, 14
+    open buying list 196
+    go 12
+
+step 6              # from 4, 10, 11, 12, 13, 14
+    Bailey [wave]: @7C4924
+    end
+
+step 7              # from 1
+    Bailey [greet]: @82C8DC
+    gesture Bailey shrug after 4800
+    if rain
+        Bailey: @82C874
+        end
+    Bailey [wave]: @82C8D0
+    same as step 8
+
+step 8              # from 1, 7
+    Bailey [wave]: @82C890
+    if rain
+        Bailey: @82C874
+        end
+    end

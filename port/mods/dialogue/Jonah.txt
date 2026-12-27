@@ -1,0 +1,105 @@
+# conversation of Jonah as a state machine with 18 states; takes Gold, gives Ginwoo. Out of your own copy of the game: do not publish this file.
+conversation Jonah
+program 6DEC20
+person Jonah = 335
+
+step 2              # started by the game
+    Jonah aside [gusto]: @80E1A0
+    end
+
+step 1              # spoken to
+    if flag 164 ({F164})
+        go 17
+    go 18
+
+step 18             # from 1
+    Jonah [pleased]: @80E178
+    Jonah [conspire]: @80E10C
+    reply [negate_a] @80E0C4 -> 19
+    reply [negate_a] @80E0E0 -> 4
+    reply [nod] @80E0F8 -> 5
+    ask
+
+step 4              # from 18
+    Jonah [excited]: @80E0B8
+    Jonah [conspire]: @80E078
+    reply @80E0C4 -> 19
+    reply [negate_a] @80E034 -> 6
+    reply [nod_c] @80E060 -> 7
+    ask
+
+step 5, 7           # from 4, 18
+    go 16
+
+step 16             # from 5
+    Jonah [lecture]: @80DF38
+    gesture Jonah insist_a after 3000
+    reply @80E0C4 -> 19
+    reply [negate_a] @80DECC -> 9
+    reply [excited] @80DF00 -> 8
+    ask
+
+step 8              # from 16
+    Jonah [point]: @80DE6C
+    reply [cheer] @80DDFC -> 10
+    reply [anger] @80DE14 -> 12
+    reply [negate_a] @80DE38 -> 11
+    ask
+
+step 10             # from 8, 17
+    Jonah: @80DDB8
+    reply @80DD88 -> 14
+    reply [excited] @80DDA8 -> 13
+    ask
+
+step 13             # from 10
+    let number = Avatar amount of item 908 ({I908})
+    if number > 0
+        if number > 1
+            let number = number / 2
+        gesture Avatar take
+        gesture Jonah give
+        take from Avatar amount number of item 908 ({I908})
+        Jonah: @80DD68
+        gesture Jonah take
+        gesture Avatar give
+        give Avatar item 5602 ({I5602}) quality 0
+        end
+    Avatar: @80DD2C
+    Jonah: @80DCE0
+    end
+
+step 11             # from 8, 12
+    Jonah [excited]: @80DCA0
+    reply [negate_a] @80DD88 -> 14
+    reply [negate_a] @80DC88 -> 15
+    ask
+
+step 12             # from 8
+    Jonah [plead]: @80DC78
+    reply [insist_a] @80DC88 -> 15
+    reply [worry] @80DE38 -> 11
+    ask
+
+step 17             # from 1
+    Jonah [conspire]: @80DC00
+    go 10
+
+step 3              # started by the game
+    end
+
+step 6              # from 4
+    end
+
+step 9              # from 16
+    end
+
+step 14             # from 10, 11
+    end
+
+step 15             # from 11, 12
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 19             # from 4, 16, 18
+    end

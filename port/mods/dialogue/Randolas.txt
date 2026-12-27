@@ -1,0 +1,82 @@
+# conversation of Randolas as a state machine with 13 states; may fight, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Randolas
+program 6BF100
+person Randolas = 282
+
+step 100            # started by the game
+    if flag 740
+        go 5
+    go 6
+
+step 6              # from 100
+    Randolas [gusto]: @7F74EC
+    reply [worry] @7F74B4 -> 11
+    reply [insist_a] @7F74D4 -> 13
+    ask
+
+step 11             # from 6
+    Randolas [accuse]: @7F7488
+    Randolas [shrug]: @7F7410
+    Randolas [lecture]: @7F73A4
+    Randolas [insist_a]: @7F734C
+    Randolas: @7F72F8
+    journal once 673: @7F7264
+    reply [anger] @7F7218 -> 10
+    reply [shrug] @7F7244 -> 12
+    reply [insist_a] @7F74D4 -> 13
+    ask
+
+step 12             # from 11
+    Randolas: @7F71AC
+    Randolas [negate_a]: @7F714C
+    Randolas: @7F7128
+    reply [anger] @7F7218 -> 10
+    reply [insist_a] @7F74D4 -> 13
+    ask
+
+step 13             # from 6, 11, 12
+    Randolas [boast]: @7F7108
+    Avatar: @7F70FC
+    Randolas [lecture]: @7F707C
+    Randolas [insist_c]: @7F6FF8
+    Randolas [insist_b]: @7F6FD4
+    Randolas [nod]: @7F6F3C
+    Randolas [nod]: @7F6EC0
+    journal once 674: @7F6DBC
+    reply [negate_a] @7F6D70 -> 15
+    reply [nod] @7F6D98 -> 14
+    ask
+
+step 14             # from 13
+    go 7
+
+step 7              # from 14
+    run trigger 1 of Randolas
+    go 9
+
+step 9              # from 7
+    Randolas [proffer]: @7F6CE0
+    go 8
+
+step 8              # from 9
+    run trigger 2 of Randolas
+    end
+
+step 15             # from 13
+    Randolas [apology]: @7F6CB0
+    Randolas [gusto]: @7F6C4C
+    go 4
+
+step 4              # from 15
+    run trigger 1 of Randolas
+    go 5
+
+step 5              # from 4, 100
+    set flag 740
+    fight Randolas against Avatar
+    end
+
+step 10             # from 11, 12
+    set flag 740
+    fight Randolas against Avatar
+    end

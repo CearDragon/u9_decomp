@@ -1,0 +1,76 @@
+# conversation of Liselle as a state machine with 8 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Liselle
+program 6AA5A0
+person Liselle = 157
+
+step 1              # spoken to
+    if not flag 95 ({F95})
+        if not flag 432 ({F432})
+            go 4
+        Liselle [plead]: @7E9D6C
+        end
+    if not flag 93 ({F93})
+        Liselle [cry]: @7E9D5C
+        end
+    if not flag 123 ({F123})
+        Liselle: @7E9CD0
+        Liselle [sigh]: @7E9C90
+        end
+    end
+
+step 4              # from 1
+    Liselle [cringe]: @7E9C40
+    reply @7B3E24 -> 5
+    reply [introduce] @7E9C0C -> 6
+    reply @7C88E8 -> 7
+    ask
+
+step 6              # from 4, 7
+    set flag 432 ({F432})
+    Liselle [excited]: @7E9BA0
+    Liselle: @7E9B68
+    Liselle [plead]: @7E9AF0
+    reply @7B3E24 -> 5
+    reply [nod] @7E9A94 -> 8
+    reply [shrug] @7E9AB8 -> 9
+    if not flag 393 ({F393})
+        reply @7E9A6C -> 10
+    ask
+
+step 7              # from 4
+    Liselle: @7E9A28
+    set flag 393 ({F393})
+    reply @7B3E24 -> 5
+    reply [introduce] @7E99F4 -> 6
+    ask
+
+step 10             # from 6, 9
+    set flag 393 ({F393})
+    Liselle [apology]: @7E99AC
+    reply @7B3E24 -> 5
+    reply [nod] @7E9A94 -> 8
+    reply [shrug] @7E9AB8 -> 9
+    ask
+
+step 9              # from 6, 10
+    Liselle [insist_b]: @7E9954
+    reply @7B3E24 -> 5
+    reply [nod] @7E9A94 -> 8
+    if not flag 393 ({F393})
+        reply @7E9A6C -> 10
+    ask
+
+step 8              # from 6, 9, 10
+    Liselle [cry]: @7E98C0
+    reply @7B3E24 -> 5
+    reply [nod_c] @7E9890 -> 11
+    ask
+
+step 11             # from 8
+    Liselle [shrug]: @7E985C
+    reply @7B3E24 -> 5
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 5              # from 4, 6, 7, 8, 9, 10, 11
+    end

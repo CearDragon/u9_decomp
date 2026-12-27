@@ -1,0 +1,146 @@
+# conversation of Eustus as a state machine with 24 states; gives Quill of Justice, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Eustus
+program 6A0C90
+person Eustus = 241
+
+step 1              # spoken to
+    if flag 334 ({F334}) and not flag 720
+        go 4
+    end
+
+step 100            # started by the game
+    if flag 334 ({F334}) and not flag 720
+        go 4
+    end
+
+step 4              # from 1, 100
+    if flag 335 ({F335})
+        go 25
+    go 6
+
+step 6              # from 4
+    Eustus: @7E2570
+    reply [negate_a] @7E2528 -> 7
+    reply [nod] @7E254C -> 8
+    reply @7AEDD4 -> 9
+    ask
+
+step 9              # from 6
+    Eustus: @7E24B0
+    reply [accuse] @7E2488 -> 10
+    reply [negate_a] @7E2528 -> 7
+    reply [nod] @7E254C -> 8
+    ask
+
+step 10             # from 9
+    Eustus: @7E23DC
+    Eustus: @7E237C
+    end
+
+step 7              # from 6, 9
+    Eustus: @7E22DC
+    Eustus: @7E2294
+    set flag 336 ({F336})
+    reply [negate_a] @7E2254 -> 11
+    reply [nod] @7E254C -> 8
+    ask
+
+step 11             # from 7
+    Eustus: @7E2238
+    end
+
+step 8              # from 6, 7, 9
+    Eustus: @7E21A8
+    reply [insist_a] @7E216C -> 26
+    reply [shrug] @7E2188 -> 12
+    ask
+
+step 26             # from 8
+    if flag 336 ({F336})
+        Eustus: @7E2114
+        end
+    Eustus: @7E20BC
+    set flag 336 ({F336})
+    reply [negate_a] @7E216C -> 26
+    reply [shrug] @7E2188 -> 12
+    ask
+
+step 12             # from 8, 24, 26
+    Eustus: @7E2058
+    Eustus: @7E1FD8
+    reply [negate_a] @7E1F68 -> 13
+    reply [nod] @7E1F9C -> 14
+    ask
+
+step 14             # from 12
+    Eustus: @7E1EBC
+    set flag 337 ({F337})
+    go 19
+
+step 13             # from 12
+    Eustus: @7E1E64
+    go 15
+
+step 15             # from 13
+    Eustus: @7E1DD0
+    reply [negate_a] @7E1D98 -> 16
+    reply [nod] @7E1DA8 -> 17
+    ask
+
+step 16             # from 15
+    Eustus: @7E1CC8
+    go 18
+
+step 17             # from 15
+    Eustus: @7E1C48
+    Eustus: @7E1C20
+    set flag 337 ({F337})
+    go 19
+
+step 18             # from 16
+    Eustus: @7E1B9C
+    reply [negate_a] @7E1B58 -> 20
+    reply [nod] @7E1B74 -> 21
+    ask
+
+step 20             # from 18
+    Eustus: @7E1AD0
+    Eustus: @7E1AA4
+    go 22
+
+step 21             # from 18
+    Eustus: @7E1A1C
+    Eustus: @7E1AA4
+    set flag 337 ({F337})
+    go 19
+
+step 19             # from 14, 17, 21
+    Eustus: @7E19A8
+    Eustus: @7E1944
+    journal once 719: @7E18C0
+    set flag 335 ({F335})
+    end
+
+step 22             # from 20
+    Eustus: @7E183C
+    Eustus: @7E1818
+    gesture Eustus take
+    gesture Avatar give
+    give Avatar item 5508 ({I5508}) quality 0
+    journal once 720: @7E17B0
+    end
+
+step 25             # from 4
+    Eustus: @7E1738
+    Eustus: @7E169C
+    Eustus: @7E1678
+    reply [anger] @7E1630 -> 23
+    reply [nod_b] @7E1668 -> 24
+    ask
+
+step 24             # from 25
+    go 12
+
+step 23             # from 25
+    Eustus: @7E15E4
+    end

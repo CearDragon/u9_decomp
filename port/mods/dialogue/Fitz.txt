@@ -1,0 +1,11 @@
+# conversation of Fitz as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation Fitz
+program 6E0970
+person Fitz = 156
+
+step 1              # spoken to
+    if flag 170 ({F170})
+        Fitz [insist]: @80EAB8
+    else
+        Fitz [insist]: @80EAA4
+    end

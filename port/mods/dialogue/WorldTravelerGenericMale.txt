@@ -1,0 +1,50 @@
+# conversation of WorldTravelerGenericMale as a state machine with 12 states. Out of your own copy of the game: do not publish this file.
+conversation WorldTravelerGenericMale
+program 66E4D0
+person WorldTravelerGenMale = 159
+
+step 1              # spoken to
+    if rain
+        random
+            option
+                WorldTravelerGenMale: @7B6E8C
+            option
+                WorldTravelerGenMale: @7B6EB4
+            option
+                WorldTravelerGenMale: @7B6ED8
+            option
+                WorldTravelerGenMale: @7B6EFC
+    else if hour >= 1700 and hour <= 600
+        if chance 1 in 2
+            WorldTravelerGenMale: @7B6E68
+        else
+            WorldTravelerGenMale: @7B6E4C
+    else
+        random
+            option
+                WorldTravelerGenMale: @7B6E38
+            option
+                WorldTravelerGenMale: @7B6E08
+            option
+                WorldTravelerGenMale: @7B6DB8
+            option
+                WorldTravelerGenMale: @7B6D88
+            option
+                WorldTravelerGenMale: @7B6D40
+            option
+                WorldTravelerGenMale: @7B6D10
+            option
+                WorldTravelerGenMale: @7B6CFC
+            option
+                WorldTravelerGenMale: @7B6CDC
+            option
+                WorldTravelerGenMale: @7B6C98
+            option
+                WorldTravelerGenMale: @7B6C58
+            option
+                WorldTravelerGenMale: @7B6C2C
+            option
+                WorldTravelerGenMale: @7B6BD8
+            option
+                WorldTravelerGenMale: @7B6BA8
+    end

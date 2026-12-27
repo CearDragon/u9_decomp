@@ -1,0 +1,49 @@
+# conversation of Virgil as a state machine with 7 states. Out of your own copy of the game: do not publish this file.
+conversation Virgil
+program 6AB8B0
+person Virgil = 322
+
+step 2              # started by the game
+    if flag 121 ({F121})
+        Virgil [worry]: @7EA5F4
+        end
+    if flag 117 ({F117})
+        Virgil [wave]: @7D2F10
+        end
+    same as step 101
+
+step 101            # from 2
+    Virgil aside everywhere: @7EA5C4
+    end
+
+step 1              # spoken to
+    if flag 135 ({F135})
+        if flag 290 ({F290})
+            go 6
+        Virgil: @7EA57C
+        end
+    go 7
+
+step 7              # from 1
+    Virgil [worry]: @7EA510
+    Virgil [lecture]: @7EA450
+    Virgil [plead]: @7EA404
+    journal once 703: @7EA2F8
+    reply [negate_a] @7EA288 -> 4
+    reply [nod] @7EA2A8 -> 5
+    ask
+
+step 5              # from 7
+    Virgil: @7EA1E8
+    journal once 135 ({F135}): @7EA19C
+    end
+
+step 6              # from 1
+    Virgil [bow]: @7EA108
+    end
+
+step 4              # from 7
+    end
+
+step other
+    wait

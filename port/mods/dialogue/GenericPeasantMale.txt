@@ -1,0 +1,47 @@
+# conversation of GenericPeasantMale as a state machine with 7 states. Out of your own copy of the game: do not publish this file.
+conversation GenericPeasantMale
+program 68AD00
+person GenericPeasantMale = 85
+
+step 2              # started by the game
+    go 4
+
+step 1              # spoken to
+    go 5
+
+step 4              # from 2
+    random
+        option
+            GenericPeasantMale aside: @7D2460
+            end
+        option
+            if hour >= 1700
+                GenericPeasantMale aside: @7D2478
+                end
+            GenericPeasantMale aside: @7D2468
+            end
+        option
+            GenericPeasantMale aside: @7D248C
+            end
+
+step 5              # from 1
+    random
+        option
+            if rain
+                GenericPeasantMale: @7D2454
+                end
+            GenericPeasantMale: @7D2430
+            end
+        option
+            GenericPeasantMale: @7D2370
+            end
+        option
+            GenericPeasantMale: @7D2350
+            end
+        option
+            GenericPeasantMale: @7D232C
+            end
+
+step 100            # started by the game
+    GenericPeasantMale aside: @7D22EC
+    end

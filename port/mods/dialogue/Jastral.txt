@@ -1,0 +1,128 @@
+# conversation of Jastral as a state machine with 21 states; trades. Out of your own copy of the game: do not publish this file.
+conversation Jastral
+program 6FCA70
+person Jastral = 258
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        if not this is region 11
+            Jastral aside: @824DF8
+            end
+        Jastral aside [anger]: @824DD4
+        Jastral aside: @824D74
+        Jastral aside [anger]: @824D30
+        end
+    end
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        if not this is region 11
+            go 10
+        Jastral: @824CB0
+        end
+    Jastral [apology]: @824C88
+    go 22
+
+step 10             # from 1
+    Avatar [sarcasm]: @824C68
+    Jastral [anger]: @824C54
+    reply @824C08 -> 12
+    reply [anger] @824C24 -> 11
+    reply [shrug] @824C3C -> 13
+    ask
+
+step 11             # from 10
+    Jastral [negate_b]: @824BD4
+    go 13
+
+step 13             # from 10, 11
+    Jastral [insist_a]: @824B78
+    Jastral: @824AF0
+    Jastral [negate_a]: @824ABC
+    go 14
+
+step 14             # from 13
+    reply [wave] @824A68 -> 17
+    reply @824A88 -> 15
+    reply [plead] @824A9C -> 16
+    ask
+
+step 15             # from 14
+    Jastral [lecture]: @8249EC
+    reply [wave] @824A68 -> 17
+    reply [nod_c] @8249C8 -> 29
+    ask
+
+step 17             # from 14, 15, 29
+    run trigger 1 of Jastral
+    end
+
+step 19             # from 18
+    Jastral [nod]: @824960
+    Jastral: @82493C
+    go 29
+
+step 29             # from 15, 19
+    Jastral: @8248F0
+    Jastral [admonish]: @8248AC
+    Avatar: @824884
+    Jastral [wave]: @7F5C68
+    go 17
+
+step 16             # from 14
+    Jastral [apology]: @8247E4
+    Jastral [anger]: @824778
+    reply [negate] @824728 -> 21
+    reply [worry] @82473C -> 20
+    ask
+
+step 18, 20         # from 16
+    go 19
+
+step 22             # from 1
+    reply [nod] @8246A0 -> 7
+    reply @8246C0 -> 23
+    reply [apology] @8246E8 -> 4
+    reply [laugh] @8246F8 -> 8
+    ask
+
+step 4              # from 22
+    Jastral [sigh]: @824650
+    reply @82460C -> 24
+    reply @82462C -> 6
+    ask
+
+step 24             # from 4
+    Jastral: @7F5C68
+    end
+
+step 6              # from 4
+    Jastral [shrug]: @8245CC
+    Jastral [lecture]: @824568
+    go 25
+
+step 25             # from 6, 8
+    Jastral [pleased_b]: @824504
+    reply [wave] @8246A0 -> 7
+    reply @8246C0 -> 23
+    ask
+
+step 8              # from 22
+    Jastral [shrug]: @8245CC
+    Jastral [sigh]: @824650
+    Jastral [lecture]: @824568
+    go 25
+
+step 23             # from 22, 25, 28
+    open buying list 187
+    go 28
+
+step 28             # from 23
+    Jastral: @8244D0
+    reply [negate_a] @8244B4 -> 7
+    reply [nod] @8246C0 -> 23
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 7, 12, 21      # from 10, 16, 22, 25, 28
+    end

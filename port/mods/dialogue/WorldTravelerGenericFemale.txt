@@ -1,0 +1,44 @@
+# conversation of WorldTravelerGenericFemale as a state machine with 6 states. Out of your own copy of the game: do not publish this file.
+conversation WorldTravelerGenericFemale
+program 66EAB0
+person WorldTravelerGenFem = 151
+
+step 1              # spoken to
+    if rain
+        random
+            option
+                WorldTravelerGenFem: @7B7168
+                end
+            option
+                WorldTravelerGenFem: @7B71A8
+                end
+            option
+                WorldTravelerGenFem: @7B71EC
+                end
+    else
+        if hour >= 1700 and hour <= 600
+            WorldTravelerGenFem: @7B7110
+            end
+        random
+            option
+                WorldTravelerGenFem: @7B70F0
+                end
+            option
+                WorldTravelerGenFem: @7B70B8
+                end
+            option
+                WorldTravelerGenFem: @7B7094
+                end
+            option
+                WorldTravelerGenFem: @7B705C
+                end
+            option
+                WorldTravelerGenFem: @7B7024
+                WorldTravelerGenFem: @7B7000
+                end
+            option
+                WorldTravelerGenFem: @7B6F98
+                end
+            option
+                WorldTravelerGenFem: @7B6F60
+                end

@@ -1,0 +1,176 @@
+# conversation of Leeland as a state machine with 32 states; sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Leeland
+program 6C35C0
+person Leeland = 278
+
+step 1              # spoken to
+    if flag 44 ({F44})
+        if flag 43 ({F43})
+            Leeland: @7FAB2C
+            end
+        end
+    Leeland [plead]: @7FAB10
+    end
+
+step 100            # started by the game
+    go 4
+
+step 101            # started by the game
+    if flag 43 ({F43})
+        go 10
+    if flag 44 ({F44})
+        go 11
+    go 12
+
+step 102            # started by the game
+    go 13
+
+step 103            # started by the game
+    go 18
+
+step 4              # from 100
+    Leeland [plead]: @7FAB10
+    reply [negate_a] @7FAAC8 -> 23
+    reply @7FAAE8 -> 5
+    reply [shrug] @7FAAFC -> 6
+    ask
+
+step 23             # from 4
+    end
+
+step 5              # from 4
+    Leeland [cry]: @7FAAB0
+    go 7
+
+step 7              # from 5, 6
+    Leeland [cry]: @7FAA74
+    reply @7FAA14 -> 9
+    reply [worry] @7FAA5C -> 8
+    ask
+
+step 8              # from 7
+    Leeland: @7FA9F4
+    Leeland [6]: @7FA9B4
+    journal once 665: @7FA948
+    go 24
+
+step 24             # from 8, 9, 16, 17, 20, 22
+    run trigger 2 of Leeland
+    end
+
+step 6              # from 4
+    go 7
+
+step 12             # from 101
+    Leeland [wave]: @7FA938
+    Avatar [accuse]: @7FA8F8
+    Leeland [nod_c]: @7FA870
+    Avatar: @7C09E8
+    Leeland [nod]: @7FA860
+    Avatar: @7FA82C
+    go 25
+
+step 25             # from 12, 28
+    run trigger 3 of Leeland
+    end
+
+step 11             # from 101
+    Leeland [worry]: @7D2670
+    Avatar: @7FA820
+    Leeland [apology]: @7FA7F4
+    reply @7D8D64 -> 28
+    reply [insist_a] @7FA7BC -> 26
+    reply @7FA7D0 -> 27
+    ask
+
+step 27             # from 11, 26, 29, 30
+    Leeland [sigh]: @7FA760
+    reply @7D8D64 -> 28
+    reply [insist_a] @7FA7BC -> 26
+    reply [nod_b] @7FA734 -> 29
+    ask
+
+step 26             # from 11, 27, 29, 30
+    Leeland [nod_c]: @7FA6A0
+    reply @7D8D64 -> 28
+    reply @7FA7D0 -> 27
+    reply [negate_a] @7FA674 -> 30
+    ask
+
+step 29             # from 27
+    Leeland [plead]: @7FA618
+    reply @7D8D64 -> 28
+    reply [insist_a] @7FA7BC -> 26
+    reply @7FA7D0 -> 27
+    ask
+
+step 30             # from 26
+    Leeland [nod]: @7FA5BC
+    reply @7D8D64 -> 28
+    reply [insist_a] @7FA7BC -> 26
+    reply @7FA7D0 -> 27
+    ask
+
+step 28             # from 11, 26, 27, 29, 30
+    go 25
+
+step 10             # from 101
+    Leeland [cry]: @7FA57C
+    Leeland [cry]: @7FA524
+    end
+
+step 13             # from 102
+    set flag 44 ({F44})
+    Leeland [plead]: @7FA514
+    reply [negate_a] @7FA4D4 -> 14
+    reply @7FA4FC -> 15
+    ask
+
+step 14             # from 13
+    Leeland [cry]: @7FA4B0
+    Leeland [plead]: @7FA488
+    reply [accuse] @7FA450 -> 16
+    reply @7FA470 -> 17
+    ask
+
+step 17             # from 14, 15
+    Leeland [cry]: @7FA41C
+    Leeland [plead]: @7FA3F0
+    journal once 666: @7FA360
+    go 24
+
+step 15             # from 13
+    go 17
+
+step 18             # from 103
+    set flag 43 ({F43})
+    Leeland [plead]: @7FA320
+    journal once 667: @7FA2A0
+    reply @7FA228 -> 20
+    reply [anger] @7FA25C -> 19
+    reply [accuse] @7FA284 -> 21
+    ask
+
+step 19             # from 18
+    Leeland [plead]: @7FA200
+    reply [negate_a] @7FA1CC -> 22
+    reply @7FA228 -> 20
+    ask
+
+step 9              # from 7
+    go 24
+
+step 16             # from 14
+    go 24
+
+step 20             # from 18, 19, 21
+    go 24
+
+step 22             # from 19, 21
+    go 24
+
+step 21             # from 18
+    Leeland [cry]: @7FA190
+    reply [negate_a] @7FA174 -> 22
+    reply @7FA228 -> 20
+    ask

@@ -1,0 +1,34 @@
+# conversation of Groldek as a state machine with 5 states; may fight, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Groldek
+program 686910
+person Groldek = 121
+
+step 100            # started by the game
+    if flag 749
+        go 6
+    Groldek [gusto]: @7CE2C0
+    Groldek [shrug]: @7CE24C
+    Groldek [rubhands]: @7CE1F8
+    reply [apology] @7CE198 -> 4
+    reply [anger] @7CE1D8 -> 5
+    reply [nod_c] @7AEDD4 -> 7
+    ask
+
+step 7              # from 100
+    Groldek [boast]: @7CE0F8
+    reply [apology] @7CE198 -> 4
+    reply [anger] @7CE1D8 -> 5
+    ask
+
+step 5              # from 7, 100
+    Groldek [pleased]: @7CE064
+    go 6
+
+step 4              # from 7, 100
+    Groldek [insist_a]: @7CDFC4
+    go 6
+
+step 6              # from 4, 5, 100
+    set flag 749
+    fight Groldek against Avatar
+    end

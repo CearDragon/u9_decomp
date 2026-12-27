@@ -1,0 +1,228 @@
+# conversation of Laszlo as a state machine with 29 states; takes Blackrock Crystal Ball, gives Gold, Laszlo's Key, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Laszlo
+program 6CE220
+person Laszlo = 7
+
+step 100            # started by the game
+    if flag 237 ({F237})
+        if flag 238 ({F238})
+            Laszlo aside: @803228
+            end
+        Laszlo aside: @803210
+        end
+    Laszlo aside [point]: @8031E0
+    end
+
+step 1              # spoken to
+    if flag 237 ({F237})
+        if flag 238 ({F238})
+            go 16
+        go 18
+    go 17
+
+step 17             # from 1
+    Laszlo [apology]: @803188
+    Laszlo: @803160
+    reply @802F90 -> 22
+    reply [shrug] @80312C -> 32
+    reply [apology] @803140 -> 5
+    reply @7AEDD4 -> 4
+    ask
+
+step 4              # from 5, 17, 32, 34
+    Laszlo [anger]: @8030A0
+    Laszlo [lecture]: @803028
+    reply @802F90 -> 22
+    reply [shrug] @80312C -> 33
+    reply @802FB4 -> 6
+    reply @803000 -> 23
+    reply [apology] @803140 -> 5
+    ask
+
+step 5              # from 4, 17, 32, 33
+    Laszlo [insist_c]: @802F10
+    reply @802F90 -> 22
+    reply [shrug] @80312C -> 34
+    reply @802FB4 -> 6
+    reply @7AEDD4 -> 4
+    ask
+
+step 32             # from 17
+    Laszlo [nod]: @802E7C
+    reply @802F90 -> 22
+    reply [apology] @803140 -> 5
+    reply @7AEDD4 -> 4
+    ask
+
+step 33             # from 4
+    Laszlo [nod]: @802E7C
+    reply @802F90 -> 22
+    reply @802FB4 -> 6
+    reply @803000 -> 23
+    reply [apology] @803140 -> 5
+    ask
+
+step 34             # from 5
+    Laszlo [nod]: @802E7C
+    reply @802F90 -> 22
+    reply @802FB4 -> 6
+    reply @7AEDD4 -> 4
+    ask
+
+step 6              # from 4, 5, 16, 23, 33, 34
+    Laszlo [nod_c]: @802DE8
+    Laszlo [insist_a]: @802D74
+    reply @802F90 -> 22
+    reply [nod] @802D30 -> 13
+    reply [negate_a] @802D58 -> 24
+    ask
+
+step 22             # from 4, 5, 6, 7, 13, 16, 17, 23 ..
+    Laszlo [negate_a]: @802C70
+    set flag 238 ({F238})
+    end
+
+step 13             # from 6, 24
+    Laszlo: @802C60
+    Avatar: @802C3C
+    Laszlo: @802BE8
+    Laszlo [negate_a]: @802B88
+    Laszlo [lecture]: @802B28
+    Laszlo [accuse]: @802AA8
+    reply @802F90 -> 22
+    reply @803000 -> 23
+    reply [negate_a] @802D58 -> 24
+    reply [nod_c] @802A8C -> 25
+    ask
+
+step 25             # from 13
+    set flag 237 ({F237})
+    Laszlo [insist_a]: @8029F4
+    reply @802F90 -> 22
+    reply @803000 -> 23
+    reply [negate_a] @802D58 -> 24
+    reply [nod] @8029D8 -> 7
+    ask
+
+step 7              # from 25
+    Laszlo [nod_c]: @802938
+    set flag 458 ({F458})
+    journal once 606: @8028C0
+    reply @802F90 -> 22
+    reply @803000 -> 23
+    reply [negate_a] @802D58 -> 24
+    reply [nod_a] @802894 -> 26
+    ask
+
+step 23             # from 4, 7, 13, 24, 25, 33
+    Laszlo [lecture]: @802820
+    journal once 607: @8027CC
+    reply @802F90 -> 22
+    reply @802FB4 -> 6
+    reply [negate_a] @802D58 -> 24
+    ask
+
+step 24             # from 6, 7, 13, 16, 23, 25
+    Laszlo [accuse]: @802710
+    Laszlo [shrug]: @8026C0
+    reply @802F90 -> 22
+    reply [nod] @80267C -> 13
+    reply @803000 -> 23
+    ask
+
+step 26             # from 7
+    Laszlo: @802628
+    clear flag 238 ({F238})
+    set flag 237 ({F237})
+    journal once 608: @80252C
+    end
+
+step 16             # from 1
+    Laszlo: @802500
+    reply @802F90 -> 22
+    reply @802FB4 -> 6
+    reply [negate_a] @802D58 -> 24
+    ask
+
+step 18             # from 1
+    Laszlo: @8024C8
+    if Avatar has item 5464 ({I5464})
+        Avatar [take]: @8024BC
+        gesture Laszlo give
+        take from Avatar item 5464 ({I5464})
+        go 9
+    Avatar [negate_a]: @8024AC
+    go 10
+
+step 10             # from 18
+    Laszlo [anger]: @802420
+    Laszlo [insist_a]: @8023E0
+    end
+
+step 9              # from 18
+    Laszlo [laugh]: @8023A0
+    reply [negate_a] @802360 -> 12
+    reply [nod] @802394 -> 11
+    ask
+
+step 11             # from 9
+    Laszlo [take]: @80231C
+    gesture Avatar give
+    Avatar: @8022F0
+    Laszlo: @8022D8
+    Avatar: @8022AC
+    give Avatar amount 10 of item 908 ({I908})
+    go 29
+
+step 12             # from 9
+    Laszlo [apology]: @8021F8
+    reply [anger] @802160 -> 28
+    reply @802194 -> 29
+    reply [accuse] @8021C4 -> 28
+    ask
+
+step 28             # from 12
+    Laszlo [plead]: @802124
+    Avatar [insist_a]: @802194
+    go 29
+
+step 29             # from 11, 12, 28
+    Laszlo [nod]: @802114
+    Avatar: @8020AC
+    go 19
+
+step 19             # from 29
+    run trigger 1 of Laszlo
+    go 20
+
+step 20             # from 19
+    Laszlo [cringe]: @802030
+    Avatar: @801F88
+    Laszlo [sigh]: @801F00
+    Laszlo [worry]: @801E5C
+    Laszlo [plead]: @801E34
+    Avatar [negate_a]: @801DE8
+    Avatar [lecture]: @801D8C
+    Laszlo [nod_c]: @801D0C
+    Laszlo [rubhands]: @801C84
+    Laszlo [lecture]: @801C24
+    Laszlo [point]: @801BFC
+    Laszlo [take]: @801BA4
+    gesture Avatar give
+    go 30
+
+step 30             # from 20
+    Laszlo [admonish]: @801AFC
+    give Avatar item 5489 ({I5489}) quality 12
+    Laszlo: @801AB0
+    journal: @8019F4
+    journal: @801900
+    go 21
+
+step 21             # from 30
+    Laszlo aside: @8018F0
+    go 31
+
+step 31             # from 21
+    run trigger 2 of Laszlo
+    end

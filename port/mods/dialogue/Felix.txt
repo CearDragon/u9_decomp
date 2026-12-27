@@ -1,0 +1,11 @@
+# conversation of Felix as a state machine with 1 states. Out of your own copy of the game: do not publish this file.
+conversation Felix
+program 7016E0
+person Felix = 264
+person Castro = 289
+
+step 1              # spoken to
+    if flag 180 ({F180})
+        Felix: @828628
+        Castro [nod]: @8285A0
+    end

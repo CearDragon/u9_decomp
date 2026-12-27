@@ -1,0 +1,24 @@
+# conversation of Geoffrey as a state machine with 4 states. Out of your own copy of the game: do not publish this file.
+conversation Geoffrey
+program 687E00
+person Geoffrey = 334
+
+step 2              # started by the game
+    if not flag 222 ({F222})
+        Geoffrey aside: @7CF55C
+    end
+
+step 1              # spoken to
+    if flag 222 ({F222})
+        go 4
+    go 5
+
+step 5              # from 1
+    Geoffrey [greet]: @7CF4B4
+    Geoffrey [bow_a]: @7CF410
+    end
+
+step 4              # from 1
+    Geoffrey [greet]: @7CF388
+    Geoffrey [bow_a]: @7CF358
+    end

@@ -1,0 +1,28 @@
+# conversation of MariahGhost as a state machine with 5 states. Out of your own copy of the game: do not publish this file.
+conversation MariahGhost
+program 6C1DE0
+person MariahGhost = 93
+
+step 2              # started by the game
+    MariahGhost: @7F8D14
+    end
+
+step 1              # spoken to
+    Avatar: @7F8CF4
+    MariahGhost [sigh]: @7F8CA8
+    reply [apology] @7F8C5C -> 4
+    reply [sigh] @7F8C84 -> 5
+    ask
+
+step 4              # from 1
+    MariahGhost [negate_a]: @7F8C2C
+    go 7
+
+step 7              # from 4, 5
+    MariahGhost [apology]: @7F8BD4
+    MariahGhost [lecture]: @7F8B60
+    MariahGhost: @7F8AEC
+    end
+
+step 5              # from 1
+    go 7

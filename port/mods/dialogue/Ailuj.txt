@@ -1,0 +1,133 @@
+# conversation of Ailuj as a state machine with 20 states; may fight, sets 5 story flags. Out of your own copy of the game: do not publish this file.
+conversation Ailuj
+program 695E50
+person Ailuj = 77
+
+step 2              # started by the game
+    if not Avatar has item 4887 ({I4887})
+        if flag 747 and not flag 371 ({F371})
+            go 11
+        if not flag 416 ({F416})
+            set flag 416 ({F416})
+            Ailuj aside everywhere: @7D9E68
+            end
+        end
+    end
+
+step 1              # spoken to
+    if flag 371 ({F371})
+        if Avatar has item 4887 ({I4887})
+            go 20
+        end
+    if flag 747
+        go 11
+    go 21
+
+step 20             # from 1
+    Ailuj [pleased]: @7D9E08
+    Avatar: @7D9DD8
+    Ailuj: @7D9CDC
+    Avatar [worry]: @7D9CC4
+    Ailuj [nod_c]: @7D9C48
+    Ailuj [lecture]: @7D9BDC
+    set flag 270 ({F270})
+    journal once 619: @7D9B0C
+    if flag 177 ({F177})
+        Avatar [nod_c]: @7D9ADC
+        Ailuj: @7D9AA0
+        end
+    end
+
+step 21             # from 1
+    Ailuj [gusto]: @7D9A54
+    if flag 142 ({F142})
+        reply [apology] @7D9990 -> 4
+        reply [insist_a] @7D99C0 -> 5
+        reply [lecture] @7D9A10 -> 7
+        ask
+    reply [insist] @7D9924 -> 6
+    reply [negate_a] @7D995C -> 8
+    reply [shrug] @7D9980 -> 9
+    ask
+
+step 4              # from 21
+    go 10
+
+step 5              # from 21
+    Ailuj [anger]: @7D98D0
+    go 11
+
+step 11             # from 1, 2, 5, 12, 14
+    set flag 747
+    fight Ailuj against Avatar
+    end
+
+step 7              # from 21
+    Ailuj [accuse]: @7D9848
+    Ailuj [sarcasm]: @7D97D0
+    Ailuj [insist_a]: @7D9770
+    reply [apology] @7D96F8 -> 10
+    reply [accuse] @7D9730 -> 12
+    ask
+
+step 6              # from 21
+    Ailuj: @7D9684
+    Ailuj: @7D9614
+    reply @7D95FC -> 13
+    reply [negate_a] @7D995C -> 8
+    reply [shrug] @7D9980 -> 9
+    ask
+
+step 13             # from 6, 9
+    Ailuj [insist]: @7D9584
+    Ailuj [sarcasm]: @7D97D0
+    Ailuj: @7D94F8
+    journal: @7D946C
+    reply [apology] @7D96F8 -> 10
+    reply [accuse] @7D9730 -> 12
+    ask
+
+step 10             # from 4, 7, 13
+    Ailuj: @7D939C
+    journal: @7D9340
+    reply [negate_a] @7D92A8 -> 14
+    reply [plead] @7D92E4 -> 15
+    reply [worry] @7D9318 -> 16
+    ask
+
+step 15             # from 10
+    Ailuj [cry]: @7D923C
+    Avatar [insist]: @7D9188
+    Ailuj [plead]: @7D911C
+    go 19
+
+step 16             # from 10
+    Ailuj [cry]: @7D9048
+    Ailuj [plead]: @7D9004
+    Avatar [insist_a]: @7D8FA4
+    Ailuj [plead]: @7D911C
+    set flag 177 ({F177})
+    go 19
+
+step 19             # from 15, 16
+    run trigger 1 of Ailuj
+    set flag 371 ({F371})
+    end
+
+step 14             # from 10
+    Ailuj [laugh]: @7D8F84
+    go 11
+
+step 12             # from 7, 13
+    Ailuj: @7D8F50
+    go 11
+
+step 8              # from 6, 21
+    Ailuj [laugh]: @7D8F28
+    reply [apology] @7D8EF0 -> 9
+    reply [negate_a] @7D8F18 -> 17
+    reply @7AEDD4 -> 18
+    ask
+
+step 9, 17, 18      # from 6, 8, 21
+    go 13

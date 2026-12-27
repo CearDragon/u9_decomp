@@ -1,0 +1,22 @@
+# conversation of Roprick as a state machine with 2 states. Out of your own copy of the game: do not publish this file.
+conversation Roprick
+program 6E97D0
+person Roprick = 135
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        Roprick aside: @814830
+        Roprick aside: @8147EC
+        end
+    Roprick aside: @8147E0
+    end
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        Roprick [gusto]: @814798
+        Roprick: @81474C
+        Roprick [lecture]: @81472C
+        end
+    Roprick [insist_a]: @8146E4
+    Roprick [nod]: @8146AC
+    end

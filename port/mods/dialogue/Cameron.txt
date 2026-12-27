@@ -1,0 +1,64 @@
+# conversation of Cameron as a state machine with 8 states; takes Unpolished Ruby, Unpolished Sapphire, Unpolished Emerald, trades, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Cameron
+program 706B00
+person Cameron = 24
+
+step 100            # started by the game
+    Cameron aside: @82C83C
+    end
+
+step 101            # started by the game
+    Cameron [insist_a]: @82C7F4
+    Cameron [lecture]: @82C780
+    Avatar: @82C760
+    Cameron: @81ECD4
+    journal once 558: @82C670
+    end
+
+step 1              # spoken to
+    Cameron: @808B94
+    Cameron [greet]: @82C620
+    Cameron [boast]: @82C5C0
+    reply [negate_a] @82C59C -> 5
+    if something to sell for list 220
+        reply [proffer] @82C56C -> 4
+    let number = Avatar has item 5223 ({I5223})
+    if number or Avatar has item 5221 ({I5221}) quality number or Avatar has item 5225 ({I5225})
+        reply @82C544 -> 6
+    ask
+
+step 4              # from 1, 7
+    open selling list 220
+    go 7
+
+step 5              # from 1, 7
+    Cameron [wave]: @823D54
+    end
+
+step 7              # from 4
+    Cameron: @82C524
+    reply [negate_a] @82C59C -> 5
+    if something to sell for list 220
+        reply [proffer] @82C56C -> 4
+    let number2 = Avatar has item 5223 ({I5223})
+    if number2 or Avatar has item 5221 ({I5221}) quality number2 or Avatar has item 5225 ({I5225})
+        reply @82C544 -> 6
+    ask
+
+step 6              # from 1, 7
+    Cameron [nod]: @82C4C8
+    Cameron [gusto]: @82C44C
+    if Avatar has item 5223 ({I5223})
+        take from Avatar item 5223 ({I5223})
+        set flag 362 ({F362})
+    else if Avatar has item 5225 ({I5225})
+        take from Avatar item 5225 ({I5225})
+        set flag 363 ({F363})
+    else if Avatar has item 5221 ({I5221})
+        take from Avatar item 5221 ({I5221})
+        set flag 364 ({F364})
+    go 8
+
+step 8              # from 6
+    run trigger 1 of Cameron
+    end

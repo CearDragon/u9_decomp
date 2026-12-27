@@ -1,0 +1,46 @@
+# conversation of Olsen as a state machine with 7 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Olsen
+program 6EDBB0
+person Olsen = 141
+
+step 2              # started by the game
+    Olsen [wave]: @817D3C
+    end
+
+step 1              # spoken to
+    if flag 269 ({F269})
+        Olsen: @817CD0
+        end
+    if flag 252 ({F252})
+        go 8
+    go 7
+
+step 7              # from 1
+    Olsen [introduce]: @817C2C
+    Olsen [nod_c]: @817BE0
+    reply [wave] @817B90 -> 4
+    reply [shrug] @817BA0 -> 5
+    reply [nod_c] @817BC4 -> 6
+    ask
+
+step 6              # from 7
+    Olsen [nod]: @817B1C
+    reply [wave] @817B90 -> 4
+    reply [shrug] @817BA0 -> 5
+    ask
+
+step 5              # from 6, 7
+    set flag 252 ({F252})
+    Olsen [shrug]: @817ACC
+    Olsen [lecture]: @817A60
+    Olsen [nod]: @8179C4
+    Avatar: @817B90
+    go 4
+
+step 4              # from 5, 6, 7
+    Olsen [bow]: @81798C
+    end
+
+step 8              # from 1
+    Olsen [greet]: @817948
+    end

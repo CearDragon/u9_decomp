@@ -1,0 +1,42 @@
+# conversation of JaanaGhost as a state machine with 6 states; changes the maximum mana. Out of your own copy of the game: do not publish this file.
+conversation JaanaGhost
+program 684140
+person JaanaGhost = 153
+
+step 1              # spoken to
+    JaanaGhost [greet]: @7CAA08
+    reply [accuse] @7CA98C -> 6
+    reply [shrug] @7CA9C4 -> 4
+    reply @7CA9E8 -> 5
+    ask
+
+step 4              # from 1
+    JaanaGhost [lecture]: @7CA8F4
+    JaanaGhost [apology]: @7CA890
+    reply [nod] @7CA814 -> 7
+    reply [accuse] @7CA98C -> 6
+    reply [negate_a] @7CA864 -> 8
+    ask
+
+step 5              # from 1
+    JaanaGhost [nod_b]: @7CA79C
+    JaanaGhost [wave]: @7CA760
+    end
+
+step 6              # from 1, 4
+    JaanaGhost [nod]: @7CA6E8
+    JaanaGhost [plead]: @7CA650
+    reply [nod] @7CA814 -> 7
+    reply [negate_a] @7CA864 -> 8
+    ask
+
+step 8              # from 4, 6
+    JaanaGhost [sigh]: @7CA60C
+    JaanaGhost [rubhands]: @7CA58C
+    change mana of Avatar for good by -1
+    end
+
+step 7              # from 4, 6
+    JaanaGhost [relief]: @7CA510
+    JaanaGhost [nod]: @7CA48C
+    end

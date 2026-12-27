@@ -1,0 +1,166 @@
+# conversation of Irene as a state machine with 20 states; trades. Out of your own copy of the game: do not publish this file.
+conversation Irene
+program 6D0D70
+person Irene = 39
+
+step 23             # started by the game
+    Irene aside [flirt]: @805474
+    end
+
+step 1              # spoken to
+    if flag 236 ({F236})
+        go 10
+    go 9
+
+step 9              # from 1
+    if flag 338 ({F338})
+        Irene: @805424
+        go 7
+    go 7
+
+step 7              # from 9
+    Irene [introduce]: @8053DC
+    reply [negate_a] @805390 -> 8
+    reply @8053BC -> 6
+    if flag 455 ({F455})
+        reply @80534C -> 15
+    if something to sell for list 344
+        reply @7B1AE4 -> 18
+    reply [nod] @805330 -> 17
+    ask
+
+step 10             # from 1
+    Irene [greet]: @8052A0
+    reply [negate_a] @805268 -> 8
+    reply [apology] @805280 -> 11
+    if something to sell for list 221
+        reply @7B1AE4 -> 20
+    reply [nod] @805330 -> 19
+    ask
+
+step 11             # from 10
+    Irene [nod]: @8051C8
+    Irene: @8051AC
+    reply [negate_a] @805268 -> 8
+    if something to sell for list 221
+        reply @7B1AE4 -> 20
+    reply @805330 -> 19
+    ask
+
+step 15             # from 6, 7, 12, 14
+    Irene [nod]: @805154
+    Irene [lecture]: @8050BC
+    reply [negate_a] @805390 -> 8
+    reply @8053BC -> 6
+    if something to sell for list 344
+        reply @7B1AE4 -> 18
+    reply @805330 -> 17
+    ask
+
+step 17             # from 4, 6, 7, 12, 13, 14, 15, 21
+    open buying list 212
+    go 21
+
+step 18             # from 4, 6, 7, 12, 13, 14, 15, 21
+    Irene [nod]: @805024
+    Irene: @805000
+    go 16
+
+step 16             # from 18
+    open selling list 344
+    go 21
+
+step 19             # from 10, 11, 22
+    open buying list 214
+    go 22
+
+step 20             # from 10, 11, 22
+    open selling list 221
+    go 22
+
+step 8              # from 7, 10, 11, 15, 21, 22
+    Irene [shrug]: @804F94
+    end
+
+step 21             # from 16, 17
+    Irene: @804F10
+    reply [negate_a] @805390 -> 8
+    reply @8053BC -> 6
+    if something to sell for list 344
+        reply @7B1AE4 -> 18
+    reply [nod] @805330 -> 17
+    ask
+
+step 22             # from 19, 20
+    Irene: @804F10
+    reply [negate_a] @805390 -> 8
+    if something to sell for list 221
+        reply @7B1AE4 -> 20
+    reply [nod] @805330 -> 19
+    ask
+
+step 6              # from 7, 15, 21
+    Irene [shrug]: @804E98
+    Irene [insist_a]: @804E38
+    Irene: @804DFC
+    reply [negate_a] @80453C -> 5
+    reply [shrug] @804DE4 -> 12
+    if flag 455 ({F455})
+        reply [nod_c] @80534C -> 15
+    else
+        reply [nod_c] @804DD4 -> 13
+    if something to sell for list 344
+        reply @7B1AE4 -> 18
+    reply [nod] @804DC0 -> 17
+    ask
+
+step 12             # from 6, 13
+    Irene [nod_c]: @804D34
+    Irene [lecture]: @804C78
+    Irene: @804C34
+    reply [negate_a] @804C24 -> 5
+    if flag 455 ({F455})
+        reply [nod_c] @80534C -> 15
+    else
+        reply [nod_c] @804DD4 -> 13
+    reply [worry] @804C00 -> 14
+    if something to sell for list 344
+        reply [nod] @7B1AE4 -> 18
+    reply @804DC0 -> 17
+    ask
+
+step 14             # from 12
+    Irene [nod_b]: @804BC0
+    reply @80453C -> 5
+    if flag 455 ({F455})
+        reply [nod_c] @80534C -> 15
+    else
+        reply [nod_c] @804DD4 -> 13
+    if something to sell for list 344
+        reply @7B1AE4 -> 18
+    reply @804DC0 -> 17
+    ask
+
+step 13             # from 6, 12, 14
+    Irene: @804B58
+    Irene [shrug]: @804AD8
+    Irene [nod_a]: @804A84
+    journal once 615: @8049FC
+    reply @80453C -> 5
+    reply [shrug] @804DE4 -> 12
+    if something to sell for list 344
+        reply @7B1AE4 -> 18
+    reply @804DC0 -> 17
+    ask
+
+step 4              # started by the game
+    Irene [negate_a]: @8049C8
+    Irene [proffer]: @804960
+    reply [negate_a] @80453C -> 5
+    reply @7B1AE4 -> 18
+    reply [nod] @805330 -> 17
+    ask
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 5              # from 4, 6, 12, 13, 14
+    end

@@ -1,0 +1,19 @@
+# conversation of GenericGargoyle as a state machine with 3 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation GenericGargoyle
+program 668B20
+person GenericGargoyle = 330
+
+step 4              # from 2
+    fight against Avatar
+    end
+
+step 2              # started by the game
+    if flag 189 ({F189})
+        GenericGargoyle aside: @7B1D84
+        go 4
+    end
+
+step 1              # spoken to
+    if not flag 189 ({F189})
+        GenericGargoyle aside: @7B1D5C
+    end

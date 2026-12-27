@@ -1,0 +1,104 @@
+# conversation of Yerffoeg as a state machine with 16 states; may fight, sets 3 story flags. Out of your own copy of the game: do not publish this file.
+conversation Yerffoeg
+program 66EF80
+person Yerffoeg = 52
+person Geoffrey = 334
+
+step 2              # started by the game
+    if not flag 476 ({F476})
+        if flag 742
+            go 10
+        go 12
+    end
+
+step 1              # spoken to
+    if not flag 476 ({F476})
+        if flag 742
+            go 10
+        if flag 372 ({F372})
+            go 11
+        go 12
+    random
+        option
+            Yerffoeg [plead]: @7B7AB8
+        option
+            Yerffoeg [negate]: @7B7ADC
+        option
+            Yerffoeg [plead]: @7B7B10
+    end
+
+step 11             # from 1
+    Geoffrey [shrug]: @7B7A80
+    reply [negate_a] @7B7A08 -> 13
+    reply [insist_a] @7B7A3C -> 14
+    reply @7B7A60 -> 15
+    ask
+
+step 13             # from 11
+    Geoffrey [negate_a]: @7B7988
+    Geoffrey [plead]: @7B790C
+    Geoffrey [insist_a]: @7B78B8
+    reply [negate_a] @7B787C -> 16
+    reply [insist_a] @7B7A3C -> 14
+    reply @7B7A60 -> 15
+    ask
+
+step 16             # from 13
+    Geoffrey: @7B77C4
+    end
+
+step 14             # from 11, 13
+    Geoffrey: @7B7704
+    end
+
+step 15             # from 11, 13
+    Geoffrey [nod_b]: @7B764C
+    gesture Geoffrey bow_a after 8000
+    end
+
+step 12             # from 1, 2
+    Yerffoeg [anger]: @7B7610
+    reply [accuse] @7B75B4 -> 4
+    reply [negate_a] @7B75F0 -> 5
+    reply @7AEDD4 -> 6
+    ask
+
+step 6              # from 12
+    Yerffoeg [insist_b]: @7B755C
+    reply [accuse] @7B75B4 -> 4
+    reply [negate_a] @7B75F0 -> 5
+    ask
+
+step 5              # from 4, 6, 12
+    Yerffoeg [boast]: @7B74F4
+    go 10
+
+step 10             # from 1, 2, 5, 9
+    set flag 742
+    fight Yerffoeg against Avatar
+    end
+
+step 4              # from 6, 12
+    Yerffoeg [boast]: @7B74A0
+    reply [insist_a] @7B7440 -> 7
+    reply [negate_a] @7B75F0 -> 5
+    ask
+
+step 7              # from 4
+    Yerffoeg [accuse]: @7B73F8
+    Yerffoeg [nod_c 1250]: @7B7388
+    Avatar: @7B7350
+    Yerffoeg [cringe]: @7B72EC
+    set flag 476 ({F476})
+    reply @7B7284 -> 8
+    reply [anger] @7B72BC -> 9
+    ask
+
+step 9              # from 7
+    Yerffoeg [plead]: @7B7270
+    go 10
+
+step 8              # from 7
+    Yerffoeg: @7B7228
+    set flag 372 ({F372})
+    end

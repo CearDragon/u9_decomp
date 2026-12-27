@@ -1,0 +1,111 @@
+# conversation of Elaina as a state machine with 12 states. Out of your own copy of the game: do not publish this file.
+conversation Elaina
+program 6A1C20
+person Teresa = 139
+person Elaina = 221
+
+step 1              # spoken to
+    if not flag 195 ({F195})
+        go 13
+    if flag 249 ({F249})
+        go 5
+    go 4
+
+step 2              # started by the game
+    if flag 195 ({F195})
+        end
+    go 6
+
+step 6              # from 2
+    Elaina aside [excited]: @7E3098
+    Teresa aside: @7E3080
+    Elaina aside [worry]: @7E3024
+    Teresa aside: @7E2FE8
+    Elaina aside [insist]: @7E2F98
+    end
+
+step 13             # from 1
+    Teresa [greet]: @7E2F68
+    reply [shrug] @7E2EE8 -> 7
+    reply @7E2F0C -> 8
+    reply [introduce] @7E2F20 -> 9
+    ask
+
+step 7              # from 8, 9, 13
+    Elaina: @7E2EA8
+    Teresa: @7E2E80
+    Elaina: @7E2E3C
+    Teresa: @7E2E20
+    reply [bow] @7E2A8C -> 10
+    reply [nod_c] @7E2F0C -> 8
+    reply [introduce] @7E2F20 -> 9
+    ask
+
+step 8              # from 7, 9, 13
+    Elaina: @7E2DB4
+    Teresa [worry]: @7E2D60
+    Elaina [excited]: @7E2CCC
+    journal once 717: @7E2C54
+    reply [bow] @7E2A8C -> 10
+    reply [introduce] @7E2F20 -> 9
+    reply [shrug] @7E2EE8 -> 7
+    ask
+
+step 9              # from 7, 8, 13
+    Teresa: @7E2C34
+    Elaina: @7E2C10
+    Teresa: @7E2BF4
+    Elaina: @7E2B58
+    Teresa: @7E2B1C
+    Elaina: @7E2AD8
+    Teresa: @7E2AB4
+    reply [bow] @7E2A8C -> 10
+    reply [shrug] @7E2EE8 -> 7
+    reply [nod_c] @7E2F0C -> 8
+    ask
+
+step 10             # from 4, 7, 8, 9, 11, 12
+    Elaina: @7E2A7C
+    Teresa: @7E2A6C
+    end
+
+step 4              # from 1
+    Elaina [greet]: @7E2A5C
+    Teresa: @7E2A04
+    Elaina: @7E29B0
+    Teresa: @7E2974
+    Elaina: @7E2938
+    Teresa: @7E2914
+    Elaina: @7E28F4
+    journal once 718: @7E2878
+    reply [bow] @7E2A8C -> 10
+    reply [worry] @7E2820 -> 11
+    reply [shrug] @7E2858 -> 12
+    ask
+
+step 12             # from 4, 11
+    Teresa: @7E2800
+    Elaina [nod]: @7E27E4
+    Teresa: @7E27C0
+    reply [bow] @7E2A8C -> 10
+    reply [worry] @7E2820 -> 11
+    ask
+
+step 11             # from 4, 12
+    Elaina [nod_c]: @7E27B8
+    Teresa: @7E2784
+    Elaina [nod]: @7E274C
+    Teresa: @7E2738
+    reply [bow] @7E2A8C -> 10
+    reply [shrug] @7E2858 -> 12
+    ask
+
+step 5              # from 1
+    Teresa [apology]: @7E26F8
+    Elaina [nod]: @7E26BC
+    Teresa: @7E2690
+    Elaina [apology]: @7E2660
+    Teresa: @7E2640
+    Elaina: @7E2600
+    Teresa: @7E25E4
+    end

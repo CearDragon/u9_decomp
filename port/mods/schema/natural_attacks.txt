@@ -1,0 +1,40 @@
+table    natural_attacks
+title    Attacks without a weapon: fists, bites, claws
+about    The program chooses the row by the creature and its attack: 0 to 2 unarmed people (punch, kick, head), 13 the kick with a staff, the others belong to one or a few kinds of creatures. Rows 3, 8 and 18 are not used by any; 25 is the phase spider's.
+about    Read at every blow. The row number has a meaning, so a row cannot be moved. Rows with the same number are in natural_attack_bones and natural_attack_blockable.
+address  785738
+rows     28
+size     24
+key      row
+column   min      0  u32  Lowest damage. Must not be larger than max.
+column   max      4  u32  Highest damage. A blow that does just this damage is a critical hit.
+column   reach    8  f32  Distance of the hitting point from the bone, along the bone, in map units. May be negative.
+column   radius   12 f32  Radius of the ball that is tested for a hit, in map units, times the size of the creature. 0 makes hits nearly impossible.
+column   damage   16 flags:32  Kinds of damage. A creature can be weak or strong against each kind.
+values   damage   1=slash 2=blunt 4=thrust 8=arrow 0x10=bit5 0x20=bit6 0x40=fire 0x80=cold 0x100=magic 0x200=bit10 0x400=lightning
+column   special  20 i32  Extra effect. punch, kick and head: the damage comes from the strength of the attacker (2, 3 or 4 times strength + 1), not from min and max; the kick also pushes back and the head stuns. mana: takes mana, not health. flames has no effect here.
+values   special  0=none 1=punch 2=kick 3=head 4=poison 5=knock-down 6=push-back 11=stun 12=flames 14=mana
+end
+
+table    natural_attack_bones
+title    Attacks without a weapon: part of the body
+about    The bone that strikes in each natural attack. The names are looked up once at the start of the game.
+about    A name that the model does not have means that the attack never hits.
+# Offset 4 holds the number of the bone, filled in by the program.
+address  7859D8
+rows     28
+size     8
+key      row
+column   bone  0  text  Name of the bone in the model.
+end
+
+table    natural_attack_blockable
+title    Attacks without a weapon: can they be blocked
+about    Read at every blow. The rows are the same as in natural_attacks.
+address  785AB8
+rows     28
+size     1
+key      row
+column   blockable  0  u8  Whether a shield or a parry can stop the attack.
+values   blockable  0=no 1=yes
+end

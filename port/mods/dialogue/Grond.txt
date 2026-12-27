@@ -1,0 +1,107 @@
+# conversation of Grond as a state machine with 18 states; trades, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Grond
+program 667C00
+person Grond = 131
+
+step 20             # started by the game
+    Grond aside: @7B1B60
+    end
+
+step 1              # spoken to
+    if flag 434 ({F434})
+        go 18
+    go 17
+
+step 18             # from 1
+    Grond: @7B1B28
+    reply [bow] @7B1B08 -> 4
+    if something to sell for list 347
+        reply @7B1AE4 -> 19
+    reply [negate_a] @7B1A88 -> 11
+    reply [nod] @7B1ABC -> 12
+    ask
+
+step 17             # from 1
+    Grond [greet]: @7B19F0
+    reply [bow] @7B1B08 -> 4
+    reply @7B19AC -> 6
+    reply [introduce] @7B19C8 -> 5
+    ask
+
+step 5              # from 17
+    Grond [nod_c]: @7B1908
+    reply [bow] @7B1B08 -> 4
+    reply @7B19AC -> 6
+    ask
+
+step 4              # from 5, 6, 7, 8, 11, 17, 18
+    Grond [wave]: @7B18F0
+    end
+
+step 7              # from 6
+    Grond [remember]: @7B1820
+    reply [bow] @7B1B08 -> 4
+    reply @7B17F8 -> 8
+    ask
+
+step 8              # from 6, 7
+    Grond [shrug 500]: @7B16FC
+    reply [bow] @7B1B08 -> 4
+    reply @7B1698 -> 9
+    reply [shrug] @7B16C0 -> 10
+    ask
+
+step 9              # from 8
+    set flag 434 ({F434})
+    Grond [shrug]: @7B162C
+    reply [negate_a] @7B1A88 -> 11
+    if something to sell for list 347
+        reply @7B1AE4 -> 19
+    reply [nod] @7B1ABC -> 12
+    ask
+
+step 12             # from 9, 18
+    Grond [nod_a]: @7B1614
+    go 13
+
+step 13             # from 12
+    open buying list 224
+    go 16
+
+step 19             # from 9, 18
+    open selling list 347
+    go 16
+
+step 11             # from 9, 18
+    Grond: @7B15F4
+    reply [bow] @7B1B08 -> 4
+    reply @7B19AC -> 6
+    ask
+
+step 6              # from 5, 11, 17
+    Grond [worry]: @7B159C
+    Grond [lecture]: @7B14F8
+    Grond [sigh]: @7B144C
+    reply [bow] @7B1B08 -> 4
+    reply [nod_c] @7B1404 -> 7
+    reply [shrug] @7B1428 -> 8
+    ask
+
+step 10             # from 8
+    Grond [nod]: @7B136C
+    Grond: @7B1334
+    reply [negate_a] @7B12EC -> 14
+    reply [nod] @7B130C -> 15
+    ask
+
+step 15             # from 10
+    Grond: @7B12C0
+    end
+
+step 14             # from 10
+    Grond [accuse]: @7B1258
+    end
+
+step 16             # from 13, 19
+    Grond: @7B1224
+    end

@@ -1,0 +1,22 @@
+# conversation of RavenCourt as a state machine with 4 states. Out of your own copy of the game: do not publish this file.
+conversation RavenCourt
+program 675480
+person RavenCourt = 92
+
+step 1              # spoken to
+    end
+
+step 2              # started by the game
+    if RavenCourt in region 47
+        RavenCourt: @7BC7A4
+        end
+    end
+
+step 100            # started by the game
+    RavenCourt: @7BC75C
+    journal once 656: @7BC6D4
+    go 4
+
+step 4              # from 100
+    run trigger 1 of RavenCourt
+    end

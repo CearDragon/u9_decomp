@@ -1,0 +1,451 @@
+# conversation of LordBritish as a state machine with 59 states; takes Rune of Compassion, Rune of Honesty, Rune of Honor, sets 9 story flags. Out of your own copy of the game: do not publish this file.
+conversation LordBritish
+program 6F2350
+person LordBritish = 1
+person Blackthorn = 161
+
+step 100            # started by the game
+    if flag 79 ({F79})
+        LordBritish aside [excited]: @81E810
+        end
+    LordBritish aside [excited]: @7E852C
+    end
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        if flag 49 ({F49})
+            if flag 123 ({F123}) and flag 117 ({F117})
+                if flag 269 ({F269})
+                    if flag 222 ({F222})
+                        go 43
+                    if flag 341 ({F341})
+                        go 47
+                    go 37
+                end
+            go 27
+        go 45
+    if flag 79 ({F79})
+        go 44
+    go 14
+
+step 44             # from 1
+    if flag 78 ({F78})
+        go 15
+    go 16
+
+step 16             # from 44
+    LordBritish: @81E770
+    LordBritish [anger]: @81E740
+    reply [negate_a] @81E6D8 -> 17
+    reply [sigh] @81E70C -> 18
+    reply [bow] @81E734 -> 8
+    ask
+
+step 8              # from 7, 16, 18
+    LordBritish: @81E65C
+    LordBritish [lecture]: @81E5E4
+    LordBritish: @81E560
+    journal once 576: @81E4CC
+    reply [negate_a] @81E474 -> 57
+    reply [nod] @81E49C -> 56
+    ask
+
+step 56             # from 8
+    LordBritish [nod_b]: @81E3C8
+    LordBritish: @81E368
+    journal once 577: @81E2B4
+    if not flag 78 ({F78})
+        LordBritish [take]: @81E248
+        gesture Avatar give
+        go 58
+    end
+
+step 57             # from 8
+    LordBritish [take]: @81E1EC
+    gesture Avatar give
+    go 58
+
+step 58             # from 56, 57
+    enable map
+    LordBritish: @81E190
+    LordBritish: @81E0F0
+    LordBritish: @81E088
+    LordBritish: @81E020
+    journal once 584: @81E008
+    journal once 578: @81DF80
+    set flag 78 ({F78})
+    end
+
+step 18             # from 7, 16
+    LordBritish: @81DEF4
+    LordBritish: @81DE58
+    LordBritish: @81DDCC
+    reply [negate_a] @81E6D8 -> 17
+    reply [bow] @81E734 -> 8
+    ask
+
+step 14             # from 1
+    set flag 79 ({F79})
+    LordBritish [greet]: @81DD4C
+    LordBritish: @81DD28
+    LordBritish: @81DCDC
+    LordBritish [sigh]: @81DC44
+    reply [plead] @81DBA0 -> 4
+    reply [anger] @81DBE4 -> 5
+    reply [shrug] @81DC18 -> 7
+    ask
+
+step 4              # from 5, 14
+    LordBritish [negate_a]: @81DB28
+    reply [anger] @81DB08 -> 6
+    reply [shrug] @81DC18 -> 7
+    ask
+
+step 7              # from 4, 5, 14
+    LordBritish [shrug]: @81DA58
+    LordBritish: @81D9FC
+    LordBritish [sigh]: @81D950
+    LordBritish: @81D924
+    journal once 579: @81D8B8
+    reply @81E6D8 -> 17
+    reply [negate_a] @81E70C -> 18
+    reply [bow] @81E734 -> 8
+    ask
+
+step 17             # from 7, 16, 18
+    set flag 92 ({F92})
+    end
+
+step 5              # from 14
+    LordBritish [worry]: @81D82C
+    reply [plead] @81DBA0 -> 4
+    reply [shrug] @81DC18 -> 7
+    ask
+
+step 15             # from 44
+    LordBritish: @81D814
+    if not flag 750
+        reply @81D7E8 -> 59
+    reply [shrug] @81D740 -> 19
+    reply [nod] @81D784 -> 20
+    reply [negate_a] @81D7C8 -> 22
+    ask
+
+step 22             # from 15
+    go 19
+
+step 20             # from 15
+    LordBritish [nod]: @81D6C0
+    LordBritish: @81D658
+    end
+
+step 19             # from 15, 22
+    LordBritish [shrug]: @81D5BC
+    LordBritish: @81D584
+    end
+
+step 59             # from 15
+    LordBritish [nod]: @81D4DC
+    LordBritish: @81E368
+    journal once 577: @81E2B4
+    end
+
+step 45             # from 1
+    LordBritish [excited]: @81D4C0
+    reply [bow] @81D43C -> 23
+    reply [bow] @81D46C -> 11
+    reply [shrug] @81D4A4 -> 12
+    ask
+
+step 11             # from 45
+    LordBritish [relief]: @81D3BC
+    LordBritish: @81D388
+    set flag 253 ({F253})
+    reply [bow] @81D43C -> 23
+    reply [nod] @81D324 -> 24
+    reply [nod_c] @81D35C -> 25
+    reply [shrug] @81D4A4 -> 12
+    ask
+
+step 25             # from 11, 12, 24, 26
+    LordBritish [nod_c]: @81D26C
+    journal once 580: @81D1F8
+    reply [bow] @81D43C -> 23
+    reply [nod] @81D324 -> 24
+    reply [shrug] @81D4A4 -> 12
+    ask
+
+step 24             # from 11, 12, 25, 26
+    LordBritish [nod]: @81D160
+    reply [bow] @81D43C -> 23
+    reply [nod_c] @81D35C -> 25
+    reply [shrug] @81D4A4 -> 12
+    ask
+
+step 12             # from 11, 24, 25, 26, 45
+    LordBritish [apology]: @81D0B8
+    reply @81D43C -> 23
+    reply [nod] @81D324 -> 24
+    reply [nod_c] @81D35C -> 25
+    ask
+
+step 23             # from 11, 12, 24, 25, 26, 45
+    if flag 253 ({F253})
+        LordBritish: @81D070
+        end
+    go 26
+
+step 26             # from 23
+    LordBritish: @81D024
+    Avatar: @81CFC8
+    set flag 253 ({F253})
+    reply @81D43C -> 23
+    reply [nod] @81D324 -> 24
+    reply [nod_c] @81D35C -> 25
+    reply [shrug] @81D4A4 -> 12
+    ask
+
+step 27             # from 1
+    set flag 316 ({F316})
+    LordBritish [greet]: @81CFA8
+    reply [bow] @81CF68 -> 28
+    reply [nod_c] @81CF7C -> 29
+    if not flag 353 ({F353})
+        reply [shrug] @81CF3C -> 30
+    reply @81CF24 -> 21
+    ask
+
+step 21             # from 27, 51, 53
+    LordBritish [nod_c]: @81CEB8
+    reply [bow] @81CF68 -> 28
+    if not flag 353 ({F353})
+        reply [shrug] @81CF3C -> 30
+    reply [nod_c] @81CF7C -> 29
+    ask
+
+step 30             # from 21, 27, 53
+    LordBritish [nod]: @81CE1C
+    LordBritish [lecture]: @81CD9C
+    LordBritish: @81CCF8
+    LordBritish [nod]: @81CC78
+    LordBritish: @81CBF4
+    go 50
+
+step 50             # from 30
+    journal once 581: @81CA18
+    set flag 353 ({F353})
+    go 51
+
+step 51             # from 50
+    reply @81CF68 -> 28
+    reply [nod_c] @81CF7C -> 29
+    reply @81CF24 -> 21
+    ask
+
+step 29             # from 21, 27, 28, 51
+    LordBritish [nod]: @81C99C
+    LordBritish [worry]: @81C948
+    Avatar [nod_c]: @81C940
+    LordBritish [lecture]: @81C8BC
+    Avatar: @81C8AC
+    LordBritish: @81C828
+    Avatar [worry]: @81C804
+    LordBritish [nod]: @81C7B8
+    set flag 254 ({F254})
+    go 52
+
+step 52             # from 29
+    journal once 582: @81C70C
+    go 53
+
+step 53             # from 52
+    reply @81CF68 -> 28
+    if not flag 353 ({F353})
+        reply [shrug] @81CF3C -> 30
+    reply @81CF24 -> 21
+    ask
+
+step 28             # from 21, 27, 51, 53
+    if flag 254 ({F254})
+        LordBritish: @7F5C68
+        end
+    LordBritish: @81C6CC
+    go 29
+
+step 104            # started by the game
+    Avatar [plead]: @81C6A8
+    Blackthorn [shrug]: @81C660
+    Blackthorn [nod_a]: @81C638
+    LordBritish [insist_a]: @81C5CC
+    Avatar [negate_a]: @81C590
+    LordBritish [sigh]: @81C53C
+    LordBritish [insist_c]: @81C484
+    Avatar: @81C470
+    LordBritish [negate_a]: @81C448
+    go 48
+
+step 48             # from 104, 105
+    run trigger 3 of LordBritish
+    end
+
+step 105            # started by the game
+    Blackthorn [rubhands]: @81C410
+    LordBritish [nod_b]: @81C408
+    go 48
+
+step 101            # started by the game
+    Blackthorn aside everywhere [accuse]: @81C3E8
+    LordBritish aside everywhere: @81C3D0
+    end
+
+step 102            # started by the game
+    Blackthorn aside everywhere [negate_a]: @81C38C
+    LordBritish aside everywhere [insist_a]: @81C364
+    end
+
+step 103            # started by the game
+    LordBritish aside everywhere [anger]: @81C320
+    Blackthorn aside everywhere [plead]: @81C308
+    end
+
+step 106            # started by the game
+    LordBritish: @81C2EC
+    reply [relief] @81C234 -> 33
+    reply [insist_a] @81C280 -> 32
+    reply [shrug] @81C2C4 -> 34
+    ask
+
+step 32             # from 33, 34, 106
+    LordBritish: @81C1B4
+    LordBritish [worry]: @81C170
+    LordBritish: @81C0E0
+    LordBritish [lecture]: @81C034
+    LordBritish [sigh]: @81BF84
+    LordBritish [insist_a]: @81BF18
+    reply [nod] @81BEE0 -> 35
+    reply [negate_a] @81BF00 -> 36
+    ask
+
+step 33             # from 106
+    go 32
+
+step 34             # from 106
+    go 32
+
+step 35             # from 32
+    LordBritish [nod]: @81BE30
+    LordBritish [take]: @81BD70
+    gesture Avatar give
+    LordBritish: @81BCFC
+    LordBritish [lecture]: @81BC88
+    LordBritish: @81BC1C
+    LordBritish [insist_a]: @81BBA8
+    give Avatar book 5465 ({I5465}) quality 10 text 156
+    set flag 341 ({F341})
+    go 54
+
+step 36             # from 32
+    LordBritish [shrug]: @81BB24
+    LordBritish: @81BA70
+    LordBritish [take]: @81B9EC
+    gesture Avatar give
+    LordBritish: @81B9A4
+    LordBritish [lecture]: @81BC88
+    LordBritish: @81BC1C
+    LordBritish [insist_a]: @81BBA8
+    give Avatar book 5465 ({I5465}) quality 10 text 156
+    set flag 341 ({F341})
+    go 54
+
+step 54             # from 35, 36
+    journal once 583: @81B78C
+    end
+
+step 47             # from 1
+    LordBritish: @81B774
+    if Avatar has item 4888 ({I4888})
+        Avatar [nod]: @8024BC
+        LordBritish: @81B73C
+        clear flag 341 ({F341})
+        go 49
+    Avatar [negate_a]: @8024AC
+    LordBritish: @81B708
+    end
+
+step 49             # from 47
+    run trigger 2 of LordBritish
+    end
+
+step 37             # from 1
+    LordBritish: @81B6D4
+    if flag 221 ({F221})
+        go 38
+    go 39
+
+step 38             # from 37
+    Avatar [nod]: @8091A0
+    LordBritish: @81B664
+    LordBritish [worry]: @81B5A4
+    LordBritish [insist_a]: @81B560
+    Avatar [nod_a]: @81B550
+    LordBritish [nod_b]: @81B530
+    journal: @81B4B8
+    go 46
+
+step 39             # from 37
+    Avatar [negate_a]: @81B4A8
+    LordBritish [plead]: @81B428
+    LordBritish: @81B3C8
+    LordBritish [worry]: @81B304
+    LordBritish [insist_a]: @81B288
+    Avatar [nod_a]: @7CED20
+    LordBritish [nod_b]: @81B26C
+    Avatar [nod]: @81B25C
+    go 46
+
+step 46             # from 38, 39
+    run trigger 1 of LordBritish
+    end
+
+step 43             # from 1
+    if flag 255 ({F255})
+        go 41
+    if flag 221 ({F221})
+        go 40
+    LordBritish [negate_a]: @81B1DC
+    LordBritish: @81B1A8
+    end
+
+step 40             # from 43
+    LordBritish: @81B110
+    LordBritish: @81B0E8
+    Avatar [nod]: @81B094
+    LordBritish [lecture]: @81AFDC
+    Avatar: @81AFC4
+    LordBritish [shrug]: @81AF3C
+    LordBritish [nod]: @81AEF4
+    Avatar: @81AED4
+    LordBritish [negate_a]: @81AE54
+    Avatar: @81CF68
+    take from Avatar item 2940 ({I2940})
+    take from Avatar item 2941 ({I2941})
+    take from Avatar item 2942 ({I2942})
+    take from Avatar item 2943 ({I2943})
+    take from Avatar item 2944 ({I2944})
+    take from Avatar item 2945 ({I2945})
+    take from Avatar item 2946 ({I2946})
+    take from Avatar item 2947 ({I2947})
+    set flag 255 ({F255})
+    journal: @81ADE4
+    go 60
+
+step 60             # from 40
+    give Avatar book 2171 ({I2171}) text 452
+    end
+
+step 41             # from 43
+    LordBritish: @81ADA8
+    end
+
+step 6              # from 4
+    end

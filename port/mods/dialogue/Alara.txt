@@ -1,0 +1,118 @@
+# conversation of Alara as a state machine with 14 states; takes Yellow Potion, changes the maximum mana, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Alara
+program 6D5DD0
+person Alara = 12
+
+step 100            # started by the game
+    Alara aside: @80824C
+    end
+
+step 101            # started by the game
+    if Avatar has item 840 ({I840})
+        reply [negate_a] @808204 -> 9
+        reply [nod_b] @808224 -> 10
+        ask
+    Avatar [apology]: @8081CC
+    Alara: @808198
+    end
+
+step 9              # from 101
+    change mana of Avatar for good by -1
+    end
+
+step 10             # from 101
+    change mana of Avatar for good by 1
+    end
+
+step 1              # spoken to
+    if not flag 274 ({F274})
+        go 11
+    if not flag 236 ({F236})
+        Alara [negate_a]: @808130
+        Alara [accuse]: @8080D8
+        end
+    Alara: @80806C
+    Alara [shrug]: @808024
+    end
+
+step 11             # from 1
+    Alara [pleased]: @807FF4
+    Alara: @807F6C
+    Alara [insist_b]: @807F18
+    reply [nod_a] @807EB0 -> 8
+    reply [apology] @807ED4 -> 5
+    reply [shrug] @807EFC -> 4
+    reply @7C88E8 -> 12
+    ask
+
+step 12             # from 11
+    Alara [introduce]: @807E28
+    reply [nod_a] @807EB0 -> 8
+    if Avatar amount of item 840 ({I840}) > 0
+        reply [nod] @807E04 -> 13
+    reply [negate_a] @807C70 -> 15
+    reply [apology] @807ED4 -> 5
+    reply [shrug] @807EFC -> 4
+    ask
+
+step 13             # from 12
+    set flag 274 ({F274})
+    take from Avatar amount 1 of item 840 ({I840})
+    give Alara amount 1 of item 840 ({I840})
+    Alara [conspire]: @807D6C
+    reply [nod_a] @807EB0 -> 8
+    if Avatar amount of item 840 ({I840}) > 0
+        reply [nod] @807CA0 -> 14
+    reply [negate_a] @807C70 -> 15
+    reply [apology] @807ED4 -> 5
+    reply [shrug] @807EFC -> 4
+    ask
+
+step 14             # from 13
+    take from Avatar amount 1 of item 840 ({I840})
+    give Alara amount 1 of item 840 ({I840})
+    Alara: @807CCC
+    reply [nod_a] @807EB0 -> 8
+    if Avatar amount of item 840 ({I840}) > 0
+        reply [nod] @807CA0 -> 14
+    reply [negate_a] @807C70 -> 15
+    reply [apology] @807ED4 -> 5
+    reply [shrug] @807EFC -> 4
+    ask
+
+step 15             # from 12, 13, 14
+    Alara [accuse]: @807BF4
+    reply [nod_a] @807EB0 -> 8
+    reply [apology] @807ED4 -> 5
+    reply [shrug] @807EFC -> 4
+    ask
+
+step 4              # from 5, 11, 12, 13, 14, 15
+    Alara: @807BB4
+    Alara [nod]: @807B58
+    journal once 609: @807AD8
+    reply [nod_a] @807A6C -> 7
+    reply @807A94 -> 6
+    reply [apology] @807ED4 -> 5
+    ask
+
+step 6              # from 4, 5
+    Alara [negate_a]: @807A40
+    reply [nod_a] @807A6C -> 7
+    reply [nod_c] @807ED4 -> 5
+    ask
+
+step 5              # from 4, 6, 11, 12, 13, 14, 15
+    Alara: @807A24
+    journal once 610: @8079F0
+    reply [nod_a] @807A6C -> 7
+    reply @807A94 -> 6
+    reply [shrug] @807EFC -> 4
+    ask
+
+step 8              # from 11, 12, 13, 14, 15
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 7              # from 4, 5, 6
+    end

@@ -1,0 +1,127 @@
+# conversation of Raphael as a state machine with 18 states; takes Gold, trains. Out of your own copy of the game: do not publish this file.
+conversation Raphael
+program 6B11A0
+person Raphael = 312
+
+step 2              # started by the game
+    if staff skill >= 2
+        Raphael aside [gusto]: @7EDEFC
+        end
+    Raphael aside [greet]: @7EDEB4
+    end
+
+step 1              # spoken to
+    if flag 117 ({F117})
+        go 13
+    go 12
+
+step 12             # from 1
+    if staff skill >= 2
+        Raphael [apology]: @7EDE60
+        end
+    Raphael [gusto]: @7EDE38
+    reply [wave] @7EDDCC -> 9
+    reply [nod] @7EDDDC -> 11
+    reply [shrug] @7EDE00 -> 14
+    if flag 443 ({F443})
+        reply @7EDC94 -> 10
+    ask
+
+step 14             # from 10, 12, 16
+    Raphael [nod_c]: @7EDD44
+    Raphael [shrug]: @7EDCD0
+    reply [wave] @7EDDCC -> 9
+    reply [nod] @7EDDDC -> 11
+    reply [nod_c] @7EDCB0 -> 15
+    if flag 443 ({F443})
+        reply @7EDC94 -> 10
+    ask
+
+step 15             # from 14
+    Raphael [plead]: @7EDBFC
+    reply [wave] @7EDDCC -> 9
+    reply [nod] @7EDDDC -> 11
+    if flag 443 ({F443})
+        reply @7EDC94 -> 10
+    ask
+
+step 10             # from 12, 13, 14, 15, 16
+    Raphael [introduce]: @7EDBC8
+    reply [wave] @7EDDCC -> 9
+    reply [nod] @7EDDDC -> 11
+    reply [shrug] @7EDE00 -> 14
+    ask
+
+step 11             # from 10, 12, 13, 14, 15, 18
+    go 6
+
+step 6              # from 11
+    if Avatar dexterity >= 2 and staff skill = 1
+        go 4
+    go 5
+
+step 4              # from 6
+    Raphael [nod]: @7EDB38
+    journal once 694: @7EDA88
+    if Avatar amount of item 908 ({I908}) >= 2500
+        reply [negate_a] @7EDA30 -> 7
+        reply [nod_b] @7EDA64 -> 8
+        ask
+    Avatar: @7E87BC
+    go 16
+
+step 16             # from 4
+    Raphael [nod_b]: @7ED9EC
+    reply [wave] @7EDDCC -> 9
+    reply [shrug] @7EDE00 -> 14
+    if flag 443 ({F443})
+        reply @7EDC94 -> 10
+    ask
+
+step 8              # from 4
+    gesture Avatar take
+    gesture Raphael give
+    take from Avatar amount 2500 of item 908 ({I908})
+    Raphael [lecture 1500]: @7ED97C
+    Raphael: @7ED920
+    raise staff skill
+    go 17
+
+step 17             # from 8
+    run trigger 1 of Raphael
+    end
+
+step 100            # started by the game
+    Avatar: @7ED8E4
+    Raphael [bow_b]: @7ED8A8
+    end
+
+step 7              # from 4
+    Raphael [nod]: @7ED858
+    end
+
+step 5              # from 6
+    Raphael: @7ED804
+    end
+
+step 13             # from 1
+    Raphael [greet]: @7ED794
+    Raphael [nod_c]: @7ED718
+    reply [wave] @7EDDCC -> 9
+    if staff skill < 2
+        reply [shrug] @7E8860 -> 11
+    if flag 443 ({F443})
+        reply @7EDC94 -> 10
+    ask
+
+step 18             # started by the game
+    if staff skill < 2
+        Raphael [introduce]: @7ED704
+        reply @7EDDCC -> 9
+        reply [nod] @7EDDDC -> 11
+        ask
+    Raphael [introduce]: @7ED674
+    end
+
+step 9              # from 10, 12, 13, 14, 15, 16, 18
+    end

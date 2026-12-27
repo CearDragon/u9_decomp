@@ -1,0 +1,168 @@
+# conversation of Marek as a state machine with 21 states; may fight, changes the maximum mana, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Marek
+program 6803F0
+person Marek = 325
+
+step 2              # started by the game
+    if not flag 117 ({F117})
+        if flag 743
+            go 9
+        Marek aside: @7C8004
+        end
+    Marek aside: @7C7FF8
+    end
+
+step 1              # spoken to
+    if not flag 117 ({F117})
+        if flag 743
+            go 9
+        go 4
+    go 17
+
+step 4              # from 1
+    Marek: @7C7FE8
+    reply @7C7FA0 -> 6
+    reply [negate_a] @7C7FBC -> 8
+    reply [shrug] @7C7FD4 -> 12
+    ask
+
+step 5              # from 12
+    set flag 384 ({F384})
+    Marek [sarcasm]: @7C7F84
+    go 15
+
+step 6              # from 4, 13
+    Marek: @7C7F78
+    end
+
+step 7              # from 10, 13, 14, 15, 16, 22
+    Marek: @7C7F68
+    end
+
+step 8              # from 4, 13
+    Marek [first anger]: @7C7F54
+    Marek [accuse]: @7C7F28
+    go 11
+
+step 9              # from 1, 2, 11
+    set flag 743
+    Marek: @7C7F14
+    change mana of Avatar for good by -1
+    fight Marek against Avatar
+    end
+
+step 10             # from 14, 22
+    set flag 385 ({F385})
+    Marek [shrug]: @7C7EA4
+    Marek [nod]: @7C7E08
+    Marek [insist_a]: @7C7DAC
+    reply @7C7D5C -> 7
+    reply [accuse] @7C7D78 -> 11
+    reply [nod_c] @7C7D9C -> 16
+    ask
+
+step 11             # from 8, 10, 13, 15, 16
+    Marek [anger]: @7C7D04
+    reply [anger] @7C7CBC -> 9
+    reply @7C7CE0 -> 13
+    ask
+
+step 12             # from 4, 13
+    Marek [boast]: @7C7C38
+    reply [introduce] @7C67EC -> 5
+    reply @7C7C20 -> 15
+    ask
+
+step 13             # from 11
+    Marek: @7C7C00
+    if not flag 767
+        change mana of Avatar for good by 1
+        set flag 767
+    if flag 384 ({F384})
+        reply @7C7D5C -> 7
+        reply [accuse] @7C7D78 -> 11
+        reply [shrug] @7C7BD8 -> 14
+        ask
+    if flag 385 ({F385})
+        reply @7C7D5C -> 7
+        reply [accuse] @7C7D78 -> 11
+        reply [nod_c] @7C7D9C -> 16
+        ask
+    reply @7C7FA0 -> 6
+    reply [negate_a] @7C7FBC -> 8
+    reply [shrug] @7C7FD4 -> 12
+    ask
+
+step 14             # from 13, 15
+    Marek [worry]: @7C7B7C
+    Marek [boast]: @7C7AF8
+    Marek: @7C7A78
+    Marek [gusto]: @7C7A48
+    reply @7C7D5C -> 7
+    reply [negate_a] @7C7A24 -> 10
+    reply [nod_c] @7C7D9C -> 22
+    ask
+
+step 15             # from 5, 12
+    Marek [shrug]: @7C79EC
+    Marek [negate_a]: @7C7954
+    reply @7C7D5C -> 7
+    reply [accuse] @7C7D78 -> 11
+    reply @7C7BD8 -> 14
+    ask
+
+step 16             # from 10, 13
+    Marek [shrug]: @7C78CC
+    Marek [sigh]: @7C782C
+    Marek: @7C77F4
+    reply @7C7D5C -> 7
+    reply [accuse] @7C7D78 -> 11
+    ask
+
+step 22             # from 14
+    Marek [shrug]: @7C78CC
+    Marek [sigh]: @7C782C
+    Marek: @7C77F4
+    reply @7C7D5C -> 7
+    reply [negate_a] @7C7A24 -> 10
+    ask
+
+step 17             # from 1
+    Marek [greet]: @7C77A0
+    if flag 385 ({F385})
+        reply @7C7728 -> 18
+        reply [accuse] @7C774C -> 19
+        reply [shrug] @7C7774 -> 20
+        ask
+    reply @7C7728 -> 18
+    reply [nod_c] @7C76E8 -> 21
+    reply [shrug] @7C76F8 -> 21
+    ask
+
+step 18             # from 17
+    Marek: @7C76CC
+    end
+
+step 19             # from 17
+    Marek [negate_a]: @7C7650
+    Marek [sigh]: @7C75F0
+    Marek [shrug]: @7C7568
+    Marek [nod]: @7C74D8
+    end
+
+step 20             # from 17
+    Marek [negate_a]: @7C747C
+    Marek [lecture]: @7C73D4
+    Marek [sigh]: @7C7340
+    Marek [shrug]: @7C72EC
+    Marek: @7C7288
+    Marek: @7C7244
+    end
+
+step 21             # from 17
+    Marek [shrug]: @7C71C4
+    Marek: @7C7178
+    Marek [negate_a]: @7C70FC
+    Marek [sigh]: @7C7080
+    Marek: @7C703C
+    end

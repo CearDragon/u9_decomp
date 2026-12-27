@@ -1,0 +1,146 @@
+# conversation of Dara as a state machine with 20 states; takes Gold, trades, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Dara
+program 704B30
+person Dara = 101
+
+step 1              # spoken to
+    if not flag 2 ({F2})
+        go 10
+    if not flag 12 ({F12})
+        go 22
+    if not flag 11 ({F11})
+        go 17
+    if not flag 28 ({F28})
+        set flag 28 ({F28})
+        Dara [flirt]: @82B560
+        Dara [sigh]: @82B534
+        Dara [excited]: @82B50C
+        end
+    Dara [pleased_b]: @82B4CC
+    end
+
+step 100            # started by the game
+    if not flag 29 ({F29}) and flag 12 ({F12})
+        go 4
+    end
+
+step 10             # from 1
+    Dara [tapfoot]: @82B470
+    reply @7B3E24 -> 11
+    reply [shrug] @8274C0 -> 12
+    reply @82B438 -> 13
+    reply [nod_a] @7DDF78 -> 14
+    reply @7C88E8 -> 21
+    ask
+
+step 21             # from 10, 12, 13, 15, 16
+    Dara [insist_a]: @82B410
+    reply @7B3E24 -> 11
+    reply [shrug] @8274C0 -> 12
+    reply @82B438 -> 13
+    reply [nod_a] @7DDF78 -> 14
+    ask
+
+step 12             # from 10, 13, 15, 16, 21
+    Dara [shrug]: @82B3C8
+    reply @7B3E24 -> 11
+    reply [accuse] @82B3AC -> 15
+    reply @82B438 -> 13
+    reply [nod_a] @7DDF78 -> 14
+    reply @7C88E8 -> 21
+    ask
+
+step 13             # from 10, 12, 15, 16, 21
+    Dara: @82B38C
+    reply @7B3E24 -> 11
+    reply [shrug] @8274C0 -> 12
+    reply [accuse] @82B3AC -> 15
+    reply @7DDF78 -> 14
+    reply @7C88E8 -> 21
+    ask
+
+step 15             # from 12, 13
+    Dara [tapfoot]: @82B354
+    reply @7B3E24 -> 11
+    reply [shrug] @8274C0 -> 12
+    reply @82B438 -> 13
+    reply [nod_a] @7DDF78 -> 14
+    reply @7C88E8 -> 21
+    ask
+
+step 14             # from 10, 12, 13, 15, 16, 21
+    Dara: @82B330
+    go 26
+
+step 26             # from 14
+    open buying list 198
+    go 16
+
+step 16             # from 26
+    Dara: @82B318
+    reply @7B3E24 -> 11
+    reply [shrug] @8274C0 -> 12
+    reply @82B438 -> 13
+    reply [nod_a] @7DDF78 -> 14
+    reply @7C88E8 -> 21
+    ask
+
+step 17             # from 1
+    Dara [insist_b]: @82B290
+    Dara [insist_a]: @82B260
+    reply @82B1F8 -> 8
+    reply [insist_a] @82B220 -> 18
+    ask
+
+step 8              # from 17
+    if Avatar amount of item 908 ({I908}) >= 75
+        gesture Avatar take
+        gesture Dara give
+        take from Avatar amount 75 of item 908 ({I908})
+        Dara: @82B1BC
+        reply [nod] @82B1A0 -> 19
+        reply [negate_a] @7C8318 -> 20
+        ask
+    Dara [accuse]: @82B138
+    journal once 560: @82B0B0
+    end
+
+step 18             # from 17
+    Dara: @82B080
+    journal once 561: @82B0B0
+    end
+
+step 19             # from 8
+    open buying list 198
+    end
+
+step 20             # from 8
+    Dara [nod]: @82B018
+    end
+
+step 22             # from 1
+    Dara: @82AFB0
+    reply [negate_a] @8244B4 -> 25
+    reply [nod] @7DDF78 -> 23
+    ask
+
+step 23             # from 22, 24
+    open buying list 198
+    go 24
+
+step 24             # from 23
+    Dara: @82AF90
+    reply [negate_a] @8244B4 -> 25
+    reply [nod] @7DDF78 -> 23
+    ask
+
+step 25             # from 22, 24
+    Dara [wave]: @82AF7C
+    end
+
+step 11             # from 10, 12, 13, 15, 16, 21
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 4              # from 100
+    end

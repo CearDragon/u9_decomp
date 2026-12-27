@@ -1,0 +1,62 @@
+# conversation of Thadious as a state machine with 11 states; gives Kiran Stone, changes the maximum mana, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Thadious
+program 6E5840
+person Thadious = 265
+
+step 100            # started by the game
+    Thadious aside everywhere: @811C3C
+    end
+
+step 101            # started by the game
+    Thadious aside everywhere: @811C28
+    end
+
+step 102            # started by the game
+    go 7
+
+step 1              # spoken to
+    if not this is region 25 and flag 486
+        go 8
+    end
+
+step 7              # from 102
+    if this is region 51
+        set flag 181 ({F181})
+        Thadious [bow_b]: @811BEC
+        change mana of Avatar for good by 1
+        if flag 180 ({F180})
+            reply [negate_a] @811BA0 -> 5
+            reply [shrug] @811BC0 -> 4
+            ask
+        reply [negate_a] @811BA0 -> 5
+        reply [shrug] @7D4C58 -> 6
+        ask
+    end
+
+step 4              # from 5, 6, 7
+    Thadious [lecture]: @811ADC
+    Thadious: @811A48
+    gesture Thadious take
+    gesture Avatar give
+    go 9
+
+step 9              # from 4
+    take from Thadious item 5008 ({I5008}) quality 46
+    give Avatar item 5008 ({I5008}) quality 46
+    go 10
+
+step 10             # from 9
+    Thadious: @8119F4
+    end
+
+step 5              # from 7
+    Thadious: @8119B0
+    go 4
+
+step 6              # from 7
+    Thadious [shrug]: @81197C
+    go 4
+
+step 8              # from 1
+    Thadious: @81191C
+    end

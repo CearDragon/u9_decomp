@@ -1,0 +1,47 @@
+# conversation of Questions as a state machine with 8 states. Out of your own copy of the game: do not publish this file.
+conversation Questions
+program 697470
+person Questions = 238
+
+before
+    let number = variant of speaker
+
+step 6              # from 100
+    if flag 350 ({F350})
+        go 4
+    Questions: @7DA5A4
+    go 5
+
+step 100            # started by the game
+    camera beside the speakers
+    select number
+        case 2
+            Questions: @7DA598
+            input Questions: @7DA570 answer @7DA590 -> 6 wrong -> 5
+        case 0
+            Questions: @7DA560
+            input Questions: @7DA538 answer @7DA558 -> 4 wrong -> 5
+        case 1
+            Questions: @7DA528
+            input Questions: @7DA504 answer @7DA51C -> 4 wrong -> 5
+        case 3
+            Questions: @7DA4FC
+            input Questions: @7DA4B8 answer @7DA4DC -> 4 wrong -> 5
+        case 4
+            Questions: @7DA4FC
+            input Questions: @7DA470 answer @7DA498 -> 4 wrong -> 5
+        case 5
+            Questions: @7DA458
+            next 4
+    wait
+
+step 4              # from 6, 100
+    run script 2 of speaker
+    end
+
+step 5              # from 6, 100
+    run script 3 of speaker
+    end
+
+step 2              # started by the game
+    wait

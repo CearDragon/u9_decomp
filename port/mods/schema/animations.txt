@@ -1,0 +1,148 @@
+table    walk_animations
+title    Walking, running and swimming of people
+about    The animation for each way of moving. Row: 0 walk, 1 run, 2 tread water, 3 swim, 4 fly, 5 jump, 6 slide, 7 fall.
+about    Read when a person or the Avatar appears. Many creatures have their own numbers in place of row 0 and do not use this table for it.
+about    The speed belongs to the animation: only the usual numbers (172 to 200 and 705) have a speed of their own, all others get a standard one, so the feet may slip.
+address  794608
+rows     8
+size     48
+key      row
+column   idle       0 i32  Standing still. -1 = no animation.
+column   forward    4 i32  Going forward. -1 = no animation.
+column   back       8 i32  Going back. -1 = no animation.
+column   left       12 i32  Going left. -1 = no animation.
+column   right      16 i32  Going right. -1 = no animation.
+column   unknown_20 20 i32  Movement number 5; what it is for is not known. -1 = no animation.
+column   unknown_24 24 i32  Movement number 6; what it is for is not known. -1 = no animation.
+column   unknown_28 28 i32  Movement number 7; what it is for is not known. -1 = no animation.
+column   unknown_32 32 i32  Movement number 8; what it is for is not known. -1 = no animation.
+column   unknown_36 36 i32  Movement number 9; what it is for is not known. -1 = no animation.
+column   unknown_40 40 i32  Movement number 10; what it is for is not known. -1 = no animation.
+column   jump       44 i32  Jumping. -1 = no animation.
+end
+
+table    avatar_fly_animations
+title    Flying of the Avatar
+about    The animations of the Avatar with the flying cheat and the Levitation Boots. Read when the Avatar appears.
+address  781538
+rows     1
+size     48
+key      row
+column   idle       0 i32  Standing still. -1 = no animation.
+column   forward    4 i32  Going forward. -1 = no animation.
+column   back       8 i32  Going back. -1 = no animation.
+column   left       12 i32  Going left. -1 = no animation.
+column   right      16 i32  Going right. -1 = no animation.
+column   unknown_20 20 i32  Movement number 5; what it is for is not known. -1 = no animation.
+column   unknown_24 24 i32  Movement number 6; what it is for is not known. -1 = no animation.
+column   unknown_28 28 i32  Movement number 7; what it is for is not known. -1 = no animation.
+column   unknown_32 32 i32  Movement number 8; what it is for is not known. -1 = no animation.
+column   unknown_36 36 i32  Movement number 9; what it is for is not known. -1 = no animation.
+column   unknown_40 40 i32  Movement number 10; what it is for is not known. -1 = no animation.
+column   jump       44 i32  Jumping. -1 = no animation.
+end
+
+table    touch_animations
+title    Touching: animation by height
+about    When people touch something, the height of the thing decides the animation. Rows from low to high: up to 10, 20, 40, 60, 80, 95 percent of the height of the body, and row 6 for higher.
+about    Read every time.
+address  77FFA8
+rows     7
+size     12
+key      row
+column   unknown_0  0  i32  Not read here; the animation number of a variant, its use is not proven.
+column   animation  4  i32  Number of the animation.
+column   unknown_8  8  i32  Not read here; the animation number of a variant, its use is not proven.
+end
+
+table    take_animations
+title    Taking: animation by height
+about    When people take something, the height of the thing decides the animation. Rows from low to high: up to 10, 20, 40, 60, 80, 95 percent of the height of the body, and row 6 for higher.
+about    Read every time.
+address  780000
+rows     7
+size     12
+key      row
+column   unknown_0  0  i32  Not read here; the animation number of a variant, its use is not proven.
+column   animation  4  i32  Number of the animation.
+column   unknown_8  8  i32  Not read here; the animation number of a variant, its use is not proven.
+end
+
+table    put_animations
+title    Putting down: animation by height
+about    When people put something down, the height of the thing decides the animation. Rows from low to high: up to 10, 20, 40, 60, 80, 95 percent of the height of the body, and row 6 for higher.
+about    Read every time.
+address  780058
+rows     7
+size     12
+key      row
+column   unknown_0  0  i32  Not read here; the animation number of a variant, its use is not proven.
+column   animation  4  i32  Number of the animation.
+column   unknown_8  8  i32  Not read here; the animation number of a variant, its use is not proven.
+end
+
+table    jump_reach
+title    Reach of the jump animations
+about    How far the body gets in each of the three jump animations 479, 480 and 481. Multiplied with the size of the body. Read at every jump.
+address  7948A8
+rows     3
+size     4
+key      row
+column   reach  0  f32  Reach in map units.
+end
+
+table    animation_motion
+title    Animations that move the body
+about    Says for an animation in which directions its own movement moves the body in the world. For an animation without a row all three directions count.
+about    Read all the time. Wrong values make a body slide or walk on the spot. The table is full.
+address  780188
+rows     197
+size     8
+count    780B4C
+key      animation
+column   animation  0  i32  Number of the animation.
+column   x          4  u8   Sideways.
+values   x          0=no 1=yes
+column   y          5  u8   Forward and back.
+values   y          0=no 1=yes
+column   z          6  u8   Up and down.
+values   z          0=no 1=yes
+column   unknown_7  7  u8   Asked when a movement begins; 1 lets the length of the step be taken from the animation in some cases.
+end
+
+table    animation_body
+title    Animations and parts of the body
+about    Tells for an animation which parts of the body it uses. An attack whose animation uses the legs stops the walking.
+about    The table is full. Where a number stands twice, only its first row counts.
+address  7807B0
+rows     114
+size     8
+count    780B50
+key      animation
+column   animation  0  i32  Number of the animation.
+column   parts      4  flags:32  Parts that are used. "body" is set in most rows, its exact part is not proven.
+values   parts      1=body 2=legs
+end
+
+table    ground_sounds
+title    Footsteps: sound of the ground
+about    The row is the number of the landscape texture; the value is the kind of footstep. Read at every step on the landscape.
+address  786738
+rows     58
+size     4
+key      row
+column   material  0  i32  Row of the table footstep_sounds, 0 to 12. -1 = no sound. Other values crash the game.
+values   material  -1=none
+end
+
+# Offset 0 of a row holds a number that the program fills in at the start.
+table    footstep_sounds
+title    Footsteps: names of the sounds
+about    The kinds of footsteps. The names are looked up once at the start of the game in the list of sounds; if one is not found, the rows behind it get no sound.
+about    Row 6 is also the sound for walking on things that have none of their own; row 11 is used for things.
+address  786530
+rows     13
+size     40
+key      row
+column   sound  1  str:39  Name of the sound category.
+end

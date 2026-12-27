@@ -1,0 +1,72 @@
+# What people do in their daily life (activities of the schedules). The schedules themselves are in the data files of the game.
+table    gestures
+title    Gestures of people
+about    The activity "gesture" of a schedule has a number; the row with this number says which animation is played.
+about    Read when the activity begins. The animations 1112 and 1113 also put a thing into the hand and play a sound; that is fixed in the program.
+address  77F6E8
+rows     121
+size     4
+key      row
+column   animation  0  i32  Number of the animation.
+end
+
+table    reading_books
+title    Books that people read
+about    A person whose activity is reading looks for one of these within 320 map units. Read when the activity begins.
+about    The last row must stay 0: it ends the list. A smaller list ends at the first 0.
+address  77F698
+rows     9
+size     4
+key      row
+column   item  0  i32  Item type. 0 = end of the list.
+end
+
+table    seats
+title    Chairs that people sit on
+about    A person whose activity is sitting looks for this within 320 map units. The last row must stay 0.
+address  77F9F0
+rows     2
+size     4
+key      row
+column   item  0  i32  Item type. 0 = end of the list.
+end
+
+table    beds
+title    Beds that people sleep in
+about    A person whose activity is sleeping looks for this within 320 map units. The last row must stay 0.
+address  77FA20
+rows     2
+size     4
+key      row
+column   item  0  i32  Item type. 0 = end of the list.
+end
+
+table    sleeping_bags
+title    Sleeping bags
+about    Beds of these types count as sleeping bags: people and the Avatar lie down on them in another way. The last row must stay 0.
+address  77FA28
+rows     4
+size     4
+key      row
+column   item  0  i32  Item type. 0 = end of the list.
+end
+
+table    drinking_cups
+title    Cups for drinking
+about    A person who drinks and has none of these in the hand gets one of the two by chance.
+address  77FA60
+rows     2
+size     4
+key      row
+column   item  0  i32  Item type.
+end
+
+table    drinking_animations
+title    Animations of drinking
+about    One of the three is chosen by chance, with a pause of 1 to 4 seconds between them.
+address  77FA68
+rows     3
+size     4
+key      row
+column   animation  0  i32  Number of the animation.
+end

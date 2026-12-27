@@ -1,0 +1,227 @@
+# conversation of Rupert as a state machine with 23 states; takes Blackrock, Gold, gives Blackrock, Blackrock Sword, Gold, trades, sets 4 story flags. Out of your own copy of the game: do not publish this file.
+conversation Rupert
+program 6AFDE0
+person Rupert = 308
+
+step 26             # started by the game
+    Rupert: @7ED63C
+    end
+
+step 1              # spoken to
+    if flag 130 ({F130}) and flag 300 ({F300})
+        go 18
+    set flag 130 ({F130})
+    Rupert [greet]: @7ED5A8
+    go 10
+
+step 10             # from 1
+    reply [wave] @7EC504 -> 4
+    reply [shrug] @7ED594 -> 7
+    if something to sell for list 202
+        reply @7B1AE4 -> 6
+    reply [nod_c] @7ED52C -> 8
+    ask
+
+step 11             # from 19
+    reply [wave] @7EC504 -> 4
+    if something to sell for list 202
+        reply @7B1AE4 -> 6
+    reply @7ED3DC -> 14
+    ask
+
+step 7              # from 10
+    Rupert [gusto]: @7ED544
+    reply [wave] @7EC504 -> 4
+    if something to sell for list 202
+        reply @7B1AE4 -> 6
+    reply [nod_c] @7ED52C -> 8
+    ask
+
+step 8              # from 7, 10
+    Rupert [lecture]: @7ED4CC
+    reply [wave] @7EC504 -> 4
+    if something to sell for list 202
+        reply @7B1AE4 -> 6
+    reply [shrug] @7ED4A4 -> 12
+    ask
+
+step 12             # from 8
+    Rupert [shrug]: @7ED440
+    Rupert [nod]: @7ED3F8
+    reply [wave] @7EC504 -> 4
+    if something to sell for list 202
+        reply @7B1AE4 -> 6
+    reply @7ED3B0 -> 13
+    reply @7ED3DC -> 14
+    ask
+
+step 13             # from 12
+    Rupert [negate_a]: @7ED328
+    Avatar: @7ED30C
+    Rupert [nod]: @7ED294
+    journal once 695: @7ED210
+    if Avatar has item 5765 ({I5765})
+        take from Avatar item 5765 ({I5765})
+        if Avatar has item 5765 ({I5765})
+            take from Avatar item 5765 ({I5765})
+            if Avatar has item 5765 ({I5765})
+                take from Avatar item 5765 ({I5765})
+                give Avatar item 5765 ({I5765}) quality 0 quietly
+                give Avatar item 5765 ({I5765}) quality 0 quietly
+                give Avatar item 5765 ({I5765}) quality 0 quietly
+                go 15
+            give Avatar item 5765 ({I5765}) quality 0 quietly
+            give Avatar item 5765 ({I5765}) quality 0 quietly
+            Avatar: @7ED1F8
+            Rupert: @7ED1C8
+            reply [wave] @7EC504 -> 4
+            reply @7ED3DC -> 14
+            ask
+        give Avatar item 5765 ({I5765}) quality 0 quietly
+        Avatar: @7ED1F8
+        Rupert: @7ED1C8
+        reply [wave] @7EC504 -> 4
+        reply @7ED3DC -> 14
+        ask
+    Avatar: @7ED1F8
+    Rupert: @7ED1C8
+    reply [wave] @7EC504 -> 4
+    reply @7ED3DC -> 14
+    ask
+
+step 14             # from 11, 12, 13, 16, 20, 25
+    Rupert: @7ED1BC
+    go 5
+
+step 15             # from 13
+    Avatar: @7ED1A4
+    Rupert: @7ED14C
+    Rupert [nod_c]: @7ED104
+    Rupert [nod]: @7ED0C4
+    reply [negate_a] @7ED090 -> 16
+    if Avatar amount of item 908 ({I908}) >= 7000
+        reply [nod] @7ED080 -> 17
+    else
+        reply [negate_a] @7ED058 -> 20
+    ask
+
+step 17             # from 15
+    gesture Avatar take
+    gesture Rupert give
+    take from Avatar amount 7000 of item 908 ({I908})
+    take from Avatar item 5765 ({I5765})
+    take from Avatar item 5765 ({I5765})
+    take from Avatar item 5765 ({I5765})
+    Rupert: @7ED00C
+    Rupert [nod]: @7ECFAC
+    journal once 696: @7ECF00
+    set flag 300 ({F300})
+    end
+
+step 20             # from 15
+    Rupert [shrug]: @7ECE98
+    journal once 697: @7ECDFC
+    reply [wave] @7EC504 -> 4
+    if something to sell for list 202
+        reply @7B1AE4 -> 6
+    reply @7ED3DC -> 14
+    ask
+
+step 16             # from 15
+    Rupert [shrug]: @7ECD94
+    reply [wave] @7EC504 -> 4
+    if something to sell for list 202
+        reply @7B1AE4 -> 6
+    reply @7ED3DC -> 14
+    ask
+
+step 5              # from 14
+    open buying list 201
+    go 25
+
+step 6              # from 7, 8, 10, 11, 12, 16, 20, 25
+    open selling list 202
+    go 25
+
+step 25             # from 5, 6
+    Rupert: @7DDCDC
+    reply [wave] @7EC504 -> 4
+    if something to sell for list 202
+        reply @7B1AE4 -> 6
+    if not flag 460 ({F460}) and flag 300 ({F300})
+        reply @7ECD80 -> 18
+    reply @7ED3DC -> 14
+    ask
+
+step 9              # started by the game
+    Rupert: @7ECD10
+    journal once 698: @7ECCA0
+    if flag 0 ({F0}) and flag 0 ({F0})
+        Rupert [conspire]: @7ECC60
+        journal once 699: @7ECBDC
+        end
+    end
+
+step 18             # from 1, 25
+    if hour
+        go 19
+    Rupert [greet]: @7ECB7C
+    end
+
+step 19             # from 18
+    if flag 117 ({F117})
+        if not flag 460 ({F460})
+            if not flag 453 ({F453})
+                Rupert [take]: @7ECB04
+                gesture Rupert take
+                gesture Avatar give
+                give Avatar item 4732 ({I4732}) quality 0
+                set flag 460 ({F460})
+                end
+            Rupert [sigh]: @7ECA98
+            Avatar [nod]: @7ECA48
+            Rupert [lecture]: @7EC9C4
+            gesture Rupert take
+            gesture Avatar give
+            give Avatar item 4732 ({I4732}) quality 0
+            give Avatar amount 2000 of item 908 ({I908})
+            set flag 460 ({F460})
+            Avatar: @7EC9B0
+            Rupert [negate_a]: @7EC92C
+        else
+            go 11
+    else
+        if flag 453 ({F453})
+            go 24
+        go 21
+    end
+
+step 21             # from 19
+    Rupert: @7EC900
+    Avatar [nod]: @7EC8F4
+    Rupert [negate_a]: @7EC854
+    Rupert [accuse]: @7EC808
+    set flag 453 ({F453})
+    reply @7B5060 -> 4
+    reply [shrug] @7EC7D0 -> 22
+    reply [accuse] @7EC7FC -> 23
+    ask
+
+step 23             # from 21
+    Rupert [anger]: @7EC798
+    reply @7B5060 -> 4
+    reply [anger] @7EC7D0 -> 22
+    ask
+
+step 22             # from 21, 23
+    Rupert: @7EC70C
+    Rupert [insist_a]: @7EC6B8
+    end
+
+step 24             # from 19
+    Rupert: @7EC678
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 4              # from 7, 8, 10, 11, 12, 13, 16, 20 ..
+    end

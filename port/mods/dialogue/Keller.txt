@@ -1,0 +1,168 @@
+# conversation of Keller as a state machine with 23 states; takes Gold, trains, sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Keller
+program 6FA570
+person Keller = 257
+
+step 2              # started by the game
+    if not flag 2 ({F2})
+        Keller aside: @823714
+        end
+    end
+
+step 1              # spoken to
+    if flag 2 ({F2})
+        if flag 123 ({F123}) and flag 117 ({F117})
+            if flag 221 ({F221}) and flag 222 ({F222})
+                go 4
+            go 5
+        go 6
+    go 7
+
+step 7              # from 1
+    Keller [greet]: @8236EC
+    reply [insist_a] @82368C -> 8
+    reply [introduce] @8236BC -> 9
+    if flag 78 ({F78})
+        reply [shrug] @823570 -> 10
+    ask
+
+step 8              # from 7
+    Keller [accuse]: @823600
+    Keller [anger]: @8235B0
+    reply @7D8D64 -> 13
+    reply [introduce] @8236BC -> 9
+    if flag 78 ({F78})
+        reply [shrug] @823570 -> 10
+    ask
+
+step 9              # from 7, 8
+    Keller [nod_b]: @823504
+    Keller [worry]: @82345C
+    reply [negate_a] @82341C -> 11
+    reply [nod] @823438 -> 12
+    ask
+
+step 10             # from 7, 8
+    Keller [nod_c]: @823370
+    Keller [worry]: @8232C8
+    reply [negate_a] @82341C -> 11
+    reply [nod] @823438 -> 12
+    ask
+
+step 11             # from 9, 10
+    Keller: @8232A8
+    end
+
+step 12             # from 9, 10
+    Keller: @823260
+    reply @7D8D64 -> 13
+    reply [nod_a] @823064 -> 14
+    reply [nod_b] @823234 -> 15
+    reply [nod_c] @823248 -> 16
+    ask
+
+step 16             # from 12, 14, 15, 21
+    Keller [insist_a]: @8231B4
+    Keller [lecture]: @823140
+    if not one-handed skill
+        Keller [nod_a]: @8230DC
+        journal once 568: @823084
+    reply @7D8D64 -> 13
+    reply [nod_a] @823064 -> 14
+    reply [nod_c] @823234 -> 15
+    if not one-handed skill
+        reply [nod] @823040 -> 18
+    ask
+
+step 18             # from 5, 6, 16
+    if Avatar dexterity >= 1
+        if Avatar amount of item 908 ({I908}) < 300
+            go 22
+        go 19
+    go 20
+
+step 22             # from 18
+    Keller [apology]: @823008
+    end
+
+step 20             # from 18
+    Keller [apology]: @822F74
+    end
+
+step 19             # from 18
+    go 17
+
+step 14             # from 12, 15, 16, 21
+    Keller: @822EC8
+    Keller [nod_c]: @822E54
+    Keller: @822DF0
+    Keller [insist_a]: @822DA0
+    reply @7D8D64 -> 13
+    reply [nod_c] @823234 -> 15
+    reply [nod_b] @823248 -> 16
+    ask
+
+step 15             # from 12, 14, 16
+    Keller [lecture]: @822D20
+    Keller: @822C64
+    reply @7D8D64 -> 13
+    reply [nod_a] @823064 -> 14
+    reply [nod_b] @823248 -> 16
+    reply [shrug] @822C40 -> 21
+    ask
+
+step 21             # from 15
+    Keller [nod_c]: @822BA0
+    Keller [insist_a]: @822B68
+    set flag 299 ({F299})
+    journal once 569: @822AEC
+    reply @7D8D64 -> 13
+    reply [nod_a] @823064 -> 14
+    reply [nod_b] @823248 -> 16
+    ask
+
+step 13             # from 5, 6, 8, 12, 14, 15, 16, 21
+    Keller: @822AD4
+    end
+
+step 6              # from 1
+    Keller: @822A70
+    if not one-handed skill
+        Keller: @822A08
+        reply [negate_a] @8229DC -> 13
+        reply [nod] @8229E8 -> 18
+        ask
+    Keller: @822960
+    end
+
+step 17             # from 19
+    gesture Avatar take
+    gesture Keller give
+    take from Avatar amount 300 of item 908 ({I908})
+    Keller: @8228F0
+    raise one-handed skill
+    go 23
+
+step 23             # from 17
+    run trigger 1 of Keller
+    end
+
+step 100            # started by the game
+    Keller: @822870
+    end
+
+step 5              # from 1
+    Keller [greet]: @82282C
+    Keller [shrug]: @82278C
+    if not one-handed skill
+        Keller: @822A08
+        reply [negate_a] @8229DC -> 13
+        reply [nod] @8229E8 -> 18
+        ask
+    end
+
+step 4              # from 1
+    Keller [bow_b]: @82271C
+    Keller [lecture]: @8226C8
+    Keller [nod]: @822694
+    end

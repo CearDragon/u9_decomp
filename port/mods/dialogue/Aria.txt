@@ -1,0 +1,15 @@
+# conversation of Aria as a state machine with 2 states; may fight. Out of your own copy of the game: do not publish this file.
+conversation Aria
+program 6E34B0
+person Aria = 347
+person Dunston = 348
+
+step 4              # from 1
+    fight Dunston against Avatar
+    fight Aria against Avatar
+    end
+
+step 1              # spoken to
+    if not Dunston dead
+        Dunston [anger]: @8102A8
+    go 4

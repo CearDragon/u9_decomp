@@ -1,0 +1,62 @@
+# conversation of Julia as a state machine with 10 states. Out of your own copy of the game: do not publish this file.
+conversation Julia
+program 6839C0
+person Julia = 80
+
+step 2              # started by the game
+    Julia aside: @7CA458
+    end
+
+step 1              # spoken to
+    if flag 222 ({F222})
+        go 4
+    if flag 270 ({F270})
+        go 5
+    end
+
+step 5              # from 1
+    Julia [greet]: @7CA3E8
+    Julia [apology]: @7CA3B4
+    reply @7CA338 -> 7
+    reply [negate_a] @7CA354 -> 11
+    reply [shrug] @7CA394 -> 12
+    ask
+
+step 11             # from 5, 12
+    Julia [sigh]: @7CA2D4
+    reply @7CA338 -> 7
+    reply [shrug] @7CA394 -> 12
+    ask
+
+step 12             # from 5, 11
+    Julia [shrug]: @7CA26C
+    Julia [nod]: @7CA1F0
+    reply @7CA338 -> 7
+    reply [negate_a] @7CA354 -> 11
+    ask
+
+step 7              # from 5, 11, 12
+    Julia: @7BD14C
+    end
+
+step 4              # from 1
+    Julia [worry]: @7CA170
+    Julia [shrug]: @7CA124
+    Julia [nod]: @7CA0A0
+    Julia [nod_b]: @7CA02C
+    reply [nod] @7C9FB4 -> 10
+    reply [nod_c] @7C9FDC -> 8
+    reply [worry] @7CA004 -> 9
+    ask
+
+step 8              # from 4
+    Julia [negate_a]: @7C9F54
+    end
+
+step 9              # from 4
+    Julia: @7C9F34
+    end
+
+step 10             # from 4
+    Julia: @7C9F08
+    end

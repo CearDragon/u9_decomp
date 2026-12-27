@@ -1,0 +1,46 @@
+# conversation of Rand as a state machine with 3 states. Out of your own copy of the game: do not publish this file.
+conversation Rand
+program 67DC00
+person Rand = 18
+
+step 1              # spoken to
+    if Rand in region 65
+        random
+            option
+                Rand aside [cheer]: @7C52F4
+            option
+                Rand aside [insist_b]: @7C5334
+            option
+                Rand aside [sway]: @7C5070
+    else if Rand in region 66
+        random
+            option
+                Rand aside [pleased_a 2500]: @7C523C
+            option
+                Rand aside [sway]: @7C5268
+            option
+                Rand aside [herald]: @7C52AC
+    else if Rand in region 68
+        random
+            option
+                Rand aside [insist_c]: @7C5184
+            option
+                Rand aside [cheer]: @7C51BC
+            option
+                Rand aside [sulk]: @7C5210
+    else if Rand in region 67
+        if chance 1 in 2
+            Rand aside [listen]: @7C5124
+        else
+            Rand aside [sway]: @7C50A0
+    else if Rand in region 58
+        random
+            option
+                Rand aside [herald]: @7C52AC
+            option
+                Rand aside [sway]: @7C5070
+            option
+                Rand aside [sway]: @7C50A0
+            option
+                Rand aside [listen]: @7C5124
+    end

@@ -1,0 +1,37 @@
+# conversation of Barny as a state machine with 3 states; sets 1 story flag. Out of your own copy of the game: do not publish this file.
+conversation Barny
+program 6BB370
+person Barny = 129
+
+step 100            # started by the game
+    Barny: @7F4BDC
+    Barny: @7F4B54
+    Barny [plead]: @7F4B34
+    Barny: @7F4B00
+    journal once 680: @7F4A14
+    end
+
+step 2              # started by the game
+    if not flag 113 ({F113}) and not flag 116 ({F116})
+        Barny [cry]: @7F49F8
+        end
+    end
+
+step 1              # spoken to
+    if flag 173 ({F173})
+        if flag 113 ({F113})
+            if not flag 459 ({F459})
+                set flag 459 ({F459})
+                Barny [relief]: @7F49B4
+                Barny [cry]: @7F498C
+                end
+            Barny: @7D2F10
+            end
+        if flag 116 ({F116})
+            Barny [worry]: @7F4B54
+            Barny [plead]: @7F4B34
+            Barny [point]: @7F4B00
+            end
+        end
+    Barny [plead]: @7F495C
+    end

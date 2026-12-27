@@ -1,0 +1,29 @@
+table    hit_reactions
+title    Animations of being hit
+about    What a person does when hit, by the weapon that person holds and the side of the blow. Read at every hit.
+about    The program works the side out from the way the attacker looks, not the victim, so it is nearly always "front".
+about    Only the first 28 rows are searched, so the last four (light in the hand) are never used.
+address  781130
+rows     32
+size     12
+key      weapon side
+column   weapon     0  i32  Class of the weapon in the hand of the victim.
+values   weapon     -1=not-drawn 0=fist 1=one-handed 2=two-handed 3=staff 4=bow 5=shield 6=light
+column   side       4  i32  Side of the blow.
+values   side       0=front 1=back 2=side-a 3=side-b
+column   animation  8  i32  Number of the animation.
+end
+
+table    knockback_reactions
+title    Animations of dodging and of being pushed back
+about    Read when a person dodges or is pushed back by a strong hit. Only the first 28 rows are searched.
+address  7812B0
+rows     32
+size     12
+key      weapon side
+column   weapon     0  i32  Class of the weapon in the hand of the person.
+values   weapon     -1=not-drawn 0=fist 1=one-handed 2=two-handed 3=staff 4=bow 5=shield 6=light
+column   side       4  i32  Direction of the movement or side of the blow.
+values   side       0=front 1=back 2=side-a 3=side-b
+column   animation  8  i32  Number of the animation.
+end

@@ -1,0 +1,11 @@
+# The circle in Britannia at 77406 59956 3418, where the game itself has put the scroll of Light (14DE) and its reagent (897). The Avatar beside it, one virtue restored (the first circle of magic needs it), Light not known. The circle itself puts its five candles there when the Avatar comes near (65CD20).
+9 51DD30 ecx=*AD126C 8
+12 49B7C0 0 0 0 0 0 0x20 0 0
+12 6159F0 ecx=*1333E64 2 1
+12 poke 10000700 0
+12 7118D0 &98F31C+118 0x10000700 4
+12 7118D0 &98F31C+11C 0x10000700 4
+13 4DF250 ecx=9
+13 49ED20 ecx=*850228 $ 0 0 (77310.0,59956.0,3470.0) (0.0,0.0,0.0,1.0) 0
+18.5 4F3700 ecx=*98F31C 7
+19 51D250 ecx=*AD126C 4 "bind" "x"

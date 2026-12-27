@@ -1,0 +1,106 @@
+# conversation of Exferlem as a state machine with 12 states; may fight, sets 2 story flags. Out of your own copy of the game: do not publish this file.
+conversation Exferlem
+program 668E70
+person Exferlem = 213
+
+step 2              # started by the game
+    Exferlem aside: @7B2550
+    end
+
+step 1              # spoken to
+    if not flag 468 ({F468})
+        if not flag 189 ({F189})
+            if flag 202 ({F202})
+                Exferlem: @7B2508
+                end
+            go 4
+        Exferlem: @7B24C4
+        end
+    Exferlem: @7AF85C
+    go 10
+
+step 4              # from 1
+    Exferlem: @7B2438
+    reply [bow] @7B22A0 -> 5
+    reply [shrug] @7B241C -> 11
+    reply @7AEDD4 -> 6
+    ask
+
+step 7              # from 8, 9, 13
+    Exferlem: @7B238C
+    Exferlem: @7B2340
+    journal once 728: @7B22BC
+    reply [bow] @7B22A0 -> 5
+    reply [shrug] @7B241C -> 13
+    if flag 394 ({F394})
+        reply [nod_c] @7B2270 -> 9
+    ask
+
+step 8              # from 6, 12
+    Exferlem: @7B2218
+    reply [bow] @7B22A0 -> 5
+    reply [nod_b] @7B21F8 -> 7
+    reply [shrug] @7B241C -> 13
+    if flag 394 ({F394})
+        reply [nod_c] @7B2270 -> 9
+    ask
+
+step 6              # from 4, 11
+    Exferlem: @7B2184
+    Exferlem: @7B212C
+    reply [bow] @7B20C4 -> 5
+    reply [nod_c] @7B20DC -> 14
+    reply [shrug] @7B241C -> 12
+    reply [nod_a] @7B210C -> 8
+    ask
+
+step 11             # from 4
+    Exferlem: @7B205C
+    Exferlem: @7B2018
+    Exferlem: @7B1FA4
+    reply [bow] @7B22A0 -> 5
+    reply @7AEDD4 -> 6
+    ask
+
+step 12             # from 6
+    Exferlem: @7B205C
+    Exferlem: @7B2018
+    Exferlem: @7B1FA4
+    reply [bow] @7B20C4 -> 5
+    reply [nod_c] @7B20DC -> 14
+    reply [nod_a] @7B210C -> 8
+    ask
+
+step 13             # from 7, 8, 9
+    Exferlem: @7B205C
+    Exferlem: @7B2018
+    Exferlem: @7B1FA4
+    reply [bow] @7B22A0 -> 5
+    reply [nod_b] @7B21F8 -> 7
+    if flag 394 ({F394})
+        reply [nod_c] @7B2270 -> 9
+    ask
+
+step 14             # from 6, 12
+    Exferlem: @7B1F54
+    go 10
+
+step 9              # from 7, 8, 13
+    set flag 202 ({F202})
+    Exferlem: @7B1ED8
+    Exferlem: @7B1E5C
+    Exferlem: @7B1E44
+    journal once 535: @7B1DC0
+    reply [bow] @7B22A0 -> 5
+    reply [nod_b] @7B21F8 -> 7
+    reply [shrug] @7B241C -> 13
+    ask
+
+step 10             # from 1, 14
+    set flag 468 ({F468})
+    fight Exferlem against Avatar
+    end
+
+# The program jumps to these numbers but has nothing there: the talk ends.
+step 5              # from 4, 6, 7, 8, 9, 11, 12, 13
+    end
