@@ -406,6 +406,9 @@ char Anon_4F79D0::HitsWall(Ent_O6l *a, P16_O6l p, char *out) {
     char r = 0;
     *out = 0;
     Big_O6l *b = a->slot.GetCollisionBody();
+#ifdef U9_MODERN
+    if (FIXED(FIX_LOST_STRIKE) && !b) return 0;   // UR-167: the attacker has no body while the map changes; nothing is in the way then
+#endif
     V3_O6l from, to, hit;
     from = &a->slot.obj()->GetPosition();
     to = p;

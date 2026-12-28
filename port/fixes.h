@@ -15,6 +15,7 @@
     X(FIX_CAMERA_SAVE,   "camera-save",   0, "UR-163", "A game saved while the camera flies by itself can be loaded: no crash when the flight ends, and the interface comes back") \
     X(FIX_NEW_GAME,      "new-game",      0, "UR-165", "New Game in the journal starts the program again and really begins anew; in the original the house on Earth stays as it was left, without clothes and journal, if the game that was open was on Earth") \
     X(FIX_LOST_TURN,     "lost-turn",     0, "UR-166", "Somebody who leaves the area while still turning no longer crashes the game, when a thing that cannot move gets their number") \
+    X(FIX_LOST_STRIKE,   "lost-strike",   0, "UR-167", "Somebody who strikes in the moment the map is changed no longer crashes the game") \
     X(FIX_MAGE_SHIELD,   "mage-shield",   1, "UR-005", "The Mage Shield lowers damage by fire, cold, lightning and other magic as soon as it is put on") \
     X(FIX_INTELLIGENCE,  "intelligence",  1, "UR-006", "The protection against magic by intelligence, and by a worn Mage Shield, is still there after a load; works from the next load on") \
     X(FIX_NEXT_TARGET,   "next-target",   1, "UR-007", "The key for the next target goes through all enemies in sight and starts again with the first, instead of ending the lock") \

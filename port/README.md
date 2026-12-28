@@ -44,7 +44,7 @@ Only for the unchanged `u9.exe` of GOG (SHA-256 in the patch); everything else i
 
 Called "hybrid" until 2026-12-27 (`u9_hybrid.exe`, `hybrid.py`); older commits and notes use that name.
 
-9,565 of 10,033 functions are new; the first 5 bytes of the old one lead to the new one. The rest stays original: 442 under 5 bytes, 19 in assembly, 7 that GOG changed. `--only` and `--skip` switch functions, to narrow down a fault.
+9,566 of 10,034 functions are new; the first 5 bytes of the old one lead to the new one. The rest stays original: 442 under 5 bytes, 19 in assembly, 7 that GOG changed. `--only` and `--skip` switch functions, to narrow down a fault.
 
 What went wrong with clang and is repaired:
 

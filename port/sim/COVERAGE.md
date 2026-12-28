@@ -10,7 +10,7 @@ Written by `port/cover.py report`; do not edit. A function counts when it was en
 |---|---|---|
 | alltalks | 5001 | 1051 |
 | day | 2146 | 1 |
-| fixes | 2552 | 31 |
+| fixes | 2553 | 31 |
 | menu | 1907 | 0 |
 | quest | 3709 | 2 |
 | save | 2922 | 11 |
