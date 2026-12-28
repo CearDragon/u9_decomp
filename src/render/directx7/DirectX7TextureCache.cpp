@@ -84,7 +84,7 @@ Z2_(zt2_3_)
 #define DIRECTX7_TEXTURE_CACHE
 #include "render/directx6/DirectX6TextureCache_5A9D50.h"
 // 5AAF60 DirectX7TextureCache::GetTexture: Returns the surface of a bitmap frame: from the cache (restored and filled again if it was lost), a spare surface, or a new one.
-// Open for 1.18: there the constant 0 stays in edi over the call of ReloadTexture, here it is in edx up to the call.
+// The part that makes a new surface stands after the search among the spare ones, not inside it: only then does 1.18 keep the constant 0 in edi (reference/VC5_constant_splitter.md, rule 255). 1.19f matches both ways.
 Surf_5AAF60 *Cache_5AAA50::GetTexture(Req_5AAF60 *r)
 {
     Surf_5AAF60 *result = 0;
@@ -152,29 +152,29 @@ Surf_5AAF60 *Cache_5AAA50::GetTexture(Req_5AAF60 *r)
             }
             e = e->next;
         }
-        if (!e) {
-            result = CREATE_5AAF60(m8, r->id, r->sub);
-            e = m408;
-            if (e) m408 = e->next;
-            else e = new Ent_5AAA50;
-            bm = g_bm_5AAA50->GetHeader(r->id);
-            e->prev = 0;
-            Ent_5AAA50 **t = tbl[0];
-            if (t[key]) t[key]->prev = e;
-            m8->ve8(bm, &B, &A);
-            e->next = t[key];
-            t[key] = e;
-            e->f14 = result;
-            e->id = r->id;
-            e->sub = r->sub;
-            e->b0c = bm->b1;
-            e->b0f = (char)r->s0c;
-            e->b10 = (char)r->s0e;
-            e->b0d = (unsigned char)B;
-            e->b0e = (unsigned char)A;
-            e->b11 = bm->b2e;
-            return result;
-        }
+    }
+    if (!e) {
+        result = CREATE_5AAF60(m8, r->id, r->sub);
+        e = m408;
+        if (e) m408 = e->next;
+        else e = new Ent_5AAA50;
+        BRec_5AAA50 *bm = g_bm_5AAA50->GetHeader(r->id);
+        e->prev = 0;
+        Ent_5AAA50 **t = tbl[0];
+        if (t[key]) t[key]->prev = e;
+        m8->ve8(bm, &B, &A);
+        e->next = t[key];
+        t[key] = e;
+        e->f14 = result;
+        e->id = r->id;
+        e->sub = r->sub;
+        e->b0c = bm->b1;
+        e->b0f = (char)r->s0c;
+        e->b10 = (char)r->s0e;
+        e->b0d = (unsigned char)B;
+        e->b0e = (unsigned char)A;
+        e->b11 = bm->b2e;
+        return result;
     }
     if (result && (r->flags & 0x40)) {
         BRec_5AAA50 *bm = g_bm_5AAA50->GetHeader(r->id);
