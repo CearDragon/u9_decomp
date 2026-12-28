@@ -9,7 +9,7 @@ CF = -O2 -fno-exceptions -fno-rtti -fno-threadsafe-statics -w -DIMGUI_DISABLE_DE
 L  = /usr/lib/i386-linux-gnu
 LF = -m32 -O2 -g -ffile-prefix-map=$(CURDIR)=. -std=gnu11 -fcommon -fno-stack-protector -fno-pie -mstackrealign -mno-sse -mfpmath=387 -w -D_FILE_OFFSET_BITS=32 -Iout/inc -I/usr/include/x86_64-linux-gnu -Iout/gen -Imods
 LL = -m elf_i386 -no-pie -z noexecstack -dynamic-linker /lib/ld-linux.so.2 --allow-shlib-undefined
-WC = i686-w64-mingw32-gcc -O2 -w -static-libgcc -Iout/gen -Imods
+WC = i686-w64-mingw32-gcc -O2 -w -static-libgcc -Wl,--no-insert-timestamp -Iout/gen -Imods
 LO = $(patsubst linux/%.c,out/o/%.o,$(wildcard linux/*.c)) out/o/crt.o out/o/overlay.o out/o/settings.o $(IM:%=out/o/%.o)
 MO = $(patsubst mods/%.c,out/o/m_%.o,$(MODS))
 
@@ -17,7 +17,7 @@ all: linux windows
 linux: $(B)/linux/u9linux $(B)/linux/u9mods
 windows: $(B)/windows/glide2x.dll $(B)/windows/u9mods.exe $(B)/windows/u9patch.exe
 $(B)/windows/u9patch.exe: patch/u9patch.c patch/apply.h | dirs
-	i686-w64-mingw32-gcc -Os -s -Wall -static-libgcc -mwindows -o $@ $<
+	i686-w64-mingw32-gcc -Os -s -Wall -static-libgcc -Wl,--no-insert-timestamp -mwindows -o $@ $<
 out/o/main.o: patch/apply.h
 $(B)/linux/u9linux: $(LO) $(MO) | dirs
 	ld $(LL) -o $@ $^ $(addprefix $(L)/,libc.so.6 libm.so.6 libSDL2-2.0.so.0 libGL.so.1 libgcc_s.so.1 ld-linux.so.2)

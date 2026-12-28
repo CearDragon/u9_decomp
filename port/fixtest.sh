@@ -58,7 +58,7 @@ venom|venomany|marker|talk|gust|fade|turn) want "$c off" "$(crash ${c}_off)" cra
 venom) set -- $(shows venom_on); want "venom works after the load" $((0x$1>>8&4)) 4; want "venom has ended" $((0x$2>>8&4)) 0;;
 marker) set -- $(shows marker_on); want "marker, pointer after two loads" "$2 $3" "0 0";;
 poison) set -- $(shows poison_on | sed "s/^\(0 0 \)*//"); want "poison on: the edge goes on where it was" "$([ $((0x${1:-0})) -gt $((0x41c00000)) ] && echo yes || echo no)" yes; set -- $(shows poison_off | sed "s/^\(0 0 \)*//"); want "poison off: the edge starts again" "$([ $((0x${1:-0})) -lt $((0x41c00000)) ] && echo yes || echo no)" yes
-  for m in off on; do d=poison_$m/savegame; want "save with protected files, $m: world written" "$(awk -v a=$(stat -c %.Y $d/start.dat) -v b=$(stat -c %.Y $d/nonfixed.14) 'BEGIN{print a-b<0.3?"yes":"no"}')" $([ $m = on ] && echo yes || echo no); done;;
+  for m in off on; do d=poison_$m/savegame; want "save with protected files, $m: world written" "$(awk -v a=$(stat -c %.Y $d/start.dat) -v b=$(stat -c %.Y $d/nonfixed.14) 'BEGIN{print a-b<0.1?"yes":"no"}')" $([ $m = on ] && echo yes || echo no); done;;
 nosave) for m in off on; do want "world cannot be written, $m: older save kept" "$(grep -qx old nosave_$m/savegame/u9game4.sav 2>/dev/null && echo yes || echo no)" $([ $m = on ] && echo yes || echo no); done;;
 shield) want "Mage Shield off" "$(shows shield_off)" "3f800000 3f800000 3f800000 "; want "Mage Shield on" "$(shows shield_on)" "3f800000 3f666666 3f800000 ";;
 intel) want "intelligence off: magic damage before and after a load" "$(shows intel_off)" "3f4ccccd 3f800000 "; want "intelligence on" "$(shows intel_on)" "3f4ccccd 3f4ccccd ";;
