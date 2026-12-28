@@ -43,7 +43,8 @@ prep() { # case, folder
     case $1 in poison|nosave) [ -d $2/static ] || { mkdir $2/static; for f in "$FXG"/static/*; do case $f in */fixed.*) cp "$f" $2/static/;; *) ln -s "$(readlink -f "$f")" $2/static/;; esac; done; }; chmod 444 $2/static/fixed.*; rm -f $2/savegame/u9game4.*;; esac
     case $1 in nosave) echo old > $2/savegame/u9game4.sav; rm -f $2/savegame/nonfixed.*; mkdir $2/savegame/nonfixed.14;; esac        # a folder of this name: the file cannot be written
 }
-L=(${*:-venom venomany marker poison nosave talk shield intel target invul kimberly block drown hound gust ring armor fade ${SIM:+falling camera oldcamera newgame}})
+C[turn]="13 714E80 0xC4\n13 poke 10000670 \$\n13 4C2090 ecx=0x10000500 [6228,9328,1980] 300 4957 7\n13 poke 10000640 \$\n13 poke 10000644 511\n13 show *10000640+14\n14 4B4E30 ecx=*10000670 503 3.0 0 0 0\n14 $CP &98F320+800 0x10000640 4\n14 $CP &10000670+A8 0x10000644 4\n15 show *98F320+800"; S[turn]=16      # creature 503 turns; its process is given the number 511, and that number to the shirt, which cannot move
+L=(${*:-venom venomany marker poison nosave talk shield intel target invul kimberly block drown hound gust ring armor fade turn ${SIM:+falling camera oldcamera newgame}})
 case " ${L[*]} " in *" venom "*|*" poison "*) rm -rf set_venom set_poison
 printf '%b\n' "$VENOM\n15 51D250 ecx=*AD126C 5 \"venom\" \"x\"" > set_venom.calls; printf '%b\n' "13 4F9850 ecx=*98F324 *98F324+0 5\n15 51D250 ecx=*AD126C 6 \"poison\" \"x\"" > set_poison.calls
 "$H/fixtest_run.sh" set_venom 18 "" & "$H/fixtest_run.sh" set_poison 18 "" & wait;;
@@ -53,7 +54,7 @@ for c in "${L[@]}"; do for m in off on ${SIM:+orig}; do [ $c$m = talkorig ] && c
 bad=0; shows() { grep -A1 "show" $1.log | sed -n 's/^test: = \([0-9a-f]*\) .*/\1/p' | tr '\n' ' '; }; crash() { grep -q "signal" $1.log && echo crash || echo runs; }
 want() { if [ "$2" = "$3" ]; then echo "ok    $1: $2"; else echo "WRONG $1: $2, expected $3"; bad=1; fi; }
 for c in "${L[@]}"; do case $c in
-venom|venomany|marker|talk|gust|fade) want "$c off" "$(crash ${c}_off)" crash; want "$c on" "$(crash ${c}_on)" runs;;&
+venom|venomany|marker|talk|gust|fade|turn) want "$c off" "$(crash ${c}_off)" crash; want "$c on" "$(crash ${c}_on)" runs;;&
 venom) set -- $(shows venom_on); want "venom works after the load" $((0x$1>>8&4)) 4; want "venom has ended" $((0x$2>>8&4)) 0;;
 marker) set -- $(shows marker_on); want "marker, pointer after two loads" "$2 $3" "0 0";;
 poison) set -- $(shows poison_on | sed "s/^\(0 0 \)*//"); want "poison on: the edge goes on where it was" "$([ $((0x${1:-0})) -gt $((0x41c00000)) ] && echo yes || echo no)" yes; set -- $(shows poison_off | sed "s/^\(0 0 \)*//"); want "poison off: the edge starts again" "$([ $((0x${1:-0})) -lt $((0x41c00000)) ] && echo yes || echo no)" yes
@@ -75,6 +76,6 @@ camera|oldcamera) want "$c off: interface in the flight and after it" "$(shows $
 newgame) again() { grep -q "start again" $1.log && echo yes || echo no; }; there() { shows $1 | awk '{print $NF=="0"?"no":"yes"}'; }
   want "New Game off: the shirt is there again" "$(there newgame_off)" no; want "New Game on" "$(there newgame_on)" yes; want "New Game on: the program has started again" "$(again newgame_on)" yes;;
 hound) for m in off on; do set -- $(shows hound_$m); want "ice hound $m: pause over after 5 s" "$([ $((0x${1:-0})) -gt 190000 ] && [ $((0x${1:-0})) -lt 200000 ] && echo no || echo yes)" $([ $m = on ] && echo no || echo yes); done;;
-esac; [ -n "$SIM" ] && [ $c != talk ] && { v() { case $c in newgame) there $1;; marker|poison) ;; *) shows $1;; esac; }     # marker: an address; poison: without the fix the time comes from an unset variable (0 in the clang build, rubbish in the original: the edge is there at once)
+esac; [ -n "$SIM" ] && [ $c != talk ] && { v() { case $c in newgame) there $1;; marker|poison|turn) ;; *) shows $1;; esac; }     # marker: an address; poison: without the fix the time comes from an unset variable (0 in the clang build, rubbish in the original: the edge is there at once)
     want "$c: the original does the same as off" "$(crash ${c}_orig) $(v ${c}_orig)" "$(crash ${c}_off) $(v ${c}_off)"; }
 done; exit $bad

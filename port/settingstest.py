@@ -69,6 +69,13 @@ def settings():
     for k in HANG: i = [q[1] for q in R].index(k); w = want[i]+(k == 'SkipFrames'); got = f(v[k]) if 'Clipping' in k else v[k]; check(got == w, '%s reaches the game: %s, wanted %s' % (k, got, w))
     com = lambda t: [l for l in t.split('\n') if l.startswith(';')]; check(com(ini_) == com(new), 'comments of Options.ini are all there')
     v, log, d = run('settings2', [(12, '@set_get %d' % i) for i in range(len(R))], end=14, g=d+'/game'); r = [int(x, 16) for x in re.findall(r'test: result ([0-9a-f]+)', log)][1:]; check(r == [want[i] for i in range(len(R))], 'all settings are the same after a new start')
+def resolution():          # the sharpness at once, the size of the game from the next start on; both in Options.ini
+    v, log, d = run('res', [(12, '@glide_scale 0'), (12, '@glide_scale 3'), (12, '@glide_scale 9'), (12, '@set_scale_save 3'), (12, '@set_scale_saved'), (12, '@set_screen_put 1280 1024'), (12, '@set_screen_put 1920 1080')], end=14)
+    r = [int(x, 16) for x in re.findall(r'test: result ([0-9a-f]+)', log)][1:]; check(r == [1, 3, 3, 1, 3, 1, 0], 'resolution: %s' % r); t = open(d+'/game/Options.ini').read()
+    check(all(re.search(r'^%s\r?$' % l, t, re.M) for l in ('PictureScale=3', 'GameScreenWidth=1280', 'GameScreenHeight=1024')), 'resolution in Options.ini')
+    old = open(os.path.expanduser('~/.cache/u9run/game_lx/Options.ini')).read(); w = lambda t: [l for l in t.split('\n') if not re.match('PictureScale|GameScreen(Width|Height)', l)]; check(w(old) == w(t), 'all other lines as before')
+    for n, p, want in (('resagain', os.environ.get('X') or 'clang', 3), ('resu9', 'u9.exe', 1)):          # the original program keeps its picture
+        v, log, _ = run(n, [(12, '@glide_scale 0'), (12, '@glide_size 0x10000700 0x10000704'), (12, ('w', '*10000700')), (12, ('h', '*10000704'))], end=13, g=d+'/game', prog=p); r = re.findall(r'test: result ([0-9a-f]+)', log)[1:]; check(r and int(r[0], 16) == want, '%s: sharpness %s' % (n, r)); check((v.get('w'), v.get('h')) == (1280, 1024), '%s: the game runs in %s' % (n, v))
 def spicy():
     mana = '*98F31C+38'; S = os.path.expanduser('~/.cache/u9run/spells/all.sav'); T = 'toggle_avatar_light'
     c = [(12, 'poke 10000700 0x00C800C8'), (12, '7118D0 &98F31C+38 0x10000700 4'), (12, 'poke 10000704 5'), (12, '7118D0 &98F31C+34 0x10000704 2'), (12.1, ('hp', '*98F31C+34')), (12.1, '@set_do "heal_avatar"'), (12.3, ('healed', '*98F31C+34')), (12.3, ('light0', '*84F8EC')), (12.3, '@set_do "%s"' % T), (12.5, ('light1', '*84F8EC')),
@@ -79,5 +86,5 @@ def spicy():
     for n, p in (('spicyagain', os.environ.get('X') or 'clang'), ('spicyu9', 'u9.exe')):
         v, _, _ = run(n, [(12, ('l0', '*84F8EC')), (13, ('l1', '*84F8EC'))], [(12.5, U)], g=d+'/game', prog=p, end=16); check(v.get('l0') == 0 and v.get('l1') == (n == 'spicyagain'), n+': the key after a new start (nothing happens in the original program)')
 with ThreadPoolExecutor(3) as ex:
-    for f in [ex.submit(x) for x in (keys, cheats, settings, spicy)]: f.result()
+    for f in [ex.submit(x) for x in (keys, cheats, settings, spicy, resolution)]: f.result()
 print('%d ok, %d wrong' % (good, len(bad))); sys.exit(bool(bad))

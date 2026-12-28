@@ -200,3 +200,19 @@ int set_put(int i,int v)
     if(o->kind==2){ static const char *const c[]={"GammaRed","GammaGreen","GammaBlue"}; int ok=1; sprintf(b,"%d.%02d",v/100,v%100); for(int j=0;j<3;j++) if((t=item(o->sec,c[j]))) strcpy((char*)&t->val,b),ok&=overlay_ini(o->sec,c[j],b,ini); apply(o->key,v); return ok; }
     if(o->when<2) t->val=v,apply(o->key,v); else t->val=v; sprintf(b,"%d",v); return overlay_ini(o->sec,o->key,b,ini);
 }
+/* ---------------------------------------------------------------- resolution */
+static const char *inifile(void){ const char *f=&at<char>(0x98F330); return *f?f:"Options.ini"; }
+static int ini_int(const char *sec,const char *key,int none)
+{
+    char p[1200],l[400]; int in=0,v=none; FILE *f; overlay_path(inifile(),p); if(!(f=fopen(p,"rb"))) return none;
+    while(fgets(l,sizeof l,f)){ char *q=l,*e=l+strlen(l),*z; while(*q==' '||*q=='\t') q++; if(*q=='['){ z=strchr(q,']'); in=z&&same(q+1,z,sec); } else if(in&&*q!=';'&&(z=strchr(q,'='))&&same(q,z,key)){ v=atoi(z+1); break; } }
+    fclose(f); return v;
+}
+int set_scale_saved(void){ return ini_int("Video","PictureScale",1); }
+int set_scale_save(int n){ char b[16]; sprintf(b,"%d",n); return overlay_ini("Video","PictureScale",b,inifile()); }
+void set_screen_get(int *w,int *h){ *w=ini_int("Game","GameScreenWidth",640); *h=ini_int("Game","GameScreenHeight",480); }
+int set_screen_put(int w,int h)
+{
+    static const short ok[][2]={{640,480},{800,600},{960,720},{1024,768},{1280,1024},{1600,1200}}; char b[16]; unsigned i; for(i=0;i<sizeof ok/sizeof *ok&&(ok[i][0]!=w||ok[i][1]!=h);i++); if(i==sizeof ok/sizeof *ok) return 0;
+    sprintf(b,"%d",w); if(!overlay_ini("Game","GameScreenWidth",b,inifile())) return 0; sprintf(b,"%d",h); return overlay_ini("Game","GameScreenHeight",b,inifile());
+}

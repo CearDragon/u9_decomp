@@ -102,6 +102,12 @@ void TurnToAngleProcess::Run() {
             return;
         }
         Mid_TurnToAngleProcess *mm = o->GetActorControl();
+#ifdef U9_MODERN
+        if (FIXED(FIX_LOST_TURN) && !mm) {          // UR-166: the number has gone to a thing without movement
+            vf02C();
+            return;
+        }
+#endif
         float d = Angle_Difference_4E8EF0_2(m_ac, mm->e8->vcc());
         float t = Math_MinMagnitude_4E8F40(d, (float)g_tick * m_bc);
         if ((t < 0.0f ? -t : t) < m_bc) {

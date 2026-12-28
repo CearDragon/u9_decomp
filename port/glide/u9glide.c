@@ -1,7 +1,7 @@
 /* u9glide.c: the 48 functions of 3dfx Glide 2.x that Ultima IX uses, drawn with OpenGL 2.1.
    New code, written from the public interface of Glide 2 and from what the game passes to it. No code of another wrapper or of U9GL was read for it.
    Windows: glide2x.dll beside the game (u9glide.def has the exported names). Linux: compiled into the loader, window through SDL2.
-   Settings (environment): U9GLIDE_SCALE=1..4 draws in a multiple of the game's resolution, U9GLIDE_LOG=1 writes messages to stderr. */
+   Settings (environment): U9GLIDE_SCALE=1..4 draws in a multiple of the game's resolution (goes before what the menu saved), U9GLIDE_LOG=1 writes messages to stderr. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,6 +24,7 @@ extern int sim,sim_draw; void sim_mix(const void *p,uint32_t n);
 #endif
 #include "glfuncs.h"
 #include "overlay.h"
+#include "settings.h"
 typedef uint32_t u32; typedef uint8_t u8; typedef uint16_t u16;
 
 typedef struct { float x,y,z,r,g,b,ooz,a,oow; struct { float sow,tow,oow; } t[2]; } GrVertex;                       /* 60 bytes */
@@ -240,28 +241,45 @@ void API grTexLodBiasValue(int t,float b){ if(!t) S.lod=b; }
 /* ------------------------------------------------------------------ window and buffers */
 static const char *PVS="#version 120\nattribute vec4 pos; varying vec2 q; void main(){ gl_Position=vec4(pos.xy,0.0,1.0); q=vec2(pos.x*0.5+0.5,0.5-pos.y*0.5); }\n";
 static const char *PFS="#version 120\nuniform sampler2D tex; uniform float g; varying vec2 q; void main(){ gl_FragColor=vec4(pow(texture2D(tex,q).rgb,vec3(g)),1.0); }\n";
+static int buffers(void)                                              /* the two pictures and the depth, W*scale x H*scale */
+{
+    int i;
+    glGenFramebuffers(1,&fbo); glBindFramebuffer(GL_FRAMEBUFFER,fbo); glGenTextures(2,colortex);
+    for(i=0;i<2;i++){ glBindTexture(GL_TEXTURE_2D,colortex[i]); glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,W*scale,H*scale,0,GL_RGBA,GL_UNSIGNED_BYTE,0); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE); }
+    glGenRenderbuffers(1,&depthrb); glBindRenderbuffer(GL_RENDERBUFFER,depthrb); glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,W*scale,H*scale); glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,depthrb);
+    for(i=0;i<2;i++){ back=i; target(); glClearColor(0,0,0,1); glClearDepth(1); glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT); }
+    if((i=glCheckFramebufferStatus(GL_FRAMEBUFFER))!=GL_FRAMEBUFFER_COMPLETE) { fprintf(stderr,"u9glide: framebuffer %x\n",i); return 0; }
+    return 1;
+}
+/* another number of points for the same picture while the game runs (the menu). Called between two pictures; the finished one is copied over */
+int glide_scale(int n)
+{
+    GLuint oldtex[2],oldfbo=fbo,olddepth=depthrb; int i,b=back,o=scale; GLint max=0; if(!opened||n==scale||n<1||n>4) return scale; if(NODRAW) return scale=n;
+    glGetIntegerv(GL_MAX_TEXTURE_SIZE,&max); if(W*n>max||H*n>max) return scale; flush(); while(glGetError()); memcpy(oldtex,colortex,sizeof oldtex); scale=n;
+    if(!buffers()||glGetError()){ glDeleteTextures(2,colortex); glDeleteRenderbuffers(1,&depthrb); glDeleteFramebuffers(1,&fbo); memcpy(colortex,oldtex,sizeof oldtex); depthrb=olddepth; fbo=oldfbo; scale=o; back=b; target(); return scale; }     /* not enough memory: everything stays */
+    for(i=0;i<2;i++){ glBindFramebuffer(GL_READ_FRAMEBUFFER,oldfbo); glFramebufferTexture2D(GL_READ_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,oldtex[i],0); glBindFramebuffer(GL_DRAW_FRAMEBUFFER,fbo); glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,colortex[i],0);
+        glBlitFramebuffer(0,0,W*o,H*o,0,0,W*n,H*n,GL_COLOR_BUFFER_BIT,GL_LINEAR); }
+    glDeleteFramebuffers(1,&oldfbo); glDeleteTextures(2,oldtex); glDeleteRenderbuffers(1,&olddepth); back=b; cur=0; srcdirty=1; target(); say("u9glide: %dx%d x%d\n",W,H,scale); return scale;
+}
+void glide_size(int *w,int *h){ *w=W; *h=H; }
 static void initgl(void)
 {
     int i; u32 one=0xffffffff; if(NODRAW){ texs=cur=0; nv=0; back=0; srcdirty=1; return; } loadgl(getproc); say("u9glide: %s, %s, %dx%d x%d\n",glGetString(GL_RENDERER),glGetString(GL_VERSION),W,H,scale);
     nprogs=0; texs=cur=0; nv=0; back=0; srcdirty=1; present=link2(PVS,PFS);
     glGenTextures(1,&white); glBindTexture(GL_TEXTURE_2D,white); glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,1,1,0,GL_RGBA,GL_UNSIGNED_BYTE,&one); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);
-    glGenFramebuffers(1,&fbo); glBindFramebuffer(GL_FRAMEBUFFER,fbo); glGenTextures(2,colortex);
-    for(i=0;i<2;i++){ glBindTexture(GL_TEXTURE_2D,colortex[i]); glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,W*scale,H*scale,0,GL_RGBA,GL_UNSIGNED_BYTE,0); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE); }
-    glGenRenderbuffers(1,&depthrb); glBindRenderbuffer(GL_RENDERBUFFER,depthrb); glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,W*scale,H*scale); glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,depthrb);
-    for(i=0;i<2;i++){ back=i; target(); glClearColor(0,0,0,1); glClearDepth(1); glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT); }
-    if((i=glCheckFramebufferStatus(GL_FRAMEBUFFER))!=GL_FRAMEBUFFER_COMPLETE) fprintf(stderr,"u9glide: framebuffer %x\n",i);
+    buffers();
 }
 int API grSstWinOpen(void *hwnd,int res,int refresh,int format,int origin,int nc,int na)
 {
     static const short R[16][2]={{320,200},{320,240},{400,256},{512,384},{640,200},{640,350},{640,400},{640,480},{800,600},{960,720},{856,480},{512,256},{1024,768},{1280,1024},{1600,1200},{400,300}};
-    const char *e=getenv("U9GLIDE_SCALE"); if(opened) return 1; W=R[res&15][0]; H=R[res&15][1]; scale=e?atoi(e):1; if(scale<1||scale>4) scale=1;
+    const char *e=getenv("U9GLIDE_SCALE"); if(opened) return 1; W=R[res&15][0]; H=R[res&15][1]; scale=e?atoi(e):overlay_clang()?set_scale_saved():1; if(scale<1||scale>4) scale=1;      /* the original program is left as it is */
 #ifdef _WIN32
     { PIXELFORMATDESCRIPTOR d; int f; memset(&d,0,sizeof d); d.nSize=sizeof d; d.nVersion=1; d.dwFlags=PFD_DRAW_TO_WINDOW|PFD_SUPPORT_OPENGL|PFD_DOUBLEBUFFER; d.cColorBits=32; d.cAlphaBits=8;
       wnd=hwnd?(HWND)hwnd:GetActiveWindow(); if(!wnd) wnd=GetForegroundWindow(); dc=GetDC(wnd); f=ChoosePixelFormat(dc,&d); if(!GetPixelFormat(dc)) SetPixelFormat(dc,f,&d); rc=wglCreateContext(dc);
       say("u9glide: window %p, format %d, context %p\n",wnd,f,rc); if(!rc||!wglMakeCurrent(dc,rc)) return 0;
       SetWindowPos(wnd,HWND_TOP,0,0,GetSystemMetrics(SM_CXSCREEN),GetSystemMetrics(SM_CYSCREEN),SWP_SHOWWINDOW); ShowCursor(0); overlay_window(wnd); }
 #else
-    if(!NODRAW&&!plat_open(W*scale,H*scale)) return 0;
+    if(!NODRAW&&!plat_open(W,H)) return 0;
 #endif
     if(!tmu) tmu=calloc(1,TMU_BYTES);
     if(!S.gamma) S.gamma=1;

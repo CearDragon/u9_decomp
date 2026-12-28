@@ -9,6 +9,7 @@ import sys, os, re, glob, json, struct, subprocess, io, contextlib, threading
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.realpath(__file__)); sys.path.insert(0, H); O = os.path.expanduser(os.environ.get('O', '~/.cache/u9run/alltalks')); X = os.environ.get('X', 'clang'); DLG = os.environ.get('DIALOGUE', os.path.expanduser('~/.cache/u9run/game_lx/mods/extracted/dialogue'))
 import talks
+PARTNERS, PLACES = {}, {}
 def people():
     """name: (function that starts the talk, NPC number, map, x, y, z), steps, flags, things"""
     a = sys.argv; sys.argv = ['world.py', 'none']          # the place stands in the record of the NPC (map at 88, x, y); map 0 is no place, it holds the template of every NPC, with the right height
@@ -24,6 +25,7 @@ def people():
         P = {k: int(v) for k, v in re.findall(r'^person (.*?) = (\d+)', t, re.M)}; n = P.get(c[1].strip(), nm.get(c[1].strip().lower(), next(iter(P.values()), None))); m, x, y = struct.unpack_from('<3I', rec, 316*n+88) if n is not None else (0, 0, 0); L = at.get(n, []); z = L[0].z if L else 0; L = [(m, x, y, z)]*(0 < m < 256 and x > 0 and z > 0) or [(o.map, o.x, o.y, o.z) for o in L if o.map in r and o.map]
         if n is None or b not in start or not L: no.append('%s (%s)' % (b, 'no number' if n is None else 'no start' if b not in start else 'on no map')); continue
         st = sorted({int(x) for s in re.findall(r'^step ([\d, ]+)', t, re.M) for x in re.findall(r'\d+', s)}); num = lambda p: sorted({int(x) for x in re.findall(p, t)})
+        PARTNERS[b] = sorted(set(P.values())); PLACES[b] = [(o.map, o.x, o.y, o.z) for o in at.get(n, []) if o.map and (o.map, o.x, o.y) != (m, x, y)]
         G[b] = ((start[b], n*316) + L[0], st, num(r'\bflag (\d+)'), num(r'\bitem (\d+)')[:12])
     return G, no
 talks.WHO0 = set(talks.WHO)
@@ -31,15 +33,36 @@ def once(n, s, p, k):
     b = '%s/run/%s_%d_%d' % (O, n, s, p); d = b+'_'+k; e = dict(os.environ, EVENTS='1', T='100', SAVE=os.path.expanduser('~/.cache/u9run/world/Britannian.sav')); e.update({'U9_SIM_ROUND': k[1:]} if k[1:] else {})
     subprocess.run([H+'/../simtest.sh', d, b+'.txt', b+'.calls', 'u9.exe' if k[0] == 'o' else X], env=e, stdin=subprocess.DEVNULL, capture_output=True); r = talks.seen(d); subprocess.run(['rm', '-rf', d]); return r
 nof = lambda R: [re.sub(r'^\d+ ', '', x) for x in R or []]
+def living(c, L, k, m):
+    """the number of a living person made from record k on map m, as the original has them at the moment of the talk; the place is walked around until there is one"""
+    b = c[:-6]; F = (0, 0x34, 0x58)+tuple(range(4, 36, 4)); R = [k]+list(range(352, 512)); D = [x for x in L.split('\n') if x and float(x.split(' ', 1)[0]) < 16]
+    open(b+'.scan', 'w').write('\n'.join(D+['16 show *98F31C+%X' % (j*316+f) for j in R for f in F])+'\n'); open(b+'.scant', 'w').write('490 end\n'); d = b+'_scan'
+    subprocess.run([H+'/../simtest.sh', d, b+'.scant', b+'.scan', 'u9.exe'], env=dict(os.environ, T='100', SAVE=os.path.expanduser('~/.cache/u9run/world/Britannian.sav')), stdin=subprocess.DEVNULL, capture_output=True)
+    v = [int(x, 16) for x in re.findall(r'test: 16 show \*98F31C.*\ntest: = (\w+)', open(d+'/log', errors='replace').read())]; subprocess.run(['rm', '-rf', d]); q = len(F); T = [v[i:i+q] for i in range(0, len(v), q)]
+    name = lambda t: struct.pack('<8I', *t[3:]).split(b'\0')[0]
+    return next((j for j, t in zip(R[1:], T[1:]) if len(t) == q and t[0] and t[1] & 0xffff and t[2] == m and name(t) == name(T[0])), None) if len(T) == len(R) else None
 def step(n, s, p):
     r = step_(n, s, p)
+    if r[0] == 'empty' or r[0] == 'crash in both':          # guards, miners, peasants: many persons with one number. Each gets a record of its own (352 to 511) while the Avatar is near: talk to one of those
+        c = '%s/run/%s_%d_%d.calls' % (O, n, s, p); L = open(c).read(); w = talks.WHO[n]; q = '16 4F1D90 ecx=&98F31C+%X\n' % w[1]; j = living(c, L, w[1]//316, w[2])
+        if j: open(c, 'w').write(L.replace(q, '16 4F1D90 ecx=&98F31C+%X\n' % (j*316))); r = step_(n, s, p)
+    if r[0] in ('empty', 'crash in both'):          # persons the story brings in later (+4C = FFFE), and partners who are on another map: put them there as the game does it, MoveNpcToMap
+        c = '%s/run/%s_%d_%d.calls' % (O, n, s, p); L = open(c).read(); w = talks.WHO[n]; k = w[1]//316; B = ''.join('13 poke 10000720 0\n13 7118D0 &98F31C+%X 0x10000720 2\n13 4F26B0 ecx=*98F320 %d %d [%d,%d,%d]\n' % (j*316+0x4C, j, w[2], w[3]-60*i, w[4]-60*i, w[5]) for i, j in enumerate([k]+[j for j in PARTNERS.get(n, []) if j not in (0, k)]))
+        open(c, 'w').write(L.replace('\n16 ', '\n'+B+'16 ', 1)); r = step_(n, s, p)
+        if r[0] in ('empty', 'crash in both'): open(c, 'w').write(L)
+    if r[0] in ('empty', 'crash in both'):          # nobody lives at the first place: the other places of this kind of person
+        c = '%s/run/%s_%d_%d.calls' % (O, n, s, p); L = open(c).read(); w = talks.WHO[n]; q = '16 4F1D90 ecx=&98F31C+%X\n' % w[1]
+        for m, x, y, z in PLACES.get(n, [])[:6]:
+            M = re.sub(r'12 4DF250 ecx=\d+', '12 4DF250 ecx=%d' % m, re.sub(r'(12 49ED20 ecx=\S+ \$ 0 0 )\([^)]*\)', r'\1(%d.0,%d.0,%d.0)' % (x+90, y, z+30), L)); j = living(c, M, w[1]//316, m)
+            if j: open(c, 'w').write(M.replace(q, '16 4F1D90 ecx=&98F31C+%X\n' % (j*316))); r = step_(n, s, p)
+            if r[0] not in ('empty', 'crash in both'): break
     if p and r[0] == 'empty':          # with all flags the person may be gone from the world: set them when it is there already
         c = '%s/run/%s_%d_%d.calls' % (O, n, s, p); L = open(c).read().split('\n'); F = [x for x in L if x.startswith('11 6159F0')]; i = next(i for i, x in enumerate(L) if x.startswith('16 ')); L[i:i] = ['15.5'+x[2:] for x in F]; open(c, 'w').write('\n'.join(x for x in L if x not in F)); r = step_(n, s, p)
     return r
 def step_(n, s, p):
     if os.environ.get('COVER_ONLY'): return 'original only', once(n, s, p, 'o'), None
     o, h = once(n, s, p, 'o'), once(n, s, p, 'h')
-    if o == h: return 'empty' if not any('Conv' in x for x in o or []) else 'crash in both' if 'CRASH' in o else 'same', o, None
+    if o == h: return 'crash in both' if 'CRASH' in (o or []) else 'empty' if not any('Conv' in x for x in o or []) else 'same', o, None
     for k in ('o1', 'o2', 'o3'):
         q = once(n, s, p, k)
         if q == h or nof(q) != nof(o) or nof(o) == nof(h) and q != o: return 'chance', o, h

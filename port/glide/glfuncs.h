@@ -102,6 +102,8 @@ static void (APIENTRY *p_glGenFramebuffers)(GLsizei,GLuint*);
 #define glGenFramebuffers p_glGenFramebuffers
 static void (APIENTRY *p_glDeleteFramebuffers)(GLsizei,const GLuint*);
 #define glDeleteFramebuffers p_glDeleteFramebuffers
+static void (APIENTRY *p_glDeleteRenderbuffers)(GLsizei,const GLuint*);
+#define glDeleteRenderbuffers p_glDeleteRenderbuffers
 static void (APIENTRY *p_glBindFramebuffer)(GLenum,GLuint);
 #define glBindFramebuffer p_glBindFramebuffer
 static void (APIENTRY *p_glFramebufferTexture2D)(GLenum,GLenum,GLenum,GLuint,GLint);
@@ -144,6 +146,7 @@ static void loadgl(void *(*get)(const char *)){
   *(void**)&p_glActiveTexture=get("glActiveTexture"); if(!p_glActiveTexture) fprintf(stderr,"u9glide: glActiveTexture is missing\n");
   *(void**)&p_glBlendFuncSeparate=get("glBlendFuncSeparate"); if(!p_glBlendFuncSeparate) fprintf(stderr,"u9glide: glBlendFuncSeparate is missing\n");
   *(void**)&p_glGenFramebuffers=get("glGenFramebuffers"); if(!p_glGenFramebuffers) fprintf(stderr,"u9glide: glGenFramebuffers is missing\n");
+  *(void**)&p_glDeleteRenderbuffers=get("glDeleteRenderbuffers"); if(!p_glDeleteRenderbuffers) fprintf(stderr,"u9glide: glDeleteRenderbuffers is missing\n");
   *(void**)&p_glDeleteFramebuffers=get("glDeleteFramebuffers"); if(!p_glDeleteFramebuffers) fprintf(stderr,"u9glide: glDeleteFramebuffers is missing\n");
   *(void**)&p_glBindFramebuffer=get("glBindFramebuffer"); if(!p_glBindFramebuffer) fprintf(stderr,"u9glide: glBindFramebuffer is missing\n");
   *(void**)&p_glFramebufferTexture2D=get("glFramebufferTexture2D"); if(!p_glFramebufferTexture2D) fprintf(stderr,"u9glide: glFramebufferTexture2D is missing\n");

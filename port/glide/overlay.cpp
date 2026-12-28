@@ -146,10 +146,20 @@ static void page_cheats(float foot,int spice)
     key_window(); ImGui::EndChild();
     ImGui::BeginDisabled(!wait); if(ImGui::Button("Nothing after all")) set_forget(); ImGui::EndDisabled(); ImGui::SameLine(); if(ImGui::Button(wait?"Close and do it###c":"Close###c")) closing=1;
 }
+static int newscale;                                                     /* done between two pictures of the menu */
+static void resolution(void)
+{
+    static const short size[][2]={{640,480},{800,600},{960,720},{1024,768},{1280,1024},{1600,1200}}; int w,h,i,n=glide_scale(0),sw,sh; char b[80]; glide_size(&w,&h); ImGui::SeparatorText("Resolution"); if(!table("Resolution",.55f)) return;
+    ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding(); ImGui::TextWrapped("Sharpness of the picture"); grey("More points give smoother edges, but need a faster graphics card. Works at once"); ImGui::TableNextColumn(); ImGui::SetNextItemWidth(-1);
+    snprintf(b,sizeof b,n==1?"%d x %d, as the game":"%d x %d, %d times",w*n,h*n,n); if(ImGui::BeginCombo("##points",b)){ for(i=1;i<=4;i++){ snprintf(b,sizeof b,i==1?"%d x %d, as the game":"%d x %d, %d times",w*i,h*i,i); if(ImGui::Selectable(b,i==n)) newscale=i; } ImGui::EndCombo(); }
+    set_screen_get(&sw,&sh); ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding(); ImGui::TextWrapped("Resolution of the game"); grey("Also sets the size of books, buttons and letters. Works after a restart of the game"); ImGui::TableNextColumn(); ImGui::SetNextItemWidth(-1);
+    snprintf(b,sizeof b,"%d x %d",sw,sh); if(ImGui::BeginCombo("##size",b)){ for(i=0;i<6;i++){ snprintf(b,sizeof b,"%d x %d",size[i][0],size[i][1]); if(ImGui::Selectable(b,size[i][0]==sw&&size[i][1]==sh)){ saved(set_screen_put(size[i][0],size[i][1]),"Options.ini"); snprintf(note+strlen(note),sizeof note-strlen(note)," It works after a restart of the game."); } } ImGui::EndCombo(); }
+    ImGui::EndTable();
+}
 static void page_settings(float foot)
 {
     static int now[64],have; static const char *const when[]={"at once","from the next load on","after a restart of the game"}; const char *page=""; int i,open=0; if(!have){ have=1; for(i=0;i<set_optn;i++) now[i]=set_get(i); }
-    ImGui::BeginChild("settings",ImVec2(0,-foot),ImGuiChildFlags_NavFlattened);
+    ImGui::BeginChild("settings",ImVec2(0,-foot),ImGuiChildFlags_NavFlattened); resolution();
     for(i=0;i<set_optn;i++){ const set_opt *o=set_opts+i; int put=0; char f[24]; if(!ImGui::IsAnyItemActive()) now[i]=set_get(i); if(strcmp(page,o->page)){ if(open) ImGui::EndTable(); page=o->page; ImGui::SeparatorText(page); open=table(page,.55f); } if(!open) continue; ImGui::PushID(i); ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding(); ImGui::TextWrapped("%s",o->label); if(*o->text||o->when) { char t[200]; snprintf(t,sizeof t,"%s%s%s",o->text,*o->text&&o->when?". ":"",o->when?(o->when==2?"Works after a restart of the game":"Works from the next load on"):""); grey(t); }
         ImGui::TableNextColumn(); if(o->kind==0){ bool b=now[i]!=0; if(ImGui::Checkbox("##v",&b)){ now[i]=b; put=1; } }
         else { ImGui::SetNextItemWidth(-1); if(o->kind==2){ float v=now[i]/100.f; if(ImGui::SliderFloat("##v",&v,o->min/100.f,o->max/100.f,"%.2f",ImGuiSliderFlags_NoInput)) now[i]=(int)(v*100+.5f); } else ImGui::SliderInt("##v",now+i,o->min,o->max,"%d",ImGuiSliderFlags_NoInput); put=ImGui::IsItemDeactivatedAfterEdit(); }
@@ -191,6 +201,7 @@ void overlay_run(void (*picture)(int*,int*),void (*swap)(void))
     overlay_mode(1);
     while(!closing){
         if(!overlay_input()||overlay_wanted) break;
+        if(newscale){ int n=newscale; newscale=0; if(glide_scale(n)==n) saved(set_scale_save(n),"Options.ini"); else snprintf(note,sizeof note,"The graphics card cannot do that; nothing was changed."); }
         picture(&w,&h); n=overlay_ms(); io.DeltaTime=n-t>0&&n-t<1000?(n-t)/1000.f:1/60.f; t=n; io.DisplaySize=ImVec2((float)w,(float)h);
         ImGui_ImplOpenGL2_NewFrame(); ImGui::NewFrame(); menu(w,h,k); ImGui::Render(); ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData()); swap();
     }

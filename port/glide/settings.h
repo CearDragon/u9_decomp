@@ -1,4 +1,6 @@
 /* settings.h: keys, cheats and settings of the game for the menu (overlay.cpp). Works on the game's own command list and table of options, at their fixed addresses in the clang build. */
+#ifndef U9_SETTINGS_H
+#define U9_SETTINGS_H
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -22,10 +24,16 @@ extern const struct set_spicy set_spice[]; extern const int set_spicen;
 /* settings: the table of the game (Options, 78B538) */
 struct set_opt { const char *sec,*key,*page,*label,*text; int kind,min,max; int when; };          /* kind 0 tick, 1 number, 2 hundredths of a decimal number, 3 choice (text of the choices in label2) ; when 0 at once, 1 next load, 2 after a restart */
 extern const struct set_opt set_opts[]; extern const int set_optn;
+/* resolution. glide_: u9glide.c. The number of points can change while the game runs; the size the game itself thinks in is read once, at the start */
+int  glide_scale(int n);                                                  /* 1 to 4 times the size of the game; tells what it is now, 0 only asks */
+void glide_size(int *w,int *h);
+int  set_scale_saved(void); int set_scale_save(int n);                    /* Options.ini, [Video] PictureScale: our own line, the game does not know it */
+void set_screen_get(int *w,int *h); int set_screen_put(int w,int h);      /* Options.ini, for the next start; only sizes that the game knows */
 int  set_get(int i); int set_put(int i,int v);                            /* 1: applied and saved */
 int overlay_clang(void);                                                 /* overlay.cpp: 0 = the original program, which stays as it is */
 /* the platform's side: the real name of a file of the game */
 void overlay_path(const char *win,char *out);
 #ifdef __cplusplus
 }
+#endif
 #endif
