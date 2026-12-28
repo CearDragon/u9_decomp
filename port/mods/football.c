@@ -196,11 +196,15 @@ static THIS void (*effects_)(uint32_t); static THIS int (*mouse_)(uint32_t,uint3
 static THIS int load(uint32_t m,int a){ int r=load_(m,a); if(r&&S(LEVEL)&&P(m,0x20)==(uint32_t)S(MAP)) level(m); return r; }
 static int to_goal;                                                                  /* pictures until the view is turned to the goal, after the key */
 static void begin(void);
+/* the game turns the body with the view only when he walks: without this "forward" goes another way than he looks */
+static void face_view(float yaw){ uint32_t n=G(0x98f324),ai=n?P(n,0):0,c=ai?P(ai,0x14):0; if(c) ((THIS void(*)(uint32_t,float))0x57cc70)(c,yaw); }
+/* a new game begins with the Avatar in bed, and the first key would let him get up, wherever he is by then. PlayerControl +28: not 0 = busy with a seat or bed, 4 = getting up; EndSleeping ends it at once */
+static void out_of_bed(void){ uint32_t c=G(0x131f668); if(c&&P(c,0x28)){ P(c,0x28)=4; ((THIS void(*)(uint32_t))0x5252b0)(c); } }
 static THIS void effects(uint32_t cam)
 {
     V m; effects_(cam); if(mods_fresh&&S(START)) begin(); if(!world()||!map()||cam!=camera()||P(map(),0x20)!=(uint32_t)S(MAP)||!G(0x98f31c)||!where(0,&m)||fabsf(m.x-cx())>5000||fabsf(m.y-cy())>5000){ here=0; return; }
     if(!here){ here=1; build(); kickoff(); held=wind=-1; }
-    if(to_goal&&!--to_goal){ float *y=(float*)(P(world(),0xc0)+0x44); if(trace) fprintf(trace,"yaw %g\n",*y); *y=1.5708f; } play(); draw(P(cam,4));
+    if(to_goal&&!--to_goal){ float *y=(float*)(P(world(),0xc0)+0x44); if(trace) fprintf(trace,"yaw %g\n",*y); *y=1.5708f; face_view(*y); } play(); draw(P(cam,4));
 }
 static THIS int mouse(uint32_t w,uint32_t *m)                                     /* m: kind, x, y in a grid of 640 x 480 */
 {
@@ -227,7 +231,7 @@ static THIS int key(uint32_t w,uint32_t *m)
 static void begin(void)
 {
     static int n; int i; V p; uint32_t w; static const int part[7]={5,6,9,8,7,0,1}; if(!world()||!map()||!where(0,&p)) return; n++;
-    if(n==20){ home.on=1; home.map=P(map(),0x20); home.at=p; if((w=G(0x83d3b0))) P(w,0xa8)=10*540000; kick_off_here(); }        /* at ten in the morning */
+    if(n==20){ out_of_bed(); home.on=1; home.map=P(map(),0x20); home.at=p; if((w=G(0x83d3b0))) P(w,0xa8)=10*540000; kick_off_here(); }        /* at ten in the morning */
     if(n==60){ ((FAST char(*)(int))0x5b7220)((int)S(CLOTHES)); w=((THIS uint32_t(*)(uint32_t))0x5c3fa0)(G(0x13259c4)); if(w&&(w=P(w,0xd8))) for(i=0;i<7;i++) ((THIS void(*)(uint32_t,int,int))0x5ae490)(w,part[i],1); w=P(G(0x98f324),0); if(w&&P(w,0x10)) ((THIS int(*)(uint32_t,int))0x559000)(P(w,0x10),0xac); mods_fresh=0; }          /* animation AC: stands; until now the Avatar lies as in bed */
 }
 void football_start(void)

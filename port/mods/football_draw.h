@@ -1,7 +1,8 @@
 /* football_draw.h: what is seen of the pitch, part of football.c. All of it is made of numbers here: no model, no picture and no file of the game is used.
    A corner for the game's triangles is 13 floats: place, red, green, blue, opacity (0 to 255), 4 for a second light, 2 for a picture; the rasterizer (its table at P(cam,4)) sorts and draws them. */
 static uint32_t ras; static float lit[3]={1,1,1};
-static void material(int soft){ uint32_t m[6]={0xffff,soft?0xc01:1,0,soft?0:0xff00,0,0}; ((THIS void(*)(uint32_t,void*))P(P(ras,0),0x2c))(ras,m); }
+/* 0: solid. 1: added light. 2: by the opacity of the corners, for the shadow */
+static void material(int soft){ uint32_t m[6]={0xffff,soft==2?0x401:soft?0xc01:1,0,soft?0:0xff00,0,0}; ((THIS void(*)(uint32_t,void*))P(P(ras,0),0x2c))(ras,m); }
 typedef struct { float r,g,b,a; } C;
 static void corner_(float *q,V p,C c){ memset(q,0,52); q[0]=p.x; q[1]=p.y; q[2]=p.z; q[3]=c.r*lit[0]; q[4]=c.g*lit[1]; q[5]=c.b*lit[2]; q[6]=c.a; }
 static void tri(V a,V b,V c,C x,C y,C z){ float p[13],q[13],r[13]; corner_(p,a,x); corner_(q,b,y); corner_(r,c,z); ((THIS void(*)(uint32_t,float*,float*,float*,int))0x588620)(ras,p,q,r,0); }
@@ -86,5 +87,5 @@ static void draw(uint32_t rasterizer)
     static const C white={236,238,232,255}; int i; float *l=(float*)0x8515f0,x=S(LENGTH)/2,y=S(WIDTH)/2; ras=rasterizer; if(!ras) return; for(i=0;i<3;i++) lit[i]=clampf(l[27+i]/255,.12f,1);
     if(trace&&pictures==1) fprintf(trace,"light %.1f %.1f %.1f, %d pieces of line, ground %.0f\n",l[27],l[28],l[29],chalks,ground(cx(),cy(),0));
     material(0); for(i=0;i<chalks;i++) quad(chalk[i][0],chalk[i][1],chalk[i][2],chalk[i][3],white); goal(-1,0); goal(1,0); board(); ball(); for(i=0;i<4;i++) flag(cx()+(i&1?x:-x),cy()+(i&2?y:-y));
-    material(1); shadow(); goal(-1,1); goal(1,1);
+    material(2); shadow(); material(1); goal(-1,1); goal(1,1);
 }
