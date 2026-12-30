@@ -9,6 +9,9 @@ SpellInvis::SpellInvis()
         SetName(str_ItemInvis);
     else
         SetName(str_SpellInvis);
+#ifdef U9_MODERN
+    if (FIXED(FIX_INVISIBLE)) m_110 = 1;      // UR-175: nothing else sets it here; at 0 the end of the spell does not make the caster visible
+#endif
 }
 // 63E900 SpellInvis::~SpellInvis: Destructor: destroys the members, such as the object references, and then the base class.
 SpellInvis::~SpellInvis() {}

@@ -38,7 +38,7 @@ def add(part, d):
     print('%s: %d runs, %d functions, %d of them used by no part before' % (part, len(fs), sum(part in s for s in t.values()), len(t)-n0))
 def run(parts):
     q = H+'/quest/'; J = os.environ.get('J', '2'); os.makedirs(OUT, exist_ok=True); lst = OUT+'/list.txt'; open(lst, 'w').writelines('%x\n' % a for a in sorted(NAMES))
-    cmd = dict(world=[H+'/worldtest.sh'], day=[H+'/daytest.sh'], save=[H+'/savetest.sh'], fixes=[H+'/fixtest.sh'], spells=[H+'/spelltest.sh'], talks=[q+'talktest.sh'], quest=[H+'/questtest.sh'], ways=[H+'/questtest.sh', 'ways'], story=['python3', q+'play.py', 'run', 'o'], ui=['python3', H+'/uitest.py'])
+    cmd = dict(world=[H+'/worldtest.sh'], day=[H+'/daytest.sh'], save=[H+'/savetest.sh'], fixes=[H+'/fixtest.sh'], spells=[H+'/spelltest.sh'], spellways=['env', 'WAYS=save hop spam', H+'/spelltest.sh'], things=['python3', H+'/thingtest.py'], talks=[q+'talktest.sh'], quest=[H+'/questtest.sh'], ways=[H+'/questtest.sh', 'ways'], story=['python3', q+'play.py', 'run', 'o'], ui=['python3', H+'/uitest.py'])
     for p in parts:
         d = OUT+'/hits/'+p; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
         e = dict(os.environ, U9_COVER=d, U9_COVER_LIST=lst, COVER_ONLY='1', KINDS='o', J=J, O=OUT+'/'+p, FXO=OUT+'/'+p, SIM='1')

@@ -245,6 +245,9 @@ void Class_651A20::SaveForMapChange(void *p)
         Pt_651A20 d;
         d.x = x; d.y = y; d.z = z;
         loc.AssignFromPoint(d);
+#ifdef U9_MODERN
+        if (FIXED(FIX_TWO_LIGHTS) && !(m_110 = (Obj_651A20 *)Effect_FindByObject(*(ElemInl *)&m_f8))) n->b.Assign(m_120); else      // UR-177: a second Light takes over the light, but not its effect
+#endif
         n->b.Assign(m_110->pos);
     } else {
         m_f0.AssertValid();

@@ -2,7 +2,7 @@
 1854 files (0 without result []), 26418 names compared, 36 not readable; 6 names of 6 functions differ
 == virtcheck
 739 candidate tables; slots 138
-5069 virtual calls, 172 suspicious
+5070 virtual calls, 172 suspicious
 ('AI_ChestMimic.cpp', '?Update@Mimic_436C30@@UAEXXZ', 93, 4, {0: 53, 12: 41})
 ('AI_ChestMimic.cpp', '?vf004@Mimic_436C30@@UAEXXZ', 93, 4, {0: 53, 12: 41})
 ('AI_ChestMimic.cpp', '?vf004@Mimic_436C30@@UAEXXZ', 96, 20, {4: 25, 8: 41, 0: 22})

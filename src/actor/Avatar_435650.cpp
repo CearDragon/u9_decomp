@@ -133,6 +133,9 @@ void Anon_434390::AvatarView_UpdateCrosshair(int)
 // 4369D0 AvatarView_StartTargeting: Starts the choice of a target with the crosshair for a waiting object and pauses the game clock.
 void Inner_S1::AvatarView_StartTargeting(Vo_S1 *o, int a, int b) {
     Rr_S1 *r = g_ObjMgr_S1->GetRoot();
+#ifdef U9_MODERN
+    if (f78 && FIXED(FIX_TIME_STOP)) --*(int *)((char *)g_saver_S1 + 0x14);      // UR-172: a second start of the same choice counts once, as its end does
+#endif
     f78 = 1;
     g_saver_S1->inc_field14();
     Sl_S1 *p = &f8;

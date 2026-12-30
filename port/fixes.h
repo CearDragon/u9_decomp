@@ -8,7 +8,7 @@
     X(FIX_SERPENT_VENOM, "serpent-venom", 0, "UR-001", "Fixes a crash when you load a game while silver serpent venom is active, or one saved while it was active") \
     X(FIX_TARGET_MARKER, "target-marker", 0, "UR-002", "Fixes a crash when you load a game while a target is locked") \
     X(FIX_POISONED_SAVE, "poisoned-save", 0, "UR-003", "A game saved while you are poisoned loads correctly, including the green edge of the screen") \
-    X(FIX_SAVE_ERROR,    "save-error",    0, "UR-017", "You can save even if the game files are write-protected. If saving fails, the game tells you and keeps the older save") \
+    X(FIX_SAVE_ERROR,    "save-error",    0, "UR-017, UR-181", "You can save even if the game files are write-protected. If saving fails, the game tells you and keeps the older save") \
     X(FIX_CLOSE_TALK,    "close-in-talk", 0, "UR-157", "Fixes a crash when you quit during a conversation") \
     X(FIX_FADE_LEAVE,    "fade-on-leaving", 0, "UR-161", "Fixes a crash when you leave a map while an object is fading out with a sound") \
     X(FIX_SPELL_WATCHER, "spell-watcher", 0, "UR-162", "Fixes a possible crash when you cast a spell while Ring of Fire, Gust or Infernal Armor is active") \
@@ -16,6 +16,19 @@
     X(FIX_NEW_GAME,      "new-game",      0, "UR-165", "New Game restarts the program and really starts over. Originally, if you were on Earth, the house stayed as you left it, without clothes and journal") \
     X(FIX_LOST_TURN,     "lost-turn",     0, "UR-166", "Fixes a crash when a character leaves the area while turning") \
     X(FIX_LOST_STRIKE,   "lost-strike",   0, "UR-167", "Fixes a crash when a character attacks during a map change") \
+    X(FIX_ARMOR_SAVE,    "armor-save",    0, "UR-168", "Fixes a crash when you load a game saved within about 2 seconds of drinking a white potion (Infernal Armor)") \
+    X(FIX_ARMAGEDDON,    "armageddon-save", 0, "UR-169", "Fixes a crash when you load a game saved while Armageddon was being cast. The spell is over then") \
+    X(FIX_BLOW_SAVE,     "blow-save",     0, "UR-170", "Fixes a crash when you load a game saved just before a blow, bite or arrow hits") \
+    X(FIX_WARDROBE,      "wardrobe-save", 0, "UR-171", "Fixes a crash when you load a game saved while the doors of a wardrobe were moving") \
+    X(FIX_TIME_STOP,     "time-stop",     0, "UR-172", "You can no longer save during Time Stop by choosing another spell first. A game saved that way loads without the spell") \
+    X(FIX_CHAIR_SAVE,    "chair-save",    0, "UR-173", "Saving while you sit, lie or walk to a chair no longer leaves you unable to climb steps. You stand up when you save or load. Also mends older saves") \
+    X(FIX_POTION_SAVE,   "potion-save",   0, "UR-174", "You no longer stay invulnerable for good after saving within 5 seconds of drinking a purple potion. Also mends older saves") \
+    X(FIX_INVISIBLE,     "invisibility",  0, "UR-175", "Invisibility ends as it should after a map change or after loading") \
+    X(FIX_LOCK_MAP,      "lock-map-change", 0, "UR-176", "Fixes a crash when you change the map while a target is locked") \
+    X(FIX_TWO_LIGHTS,    "two-lights",    0, "UR-177", "Fixes a crash when you change the map while two Light spells are active, one from a scroll") \
+    X(FIX_TWO_ARMORS,    "two-armors",    0, "UR-178", "Fixes a crash when Infernal Armor ends after you cast it while a white potion was working") \
+    X(FIX_TROLL_CHEST,   "troll-chest",   0, "UR-179", "Fixes a crash when you change armor or the map after loading, if you wore the Chest of the Troll before") \
+    X(FIX_BED_SPEED,     "bed-speed",     0, "UR-180", "The game no longer runs 200 times too fast after you load while lying in bed") \
     X(FIX_MAGE_SHIELD,   "mage-shield",   1, "UR-005", "The Mage Shield reduces fire, cold, lightning and other magic damage as soon as you equip it") \
     X(FIX_INTELLIGENCE,  "intelligence",  1, "UR-006", "Magic protection from Intelligence and an equipped Mage Shield still works after loading. Applies after the next load") \
     X(FIX_NEXT_TARGET,   "next-target",   1, "UR-007", "The key cycles through all visible enemies instead of ending the lock") \
@@ -24,7 +37,7 @@
     X(FIX_FALLING,       "falling",       1, "UR-160", "Objects fall at any frame rate. The rune and relic of a cleansed shrine no longer hang in the sky") \
     X(FIX_BLOCK_SIDE,    "block-side",    2, "UR-004", "A raised shield blocks attacks from the front, for you and for enemies. Originally it hardly ever did. Flinching and stuck arrows also follow the side of the hit") \
     X(FIX_DROWNING,      "drowning",      2, "UR-008", "Without air you lose hit points ten times a second instead of every frame") \
-    X(FIX_ICE_HOUND,     "ice-hound",     2, "UR-009", "It waits 200 seconds between Freeze spells, as its data says, instead of about 3")
+    X(FIX_ICE_HOUND,     "ice-hound",     2, "UR-009", "It waits 200 seconds between Freeze spells, as its data says, instead of casting again after its next bite")
 #define U9_FIX_ENUM(id, name, group, ur, text) id,
 enum { U9_FIX_LIST(U9_FIX_ENUM) FIX_COUNT };
 struct u9_fix { const char *name; int group; const char *ur, *text; };

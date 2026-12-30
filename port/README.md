@@ -2,7 +2,7 @@
 
 Where the work stands: [STATE.md](STATE.md).
 
-**The rule: every change to the source keeps the bytes of the VC5 build.** `tools/build.py` must say 10146 passed, 0 failed. Lines that only a modern compiler may see stand in `#ifdef U9_MODERN`.
+**The rule: every change to the source keeps the bytes of the VC5 build.** `tools/build.py` must say 10147 passed, 0 failed. Lines that only a modern compiler may see stand in `#ifdef U9_MODERN`.
 
 | Folder, file | What |
 |---|---|
@@ -112,8 +112,12 @@ A new fix: one line in `fixes.h`, the condition in the source, a case in `fixtes
 | `savetest.sh` | the saved game of each place, value by value | 4 min |
 | `SIM=1 fixtest.sh` | every fix off, on, and in the original | 2 min |
 | `spelltest.sh` | binding ritual at a real circle (also with wrong words), then the new spell cast; 38 spells, each alone from a save with all spells; all in a row | 3 min, with other rounding 10 |
+| `WAYS="save hop spam" spelltest.sh` | every spell saved by a direct call while it runs and loaded again, over a change of map, 12 times in a row | 7 min, with other rounding 30 |
+| `thingtest.py` | the event handler of every kind of thing once (use, drop, touch, appear ..), fire missiles, all commands a key can have | 15 min with other rounding |
 
-**All of them after a change of the source, the loader or a mod: `port/alltests.sh`** (parts: `check menu world day save fixes spells`). Another program: `X=FILE.exe port/alltests.sh`; with a folder of mods: `MODS=FOLDER`. Each script takes `X=` too. Results in `~/.cache/u9run/all/NAME`. What a mod changes on purpose is reported as a difference.
+In `spellways` the original and a build with the corrections off end when a save of the spells 11, 14, 29 or 45 made by a direct call is loaded, and with Inferno (35) 12 times in a row (UR-162). Only the save of 45 can also be made in the journal (UR-169); the white potion, spell 11 as a thing, is the other one (UR-168, `uitest.py keep_white_30`). A save made during Armageddon has to be loaded in a fresh program: the film ends the game first.
+
+**All of them after a change of the source, the loader or a mod: `port/alltests.sh`** (parts: `check menu ui world day save fixes spells spellways things`). Another program: `X=FILE.exe port/alltests.sh`; with a folder of mods: `MODS=FOLDER`. Each script takes `X=` too. Results in `~/.cache/u9run/all/NAME`. What a mod changes on purpose is reported as a difference.
 
 `emu.py` compares with the original: differences in functions that use `FIXED` are expected.
 

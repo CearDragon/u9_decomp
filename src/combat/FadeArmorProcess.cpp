@@ -20,6 +20,16 @@ void FadeArmorProcess_755BD8::PostLoad()
     InfernalArmor_AttachLight(m_d8, &m_f8, 1);
     m_d8.touch();
     g_Recs[m_d8.v].id->GetActorControl()->m_e8->sE0(1);
+#ifdef U9_MODERN
+    if (FIXED(FIX_ARMOR_SAVE) && m_dc == 0) {      // UR-168: the spell leaves model and light to this process and has none itself; Init would take its empty ones
+        C_5DDCC0 *p = (C_5DDCC0 *)ProcessTable_Get(m_fc);
+        if (p && p->get_field18() == 0x75) {
+            p->f110 = m_e4;
+            p->f114 = m_f8;
+            p->f118 = m_100;
+        }
+    }
+#endif
     Init_641840();
 }
 // 641900 FadeArmorProcess::Save: Slot 008: writes the state of the process to the save game; returns 1.

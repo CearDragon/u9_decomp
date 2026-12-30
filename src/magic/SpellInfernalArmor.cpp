@@ -1,5 +1,8 @@
 #include "magic/SpellInfernalArmor_6403C0.h"
 #include "magic/SpellInfernalArmor_641FB0.h"
+#ifdef U9_MODERN
+struct Obj_5F0060; struct Owner_5EFFB0 { Obj_5F0060 *GetNextDuplicate(Obj_5F0060 *); Obj_5F0060 *GetPreviousDuplicate(Obj_5F0060 *); };
+#endif
 
 // 6403C0 SpellManaBreath::OnCastAnimEnd: Slot 058: empty, this spell does not use it.
 void __stdcall OnCastAnimEnd_6403C0(int) {}
@@ -84,6 +87,9 @@ void FadeArmorProcess_755BD8_6403C0::Run()
 SpellInfernalArmor_6403C0::SpellInfernalArmor_6403C0(ElemSlot_6403C0 a, ElemSlot_6403C0 b, int c, int d, int e)
     : Spell_6403C0(0xb, a, b, c, d, e)
 {
+#ifdef U9_MODERN
+    if (FIXED(FIX_TWO_ARMORS)) { m_110 = 0; m_114 = 0; m_118 = 0; }      // UR-178: a second armor never sets them
+#endif
     m_120 = -1;
     if (m_d8 & 1)
         SetName(str_ItemIA_6403C0);
@@ -124,6 +130,15 @@ void SpellInfernalArmor_6403C0::SetDefaults()
 void SpellInfernalArmor_6403C0::Terminate()
 {
     if (m_f0.v != 0 && g_Recs_6403C0[m_f0.v].id != 0) {
+#ifdef U9_MODERN
+        if (FIXED(FIX_TWO_ARMORS)) {      // UR-178: hand model and light to the armor that goes on; without them there is nothing to fade
+            Owner_5EFFB0 *l = (Owner_5EFFB0 *)g_mgr_6403C0;
+            SpellInfernalArmor_6403C0 *o = (SpellInfernalArmor_6403C0 *)l->GetNextDuplicate((Obj_5F0060 *)this);
+            if (!o) o = (SpellInfernalArmor_6403C0 *)l->GetPreviousDuplicate((Obj_5F0060 *)this);
+            if (o && !o->m_118) { o->m_110 = m_110; o->m_114 = m_114; o->m_118 = m_118; }
+            if (!m_118) { Spell_6403C0::Terminate(); return; }
+        }
+#endif
         if (g_mgr_6403C0->IsPrimarySpell(this)) {
             if (m_11c) {
                 new FadeArmorProcess_755BD8_6403C0(m_f0, 1, GetId_5DDC90_3((int)this));
@@ -242,6 +257,9 @@ FadeArmorProcess_755BD8_6403C0::~FadeArmorProcess_755BD8_6403C0() {}
 // 641FB0 SpellInfernalArmor::SpellInfernalArmor: Constructor for loading a saved game: only sets the name and the type number; Load fills in the rest.
 SpellInfernalArmor::SpellInfernalArmor()
 {
+#ifdef U9_MODERN
+    if (FIXED(FIX_TWO_ARMORS)) { m_110 = 0; m_114 = 0; m_118 = 0; }      // UR-178: a second armor never sets them
+#endif
     m_120 = -1;
     if (m_d8 & 1)
         SetName(str_ItemIA);

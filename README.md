@@ -21,7 +21,7 @@ Needed: Linux with Wine, Python 3.12 with `capstone` and `unicorn`, Visual C++ 5
     make build            # version 1.19f: compile, link, compare every function
     make build V=107      # another version
 
-Every function of 1.19f gives the same bytes. In 1.18 one function differs in its choice of registers.
+Every function gives the same bytes, in all versions.
 
 ## The clang build
 

@@ -62,7 +62,7 @@ static int save(void)
     for(Node *c=first(LIST);c;c=next(c)){ Cmd *q=(Cmd*)c; int any=0; Node *e=first(&q->keys);
         for(;;e=next(e)){ while(e&&(fixed(((Key*)e)->id)||!set_keyname(((Key*)e)->id,b))) e=next(e); if(!e&&any) break; if(!e) strcpy(b,"undefined");      /* without a line a few commands would get their first key back */
             if(!e&&q->fn&&spice(q->name)) break;
-            any=1; room-=snprintf(l,sizeof l,"%s = %s\r\n",b,q->name); if(room<0&&s<11){ fprintf(f,"\r\n[%s]\r\n",&at<char>(sec[s++])); room=3600-(int)strlen(l); } fputs(l,f); if(!e) break; } }
+            any=1; room-=snprintf(l,sizeof l,"%s=%s\r\n",b,q->name)      /* no blanks: the game takes ; for the key only if = follows at once, else for a remark */; if(room<0&&s<11){ fprintf(f,"\r\n[%s]\r\n",&at<char>(sec[s++])); room=3600-(int)strlen(l); } fputs(l,f); if(!e) break; } }
     ok=!ferror(f); if(fclose(f)) ok=0; if(!ok) return 0;
     strcpy(&at<char>(0x98F580),FILE_); snprintf(&at<char>(LIST,0x14),0x100,"%s",FILE_); return overlay_ini("Interface","Current_Keymap",FILE_,&at<char>(0x98F330));
 }

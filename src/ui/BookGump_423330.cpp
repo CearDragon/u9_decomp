@@ -645,6 +645,9 @@ void BookGump::AvatarView_EndTargeting() {
     Rr_00742C70 *r = g_ObjMgr_00742C70->GetRoot();
     if (f4 != 0) f4 = 0;
     r->f28 = -1;
+#ifdef U9_MODERN
+    if (FIXED(FIX_TIME_STOP) && !f78) return;      // UR-172: no choice was open, so this one did not forbid saving
+#endif
     f78 = 0;
     g_saver_00742C70->dec_count();
 }

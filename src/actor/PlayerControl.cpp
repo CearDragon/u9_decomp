@@ -5,6 +5,9 @@
 #include "actor/PlayerControl_5B0930.h"
 #include "actor/PlayerControl_5B0AD0.h"
 #include "ai/AI_VampireBat_5B1560.h"
+#ifdef U9_MODERN
+struct Ship_D4g; extern Ship_D4g *g_Ship_D4g; extern char *g_npc_51EC10;
+#endif
 
 // 523EE0 PlayerControl::WalkToSeat: Sends the Avatar to the sitting place (marker 0x85) of a chair and marks the chair as used.
 void Ship_O10e::WalkToSeat(ESlot_O10e a) {
@@ -295,6 +298,28 @@ void Ship_D2f::StandUp() {
     s->fd8 &= ~0x200;
     s->f1d4 = 128.0f;
 }
+#ifdef U9_MODERN
+/* UR-173: chair and bed change the movement of the Avatar, which is saved; PlayerControl, which knows how to undo it, is not. */
+static Ship_O10e *seat() { Ship_O10e *c = (Ship_O10e *)g_Ship_D4g; return c && c->m0 && c->m0->sub ? c : 0; }
+void u9_leave_seat()      // before saving and loading
+{
+    Ship_O10e *c = seat();
+    if (!FIXED(FIX_CHAIR_SAVE) || !c || !(c->m24 || c->m28)) return;
+    c->LeaveSeatOrBed(1);
+    if (c->m24) c->EndSitting();
+    if (c->m28) c->EndSleeping();
+}
+void u9_mend_avatar()      // after loading: what older saves still have
+{
+    Ship_O10e *c = seat();
+    if (FIXED(FIX_CHAIR_SAVE) && c && !c->m24 && !c->m28 && (c->m0->sub->get1f8() == 15.0f || !(c->m0->sub->fd8 & 0x4000))) {      // on the Avatar only chair and bed do either
+        Av_O10e *s = c->m0->sub;
+        s->set1f8(50.0f); s->fd8 = (s->fd8 & ~0xe00) | 0x4000;
+    }
+    if (FIXED(FIX_BED_SPEED)) g_7876f8_O10e = 1;      // UR-180: lying down sets 200, and only getting up sets it back
+    if (FIXED(FIX_POTION_SAVE)) *(int *)(g_npc_51EC10 + 0x48) &= ~1;      // UR-174: the potion is not saved, its mark is
+}
+#endif
 // 525170 PlayerControl::GetUpFromBed: Unused copy. Sets the clock to normal speed and starts the getting-up animation.
 void Ship_D2f::GetUpFromBed() {
     g_7876f8_O10e = 1;

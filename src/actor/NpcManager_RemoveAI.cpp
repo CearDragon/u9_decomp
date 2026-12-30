@@ -208,7 +208,7 @@ void NpcBase_4F5CC0::RemoveAI(int idx) {
     if (!slot[idx]) return;
     if (idx == cur) g_Npc_4F58F0->LockNextTarget();
 #ifdef U9_MODERN
-    if (idx == cur && FIXED(FIX_NEXT_TARGET)) ((Mgr_4F8FB0 *)g_Npc_4F58F0)->stop();   // no other target: do not stay locked on what is deleted here
+    if (idx == cur && (FIXED(FIX_NEXT_TARGET) || FIXED(FIX_LOCK_MAP))) ((Mgr_4F8FB0 *)g_Npc_4F58F0)->stop();   // no other target: do not stay locked on what is deleted here
 #endif
     for (e = head; e; e = e->next) {
         if (e->f20 != idx) {

@@ -127,6 +127,9 @@ void SpellTimeStop::vf014()
     SpellLight *o = g_MgrX->GetNextDuplicate(this);
     if (o) {
         o->f_110 = f_110;
+#ifdef U9_MODERN
+        if (FIXED(FIX_TIME_STOP) && f_e4 == 1 && f_e8 == 3) ((C_522150 *)g_saver)->dec_count();      // UR-172: this one had forbidden saving too
+#endif
         SpellX::vf014();
         return;
     }

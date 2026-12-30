@@ -1,5 +1,8 @@
 #include "game/SaveGame_51CA30.h"
 #include "game/SaveGame_51D250_2.h"
+#ifdef U9_MODERN
+void u9_leave_seat();      // actor/PlayerControl.cpp
+#endif
 
 // 51D1F0 SaveGame::SaveGame: Constructor: no slot asked for, no texts and no picture.
 Strm_51D1F0::Strm_51D1F0() { mc = -1; m0 = 0; m8 = 0; m4 = 0; m14 = 0; m1c = 0; m54 = 0; m5c = 0; m58 = 0; }
@@ -37,6 +40,9 @@ void Saver_51D250::SaveToSlot(int num, const char *s1, const char *s2) {
     }
 #endif
     err = 0;
+#ifdef U9_MODERN
+    u9_leave_seat();      // UR-173
+#endif
     if (num > 0 || (num == 0 && g_new_51D250)) {
         char name[20];
         const char *dir = dirOf(num);
@@ -139,8 +145,13 @@ void Saver_51D250::SaveToSlot(int num, const char *s1, const char *s2) {
             }
             i = -1;
             put(&i, 4, 1, fp);
+#ifdef U9_MODERN
+            if (fclose_51D250(fp) && FIXED(FIX_SAVE_ERROR)) err = 1;
+        } else if (FIXED(FIX_SAVE_ERROR)) err = 1;      // UR-181: the file cannot be written: keep the older save and tell the player
+#else
             fclose_51D250(fp);
         }
+#endif
         sprintf_51D250(name, s_78F770_51D250, num);
         strcpy(g_buf_51D250, PATH_51D250(dir, name));
         if (err) {

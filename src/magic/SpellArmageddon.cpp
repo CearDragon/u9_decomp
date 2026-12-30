@@ -217,6 +217,12 @@ void SpellArmageddon::Run()
         }
         break;
     case 0: {
+#ifdef U9_MODERN
+        if (FIXED(FIX_ARMAGEDDON) && (m_f0.v == 0 || g_Recs[m_f0.v].id == 0)) {      // UR-169: Save writes nothing, so after a load there is no caster
+            Finish();
+            return;
+        }
+#endif
         PlayCastAnimation_5F3250();
         Obj_SpellArmageddon *o = Effect_SpawnSpellOnObject(m_dc, 2, m_f0, -1, -1, -1, -1);
         if (!o) {

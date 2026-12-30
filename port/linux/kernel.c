@@ -3,6 +3,7 @@
 #include <fcntl.h>
 #include <dirent.h>
 #include <sys/stat.h>
+#include <sys/file.h>
 #include <sys/uio.h>
 #include <malloc.h>
 #include <signal.h>
@@ -34,7 +35,9 @@ static u32 W GetTickCount(void){ return ticks(); }
 static void W Sleep_(u32 ms){ if(sim){ if(ms) sim_wait(0,0,ms); else { sim_pass(); sim_idle(); } return; } struct timespec t={ms/1000,(ms%1000)*1000000}; if(!ms) sched_yield(); else nanosleep(&t,0); }
 static u32 W GetLastError(void){ return last_error; }
 static void W SetLastError(u32 e){ last_error=e; }
-static void *W CreateEventA(void *a,int manual,int set,const char *n){ last_error=0; Obj *o=obj(H_EVENT); o->manual=manual; o->set=set; return o; }
+/* the only event with a name says that the game is running: a lock on its folder, which ends with the program. A second copy would delete the working files of the first */
+static int only_copy(void){ char p[1100]; int d; host_path("C:\\U9\\.",p,0); d=open(p,O_RDONLY|O_DIRECTORY|O_CLOEXEC); if(d>=0&&flock(d,LOCK_EX|LOCK_NB)&&errno==EWOULDBLOCK){ close(d); return 0; } return 1; }      /* a file system without locks: no protection, but the game runs */
+static void *W CreateEventA(void *a,int manual,int set,const char *n){ last_error=0; Obj *o=obj(H_EVENT); o->manual=manual; o->set=set; if(n&&!only_copy()){ fprintf(stderr,"u9linux: the game is already running from this folder\n"); last_error=183; } return o; }
 static int W SetEvent(Obj *o){if((u32)o<0x1000) return 0;  pthread_once(&once,mono); pthread_mutex_lock(&big); o->set=1; pthread_cond_broadcast(&cond); pthread_mutex_unlock(&big); if(sim) sim_progress(); return 1; }
 static int W ResetEvent(Obj *o){if((u32)o<0x1000) return 0;  pthread_mutex_lock(&big); o->set=0; pthread_mutex_unlock(&big); return 1; }
 typedef struct { u32 n; Obj **o; int all; u32 got; } Wait;
@@ -154,7 +157,7 @@ static u32 W GetPrivateProfileStringA(const char *sec,const char *key,const char
 static u32 W GetPrivateProfileIntA(const char *s,const char *k,int d,const char *f){ char b[64]; GetPrivateProfileStringA(s,k,"",b,64,f); return b[0]?atoi(b):d; }
 static u32 W GetPrivateProfileSectionA(const char *sec,char *out,u32 n,const char *file)
 {
-    char p[1100],*b=slurp(file,p),*l,*nx; int in=0; u32 o=0; for(l=b;l&&*l;l=nx){ char *e=strchr(l,'\n'),*t; nx=e?e+1:0; if(e) *e=0; if(section(l,sec)){ in=1; continue; } t=trim(l); if(*t=='['){ in=0; continue; } if(!in||!*t||*t==';') continue; if(o+strlen(t)+2>n) break; strcpy(out+o,t); o+=strlen(t)+1; }
+    char p[1100],*b=slurp(file,p),*l,*nx; int in=0; u32 o=0; for(l=b;l&&*l;l=nx){ char *e=strchr(l,'\n'),*t; nx=e?e+1:0; if(e) *e=0; if(section(l,sec)){ in=1; continue; } t=trim(l); if(*t=='['&&strchr(t,']')){ in=0; continue; } /* without ] it is the key [ */ if(!in||!*t||*t==';') continue; if(o+strlen(t)+2>n) break; strcpy(out+o,t); o+=strlen(t)+1; }
     out[o]=0; if(!o&&n>1) out[1]=0; free(b); return o;
 }
 static int W WritePrivateProfileStringA(const char *sec,const char *key,const char *val,const char *file)

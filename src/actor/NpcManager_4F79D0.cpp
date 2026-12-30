@@ -125,6 +125,9 @@ bool Anon_4F79D0::WeaponHit(Ent_O6l *a, ElemSlot_O6l s, int kind) {
     v = fl->m.TransformPoint(&v);
     P16_O6l p(v, a->pos->vb8() * w.radius);
     if (a->h->f44 == 0x29) p.w += p.w;
+#ifdef U9_MODERN
+    if (g_98f328_O6l || !FIXED(FIX_BLOW_SAVE))      // UR-170: after a load the list of marks is made only by the first Update, and a blow can land before it
+#endif
     g_98f328_O6l->AddSphere(*(P16i_O6l *)&p);
     char hit;
     char r = HitsWall(a, p, &hit);
@@ -170,6 +173,9 @@ bool Anon_4F79D0::NaturalAttackHit(Ent_O6l *a, int idx) {
     v.Scale(row.reach);
     v = fl->m.TransformPoint(&v);
     P16_O6l p(v, a->pos->vb8() * row.radius);
+#ifdef U9_MODERN
+    if (g_98f328_O6l || !FIXED(FIX_BLOW_SAVE))      // UR-170: after a load the list of marks is made only by the first Update, and a blow can land before it
+#endif
     g_98f328_O6l->AddSphere(*(P16i_O6l *)&p);
     Damage_Area(p, (int)p.w, Random_Range(row.min, row.max), row.damageFlags, a->slot, 1, 1);
     List_O6l l;
@@ -190,6 +196,9 @@ bool Anon_4F79D0::ArrowHit(Ent_O6l *a, ElemSlot_O6l s, unsigned short type, int 
     if (!s.live()) return false;
     Inner_O6l *o = s.obj()->GetAppearance();
     P16_O6l p(*o->GetPosition(), w.radius);
+#ifdef U9_MODERN
+    if (g_98f328_O6l || !FIXED(FIX_BLOW_SAVE))      // UR-170: after a load the list of marks is made only by the first Update, and a blow can land before it
+#endif
     g_98f328_O6l->AddSphere(*(P16i_O6l *)&p);
     List_O6l l;
     FindNpcsInSphere(a, p, &l);

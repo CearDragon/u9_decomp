@@ -2,42 +2,44 @@
 
 Written by `port/cover.py report`; do not edit. A function counts when it was entered at least once in the original program. That does not say that its result was checked, or that all its branches ran.
 
-**6239 of 8182 functions (76 %), 85 % of their code by size.** Not counted: 1849 functions that nothing in the program can reach.
+**6671 of 8182 functions (82 %), 89 % of their code by size.** Not counted: 1849 functions that nothing in the program can reach.
 
 ## Parts of the tests
 
 | Part | Functions | Only in this part |
 |---|---|---|
-| alltalks | 5001 | 1051 |
-| day | 2146 | 1 |
-| fixes | 2553 | 31 |
+| alltalks | 5001 | 1047 |
+| day | 2146 | 0 |
+| fixes | 2641 | 10 |
 | menu | 1907 | 0 |
-| quest | 3709 | 2 |
-| save | 2922 | 11 |
-| spells | 3174 | 204 |
-| story | 4524 | 108 |
+| quest | 3709 | 1 |
+| save | 2922 | 10 |
+| spells | 3174 | 14 |
+| spellways | 3280 | 128 |
+| story | 4524 | 96 |
 | talks | 3175 | 3 |
-| ui | 2648 | 168 |
-| ways | 3215 | 8 |
-| world | 3398 | 15 |
+| things | 2998 | 205 |
+| ui | 3131 | 169 |
+| ways | 3215 | 7 |
+| world | 3398 | 6 |
 
 ## Areas, least used first
 
 | Area | Used | Of | Share | Never used, bytes of code |
 |---|---|---|---|---|
 | Renderers other than Glide | 0 | 206 | 0 % | 82762 |
-| Spells | 310 | 581 | 53 % | 37147 |
-| Windows, books, text | 506 | 728 | 70 % | 27450 |
 | Files, saves, maps | 222 | 315 | 70 % | 8020 |
-| Functions without a class | 872 | 1227 | 71 % | 87743 |
-| Things and mechanisms | 430 | 583 | 74 % | 30727 |
-| Other classes | 143 | 187 | 76 % | 6675 |
-| Drawing | 606 | 762 | 80 % | 28916 |
-| Creatures and people: brains | 934 | 1174 | 80 % | 34848 |
+| Windows, books, text | 552 | 728 | 76 % | 16321 |
+| Spells | 459 | 581 | 79 % | 10348 |
+| Drawing | 608 | 762 | 80 % | 28817 |
 | Input | 16 | 20 | 80 % | 394 |
-| Collision and physics | 164 | 188 | 87 % | 4281 |
+| Creatures and people: brains | 944 | 1174 | 80 % | 33372 |
+| Things and mechanisms | 470 | 583 | 81 % | 19947 |
+| Other classes | 152 | 187 | 81 % | 4740 |
+| Functions without a class | 1042 | 1227 | 85 % | 49741 |
 | Daily life | 300 | 342 | 88 % | 4070 |
-| Movement | 496 | 563 | 88 % | 17516 |
+| Collision and physics | 165 | 188 | 88 % | 4259 |
+| Movement | 501 | 563 | 89 % | 15677 |
 | Conversations: common part | 98 | 110 | 89 % | 1267 |
 | Sound and movies | 195 | 209 | 93 % | 1539 |
 | Conversations of single persons | 947 | 987 | 96 % | 6320 |
@@ -56,23 +58,22 @@ Written by `port/cover.py report`; do not edit. A function counts when it was en
 
 **Movement:** LevitationSupport (8), SMmovSupport (3)
 
-**Other classes:** AvatarTorch (9), CrystalBallEffect (4), FrameRateTestProc (2), PolygonWarningIcon (4), RemovedArmorNode (3), SextantReading (1), SavedSpellState (1), BreastplateOfRegeneration (2), SMmovSupportNode (2), SavedSpellNode (1)
+**Other classes:** AvatarTorch (9), PolygonWarningIcon (4), RemovedArmorNode (3), BreastplateOfRegeneration (2), SMmovSupportNode (2)
 
 **Renderers other than Glide:** DirectX7Rasterizer (67), DirectX6Rasterizer (85), DirectXRasterizer (5), DirectX6TextureCache (8), DirectX7TextureCache (8), SoftPolygon (3), SoftwareRasterizer (10), DirectX6Fog (8), DirectX7Fog (8), DirectX6TriangleBatch (2), DirectX7TriangleBatch (2)
 
 **Sound and movies:** SoundFile (1), AnimSound (1)
 
-**Spells:** FireMissleProcess (7), PoofStatConsole (1), FireBallProcess (7), WaitToCreate (7), ExplosionProcess (7), WaitToHurl (6), GateTeleport (3)
+**Spells:** PoofStatConsole (1), FireBallProcess (7), WaitToCreate (7), WaitToHurl (6), GateTeleport (3)
 
-**Things and mechanisms:** AttracterRepellerProcess (7), SpecialTreasureProcess (6), UseContainerProcess (8), UseKeyProcess (4), StoneBlockProcess (7), LeverAnimationProcess (7), AnimateChestOfFourProcess (7), UseMortarProcess (5), AnimateBellowsProcess (7), SwitchCameraProcess (4), UseValveProcess (4), ObjectPositionNode (2), ObjectRefListNode (2), GameProcessManager (2)
+**Things and mechanisms:** SpecialTreasureProcess (6), UseKeyProcess (4), AnimateChestOfFourProcess (7), SwitchCameraProcess (4), ObjectPositionNode (2), ObjectRefListNode (2), GameProcessManager (2)
 
-**Windows, books, text:** WorldMapGump (8), ListBox (12), ScrollThumb (10), UseButtonProcess (7), CommandListWindow (5), PictureButton (6), TooltipGump (4), LabelGump (4), ButtonGump (2), ClickPicture (5), CommandListBox (4), RepeatButtonGump (3), KeyPromptWindow (6), UpArrowButton (2), DownArrowButton (2), RightArrowButton (2), LeftArrowButton (2), ListChoiceDialog (4), ModalDialog (7), TextButton (3), ScrollBar (5), PromptDialog (2), PushButtonGump (2), D3DTextureContainer (1), ModalRootGump (3), ScrollArrowButton (3), OFCBar (1)
+**Windows, books, text:** ListBox (12), ScrollThumb (10), CommandListWindow (5), PictureButton (6), TooltipGump (4), LabelGump (4), ButtonGump (2), ClickPicture (5), CommandListBox (4), RepeatButtonGump (3), KeyPromptWindow (6), UpArrowButton (2), DownArrowButton (2), RightArrowButton (2), LeftArrowButton (2), ListChoiceDialog (4), ModalDialog (7), TextButton (3), ScrollBar (5), PromptDialog (2), PushButtonGump (2), D3DTextureContainer (1), ModalRootGump (3), ScrollArrowButton (3), OFCBar (1)
 
-## Nearest: never used, but called by a function that is (356; the 60 largest)
+## Nearest: never used, but called by a function that is (260; the 60 largest)
 
 | Function | Bytes | Called by |
 |---|---|---|
-| 5F4480 KeyCommand_GiveMageKit | 3504 | 4D2A10 KeyCommandList::RegisterCommands |
 | 4DBC40 LightManager::LightMeshAccurate | 2340 | 4D8D10 LightManager::LightMesh |
 | 512FF0 PoofStatConsole::Update | 2281 | 5139D0 PoofStats_Update |
 | 55BC60 UAAnimCon::DrawDebugInfo | 2143 | 559CA0 UAAnimCon::UpdateTracks |
@@ -81,10 +82,8 @@ Written by `port/cover.py report`; do not edit. A function counts when it was en
 | 4A01B0 Command_LogCameraItems | 2008 | 49D7A0 GameWindow::RegisterKeys |
 | 583E30 UAMovementCon::UpdateDebugScreen | 1843 | 57DEF0 UAMovementCon::Run |
 | 5E2600 Surface::DrawSprite16From8 | 1431 | 5E20E0 Surface::DrawSprite |
-| 49A110 WorldGump::UpdateNameLabel | 1322 | 498720 WorldGump::OnIdle, 498780 WorldGump::OnMouse |
 | 5D99C0 OFC_UpdateControl | 1274 | 5D9F10 OFC_UpdateControls |
 | 5B73F0 Avatar_PutOnArmor | 1251 | 44EDC0 ItemDrag::Drop |
-| 497A70 WorldGump::PickSpellTarget | 1092 | 498780 WorldGump::OnMouse |
 | 419D70 AvatarTorch::StartBurning | 1064 | 4F42F0 NpcRecord::ApplyEquipEffect |
 | 560FD0 Camera::DrawNpcCylinders | 1016 | 55FB40 Camera::DrawModels |
 | 506000 MarkerPath::GetPose | 994 | 62A280 NewFloatingLanthorn::Run, 62AF30 LiftSupport::Update |
@@ -111,6 +110,7 @@ Written by `port/cover.py report`; do not edit. A function counts when it was en
 | 5CE410 ItemGump::ReturnToSource | 479 | 5CD330 ItemGump::OnMouse |
 | 516E60 Object_AttachModelAtMarker | 472 | 4B9520 AI_Humanoid::ShootArrow |
 | 625BE0 Light_CreateFlameObjects | 471 | 625B10 Light_CreateFlames |
+| 632270 SlidingPortcullis_Open | 466 | 632180 Usecode_TriggerSlidingPortcullis |
 | 44FBB0 ItemDrag::PutBack | 460 | 44EDC0 ItemDrag::Drop, 498210 WorldGump::CancelDrags |
 | 4F2150 NpcTable_CreateFile | 445 | 4F1F30 NpcObjectTable::NpcObjectTable |
 | 56F590 CollisionBody::SetPartsInSpace | 443 | 56F920 CollisionBody::RebuildForObject |
@@ -119,16 +119,18 @@ Written by `port/cover.py report`; do not edit. A function counts when it was en
 | 5619A0 Camera::DrawNormals | 431 | 55FB40 Camera::DrawModels |
 | 58C100 DirectX6Rasterizer::DirectX6Rasterizer | 412 | 55E780 Camera::CreateRenderer |
 | 44B6A0 DebugDrawList::DrawScreenLine | 407 | 44B840 DebugDrawList::Draw |
-| 5F1A50 SpellManager::CreateSpellForRestore | 407 | 5F1950 SpellManager::RestoreAvatarSpells |
 | 430240 BSpline_ComputePoints | 404 | 505700 MarkerPath::Build |
 | 5DD0A0 ToolTip_WindowProc | 377 | 5D7660 OFCApp::Init |
+| 658880 UseContainerProcess::SetGumpOpen | 361 | 658660 UseContainerProcess::Init, 6589F0 UseContainerProcess::Run |
 | 413F60 Avatar_AddRadianceLight | 357 | 413A50 Avatar_EquipArmor |
 | 5DB1D0 OFC_LayoutBar | 351 | 5D87C0 OFC_WindowProc |
 | 4F0060 Object_AttachTypeModel | 346 | 4F0F20 NpcRecord::AttachEquipModel, 4F42F0 NpcRecord::ApplyEquipEffect |
-| 433420 KeyCommand_CameraWayOut | 344 | 4D2A10 KeyCommandList::RegisterCommands |
+| 6560C0 FireMissile_FindTarget | 344 | 6569B0 FireMissleProcess::Run |
 | 584E40 MovieWindow::Stop | 341 | 5848F0 MovieWindow::Start |
 | 5063F0 MarkerPath::Advance | 334 | 62A280 NewFloatingLanthorn::Run, 62AF30 LiftSupport::Update |
 | 5BE620 Weather::UpdateDebugScreen | 333 | 5B8BA0 Weather::Update |
 | 428820 BookGump::BuildMoongatePages | 332 | 42A570 BookGump::GoToPage |
 | 40C240 ActivityPausingPatrol::AdvancePost | 329 | 40C170 ActivityPausingPatrol::Perform |
-| 4330C0 KeyCommand_CameraOut | 327 | 4D2A10 KeyCommandList::RegisterCommands |
+| 5700A0 CollisionBody::RestoreBounds | 317 | 40B8B0 ActivitySleepInBed::WindDown |
+| 41ACE0 TooltipGump::TooltipGump | 316 | 49A110 WorldGump::UpdateNameLabel |
+| 4A2980 AI_Zhah::UpdateEgg | 316 | 4A1A80 AI_Zhah::Update |

@@ -36,6 +36,9 @@ int AnimateWardrobeProcess::Load(int *s)
     g_saver_AWP->Read(&s, 4, 1, 0);
     m17c = g_Mgr_AWP->FindId(g_strAWP_L);
     m180 = g_Mgr_AWP->FindId(g_strAWP_R);
+#ifdef U9_MODERN
+    if (FIXED(FIX_WARDROBE)) { m184 = 0; m188 = 0; return 1; }      // UR-171: the map is not there yet, so there is no model; Run looks both parts up in every frame
+#endif
     m_d8.AssertValid();
     Inner_AWP *g = g_Recs_AWP[m_d8.v].id->GetAppearance();
     m184 = g->FindElement(m17c, 0, 0);

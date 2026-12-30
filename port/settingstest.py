@@ -30,7 +30,7 @@ def keys():
     v, log, d = run('keys', c, [(12.5, U), (14.3, U), (15.3, Y), (16.3, J)]); b = lambda k: v.get(k, 0) & 1
     check(b('U') != b('start'), 'new key U works'); check(b('U dead') == b('U'), 'old key U is dead'); check(b('Y') != b('U'), 'new key Y works'); check(b('J taken from the journal') != b('Y') and not v.get('book', 1), 'J belongs to the cheat, the journal stays shut')
     r = re.findall(r'test: result ([0-9a-f]+)', log)[-5:]; check(r == ['1', '0', '0', '1', '1'], 'Escape and ; are refused, the rest is saved: %s' % r)
-    f = d+'/game/custom.kmp'; check(os.path.exists(f), 'custom.kmp is there'); k = open(f).read() if os.path.exists(f) else ''; check('Y = '+T in k and 'undefined = jump' in k and 'undefined = open_journal' in k and 'Ctrl+M = open_world_map' in k, 'custom.kmp holds the keys')
+    f = d+'/game/custom.kmp'; check(os.path.exists(f), 'custom.kmp is there'); k = open(f).read() if os.path.exists(f) else ''; check('Y='+T in k and 'undefined=jump' in k and 'undefined=open_journal' in k and 'Ctrl+M=open_world_map' in k, 'custom.kmp holds the keys')
     a = open(os.path.expanduser('~/.cache/u9run/game_lx/Options.ini'), newline='').read().split('\r\n'); z = open(d+'/game/Options.ini', newline='').read().split('\r\n'); check([(x, y) for x, y in zip(a, z) if x != y] == [('Current_Keymap=default.kmp', 'Current_Keymap=custom.kmp')] and len(a) == len(z), 'Options.ini: only one line changed')
     c = [(12, ('start', INV)), (13, ('Y', INV)), (14, ('U', INV)), (14.5, ('book', '*83D268'))]; K = [(12.5, Y), (13.5, U), (14.2, J)]
     for n, p in (('again', os.environ.get('X') or 'clang'), ('u9exe', 'u9.exe')):
@@ -38,6 +38,9 @@ def keys():
         check(b('Y') != b('start') and b('U') == b('Y') and not v.get('book', 1), '%s: the keys count after a new start' % n)
         if n == 'again': check(v.get('m0') == v.get('ctrl+I dead') != v.get('I'), 'Ctrl+I moved to I'); check(b('Y gone') == b('U') and v.get('I dead') == v.get('I') != v.get('ctrl+I') and v.get('J') == 0x6e65706f, 'original keys: Y and I do nothing, Ctrl+I works, J is the journal')
 CHEATS = {'toggle_avatar_invulnerable': INV, 'toggle_avatar_fly': '*850228+D0+E8+D8', 'toggle_avatar_fast': '*7944EC', 'fill_spellbook': '*98F31C+24', 'pass_one_hour': '*83D3B0+A8', 'unpass_one_hour': '*83D3B0+A8', 'pass_one_minute': '*83D3B0+A8', 'unpass_one_minute': '*83D3B0+A8', 'sunrise_sunset': '*83D3B0+A8', 'toggle_sun': '*83D3B0+A8'}
+def signs():      # keys that mean something in the file: [ and Ctrl+; after a new start, and the keys behind them
+    T = 'toggle_avatar_invulnerable'; _, _, d = run('signs', [(12, '@set_key "%s" 0 0x4ba' % T), (12, '@set_key "toggle_sun" 0 0xdb')]); own = lambda i, k: [(13+i/10, '@set_keyowner %#x %#x' % (k, 0x10000000+64*i)), (13+i/10, (hex(k), '*%x' % (0x10000000+64*i)))]
+    v, _, _ = run('signs2', sum([own(i, k) for i, k in enumerate((0x4ba, 0xdb, 0x4a, 0x44d))], []), g=d+'/game'); check([v.get(k) for k in ('0x4ba', '0xdb', '0x4a', '0x44d')] == [int.from_bytes(x, 'little') for x in (b'togg', b'togg', b'open', b'open')], 'Ctrl+; and [ still work after a new start, and so do J and Ctrl+M: %s' % v)
 def cheats():
     c = []; t = 12
     for n, a in CHEATS.items(): c += [(t, ('a '+n, a)), (t, '@set_do "%s"' % n), (t+.1, ('b '+n, a))]; t += .3
@@ -82,9 +85,9 @@ def spicy():
          (12.6, '@set_do "cast_light"'), (12.8, ('mana light', mana)), (14, '@set_do "terminate_all_spells"'), (16, ('aim0', '*850228+C0+78')), (16, '@set_do "cast_stone"'), (16.3, ('aim1', '*850228+C0+78')), (16.3, ('mana aim', mana))]
     v, log, d = run('spicy', c); check(v.get('hp', 0) & 0xffff == 5 and v.get('healed', 0) & 0xffff == v.get('hp', 0) >> 16, 'full health'); check(v.get('light0') == 0 and v.get('light1') == 1, 'light on the Avatar'); check(v.get('mana light', 200 << 16) >> 16 < 200, 'a spell without a target is cast at once and takes mana: %x' % v.get('mana light', 0)); check(v.get('aim0') == 0 and v.get('aim1') == 1 and v.get('mana aim') == v.get('mana light'), 'a spell with a target asks for it first')
     v, log, d = run('spicykit', [(12, '@set_do "give_test_equipment"'), (13, ('circle', '*98F31C+25')), (14, '@set_key "%s" 0 0x55' % T), (14, '@set_key "cast_light" 0 0x4a'), (15, ('l0', '*84F8EC')), (16, ('l1', '*84F8EC'))], [(15.5, U)]); check(v.get('circle', 0) & 255 == 8, 'equipment of a tester: circle 8'); check(v.get('l0') == 0 and v.get('l1') == 1, 'a spicy command by key')
-    k = open(d+'/game/custom.kmp').read(); check('U = '+T in k and 'J = cast_light' in k and 'undefined = cast_stone' not in k, 'custom.kmp holds the keys of spicy commands and no empty lines for the others')
+    k = open(d+'/game/custom.kmp').read(); check('U='+T in k and 'J=cast_light' in k and 'undefined=cast_stone' not in k, 'custom.kmp holds the keys of spicy commands and no empty lines for the others')
     for n, p in (('spicyagain', os.environ.get('X') or 'clang'), ('spicyu9', 'u9.exe')):
         v, _, _ = run(n, [(12, ('l0', '*84F8EC')), (13, ('l1', '*84F8EC'))], [(12.5, U)], g=d+'/game', prog=p, end=16); check(v.get('l0') == 0 and v.get('l1') == (n == 'spicyagain'), n+': the key after a new start (nothing happens in the original program)')
 with ThreadPoolExecutor(3) as ex:
-    for f in [ex.submit(x) for x in (keys, cheats, settings, spicy, resolution)]: f.result()
+    for f in [ex.submit(x) for x in (keys, signs, cheats, settings, spicy, resolution)]: f.result()
 print('%d ok, %d wrong' % (good, len(bad))); sys.exit(bool(bad))

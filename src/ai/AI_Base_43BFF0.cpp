@@ -106,7 +106,11 @@ Node *AI_Base::GetBestCandidate() { Node *r = 0; float m = g_743ffc; for (Node *
 void AI_Base::vf118() { Vec3 t(*owner->pos->GetPosition()); g_Mgr->sub->go(&t, 0); }
 
 // 43DD60 AI_Base::FaceNpc: Turns the creature towards another NPC.
-void AI_Base::FaceNpc(int i) { AI_Base *o = g_98f324->a[i]; Vec3 *v = o->ent->eD8(); Vec3 t(v); ent->e8C(&t, -1); }
+void AI_Base::FaceNpc(int i) { AI_Base *o = g_98f324->a[i];
+#ifdef U9_MODERN
+    if (!o && FIXED(FIX_LOCK_MAP)) return;      // UR-176
+#endif
+    Vec3 *v = o->ent->eD8(); Vec3 t(v); ent->e8C(&t, -1); }
 
 // 43E9A0 AI_Base::ExpireAttachments: Removes attached effects whose time has run out; called every frame by the NPC manager.
 void AI_Base::vf144() { for (int i = 0; i < 16; i++) { if (sl[i].id) { if (sl[i].t > (unsigned)g_83d3a0) sl[i].t -= g_83d3a0; else { sl[i].t = 0; info->RemoveAttachedModel(sl[i].id); sl[i].id = 0; } } } }

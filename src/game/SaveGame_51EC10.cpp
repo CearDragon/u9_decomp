@@ -1,6 +1,10 @@
 #include "game/SaveGame_51EC10.h"
 #include "game/SaveGame_522160.h"
 #include "activity/ActivityBase_401230.h"
+#ifdef U9_MODERN
+class BoR_413A50; extern BoR_413A50 *g_bor_413A50;
+void u9_leave_seat(); void u9_mend_avatar();      // actor/PlayerControl.cpp
+#endif
 
 /* g_saver (0xAD126C): save of the process file (0x51EC10) and its load (0x51EFA0) */
 // 51EC10 SaveGame::SaveWorld: Writes processes.dat: NPCs, clock, areas, all processes with a type from 1 to 228, chunks, spells, journal and sound state.
@@ -258,6 +262,9 @@ void Saver_51D250::LoadWorld(const char *name) {
         m8 = 0;
         return;
     }
+#ifdef U9_MODERN
+    u9_leave_seat();      // UR-173, before the Avatar is taken from the controls: the end of the walk needs them
+#endif
     if (g_av_51EFA0->hero) g_av_51EFA0->hero->m104 = 1;
     if (g_1320_51EFA0 && g_1326360_51EFA0) {
         if (g_snd_51EFA0) { delete g_snd_51EFA0; g_snd_51EFA0 = 0; }
@@ -297,6 +304,9 @@ void Saver_51D250::LoadWorld(const char *name) {
     while (g_om_51EFA0->m54.m4) g_om_51EFA0->m54.DeleteGump(g_om_51EFA0->m54.m4);
     g_npcm_51EFA0->Shutdown();
     ProcessTable_DeleteAll_5DD4E0();
+#ifdef U9_MODERN
+    if (FIXED(FIX_TROLL_CHEST)) g_bor_413A50 = 0;      // UR-179: the healing process of the chest is deleted too
+#endif
     g_gfx_51EFA0.Release_5B8610();
     g_cat_51EFA0.RemoveAllLights();
     MovingSupport_DeleteAll_4E9FA0_2();
@@ -495,7 +505,11 @@ void Saver_51D250::LoadWorld(const char *name) {
         case 132: p = new P_63E850_51EFA0; break;
         case 133: p = new P_63F940_51EFA0; break;
         case 134: p = new P_63FDA0_51EFA0; break;
-        case 135: p = new P_648AD0_51EFA0; break;
+        case 135:
+#ifdef U9_MODERN
+            if (FIXED(FIX_TIME_STOP)) { p = 0; break; }      // UR-172: Save wrote nothing, not even the number of the process
+#endif
+            p = new P_648AD0_51EFA0; break;
         case 136: p = new P_648E70_51EFA0; break;
         case 137: p = new P_649B10_51EFA0; break;
         case 138: p = new P_64A190_51EFA0; break;
@@ -503,7 +517,11 @@ void Saver_51D250::LoadWorld(const char *name) {
         case 140: p = new P_646830_51EFA0; break;
         case 141: p = new P_647430_51EFA0; break;
         case 142: p = new P_647BE0_51EFA0; break;
-        case 151: p = new P_645F20_51EFA0; break;
+        case 151:
+#ifdef U9_MODERN
+            if (FIXED(FIX_ARMAGEDDON)) { p = 0; break; }      // UR-169: the same
+#endif
+            p = new P_645F20_51EFA0; break;
         case 152: p = new P_643980_51EFA0; break;
         case 153: p = new P_6417E0_51EFA0; break;
         case 154: p = new P_63EE90_51EFA0; break;
@@ -578,6 +596,9 @@ void Saver_51D250::LoadWorld(const char *name) {
     for (int i = 0; i < 0x200; i++)
         if (g_npcm_51EFA0->t[i] && g_npcm_51EFA0->t[i]->m10) g_npcm_51EFA0->t[i]->m10->RemoveCallbacksOfProcess(0x12);
     Books_LoadLastPages(f);
+#ifdef U9_MODERN
+    u9_mend_avatar();      // UR-173, UR-174
+#endif
     if (!g_snd_51EFA0->LoadMusic(f))
         err = 1;
     else

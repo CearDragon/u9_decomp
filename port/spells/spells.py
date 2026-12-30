@@ -1,5 +1,6 @@
 """spells.py calls N|all: the calls for one spell (or all in a row) from the save all.sav, for spelltest.sh.   spells.py show DIR KIND..: what each spell did, one line a spell.
-The target is what the table of spells wants (SpellManager_5ECA90.cpp): creature 503, 460 units from the Avatar, a place (a marker object, type 0x6F6, as the game itself makes), a candle, or none. 25 s later the same spell is cast again: spells that last end by that."""
+The target is what the table of spells wants (SpellManager_5ECA90.cpp): creature 503, 460 units from the Avatar, a place (a marker object, type 0x6F6, as the game itself makes), a candle, or none. 25 s later the same spell is cast again: spells that last end by that.
+Before the number: save (saved while the Avatar casts and again while the spell works, both loaded, cast once more in between), hop (to another map and back while it works), spam (12 times, every 0.6 s)."""
 import sys, os, re, collections
 NAME = 'Stone,Gust,Ignite,Douse,Create Reagents,Telekinesis,Light,Light Heal,Crystal Barrier,Lightning Bolt,Infernal Armor,Cure,Meteorite,Wizard Eye,Fireball,Fog,Charm,Ethereal Sight,Day,Freeze,Summon Undead,Levitate,Flame Thrower,Full Heal,Death,Invisibility,Ring of Fire,Mana Breath,Time Stop,Teleport,Summon Daemon,Frost Storm,Earthquake,Lightning Storm,Inferno,Acid Rain,Sanctify,Bind,Mana Recover,Moongate,Spirit Talk,Berserker,Summon Pyros,Resurrect,Armageddon,46,Big Stone'.split(',')
 BEAST = {10, 15, 17, 20, 25, 47}; PLACE = {1, 2, 9, 13, 21, 23, 30, 31, 34}; THING = {3, 4, 6}
@@ -18,19 +19,31 @@ def cast(n, t):
         if n == 4: L += ['%.2f poke %x %s' % (t, 0x10000600 + 4*i, v) for i, v in enumerate(at.split(','))] + [f'{t:.2f} 4C2090 ecx=0x10000500 0x10000600 30 0xb60 7', f'{t:.2f} 4C3910 ecx=0x10000658 $', f'{t:.2f} poke 10000658 $', f'{t:.2f} 6254E0 *10000658']     # to put out: a burning candle
         if n == 23: L += [f'{t:.2f} 7118D0 0x10000418 &850228+C0 4', f'{t:.2f} 7118D0 &10000418+8 0x10000654 4', f'{t:.2f} 413810 ecx=0x10000654 edx={ty} [{at}] 0x400']     # the first target is the one just chosen with the crosshair
     return L + [f'{t:.2f} 5ED950 ecx=*84F810 *10000650 {n} *10000654 0 -1 0']
+def slot(t, n): return [f'{t:.2f} 51D250 ecx=*AD126C {n} "s{n}" "x"']
+def load(t, n): return [f'{t:.2f} 51DD30 ecx=*AD126C {n}']
+def hop(t, m, at): return [f'{t:.2f} 4DF250 ecx={m}', f'{t:.2f} 49ED20 ecx=*850228 $ 0 0 ({at}) (0.0,0.0,0.0,1.0) 0']
+WAYS = ('save', 'hop', 'spam')
+def way(k, n):
+    L = fill(14) + cast(n, 14)
+    # Telekinesis and Ring of Fire are over within a few pictures
+    if k == 'save': return L + slot(14.04 if n in (6, 27) else 14.5, 4) + slot(16.5, 6) + load(19, 4) + look(23) + fill(24) + cast(n, 24) + look(26) + load(29, 6) + look(33) + fill(34) + cast(n, 34) + look(42)
+    if k == 'hop': return L + look(17) + hop(18, 14, '6190.0,9997.0,2100.0') + look(23) + hop(26, 9, '56190.0,23360.0,2375.0') + look(32) + fill(34) + cast(n, 34) + look(42)
+    return L + sum((fill(14 + .6*i) + cast(n, 14 + .6*i) for i in range(1, 12)), []) + look(24) + look(42)
 def calls(w):
     L = ['9 51DD30 ecx=*AD126C 5', '12 poke 10000700 0x00C800C8']
     if w == 'row':
         t = 14.
         for n in ROW: L += fill(t) + cast(n, t) + look(t + 5.9); t += 6
         return L
+    m = re.fullmatch('([a-z]+)([0-9]+)', w)
+    if m: return L + way(m[1], int(m[2]))
     n = int(w); return L + fill(14) + cast(n, 14) + look(16) + look(38) + cast(n, 39) + look(45)
 def run(d):
     log = open(d + '/log', errors='replace').read(); R = re.findall(r'5ED950 .*\ntest: result (\w+)', log); S = re.findall(r'show .*\ntest: = (\w+)', log); E = [l.rstrip('\n').split(' ', 1) for l in open(d + '/events', errors='replace')]
     return ('CRASH' if 'signal' in log else 'NOT FINISHED' if 'sim: ' not in log else 'ok'), R, S, [(int(e[0]), e[1]) for e in E if len(e) == 2]          # the last line may be cut off when the program was stopped
 if __name__ == '__main__':
     if sys.argv[1] == 'calls': print('\n'.join(calls(sys.argv[2])))
-    elif sys.argv[1] == 'list': print(' '.join(map(str, ALL + [39])))
+    elif sys.argv[1] == 'list': print(' '.join(k + str(n) for k in (sys.argv[2:] or ['']) for n in ALL + [39] if not (n == 45 and k == 'spam')))
     elif sys.argv[1] == 'row': print(int((14 + 6*len(ROW)) / 0.033))
     else:
         D = sys.argv[2]; K = sys.argv[3].split(); bad = 0; i = lambda x: int(x, 16)
