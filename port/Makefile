@@ -25,9 +25,9 @@ $(B)/linux/u9mods: out/o/u9mods.o out/o/m_dialogue_extract.o out/o/crt.o $(MO) |
 	ld $(LL) -o $@ $^ $(addprefix $(L)/,libc.so.6 libm.so.6 libgcc_s.so.1 ld-linux.so.2)
 $(B)/windows/glide2x.dll: glide/u9glide.c $(wildcard glide/*.h) glide/u9glide.def $(MODS) $(MH) out/o/w_overlay.o out/o/w_settings.o $(IM:%=out/o/w_%.o) | dirs
 	$(WC) -DU9_WITH_MODS -shared -o $@ glide/u9glide.c glide/u9glide.def $(MODS) $(filter %.o,$^) -lopengl32 -lgdi32
-out/o/overlay.o out/o/settings.o: out/o/%.o: glide/%.cpp glide/overlay.h glide/settings.h fixes.h Makefile | dirs
+out/o/overlay.o out/o/settings.o: out/o/%.o: glide/%.cpp glide/overlay.h glide/settings.h glide/menufont.inc fixes.h Makefile | dirs
 	clang++ $(filter-out -std=gnu11,$(LF)) $(CF) -nostdinc++ -c -o $@ $<
-out/o/w_overlay.o out/o/w_settings.o: out/o/w_%.o: glide/%.cpp glide/overlay.h glide/settings.h fixes.h Makefile | dirs
+out/o/w_overlay.o out/o/w_settings.o: out/o/w_%.o: glide/%.cpp glide/overlay.h glide/settings.h glide/menufont.inc fixes.h Makefile | dirs
 	i686-w64-mingw32-g++ $(CF) -c -o $@ $<
 $(IM:%=out/o/w_%.o): out/o/w_%.o: imgui/%.cpp | dirs
 	i686-w64-mingw32-g++ $(CF) -c -o $@ $<

@@ -36,8 +36,8 @@ const char *set_keyname(u16 k,char *o)
 u16 set_keycode(int v,int ext,int s,int c,int a){ return (u16)((v&0xff)|(s?0x100:0)|(c?0x400:0)|(a?0x200:0)|(ext?0x800:0)); }
 const char *set_keybad(u16 k)
 {
-    char b[64]; int v=k&0xff; if(fixed(k)) return "This key belongs to the game: Escape, F1 to F12 and PrintScrn cannot be changed."; if(v>=0x10&&v<=0x12) return "Shift, Ctrl and Alt only work together with another key.";
-    if(k==0xba) return "This key starts a comment in the file of the keys. Together with Ctrl, Alt or Shift it can be used."; return set_keyname(k,b)?0:"The game has no name for this key.";
+    char b[64]; int v=k&0xff; if(fixed(k)) return "Escape, F1 to F12 and Print Screen are reserved by the game."; if(v>=0x10&&v<=0x12) return "Shift, Ctrl and Alt need another key.";
+    if(k==0xba) return "This key only works together with Ctrl, Alt or Shift."; return set_keyname(k,b)?0:"The game does not support this key.";
 }
 static Cmd *owner(u16 k){ if(LIST) for(Node *c=first(LIST);c;c=next(c)) for(Node *e=first(&((Cmd*)c)->keys);e;e=next(e)) if(((Key*)e)->id==k) return (Cmd*)c; return 0; }
 int set_keyowner(u16 k,char *name){ Cmd *c=owner(k); if(!c) return 0; snprintf(name,64,"%s",c->name); return 1; }
@@ -78,23 +78,23 @@ int set_keys_original(void)
     strcpy(&at<char>(0x98F580),D); strcpy(&at<char>(LIST,0x14),D); ((void(THIS*)(void*))0x4D25E0)(LIST); return overlay_ini("Interface","Current_Keymap",D,&at<char>(0x98F330));
 }
 /* ---------------------------------------------------------------- "Spicy commands": functions of the makers that are complete in the program, but have no name in the list. They get one here; from then on they are commands like all others */
-#define BAG "This TAKES AWAY everything the Avatar carries. The story can no longer be played as it was meant."
+#define BAG "REMOVES everything you carry. You can no longer play the story as intended."
 #define SPELL(n,t) {"cast_" n,t,"",0,0x5F34F0,1}
-#define AIMED(n,t) {"cast_" n,t,"Asks for a target",0,0,1}      /* the function of the makers gives no target, and these only fizzle then: chosen like a spell in the book instead */
+#define AIMED(n,t) {"cast_" n,t,"You choose a target",0,0,1}      /* the function of the makers gives no target, and these only fizzle then: chosen like a spell in the book instead */
 const set_spicy set_spice[]={
     {"heal_avatar","Full health","",0,0x4F58B0,0},
-    {"give_test_equipment","Equipment of a tester","Armor, sword, shield, bow, 99 arrows, potions, scrolls, 9499 gold, all spells, skills at 3",BAG,0x49C830,0},
+    {"give_test_equipment","Tester's equipment","Armor, sword, shield, bow, 99 arrows, potions, scrolls, 9499 gold, all spells, skills at 3",BAG,0x49C830,0},
     {"terminate_all_spells","End all spells","",0,0x49C860,0},
-    {"step_avatar","Step in a square","Each time in the next of four directions",0,0x49B8F0,0},
+    {"step_avatar","Step in a square","One step per use, turning each time",0,0x49B8F0,0},
     {"cycle_weather","Next weather","",0,0x5BE7B0,0},
-    {"flicker_torches","Torches flicker","Those near the Avatar",0,0x49C950,0},
-    {"test_shake","Shake the view","Five seconds",0,0x434330,0},
-    {"stop_sounds","Silence","Ends all sounds that are playing",0,0x49C730,0},
-    {"toggle_avatar_light","Light on the Avatar","",0,0x49B650,0},
+    {"flicker_torches","Flicker nearby torches","",0,0x49C950,0},
+    {"test_shake","Shake the camera","For five seconds",0,0x434330,0},
+    {"stop_sounds","Stop all sounds","",0,0x49C730,0},
+    {"toggle_avatar_light","Light around the Avatar","",0,0x49B650,0},
     {"stretch_avatar","Blue Avatar","",0,0x49BA70,0},      /* the name in the source is wrong: the three numbers are a color */
-    {"michael_test3","Effect: blue flash","",0,0x4E5000,0},{"michael_test4","Effect: blue light","",0,0x4E5000,0},{"michael_test5","Effect: green hands","",0,0x4E5000,0},{"michael_test6","Effect: dark cloud","",0,0x4E5000,0},{"michael_test8","End the effects on the Avatar","",0,0x4E5000,0},
-    {"sun_red_up","Sun: more red","The sun changes by a small step: best with a key, held down",0,0x49C520,0},{"sun_red_down","Sun: less red","",0,0x49C520,0},{"sun_green_up","Sun: more green","",0,0x49C520,0},{"sun_green_down","Sun: less green","",0,0x49C520,0},{"sun_blue_up","Sun: more blue","",0,0x49C520,0},{"sun_blue_down","Sun: less blue","",0,0x49C520,0},
-    {"toggle_bounding_spheres","Show the circles of things","",0,0x49CA50,2},{"toggle_npc_cylinders","Show the cylinders of people","",0,0x49CA80,2},
+    {"michael_test3","Effect: blue flash","",0,0x4E5000,0},{"michael_test4","Effect: blue light","",0,0x4E5000,0},{"michael_test5","Effect: green hands","",0,0x4E5000,0},{"michael_test6","Effect: dark cloud","",0,0x4E5000,0},{"michael_test8","End effects on the Avatar","",0,0x4E5000,0},
+    {"sun_red_up","Sunlight: more red","Changes in small steps. Easiest with a key held down",0,0x49C520,0},{"sun_red_down","Sunlight: less red","",0,0x49C520,0},{"sun_green_up","Sunlight: more green","",0,0x49C520,0},{"sun_green_down","Sunlight: less green","",0,0x49C520,0},{"sun_blue_up","Sunlight: more blue","",0,0x49C520,0},{"sun_blue_down","Sunlight: less blue","",0,0x49C520,0},
+    {"toggle_bounding_spheres","Show object spheres","",0,0x49CA50,2},{"toggle_npc_cylinders","Show character cylinders","",0,0x49CA80,2},
     AIMED("stone","Stone"),AIMED("gust","Gust"),AIMED("ignite","Ignite"),AIMED("douse","Douse"),SPELL("create_reagents","Create Reagents"),AIMED("telekenesis","Telekinesis"),SPELL("light","Light"),SPELL("light_heal","Light Heal"),AIMED("crystal_barrier","Crystal Barrier"),AIMED("lightning_bolt","Lightning Bolt"),SPELL("infernal_armor","Infernal Armor"),SPELL("cure","Cure"),AIMED("meteorite","Meteorite"),SPELL("wizard_eye","Wizard Eye"),AIMED("fireball","Fireball"),SPELL("fog","Fog"),AIMED("charm","Charm"),SPELL("ethereal_sight","Ethereal Sight"),SPELL("day","Day"),AIMED("freeze","Freeze"),AIMED("summon_undead","Summon Undead"),SPELL("levitate","Levitate"),AIMED("flame_thrower","Flame Thrower"),SPELL("full_heal","Full Heal"),AIMED("death","Death"),SPELL("invisibility","Invisibility"),SPELL("ring_of_fire","Ring of Fire"),SPELL("mana_breath","Mana Breath"),SPELL("time_stop","Time Stop"),AIMED("teleport","Teleport"),AIMED("summon_deamon","Summon Daemon"),SPELL("frost_storm","Frost Storm"),SPELL("earthquake","Earthquake"),AIMED("lightning_storm","Lightning Storm"),SPELL("inferno","Inferno"),SPELL("acid_rain","Acid Rain"),SPELL("mana_recover","Mana Recover (ritual)"),{"cast_armageddon","Armageddon","","This spell kills everybody and ends the game.",0x5F34F0,1},
 };
 const int set_spicen=sizeof set_spice/sizeof *set_spice;
@@ -145,32 +145,32 @@ int set_state(const char *n)
 #define C "Conversation"
 #define S "Sound"
 const set_opt set_opts[]={
-    {P,"FarClippingPlaneDistance","View","How far the land is drawn","Outdoors. The book of the game goes to 8000",1,2000,12000,0},
-    {P,"MiddleClippingPlaneDistance","View","How far things are drawn","People, plants and things outdoors. The book of the game goes to 4000",1,1000,8000,0},
-    {P,"DungeonClippingPlaneDistance","View","How far one sees underground","",1,1000,6000,0},
-    {"Video","GammaRed","View","Brightness","1 is the normal picture",2,50,250,0},
-    {P,"HiResSky","View","Finer sky","",0,0,1,2},
-    {P,"PoofFlames","View","Moving flames","Fires and torches made of particles",0,0,1,2},
-    {P,"DisplayMetrics","View","Show pictures a second","A line with the frame rate and the number of polygons",0,0,1,2},
-    {L,"LightQuality","Light","Quality of the light","0 poor, 3 best",1,0,3,0},
-    {L,"SkipFrames","Light","Pictures between two updates of the light","0 is the smoothest",1,0,10,0},
+    {P,"FarClippingPlaneDistance","Graphics","View distance","Outdoors. The game's own options stop at 8000",1,2000,12000,0},
+    {P,"MiddleClippingPlaneDistance","Graphics","Object distance","People, plants and objects outdoors. The game's own options stop at 4000",1,1000,8000,0},
+    {P,"DungeonClippingPlaneDistance","Graphics","Underground view distance","",1,1000,6000,0},
+    {"Video","GammaRed","Graphics","Brightness","1 is normal",2,50,250,0},
+    {P,"HiResSky","Graphics","Detailed sky","",0,0,1,2},
+    {P,"PoofFlames","Graphics","Animated flames","Particle effects for fires and torches",0,0,1,2},
+    {P,"DisplayMetrics","Graphics","Show frame rate","Also shows the polygon count",0,0,1,2},
+    {L,"LightQuality","Light","Light quality","0 is lowest, 3 is best",1,0,3,0},
+    {L,"SkipFrames","Light","Frames between light updates","0 is smoothest",1,0,10,0},
     {L,"Flicker","Light","Flickering lights","",0,0,1,0},
-    {L,"WaterShading","Light","Deep water is darker","",0,0,1,0},
-    {L,"TreeShadows","Light","Shadows of trees","For trees that come into view from now on",0,0,1,0},
-    {S,"MasterVolume","Sound","Volume of everything","",1,0,100,0},
-    {S,"MusicVolume","Sound","Volume of the music","",1,0,100,0},
-    {S,"SpeechVolume","Sound","Volume of the voices","",1,0,100,0},
-    {S,"AvatarOffset","Sound","Make the Avatar's own sounds quieter by","In per cent",1,0,100,0},
-    {C,"EnableAudio","Talking","Voices","",0,0,1,0},
-    {C,"EnableText","Talking","Text of what is said","",0,0,1,0},
-    {C,"EnableConvoReplies","Talking","The Avatar speaks the chosen answers","",0,0,1,0},
-    {G,"DefaultToWalking","Playing","Walk instead of run","The key for the speed changes it for the moment",0,0,1,0},
-    {G,"SpeedFactor","Playing","Factor of the cheat \"fast\"","Counts from the next time that the cheat is switched on",1,1,10,0},
-    {G,"AttackHoldDuration","Playing","How long a blow can be held back","In thousandths of a second",1,500,10000,0},
-    {G,"KeyboardMouseDistance","Playing","Step of the pointer when moved by keys","",1,1,100,0},
-    {G,"TooltipDelayTime","Playing","Wait before the name of a thing appears","In thousandths of a second",1,0,3000,0},
-    {"Demo","testingMoongates","Playing","Moongates take every mantra","Also those of places that are not open yet. This can upset the story",0,0,1,0},
-    {"System","drawCollisionCylinders","Playing","Show the cylinders that things bump into","For the curious",0,0,1,2},
+    {L,"WaterShading","Light","Darker deep water","",0,0,1,0},
+    {L,"TreeShadows","Light","Tree shadows","Affects trees that come into view from now on",0,0,1,0},
+    {S,"MasterVolume","Sound","Master volume","You hear the change when you close the menu",1,0,100,0},
+    {S,"MusicVolume","Sound","Music volume","",1,0,100,0},
+    {S,"SpeechVolume","Sound","Voice volume","",1,0,100,0},
+    {S,"AvatarOffset","Sound","Lower the Avatar's own sounds","In percent",1,0,100,0},
+    {C,"EnableAudio","Conversation","Voices","",0,0,1,0},
+    {C,"EnableText","Conversation","Subtitles","",0,0,1,0},
+    {C,"EnableConvoReplies","Conversation","Avatar speaks chosen replies","",0,0,1,0},
+    {G,"DefaultToWalking","Gameplay","Walk by default","The walk/run key still switches",0,0,1,0},
+    {G,"SpeedFactor","Gameplay","Speed of the Fast movement cheat","Applies the next time you turn the cheat on",1,1,10,0},
+    {G,"AttackHoldDuration","Gameplay","Longest attack hold","In milliseconds",1,500,10000,0},
+    {G,"KeyboardMouseDistance","Gameplay","Pointer step when moved by keys","",1,1,100,0},
+    {G,"TooltipDelayTime","Gameplay","Delay before object names appear","In milliseconds",1,0,3000,0},
+    {"Demo","testingMoongates","Gameplay","Moongates accept every mantra","Includes places that are not open yet, which can break the story",0,0,1,0},
+    {"System","drawCollisionCylinders","Gameplay","Show collision cylinders","Debug view",0,0,1,2},
 };
 #undef P
 #undef G

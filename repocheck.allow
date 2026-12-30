@@ -5,6 +5,7 @@ bytes	port/linux/pl_mpeg.h	c09b54e76d07	pl_mpeg, MIT: tables of the MPEG-1 stand
 bytes	stubs/stub_O11e.cpp	9dcd0ad18232	table that chooses how a triangle is cut; numbers of the program, needed for the match
 bytes	stubs/stub_data_combat.cpp	bbc23edb9f30	tables of numbers of the program (weapons, armour), initialised data of the source, needed for the match; no asset file
 private	LICENSE.md	434dc6ad85ec	name of the holder of the copyright, on purpose
+private	LICENSE.md	c4407a9f1220	name of the holder of the copyright, on purpose (version that names the font Inter)
 private	port/imgui/imgui.cpp	c1be13bb86da	Dear ImGui: its author's example path, nobody of ours
 text	include/game/SaveGame_51EFA0.h	f8c5dd97b3af	error or debug message of the program, no text of the story
 text	src/ai/AI_WingedGargoyle_4A3340.cpp	56ff75683603	error or debug message of the program, no text of the story

@@ -84,7 +84,7 @@ void sim_button(int b,int d){ static const u8 V[]={1,2,4}; if((u32)b>2) return; 
 static int ovx,ovy; unsigned overlay_ms(void){ return ticks(); }
 void overlay_path(const char *w,char *o){ host_path(w,o,1); }
  unsigned char *overlay_image(void){ return image; }
-void overlay_mode(int open){ int a,b,w,h; if(open){ ovx=mx; ovy=my; relative(0); } else if(relative(1),rel==1){ mx=ovx; my=ovy; } else { mx=ovx; my=ovy; view(&a,&b,&w,&h); SDL_WarpMouseInWindow(sw,a+mx*w/screen_w,b+my*h/screen_h); } }
+void overlay_mode(int open){ extern void sound_pause(int); int a,b,w,h; if(open) sound_pause(1); if(!open) sound_pause(0); if(open){ ovx=mx; ovy=my; relative(0); } else if(relative(1),rel==1){ mx=ovx; my=ovy; } else { mx=ovx; my=ovy; view(&a,&b,&w,&h); SDL_WarpMouseInWindow(sw,a+mx*w/screen_w,b+my*h/screen_h); } }
 int overlay_input(void)
 {
     SDL_Event e; int ww,wh,dw,dh; SDL_GetWindowSize(sw,&ww,&wh); SDL_GL_GetDrawableSize(sw,&dw,&dh); if(!ww||!wh) return 0;

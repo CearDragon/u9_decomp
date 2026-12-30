@@ -34,6 +34,8 @@ static void SDLCALL mix(void *u,Uint8 *out,int len)
     }
     UNLOCK; for(i=0;i<n*2;i++) o[i]=o[i]>1?1:o[i]<-1?-1:o[i];
 }
+/* the menu is open: every sound stands still and goes on from there. The game does not refill its sounds meanwhile, so they would repeat */
+void sound_pause(int on){ if(dev) SDL_PauseAudioDevice(dev,on); }
 /* the same without sound, by the clock of sim.c */
 void sim_sound(u32 ms)
 {

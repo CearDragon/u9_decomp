@@ -28,7 +28,8 @@ The programs are not signed, so Windows may warn about them. Compare the checksu
 ## What is new
 
 * **Corrected faults**, each with its own switch: crashes and lost saved games (on), what was clearly not intended (off), what changes the difficulty (off).
-* **Resolution:** the sharpness of the picture changes while the game runs; the resolution of the game itself from the next start on.
+* **Resolution** (menu, page Settings): *Render scale* makes the picture sharper while the game runs; *Game resolution* works from the next start on, and the menu says so. The game knows no widescreen sizes, so a wide screen shows black bars at the sides.
+* **Sound:** it stops while the menu is open.
 * **New Game** in the journal really begins anew.
 * **Mods:** tables, texts and conversations as text files, made with `u9mods`. `examples/football` adds a football pitch in the west of Britannia: copy that folder to `mods/football` in the folder of the game. Tested on Linux and in Wine only.
 

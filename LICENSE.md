@@ -1,6 +1,6 @@
 # Licence
 
-**Our own work** in this repository, that is `tools/`, `port/` and the texts, is under the MIT licence below. Exceptions: `port/imgui/` (Dear ImGui, MIT, see its own file) and `port/linux/pl_mpeg.h` (MIT, by Dominic Szablewski).
+**Our own work** in this repository, that is `tools/`, `port/` and the texts, is under the MIT licence below. Exceptions: `port/imgui/` (Dear ImGui, MIT, see its own file), `port/linux/pl_mpeg.h` (MIT, by Dominic Szablewski) and `port/glide/menufont.inc` (letters of the menu, from the font Inter, SIL Open Font License 1.1, see `port/glide/Inter-OFL.txt`).
 
 **The reconstructed program** (`src/`, `include/`, `stubs/`, and the tables in `config/`, `port/mods/dialogue/` and `port/mods/schema/`) describes a program that belongs to the owners of *Ultima IX*. We claim no rights to that program and can grant none.
 

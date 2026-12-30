@@ -5,26 +5,26 @@
 #ifndef U9_FIXES_H
 #define U9_FIXES_H
 #define U9_FIX_LIST(X) \
-    X(FIX_SERPENT_VENOM, "serpent-venom", 0, "UR-001", "A game saved while silver serpent venom works can be loaded; loading any game while it works does not crash") \
-    X(FIX_TARGET_MARKER, "target-marker", 0, "UR-002", "Loading a game with a locked target does not crash") \
-    X(FIX_POISONED_SAVE, "poisoned-save", 0, "UR-003", "A game saved while poisoned is read back right: the green edge of the screen goes on where it was") \
-    X(FIX_SAVE_ERROR,    "save-error",    0, "UR-017", "Saving works when the files of the game are write-protected; if the world cannot be saved, the game says so and keeps the older save") \
-    X(FIX_CLOSE_TALK,    "close-in-talk", 0, "UR-157", "Closing the game during a conversation does not crash") \
-    X(FIX_FADE_LEAVE,    "fade-on-leaving", 0, "UR-161", "Leaving a map while a thing vanishes with a sound does not crash; the thing is gone, as it should be") \
-    X(FIX_SPELL_WATCHER, "spell-watcher", 0, "UR-162", "The helpers of Ring of Fire, Gust and Infernal Armor are no longer taken for spells, which could crash when a spell was cast") \
-    X(FIX_CAMERA_SAVE,   "camera-save",   0, "UR-163", "A game saved while the camera flies by itself can be loaded: no crash when the flight ends, and the interface comes back") \
-    X(FIX_NEW_GAME,      "new-game",      0, "UR-165", "New Game in the journal starts the program again and really begins anew; in the original the house on Earth stays as it was left, without clothes and journal, if the game that was open was on Earth") \
-    X(FIX_LOST_TURN,     "lost-turn",     0, "UR-166", "Somebody who leaves the area while still turning no longer crashes the game, when a thing that cannot move gets their number") \
-    X(FIX_LOST_STRIKE,   "lost-strike",   0, "UR-167", "Somebody who strikes in the moment the map is changed no longer crashes the game") \
-    X(FIX_MAGE_SHIELD,   "mage-shield",   1, "UR-005", "The Mage Shield lowers damage by fire, cold, lightning and other magic as soon as it is put on") \
-    X(FIX_INTELLIGENCE,  "intelligence",  1, "UR-006", "The protection against magic by intelligence, and by a worn Mage Shield, is still there after a load; works from the next load on") \
-    X(FIX_NEXT_TARGET,   "next-target",   1, "UR-007", "The key for the next target goes through all enemies in sight and starts again with the first, instead of ending the lock") \
-    X(FIX_INVULNERABLE,  "invulnerability", 1, "UR-012", "A second Invulnerability potion lengthens the protection instead of ending it") \
-    X(FIX_KIMBERLY,      "kimberly",      1, "UR-015", "Kimberly hands over the two vials of Serpentwyne she promises when the Serpent is free") \
-    X(FIX_FALLING,       "falling",       1, "UR-160", "Things fall at any frame rate; the rune and relic of a cleansed shrine no longer hang in the sky") \
-    X(FIX_BLOCK_SIDE,    "block-side",    2, "UR-004", "A raised shield stops blows from the front, for the Avatar and for enemies; in the original it hardly ever does. Flinching, and where an arrow sticks, follow the side of the blow") \
-    X(FIX_DROWNING,      "drowning",      2, "UR-008", "Without breath the Avatar loses hit points ten times a second, not once in every frame") \
-    X(FIX_ICE_HOUND,     "ice-hound",     2, "UR-009", "The ice hound waits 200 seconds between two Freeze spells, as its data says, instead of about 3")
+    X(FIX_SERPENT_VENOM, "serpent-venom", 0, "UR-001", "Fixes a crash when you load a game while silver serpent venom is active, or one saved while it was active") \
+    X(FIX_TARGET_MARKER, "target-marker", 0, "UR-002", "Fixes a crash when you load a game while a target is locked") \
+    X(FIX_POISONED_SAVE, "poisoned-save", 0, "UR-003", "A game saved while you are poisoned loads correctly, including the green edge of the screen") \
+    X(FIX_SAVE_ERROR,    "save-error",    0, "UR-017", "You can save even if the game files are write-protected. If saving fails, the game tells you and keeps the older save") \
+    X(FIX_CLOSE_TALK,    "close-in-talk", 0, "UR-157", "Fixes a crash when you quit during a conversation") \
+    X(FIX_FADE_LEAVE,    "fade-on-leaving", 0, "UR-161", "Fixes a crash when you leave a map while an object is fading out with a sound") \
+    X(FIX_SPELL_WATCHER, "spell-watcher", 0, "UR-162", "Fixes a possible crash when you cast a spell while Ring of Fire, Gust or Infernal Armor is active") \
+    X(FIX_CAMERA_SAVE,   "camera-save",   0, "UR-163", "Fixes a crash and a missing interface after loading a game saved while the camera was flying by itself") \
+    X(FIX_NEW_GAME,      "new-game",      0, "UR-165", "New Game restarts the program and really starts over. Originally, if you were on Earth, the house stayed as you left it, without clothes and journal") \
+    X(FIX_LOST_TURN,     "lost-turn",     0, "UR-166", "Fixes a crash when a character leaves the area while turning") \
+    X(FIX_LOST_STRIKE,   "lost-strike",   0, "UR-167", "Fixes a crash when a character attacks during a map change") \
+    X(FIX_MAGE_SHIELD,   "mage-shield",   1, "UR-005", "The Mage Shield reduces fire, cold, lightning and other magic damage as soon as you equip it") \
+    X(FIX_INTELLIGENCE,  "intelligence",  1, "UR-006", "Magic protection from Intelligence and an equipped Mage Shield still works after loading. Applies after the next load") \
+    X(FIX_NEXT_TARGET,   "next-target",   1, "UR-007", "The key cycles through all visible enemies instead of ending the lock") \
+    X(FIX_INVULNERABLE,  "invulnerability", 1, "UR-012", "A second potion extends the effect instead of ending it") \
+    X(FIX_KIMBERLY,      "kimberly",      1, "UR-015", "Kimberly gives you the two vials of Serpentwyne she promised once the Serpent is free") \
+    X(FIX_FALLING,       "falling",       1, "UR-160", "Objects fall at any frame rate. The rune and relic of a cleansed shrine no longer hang in the sky") \
+    X(FIX_BLOCK_SIDE,    "block-side",    2, "UR-004", "A raised shield blocks attacks from the front, for you and for enemies. Originally it hardly ever did. Flinching and stuck arrows also follow the side of the hit") \
+    X(FIX_DROWNING,      "drowning",      2, "UR-008", "Without air you lose hit points ten times a second instead of every frame") \
+    X(FIX_ICE_HOUND,     "ice-hound",     2, "UR-009", "It waits 200 seconds between Freeze spells, as its data says, instead of about 3")
 #define U9_FIX_ENUM(id, name, group, ur, text) id,
 enum { U9_FIX_LIST(U9_FIX_ENUM) FIX_COUNT };
 struct u9_fix { const char *name; int group; const char *ur, *text; };
