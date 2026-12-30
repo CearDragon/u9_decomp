@@ -2,23 +2,23 @@
 
 Written by `port/cover.py report`; do not edit. A function counts when it was entered at least once in the original program. That does not say that its result was checked, or that all its branches ran.
 
-**6671 of 8182 functions (82 %), 89 % of their code by size.** Not counted: 1849 functions that nothing in the program can reach.
+**6685 of 8182 functions (82 %), 89 % of their code by size.** Not counted: 1849 functions that nothing in the program can reach.
 
 ## Parts of the tests
 
 | Part | Functions | Only in this part |
 |---|---|---|
-| alltalks | 5001 | 1047 |
+| alltalks | 5001 | 1046 |
 | day | 2146 | 0 |
-| fixes | 2641 | 10 |
+| fixes | 2907 | 18 |
 | menu | 1907 | 0 |
 | quest | 3709 | 1 |
 | save | 2922 | 10 |
 | spells | 3174 | 14 |
-| spellways | 3280 | 128 |
-| story | 4524 | 96 |
+| spellways | 3321 | 124 |
+| story | 4524 | 95 |
 | talks | 3175 | 3 |
-| things | 2998 | 205 |
+| things | 2998 | 201 |
 | ui | 3131 | 169 |
 | ways | 3215 | 7 |
 | world | 3398 | 6 |
@@ -30,12 +30,12 @@ Written by `port/cover.py report`; do not edit. A function counts when it was en
 | Renderers other than Glide | 0 | 206 | 0 % | 82762 |
 | Files, saves, maps | 222 | 315 | 70 % | 8020 |
 | Windows, books, text | 552 | 728 | 76 % | 16321 |
-| Spells | 459 | 581 | 79 % | 10348 |
 | Drawing | 608 | 762 | 80 % | 28817 |
 | Input | 16 | 20 | 80 % | 394 |
+| Spells | 466 | 581 | 80 % | 9541 |
 | Creatures and people: brains | 944 | 1174 | 80 % | 33372 |
-| Things and mechanisms | 470 | 583 | 81 % | 19947 |
-| Other classes | 152 | 187 | 81 % | 4740 |
+| Things and mechanisms | 475 | 583 | 81 % | 18512 |
+| Other classes | 154 | 187 | 82 % | 4620 |
 | Functions without a class | 1042 | 1227 | 85 % | 49741 |
 | Daily life | 300 | 342 | 88 % | 4070 |
 | Collision and physics | 165 | 188 | 88 % | 4259 |
@@ -58,7 +58,7 @@ Written by `port/cover.py report`; do not edit. A function counts when it was en
 
 **Movement:** LevitationSupport (8), SMmovSupport (3)
 
-**Other classes:** AvatarTorch (9), PolygonWarningIcon (4), RemovedArmorNode (3), BreastplateOfRegeneration (2), SMmovSupportNode (2)
+**Other classes:** AvatarTorch (9), PolygonWarningIcon (4), RemovedArmorNode (3), SMmovSupportNode (2)
 
 **Renderers other than Glide:** DirectX7Rasterizer (67), DirectX6Rasterizer (85), DirectXRasterizer (5), DirectX6TextureCache (8), DirectX7TextureCache (8), SoftPolygon (3), SoftwareRasterizer (10), DirectX6Fog (8), DirectX7Fog (8), DirectX6TriangleBatch (2), DirectX7TriangleBatch (2)
 
@@ -70,7 +70,7 @@ Written by `port/cover.py report`; do not edit. A function counts when it was en
 
 **Windows, books, text:** ListBox (12), ScrollThumb (10), CommandListWindow (5), PictureButton (6), TooltipGump (4), LabelGump (4), ButtonGump (2), ClickPicture (5), CommandListBox (4), RepeatButtonGump (3), KeyPromptWindow (6), UpArrowButton (2), DownArrowButton (2), RightArrowButton (2), LeftArrowButton (2), ListChoiceDialog (4), ModalDialog (7), TextButton (3), ScrollBar (5), PromptDialog (2), PushButtonGump (2), D3DTextureContainer (1), ModalRootGump (3), ScrollArrowButton (3), OFCBar (1)
 
-## Nearest: never used, but called by a function that is (260; the 60 largest)
+## Nearest: never used, but called by a function that is (256; the 60 largest)
 
 | Function | Bytes | Called by |
 |---|---|---|
