@@ -18,4 +18,12 @@ text	src/render/directx7/DirectX7Rasterizer_599210.cpp	b75df16ac122	error or deb
 text	src/sound/SoundManager_53A160.cpp	96df78506781	error or debug message of the program, no text of the story
 text	src/usecode/Usecode_6389A0.cpp	0e104a2ecc8a	three short messages, literals of the program that the match needs; no conversation
 text	src/usecode/Usecode_63B2A0.cpp	6efe6c69d82b	error or debug message of the program, no text of the story
-bytes	port/patch/apply.h	48c07e571597	the 64 constants of the SHA-256 standard
+bytes	port/patch/apply.h	e6f6090e78b9	the 64 constants of the SHA-256 standard
+bytes	port/patch/apply.h	48c07e571597	the same constants, earlier version of the file (in the history)
+type	images/flintlock.jpg	cbc591bc0d53	screenshot of the new build made for the README, wanted by the owner; no file of the game
+type	images/football.jpg	c2587934ee9d	screenshot of the new build made for the README, wanted by the owner; no file of the game
+type	images/menu-bug-fixes.jpg	026ce54a292a	screenshot of the new build made for the README, wanted by the owner; no file of the game
+type	images/menu-cheats.jpg	71b75583f330	screenshot of the new build made for the README, wanted by the owner; no file of the game
+type	images/menu-crash-fixes.jpg	5ab187e95ac0	screenshot of the new build made for the README, wanted by the owner; no file of the game
+type	images/menu-keys.jpg	e53bd72b6cc2	screenshot of the new build made for the README, wanted by the owner; no file of the game
+type	images/menu-settings.jpg	77c542ab0ddd	screenshot of the new build made for the README, wanted by the owner; no file of the game

@@ -1,0 +1,15 @@
+name: Source, build or tools
+description: Something in the source, the build or the scripts is wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and where?
+      description: File, function or address, and what you ran. For a fault of the original game, name the version of the program.
+    validations: {required: true}
+  - type: input
+    id: tools
+    attributes:
+      label: System and compiler
+      placeholder: Debian 13, clang 21

@@ -72,8 +72,9 @@ With mods the game saves into a folder of its own, `savegame_NAME` (several mods
 - Prices and goods of shops: they are in `static/BOOKS-EN.FLX`. People's names and values: `runtime/NPC.FLX`. Maps, models, pictures and sounds are files of their own as well.
 - How creatures think and what scripts on the maps do.
 
-## An example with a program
+## Examples with a program
 [examples/football](examples/football/README.md): a football pitch in Britannia with a ball that can be kicked. It shows what is possible with a little C beside the text files: new things in the world, their own physics, a key, mouse clicks.
+[examples/flintlock](examples/flintlock/README.md): a musket for the Avatar, with aiming, loading, smoke and wounds, and a shooting range that says how good each shot was.
 
 ## For programmers
 [DESIGN.md](DESIGN.md): how it works, and the format of `schema/*.txt`, which describes the tables. A new table needs only a new description there; no code. A mod can bring its own in `mods/<mod>/schema/`.

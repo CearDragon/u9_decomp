@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Error in the documentation
+    url: https://github.com/KarlClinckspoor/u9_decomp_docs/issues/new/choose
+    about: Game mechanics, bug list, story of the project. Those pages are in u9_decomp_docs.
+  - name: Bugs of the original game that we know
+    url: https://github.com/KarlClinckspoor/u9_decomp_docs/blob/main/docs/CODE_REVIEW.md
+    about: Please look here first. Many old bugs have a switch in the menu (Ctrl+F11).

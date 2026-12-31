@@ -2,9 +2,14 @@
 
 A new build of the game's program from the decompiled source, with a menu for corrected faults, keys, cheats, settings and resolution (Ctrl+F11), support for mods, and a loader that runs the game on Linux without Wine.
 
-**You need your own copy of the game: the version sold by GOG, with its `u9.exe` unchanged.** These packages contain no file of the game. The patch holds only what differs, and refuses every other `u9.exe`.
+**You need your own copy of the game.** The patch takes two programs, unchanged, and refuses every other `u9.exe`:
 
-**Tested on Linux and in Wine only. Nobody has tried it on real Windows yet.** Reports are welcome. Keep a copy of your saved games.
+* the one GOG sells;
+* the unofficial version 1.19f. If you have the CD, install the unofficial patch 1.19f first. The official versions up to 1.18f cannot be patched directly, because their program is encrypted. We tried 1.19f with GOG's files only, not with an installation from the CD.
+
+These packages contain no file of the game. The patch holds only what differs.
+
+**The Windows version is a beta: it was tested in Wine only, nobody has tried it on real Windows yet.** The Linux version was tested on Linux. Reports are welcome, also "it works": https://github.com/KarlClinckspoor/u9_decomp/issues. Keep a copy of your saved games.
 
 ## Linux
 
@@ -15,7 +20,7 @@ Needed: the 32-bit versions of SDL2 and OpenGL (Debian, Ubuntu: `sudo dpkg --add
 
 `./u9linux u9.exe` runs the original program.
 
-## Windows (tested in Wine only)
+## Windows (beta, tested in Wine only)
 
 1. In the folder of the game, keep the old `glide2x.dll` under another name.
 2. Unpack into that folder.
@@ -31,13 +36,14 @@ The programs are not signed, so Windows may warn about them. Compare the checksu
 * **Resolution** (menu, page Settings): *Render scale* makes the picture sharper while the game runs; *Game resolution* works from the next start on, and the menu says so. The game knows no widescreen sizes, so a wide screen shows black bars at the sides.
 * **Sound:** it stops while the menu is open.
 * **New Game** in the journal really begins anew.
-* **Mods:** tables, texts and conversations as text files, made with `u9mods`. `examples/football` adds a football pitch in the west of Britannia: copy that folder to `mods/football` in the folder of the game. Tested on Linux and in Wine only.
+* **Mods:** tables, texts and conversations as text files, made with `u9mods`. `examples/football` adds a football pitch in the west of Britannia: copy that folder to `mods/football` in the folder of the game. `examples/flintlock` gives the Avatar a musket and a shooting range (copy it to `mods/flintlock`). Both save into folders of their own.
 
 ## Known limits
 
 * The game knows only narrow sizes (4:3 and 5:4). On a wide screen there are bars at the sides.
 * Closing the window while a summoned demon is there crashes, as in the original. Nothing is lost.
-* Not tested: real Windows.
+* A game saved while the spell Wizard Eye works crashes when it is loaded. The journal does not open during the spell; we do not know whether there is another way to save then.
+* Not tested: real Windows, and an installation from the CD.
 
 ## Remove it
 

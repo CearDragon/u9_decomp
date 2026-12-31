@@ -2,8 +2,8 @@
 #   linux/u9linux  Linux loader (OpenGL, SDL2 sound, mods)      linux/u9mods  tool for makers of mods
 #   windows/glide2x.dll  renderer and mods, beside u9.exe        windows/u9mods.exe
 B  = out/bin
-MODS = mods/mods.c mods/tables.c mods/texts.c mods/dialogue.c mods/football.c
-MH = mods/mods.h mods/football_draw.h out/gen/schema.inc
+MODS = mods/mods.c mods/tables.c mods/texts.c mods/dialogue.c mods/football.c mods/flintlock.c
+MH = mods/mods.h mods/football_draw.h mods/scene.h mods/flintlock_draw.h out/gen/schema.inc
 IM = imgui imgui_draw imgui_tables imgui_widgets imgui_impl_opengl2
 CF = -O2 -fno-exceptions -fno-rtti -fno-threadsafe-statics -w -DIMGUI_DISABLE_DEMO_WINDOWS -DIMGUI_DISABLE_DEBUG_TOOLS -DIMGUI_DISABLE_WIN32_FUNCTIONS -Iimgui
 L  = /usr/lib/i386-linux-gnu

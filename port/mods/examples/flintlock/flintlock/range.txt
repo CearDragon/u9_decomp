@@ -1,0 +1,41 @@
+# The flintlock and its shooting range. Lines: name = value. What is left out keeps the value given here.
+# Lengths in units of the game: 128 = the height of the Avatar, about 71 = 1 metre.
+
+# the place: middle of the shooting line, map 9 = Britannia. The targets stand to the west
+map = 9
+x = 44620
+y = 72000
+level = 1          # 1: the ground is made level, in memory only
+bank = 3           # over how many cells (128) it goes back to the old height
+
+# the targets
+near = 500         # 7 m
+middle = 1000      # 14 m
+far = 1700         # 24 m
+radius = 32        # of ring 1; ring 10 is a tenth of it
+shots = 10         # one series
+safe = 1           # 1: at the range nobody is wounded who walks into the line of fire
+
+# the musket
+min = 60           # damage of a hit
+max = 90
+speed = 20000      # of the ball, units a second (280 m/s)
+gravity = 700
+drag = 0.00006     # how fast the air slows the ball
+spread = 0.12      # degrees, standing still
+spread_moving = 1.6   # degrees more after running
+sway = 0.22        # degrees by which the aim wanders with the breath
+settle = 0.9       # seconds until the aim is steady again
+delay = 0.09       # seconds from the flint to the shot
+reload = 5         # seconds
+range = 8000
+kick = 5           # how much the view shakes
+volume = 85        # of shot, lock and target, 0 to 100
+
+# keys, numbers of Windows: 36 = Home, 45 = Insert
+key_musket = 36
+key_range = 45
+
+start = 1          # 1: a new game begins at the range
+clothes = 1
+demo = 0           # 1: the Avatar shoots by himself

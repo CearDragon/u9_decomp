@@ -1,0 +1,32 @@
+name: Problem with the patch or the start
+description: The patch refuses the program, or the game does not start
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The patch works on two programs only: the `u9.exe` that GOG sells (4,593,152 bytes) and the one of the unofficial patch 1.19f (4,592,640 bytes), both unchanged. The official versions up to 1.18f are encrypted and can't be patched.
+        **Please do not attach `u9.exe`.**
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what did the program say?
+    validations: {required: true}
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      placeholder: ultima9-clang-1.0-windows.zip
+    validations: {required: true}
+  - type: input
+    id: size
+    attributes:
+      label: Size of your u9.exe in bytes, and its checksum if you can
+      description: "Windows: `certutil -hashfile u9.exe SHA256`. Linux: `sha256sum u9.exe`."
+    validations: {required: true}
+  - type: input
+    id: system
+    attributes:
+      label: System and graphics card
+      placeholder: Ubuntu 24.04, Radeon RX 6600
+    validations: {required: true}

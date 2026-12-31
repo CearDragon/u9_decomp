@@ -1,5 +1,6 @@
 /* apply.h: puts our changes on the player's own u9.exe, in memory. Used by the patch program for Windows (u9patch.c) and by the Linux loader (linux/main.c); u9patch.py does the same.
    The patch file (make_patch.py): "U9PATCH1", size and SHA-256 of the program it is for, size and SHA-256 of the result, number of pieces; then for each piece: place, length, bytes. Numbers: 4 bytes, lowest first.
+   After that, for each other program the patch also takes (1.19f, which is GOG's without GOG's edits): "U9ALSO01", size and SHA-256 of that program, SHA-256 of its result, number of pieces and the pieces, put on after those above.
    Only bytes that differ are in it. Nothing is done unless the program is exactly the right one, and nothing is given back unless the result is exactly right. */
 #include <stdint.h>
 #include <stdlib.h>
@@ -26,17 +27,26 @@ static void sha256(const uint8_t *p,uint32_t n,uint8_t *out)
 }
 static uint32_t u9p_num(const uint8_t *p){ return p[0]|p[1]<<8|p[2]<<16|(uint32_t)p[3]<<24; }
 static int u9p_is_patch(const uint8_t *p,uint32_t n){ return n>=84&&!memcmp(p,"U9PATCH1",8); }
+static int u9p_pieces(uint8_t *o,uint32_t size,const uint8_t *p,uint32_t pn,uint32_t *at,uint32_t k,int use)
+{
+    for(;k;k--){ uint32_t a,l; if(pn-*at<8) return 0; a=u9p_num(p+*at); l=u9p_num(p+*at+4); *at+=8; if(l>pn-*at||a>size||l>size-a) return 0; if(use) memcpy(o+a,p+*at,l); *at+=l; } return 1;
+}
 /* 0 = done, *out is new memory; else what is wrong */
 static const char *u9p_apply(const uint8_t *src,uint32_t n,const uint8_t *p,uint32_t pn,uint8_t **out,uint32_t *on)
 {
-    uint8_t s[32],*o; uint32_t at=84,k,size;
-    if(!u9p_is_patch(p,pn)) return "The patch file is damaged. Please download it again.";
-    size=u9p_num(p+44); sha256(src,n,s);
-    if(n==size&&!memcmp(s,p+48,32)) return "This program has the changes already.";
-    if(n!=u9p_num(p+8)||memcmp(s,p+12,32)) return "This u9.exe is not the one the patch is made for. It has to be the version that GOG sells, unchanged.";
-    if(size<n||size>64u<<20||!(o=(uint8_t*)calloc(1,size))) return "The patch file is damaged. Please download it again.";
-    memcpy(o,src,n);
-    for(k=u9p_num(p+80);k;k--){ uint32_t a,l; if(pn-at<8) break; a=u9p_num(p+at); l=u9p_num(p+at+4); at+=8; if(l>pn-at||a>size||l>size-a) break; memcpy(o+a,p+at,l); at+=l; }
-    sha256(o,size,s); if(k||at!=pn||memcmp(s,p+48,32)){ free(o); return "The patch file is damaged. Please download it again."; }
+    static const char bad[]="The patch file is damaged. Please download it again."; uint8_t s[32],*o; const uint8_t *want; uint32_t at=84,size; int found;
+    if(!u9p_is_patch(p,pn)) return bad;
+    size=u9p_num(p+44); sha256(src,n,s); want=p+48;
+    if(n==size&&!memcmp(s,want,32)) return "This program has the changes already.";
+    if(size<n||size>64u<<20||!(o=(uint8_t*)calloc(1,size))) return bad;
+    memcpy(o,src,n); found=n==u9p_num(p+8)&&!memcmp(s,p+12,32);
+    if(!u9p_pieces(o,size,p,pn,&at,u9p_num(p+80),1)){ free(o); return bad; }
+    while(at<pn){                                                        /* the other programs */
+        const uint8_t *q=p+at; int this_; if(pn-at<80||memcmp(q,"U9ALSO01",8)){ free(o); return bad; }
+        if(n==size&&!memcmp(s,q+44,32)){ free(o); return "This program has the changes already."; }
+        this_=!found&&n==u9p_num(q+8)&&!memcmp(s,q+12,32); at+=80; if(!u9p_pieces(o,size,p,pn,&at,u9p_num(q+76),this_)){ free(o); return bad; } if(this_){ found=1; want=q+44; }
+    }
+    if(!found){ free(o); return "This u9.exe is not one the patch is made for. It has to be the version that GOG sells, or the unofficial version 1.19f, unchanged."; }
+    sha256(o,size,s); if(memcmp(s,want,32)){ free(o); return bad; }
     *out=o; *on=size; return 0;
 }

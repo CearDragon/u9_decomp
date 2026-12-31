@@ -30,7 +30,7 @@ Needed: clang 21, gcc with 32-bit support, mingw-w64, 32-bit SDL2.
 
 `u9_clang.exe` contains the game, so only the difference to the player's own `u9.exe` can be passed on:
 
-    python port/patch/make_patch.py GOG/u9.exe port/out/u9_clang.exe u9_clang.patch
+    python port/patch/make_patch.py GOG/u9.exe port/out/u9_clang.exe u9_clang.patch 1.19f/u9.exe
 
 | System | How the player uses it |
 |---|---|
@@ -38,7 +38,7 @@ Needed: clang 21, gcc with 32-bit support, mingw-w64, 32-bit SDL2.
 | Linux | `./u9linux u9_clang.patch` in the folder of the game: changes are made in memory, no file is written |
 | both | `python3 u9patch.py`: the same as the Windows program, short enough to read first |
 
-Only for the unchanged `u9.exe` of GOG (SHA-256 in the patch); everything else is refused. The code is `patch/apply.h`, used by the first two. Tested 2026-12-27: result identical by all three ways, wrong and damaged files refused; `u9patch.exe` only in Wine.
+Only for the unchanged `u9.exe` of GOG or of the unofficial patch 1.19f (SHA-256 in the patch); everything else is refused. The code is `patch/apply.h`, used by the first two. Result identical by all three ways, wrong and damaged files refused; `u9patch.exe` only in Wine.
 
 ## The clang build
 

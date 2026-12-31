@@ -12,7 +12,7 @@ void mods_write(void *at,const void *from,int n);                             /*
 void *mods_hook(uint32_t address,void *to,int copied);                        /* leads the function at `address` to `to` (jmp); copied > 0: number of whole instruction bytes (>= 5, no relative jumps in them) kept in a trampoline, which is returned */
 extern int mods_fresh;                                                         /* nothing has been saved yet in the folder of saved games of these mods: the game begins anew */
 /* the parts */
-void tables_start(void); void texts_start(void); void dialogue_start(void); void football_start(void);
+void tables_start(void); void texts_start(void); void dialogue_start(void); void football_start(void); void flintlock_start(void);
 /* extracting (mods/extracted/...) */
 int tables_extract(const char *folder); int texts_extract(const char *folder,const uint8_t *exe,long size); int dialogue_extract(const char *folder);
 #endif

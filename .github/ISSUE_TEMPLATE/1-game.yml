@@ -1,0 +1,58 @@
+name: Problem in the game
+description: A crash, a wrong picture or sound, a save that does not load, something that behaves differently from the original
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please do not attach files of the game** (`u9.exe`, `u9_clang.exe`, anything from `static`, `runtime`, `sound` or `music`). Saved games and screenshots are welcome.
+        The Windows version is a beta. It was tested in Wine only, so reports from real Windows help a lot, also "it works".
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what came instead? If the game showed a message, copy its text.
+    validations: {required: true}
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options: [Every time, Sometimes, Only once so far, Not tried]
+    validations: {required: true}
+  - type: dropdown
+    id: original
+    attributes:
+      label: Does the original game do the same?
+      description: "Linux: `./u9linux u9.exe` starts the original. Windows: start your old `u9.exe`."
+      options: [Not tried, "No, only the new version", "Yes, the original too"]
+    validations: {required: true}
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: The name of the file you downloaded
+      placeholder: ultima9-clang-1.0-linux.tar.gz
+    validations: {required: true}
+  - type: dropdown
+    id: base
+    attributes:
+      label: Which game do you have?
+      options: [GOG, CD with the unofficial patch 1.19f, Another one or not sure]
+    validations: {required: true}
+  - type: input
+    id: system
+    attributes:
+      label: System and graphics card
+      description: Windows version or Linux distribution. If you use Wine, Proton or a virtual machine, say so.
+      placeholder: Windows 11, GeForce RTX 3060
+    validations: {required: true}
+  - type: textarea
+    id: settings
+    attributes:
+      label: Switches, mods and other programs
+      description: Which corrections did you change in the menu? You can paste `fixes_log.txt` from the folder of the game; the game writes it at every start. Which mods are in `mods`? Do you use U9GL, dgVoodoo or a similar program?
+  - type: textarea
+    id: save
+    attributes:
+      label: Saved game, picture, log
+      description: Pack the saved game (`.sav`) into a .zip and drop it here. On Linux, the last lines that `u9linux` wrote in the terminal help too.

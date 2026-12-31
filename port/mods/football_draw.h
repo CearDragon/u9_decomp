@@ -1,15 +1,4 @@
-/* football_draw.h: what is seen of the pitch, part of football.c. All of it is made of numbers here: no model, no picture and no file of the game is used.
-   A corner for the game's triangles is 13 floats: place, red, green, blue, opacity (0 to 255), 4 for a second light, 2 for a picture; the rasterizer (its table at P(cam,4)) sorts and draws them. */
-static uint32_t ras; static float lit[3]={1,1,1};
-/* 0: solid. 1: added light. 2: by the opacity of the corners, for the shadow */
-static void material(int soft){ uint32_t m[6]={0xffff,soft==2?0x401:soft?0xc01:1,0,soft?0:0xff00,0,0}; ((THIS void(*)(uint32_t,void*))P(P(ras,0),0x2c))(ras,m); }
-typedef struct { float r,g,b,a; } C;
-static void corner_(float *q,V p,C c){ memset(q,0,52); q[0]=p.x; q[1]=p.y; q[2]=p.z; q[3]=c.r*lit[0]; q[4]=c.g*lit[1]; q[5]=c.b*lit[2]; q[6]=c.a; }
-static void tri(V a,V b,V c,C x,C y,C z){ float p[13],q[13],r[13]; corner_(p,a,x); corner_(q,b,y); corner_(r,c,z); ((THIS void(*)(uint32_t,float*,float*,float*,int))0x588620)(ras,p,q,r,0); }
-static void quad(V a,V b,V c,V d,C k){ tri(a,b,c,k,k,k); tri(a,c,d,k,k,k); }
-static C shade(C c,float f){ C r={c.r*f,c.g*f,c.b*f,c.a}; return r; }
-static const V sun={-.45f,.35f,.82f};
-static C lamp(C c,V n){ return shade(c,.62f+.38f*clampf(dot(n,sun),-1,1)); }
+/* football_draw.h: what is seen of the pitch, part of football.c. All of it is made of numbers here: no model, no picture and no file of the game is used. */
 /* ---- the lines, laid on the ground once */
 #define MAXQ 700
 static V chalk[MAXQ][4]; static int chalks;
@@ -25,12 +14,6 @@ static void build(void)
         arc(e,y-w,40,s<0?0:PI,PI/2); arc(e,y+w,40,s<0?0:PI,s<0?-PI/2:PI*1.5f); }
 }
 /* ---- posts, nets, flags, board */
-static void pole(V a,V b,float r,C c)
-{
-    V d=unit(sub(b,a)),u=unit(cross(d,fabsf(d.z)>.8f?v3(1,0,0):v3(0,0,1))),w=cross(d,u); int i; for(i=0;i<8;i++){ float p=i*PI/4,q=(i+1)*PI/4; V m=add(mul(u,cosf(p)),mul(w,sinf(p))),n=add(mul(u,cosf(q)),mul(w,sinf(q))); C k=lamp(c,m),j=lamp(c,n);
-        V A=add(a,mul(m,r)),B=add(b,mul(m,r)),D=add(b,mul(n,r)),E=add(a,mul(n,r)); tri(A,B,D,k,k,j); tri(A,D,E,k,j,j); }
-}
-static V eye(void){ uint32_t c=camera(); return v3(F(c,0xc4),F(c,0xc8),F(c,0xcc)); }
 static V give(V p){ V d; float l; if(net_push<.5f) return p; d=sub(p,net_at); l=len(d); if(l<110){ float k=1-l/110,s=net_at.x>cx()?1:-1; p.x+=s*net_push*k*k; } return p; }
 static void thread(V a,V b,C c){ V m=give(mul(add(a,b),.5f)),d,n; a=give(a); b=give(b); d=sub(b,a); n=mul(unit(cross(d,sub(eye(),m))),.8f); quad(sub(a,n),sub(b,n),add(b,n),add(a,n),c); }
 static void mesh(V o,V u,V w,int nu,int nw){ static const C c={225,228,232,150}; int i,j; for(i=0;i<=nu;i++) for(j=0;j<nw;j++) thread(add(add(o,mul(u,(float)i/nu)),mul(w,(float)j/nw)),add(add(o,mul(u,(float)i/nu)),mul(w,(float)(j+1)/nw)),c); for(j=0;j<=nw;j++) for(i=0;i<nu;i++) thread(add(add(o,mul(u,(float)i/nu)),mul(w,(float)j/nw)),add(add(o,mul(u,(float)(i+1)/nu)),mul(w,(float)j/nw)),c); }
