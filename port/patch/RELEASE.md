@@ -40,10 +40,20 @@ The programs are not signed, so Windows may warn about them. Compare the checksu
 
 ## Known limits
 
+**Saved games.** Keep more than one, and an older one from a calm moment. These faults are in the original game too, and this version does not correct them:
+
+* **Near a ship under way** (Raven's ship, perhaps also pirate ships): do not save. After loading, the game may take you for the helmsman, and you can no longer walk. Load an older saved game.
+* **During the voyage with Raven:** do not load another game. The game may crash at the next change of map. If you have to load, quit the game first and start it again.
+* **Caught in a spider's web:** do not save until you can move again. After loading you may stay stuck. Load an older saved game.
+* **While the spell Wizard Eye works:** a game saved then crashes when it is loaded. The journal does not open during the spell; we do not know whether there is another way to save then.
+
+We saw the first three only after setting up the situation by hand. We do not know how often they happen in normal play, or whether the game lets you save or load at those moments at all.
+
+**Other limits**
+
 * The game knows only narrow sizes (4:3 and 5:4). On a wide screen there are bars at the sides.
 * Closing the window while a summoned demon is there crashes, as in the original. Nothing is lost.
-* A game saved while the spell Wizard Eye works crashes when it is loaded. The journal does not open during the spell; we do not know whether there is another way to save then.
-* Not tested: real Windows, and an installation from the CD.
+* Not tested: real Windows, an installation from the CD, and U9GL together with this build.
 
 ## Remove it
 
