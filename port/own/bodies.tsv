@@ -1,0 +1,8 @@
+# functions whose name in our objects differs from the one in config/manifest.tsv, or that VC5 wrote by itself: address, symbol. For own.py
+575FE0	_own_nothing
+576160	_own_nothing
+5772E0	_own_nothing
+577450	_own_nothing
+49BA60	_own_nothing
+560550	_own_nothing
+5C49B0	?RaiseChild@Wnd_5C47C0@@QAEHPAV1@@Z
