@@ -18,7 +18,7 @@ void enter_thread(void)
     __asm__ volatile("movw %w0,%%fs"::"r"(d.entry_number*8+3)); __asm__ volatile("fldcw %0"::"m"(cw));                /* 53 bits, as Windows sets it */
     cover_thread();
 }
-static const Export *const all[]={k32,u32x,misc,snd,0};
+static const Export *const all[]={k32,u32x,misc,snd,crt,0};
 void *resolve(const char *dll,const char *name)
 {
     char b[80]; const Export *e; int i; snprintf(b,sizeof b,"%s",dll); if(!strchr(b,'.')) strcat(b,".dll"); if(!strcasecmp(b,"dshow.dll")) strcpy(b,"ole32.dll"); if(name&&(u32)name<65536){ static char o[16]; sprintf(o,"#%u",(u32)name); name=o; }
@@ -56,7 +56,7 @@ int main(int argc,char **argv)
     pe=image+*(u32*)(image+60); imp=*(u32*)(pe+24+104);
     for(d=(u32*)(image+imp);d[3];d+=5){ const char *dll=(char*)image+d[3]; u32 *t=(u32*)(image+(d[0]?d[0]:d[4])),*a=(u32*)(image+d[4]); for(;*t;t++,a++){ char o[80],*n; void *p; if(*t>>31) sprintf(o,"#%u",*t&0xffff); else snprintf(o,sizeof o,"%s",(char*)image+*t+2); p=resolve(dll,o); n=malloc(120); snprintf(n,120,"%s:%s",dll,o); if(!p) logf_("not there: %s\n",n); *a=(u32)(p&&!trace?p:thunk(n,p)); } }
     if(*(u32*)(pe+24+96+9*8)){ d=(u32*)(image+*(u32*)(pe+24+96+9*8)); tls_raw=d[1]-d[0]; tls_size=tls_raw+d[4]; tls_data=(u8*)d[0]; *(u32*)d[2]=0; }
-    { u8 *st=malloc(65536); stack_t ss={0}; ss.ss_sp=st; ss.ss_size=65536; sigaltstack(&ss,0); memset(&sa,0,sizeof sa); sa.sa_sigaction=fault; sa.sa_flags=SA_SIGINFO|SA_ONSTACK; if(!getenv("U9_CORE")){ sigaction(SIGSEGV,&sa,0); sigaction(SIGILL,&sa,0); sigaction(SIGFPE,&sa,0); sigaction(SIGBUS,&sa,0); } }
+    { u8 *st=malloc(65536); stack_t ss={0}; ss.ss_sp=st; ss.ss_size=65536; sigaltstack(&ss,0); memset(&sa,0,sizeof sa); sa.sa_sigaction=fault; sa.sa_flags=SA_SIGINFO|SA_ONSTACK; if(!getenv("U9_CORE")){ sigaction(SIGSEGV,&sa,0); sigaction(SIGILL,&sa,0); sigaction(SIGFPE,&sa,0); sigaction(SIGBUS,&sa,0); sigaction(SIGTRAP,&sa,0); } }
     for(i=2;i<argc;i++) add_arg(argv[i]);
     { extern int screen_w,screen_h; u32 W (*gi)(const char*,const char*,int,const char*)=resolve("kernel32.dll","GetPrivateProfileIntA"); screen_w=gi("Game","GameScreenWidth",640,"options.ini"); screen_h=gi("Game","GameScreenHeight",480,"options.ini"); logf_("screen %dx%d\n",screen_w,screen_h); }
     mods_start(image); entry=(void*)(image+*(u32*)(pe+24+16));

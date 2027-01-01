@@ -3,6 +3,7 @@
 /toolchain
 /u9.exe
 /game/
+/u9/
 /port/out/
 /tools/public/repocheck.local.json
 *.exe

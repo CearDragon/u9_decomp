@@ -36,20 +36,20 @@ static FILE *wlog; static u8 *hook; static u32 hy=0x1338000;     /* end of the c
 static void wrote(u32 *r){ u32 *sp=r+9; int i,n=0; fprintf(wlog,"%08x %u",sp[3],sp[1]*sp[2]); sp--; for(i=0;i<400&&n<8&&(u32)(sp+i)-STACK_AT<STACK_SIZE-4;i++) if(sp[i]>0x401000&&(sp[i]<0x73f000||sp[i]>0x1338010&&sp[i]<hy)&&(((u8*)sp[i])[-5]==0xe8||((u8*)sp[i])[-2]==0xff||((u8*)sp[i])[-3]==0xff||((u8*)sp[i])[-6]==0xff)){ fprintf(wlog," %x",sp[i]); n++; } fputc('\n',wlog); }
 void sim_writes(void)
 {
-    char *n=getenv("U9_SIM_WRITES"); u8 *t=(u8*)0x7141e0,*c; int len=6; if(!n||!(wlog=fopen(n,"w"))) return; c=hook=mmap(0,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+    char *n=getenv("U9_SIM_WRITES"); u8 *t=(u8*)0x7141e0,*c; int len=6; if(!n||!(wlog=fopen(n,"w"))||*t==0xcc||*t==0xe9) return; c=hook=mmap(0,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
     { unsigned char v; if(!mincore((void*)0x1338000,4096,&v)) hy=0x1838000; }
     c[0]=0x60; c[1]=0x54; c[2]=0xe8; *(u32*)(c+3)=(u32)wrote-(u32)(c+7); c[7]=0x58; c[8]=0x61; memcpy(c+9,t,len); c[9+len]=0xe9; *(u32*)(c+10+len)=(u32)(t+len)-(u32)(c+14+len); t[0]=0xe9; *(u32*)(t+1)=(u32)c-(u32)(t+5);
 }
-static void *(*alloc_)(u32,int); static int fill;
-static void *alloc(u32 n,int mode){ void *p=alloc_(n,mode); if(p) memset(p,fill,n); return p; }           /* 714E80: malloc and operator new of the game's C library */
-void sim_fill(void){ char *n=getenv("U9_SIM_FILL"); u8 *t=(u8*)0x714e80,*c=mmap(0,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS,-1,0); if(n) fill=strtol(n,0,0); memcpy(c,t,5); c[5]=0xe9; *(u32*)(c+6)=(u32)(t+5)-(u32)(c+10); alloc_=(void*)c; t[0]=0xe9; *(u32*)(t+1)=(u32)alloc-(u32)(t+5); }
+static void *(*alloc_)(u32,int); int sim_fillbyte;
+static void *alloc(u32 n,int mode){ void *p=alloc_(n,mode); if(p) memset(p,sim_fillbyte,n); return p; }           /* 714E80: malloc and operator new of the game's C library */
+void sim_fill(void){ char *n=getenv("U9_SIM_FILL"); u8 *t=(u8*)0x714e80,*c=mmap(0,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS,-1,0); if(n) sim_fillbyte=strtol(n,0,0); if(*t==0xcc) return; memcpy(c,t,5); c[5]=0xe9; *(u32*)(c+6)=(u32)(t+5)-(u32)(c+10); alloc_=(void*)c; t[0]=0xe9; *(u32*)(t+1)=(u32)alloc-(u32)(t+5); }
 static int round_; static void rounding(void){ u16 w; u32 x; __asm__ volatile("fnstcw %0":"=m"(w)); w=w&~0xc00|round_<<10; __asm__ volatile("fldcw %0"::"m"(w)); __asm__ volatile("stmxcsr %0":"=m"(x)); x=x&~0x6000|round_<<13; __asm__ volatile("ldmxcsr %0"::"m"(x)); }
 /* ---------------------------------------------------------------- clock */
 u32 sim_ticks(void){ if(!me&&++spins>20000){ vt++; spins=0; } return vt; }                      /* a loop that only looks at the clock must end */
 void sim_idle(void){ if(!me&&(spins+=20)>20000){ vt++; spins=0; } }
 static void hash(const void *p,u32 n){ const u32 *d=p; u32 h=sim_hash; for(n/=4;n--;) h=(h^*d++)*16777619u,h^=h>>15; sim_hash=h; }
 void sim_mix(const void *p,u32 n){ hash(p,n); }
-static u32 seed(void){ u32 *(*f)(void)=(void*)0x715a60; return f()[5]; }                         /* the C library of the game: what rand() goes on from */
+static u32 seed(void){ u32 *(*f)(void)=(void*)0x715a60; return *(u8*)f==0xcc?crt_seed:f()[5]; }                         /* the C library of the game: what rand() goes on from */
 static void end(void)
 {
     struct timespec t; double s; clock_gettime(CLOCK_MONOTONIC,&t); s=t.tv_sec-t0.tv_sec+(t.tv_nsec-t0.tv_nsec)/1e9; fprintf(stderr,"sim: %u pictures, %.1f s of the game in %.1f s\n",frame,(vt-600000)/1000.,s); if(out) fclose(out); if(wlog) fclose(wlog); sim_events_close(); fflush(0); _exit(0);

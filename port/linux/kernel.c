@@ -120,7 +120,7 @@ static int W MoveFileA(const char *a,const char *b){ char p[1100],q[1100]; host_
 static int W CreateDirectoryA(const char *n,void *sa){ char p[1100]; host_path(n,p,1); if(mkdir(p,0755)){ last_error=errno==EEXIST?183:3; return 0; } return 1; }
 static u32 W GetCurrentDirectoryA(u32 n,char *b){ strcpy(b,HOME_DRIVE); return strlen(b); }
 static u32 W GetFullPathNameA(const char *n,u32 z,char *b,char **last){ char t[1100]; if(isalpha((u8)n[0])&&n[1]==':') snprintf(t,sizeof t,"%s",n); else { while(n[0]=='.'&&n[1]=='\\') n+=2; snprintf(t,sizeof t,n[0]=='\\'?"C:%s":HOME_DRIVE"\\%s",n); } if(strlen(t)>=z) return strlen(t)+1; strcpy(b,t); if(last) *last=strrchr(b,'\\')+1; return strlen(b); }
-static u32 W GetModuleFileNameA(void *m,char *b,u32 n){ snprintf(b,n,HOME_DRIVE"\\u9.exe"); return strlen(b); }
+static u32 W GetModuleFileNameA(void *m,char *b,u32 n){ snprintf(b,n,HOME_DRIVE"\\%s.exe",getenv("FAKEXR")?"u9_vr":"u9"); return strlen(b); }
 /* searching: * and ? without regard to case */
 static int glob1(const char *p,const char *s){ if(!strcmp(p,"*.*")) return 1; for(;*p;p++){ if(*p=='*'){ for(;;s++){ if(glob1(p+1,s)) return 1; if(!*s) return 0; } } if(!*s||*p!='?'&&tolower((u8)*p)!=tolower((u8)*s)) return 0; s++; } return !*s; }
 static int W FindNextFileA(Obj *o,u8 *d){ struct stat s; char p[1400]; if(o->i>=o->n){ last_error=18; return 0; } snprintf(p,sizeof p,"%s/%s",o->path,o->names[o->i]); memset(d,0,318); if(!stat(p,&s)){ *(u32*)d=S_ISDIR(s.st_mode)?16:32; u64 t=ft(s.st_mtime); memcpy(d+4,&t,8); memcpy(d+12,&t,8); memcpy(d+20,&t,8); *(u32*)(d+32)=s.st_size; } snprintf((char*)d+44,260,"%s",o->names[o->i++]); return 1; }

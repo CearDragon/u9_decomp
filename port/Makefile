@@ -15,7 +15,7 @@ MO = $(patsubst mods/%.c,out/o/m_%.o,$(MODS))
 
 all: linux windows
 linux: $(B)/linux/u9linux $(B)/linux/u9mods
-windows: $(B)/windows/glide2x.dll $(B)/windows/u9mods.exe $(B)/windows/u9patch.exe
+windows: $(B)/windows/glide2x.dll $(B)/windows/u9glide.dll $(B)/windows/u9mods.exe $(B)/windows/u9patch.exe
 $(B)/windows/u9patch.exe: patch/u9patch.c patch/apply.h | dirs
 	i686-w64-mingw32-gcc -Os -s -Wall -static-libgcc -Wl,--no-insert-timestamp -mwindows -o $@ $<
 out/o/main.o: patch/apply.h
@@ -23,8 +23,10 @@ $(B)/linux/u9linux: $(LO) $(MO) | dirs
 	ld $(LL) -o $@ $^ $(addprefix $(L)/,libc.so.6 libm.so.6 libSDL2-2.0.so.0 libGL.so.1 libgcc_s.so.1 ld-linux.so.2)
 $(B)/linux/u9mods: out/o/u9mods.o out/o/m_dialogue_extract.o out/o/crt.o $(MO) | dirs
 	ld $(LL) -o $@ $^ $(addprefix $(L)/,libc.so.6 libm.so.6 libgcc_s.so.1 ld-linux.so.2)
-$(B)/windows/glide2x.dll: glide/u9glide.c $(wildcard glide/*.h) glide/u9glide.def $(MODS) $(MH) out/o/w_overlay.o out/o/w_settings.o $(IM:%=out/o/w_%.o) | dirs
-	$(WC) -DU9_WITH_MODS -shared -o $@ glide/u9glide.c glide/u9glide.def $(MODS) $(filter %.o,$^) -lopengl32 -lgdi32
+$(B)/windows/glide2x.dll: glide/u9glide.c $(wildcard glide/*.h vr/*) glide/u9glide.def $(MODS) $(MH) out/o/w_overlay.o out/o/w_settings.o $(IM:%=out/o/w_%.o) | dirs
+	$(WC) -Iout/inc/xr -DU9_WITH_MODS -shared -o $@ glide/u9glide.c glide/u9glide.def $(MODS) $(filter %.o,$^) -lopengl32 -lgdi32 -ladvapi32
+$(B)/windows/u9glide.dll: $(B)/windows/glide2x.dll                        # the same under the name that u9_vr.exe looks for: another glide2x.dll can stay
+	cp $< $@
 out/o/overlay.o out/o/settings.o: out/o/%.o: glide/%.cpp glide/overlay.h glide/settings.h glide/menufont.inc fixes.h Makefile | dirs
 	clang++ $(filter-out -std=gnu11,$(LF)) $(CF) -nostdinc++ -c -o $@ $<
 out/o/w_overlay.o out/o/w_settings.o: out/o/w_%.o: glide/%.cpp glide/overlay.h glide/settings.h glide/menufont.inc fixes.h Makefile | dirs
@@ -39,7 +41,7 @@ out/o/m_%.o: mods/%.c $(MH) Makefile | dirs
 	clang $(LF) -c -o $@ $<
 out/o/u9mods.o: mods/u9mods.c fixes.h $(MH) Makefile | dirs
 	clang $(LF) -c -o $@ $<
-out/o/%.o: linux/%.c linux/u9linux.h $(wildcard glide/*) Makefile | dirs
+out/o/%.o: linux/%.c linux/u9linux.h $(wildcard glide/* vr/*) Makefile | dirs
 	clang $(LF) -c -o $@ $<
 out/o/crt.o: linux/crt.S | dirs
 	clang -m32 -c -o $@ $<
@@ -49,7 +51,7 @@ out/gen/dialogue.inc: $(wildcard mods/dialogue/*.txt) mods/schema_inc.py | dirs
 	python3 mods/schema_inc.py $@ dialogue
 out/o/m_dialogue_extract.o: out/gen/dialogue.inc
 dirs:
-	@mkdir -p out/o out/gen $(B)/linux $(B)/windows out/inc/gnu; touch out/inc/gnu/stubs-32.h
+	@mkdir -p out/o out/gen $(B)/linux $(B)/windows out/inc/gnu; touch out/inc/gnu/stubs-32.h; mkdir -p out/inc/xr; ln -sfn /usr/include/openxr out/inc/xr/openxr
 clean:
 	rm -rf out/o out/gen out/inc $(B)
 .PHONY: all linux windows dirs clean

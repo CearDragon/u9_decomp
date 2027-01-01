@@ -41,7 +41,7 @@ typedef char state_fits[sizeof(State)<=312?1:-1];
 #define MAXV 8192
 typedef struct Tex { struct Tex *next; u32 addr,bytes; int small,large,aspect,format; GLuint id; int dirty,minf,magf,clamps,clampt; } Tex;
 typedef struct { float x,y,ooz,oow,r,g,b,a,s,t; } V;
-typedef struct { u32 key[4]; GLuint prog; GLint size,konst,chroma,fogc,fogt,aref; } Prog;
+typedef struct { u32 key[4]; GLuint prog; GLint size,konst,chroma,fogc,fogt,aref,solid; } Prog;
 
 static State S; static u8 *tmu; static u32 pal[256]; static float fog[65]; static Tex *texs,*cur; static V vb[MAXV]; static int nv,prim; static Prog progs[128]; static int nprogs;
 static int W,H,scale=1,opened,back,srcdirty,logging=-1; static GLuint fbo,colortex[2],depthrb,present,white; static u16 *lfb; static int lfbwrite;
@@ -90,7 +90,7 @@ static Prog *program(void)
     key[2]=(S.chroma!=0)|S.afunc<<4|zm<<8|(S.fog&0xfff)<<12; key[3]=0;
     for(i=0;i<nprogs;i++) if(!memcmp(progs[i].key,key,sizeof key)) return progs+i;
     if(nprogs==128) return progs;
-    strcpy(fs,"#version 120\nuniform sampler2D tex; uniform vec4 K,fogc; uniform vec3 chroma; uniform float fogt[65]; uniform float R; varying vec4 c; varying vec4 p;\nvoid main(){\n"
+    strcpy(fs,"#version 120\nuniform sampler2D tex; uniform vec4 K,fogc; uniform vec3 chroma; uniform float fogt[65]; uniform float R,solid; varying vec4 c; varying vec4 p;\nvoid main(){\n"
       "float w=1.0/max(p.w,1e-9); float lw=clamp(log2(w),0.0,15.999); vec4 t=texture2D(tex,p.xy*w); float z=clamp(p.z/65535.0,0.0,1.0);\n");
     if(S.chroma) strcat(fs,"if(all(lessThan(abs(t.rgb-chroma),vec3(0.002)))) discard;\n");
     sprintf(b,"float LA=%s, OA=%s;\n",al[S.a.local%3],ao[S.a.other%3]); strcat(fs,b); combine(b,&S.c,0); strcat(fs,b); combine(b,&S.a,1); strcat(fs,b);
@@ -101,9 +101,9 @@ static Prog *program(void)
         strcat(fs,(S.fog&0xff)==1?"float f=c.a;\n":(S.fog&0xff)==4?"float f=z;\n":"float e=floor(lw); float x=e*4.0+8.0-8.0/exp2(lw-e); int j=int(floor(x)); float f=mix(fogt[j],fogt[j+1],x-floor(x));\n");
         strcat(fs,S.fog&0x100?"outc=f*fogc.rgb;\n":S.fog&0x200?"outc=(1.0-f)*outc;\n":"outc=mix(outc,fogc.rgb,f);\n");
     }
-    strcat(fs,zm==2?"gl_FragDepth=lw/16.0;\n":zm==1?"gl_FragDepth=z;\n":"gl_FragDepth=0.0;\n"); strcat(fs,"gl_FragColor=vec4(outc,outa);\n}\n");
+    strcat(fs,zm==2?"gl_FragDepth=lw/16.0;\n":zm==1?"gl_FragDepth=z;\n":"gl_FragDepth=0.0;\n"); strcat(fs,"gl_FragColor=vec4(outc,max(outa,solid));\n}\n");
     p=progs+nprogs++; memcpy(p->key,key,sizeof key); p->prog=link2(VS,fs); glUseProgram(p->prog); glUniform1i(glGetUniformLocation(p->prog,"tex"),0);
-    p->size=glGetUniformLocation(p->prog,"size"); p->konst=glGetUniformLocation(p->prog,"K"); p->chroma=glGetUniformLocation(p->prog,"chroma"); p->fogc=glGetUniformLocation(p->prog,"fogc"); p->fogt=glGetUniformLocation(p->prog,"fogt"); p->aref=glGetUniformLocation(p->prog,"R");
+    p->size=glGetUniformLocation(p->prog,"size"); p->konst=glGetUniformLocation(p->prog,"K"); p->chroma=glGetUniformLocation(p->prog,"chroma"); p->fogc=glGetUniformLocation(p->prog,"fogc"); p->fogt=glGetUniformLocation(p->prog,"fogt"); p->aref=glGetUniformLocation(p->prog,"R"); p->solid=glGetUniformLocation(p->prog,"solid");
     say("u9glide: program %d for %08x %08x %08x\n",nprogs,key[0],key[1],key[2]); return p;
 }
 
@@ -163,7 +163,8 @@ static void usetexture(void)
 
 /* ------------------------------------------------------------------ drawing: triangles are collected until a state changes */
 static GLenum blend(int f,int src){ switch(f){ case 0: return GL_ZERO; case 1: return GL_SRC_ALPHA; case 2: return src?GL_DST_COLOR:GL_SRC_COLOR; case 3: return GL_DST_ALPHA; case 5: return GL_ONE_MINUS_SRC_ALPHA; case 6: return src?GL_ONE_MINUS_DST_COLOR:GL_ONE_MINUS_SRC_COLOR; case 7: return GL_ONE_MINUS_DST_ALPHA; case 15: return src?GL_SRC_ALPHA_SATURATE:GL_ONE; } return GL_ONE; }
-static void target(void){ glBindFramebuffer(GL_FRAMEBUFFER,fbo); glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,colortex[back],0); glViewport(0,0,W*scale,H*scale); }
+static int vr_target=-1; static int vr_bind(void); static void vr_stop(void);
+static void target(void){ if(vr_bind()) return; glBindFramebuffer(GL_FRAMEBUFFER,fbo); glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,colortex[back],0); glViewport(0,0,W*scale,H*scale); }
 static void flush(void)
 {
     Prog *p; int n=nv; if(!nv||!opened){ nv=0; return; } nv=0;
@@ -175,7 +176,8 @@ static void flush(void)
     if(p->fogc>=0) glUniform4f(p->fogc,(S.fogcolor>>16&255)/255.f,(S.fogcolor>>8&255)/255.f,(S.fogcolor&255)/255.f,1);
     if(p->fogt>=0) glUniform1fv(p->fogt,65,fog);
     if(p->aref>=0) glUniform1f(p->aref,S.aref/255.f);
-    if(S.src==4&&S.dst==0) glDisable(GL_BLEND); else { glEnable(GL_BLEND); glBlendFuncSeparate(blend(S.src,1),blend(S.dst,0),blend(S.asrc,1),blend(S.adst,0)); }
+    if(p->solid>=0) glUniform1f(p->solid,vr_target==2&&S.src==4&&S.dst==0);                                        /* the panel of the headset: its alpha tells where something is */
+    if(S.src==4&&S.dst==0) glDisable(GL_BLEND); else if(vr_target==2){ glEnable(GL_BLEND); glBlendFuncSeparate(blend(S.src,1),blend(S.dst,0),GL_ONE,GL_ONE_MINUS_SRC_ALPHA); } else { glEnable(GL_BLEND); glBlendFuncSeparate(blend(S.src,1),blend(S.dst,0),blend(S.asrc,1),blend(S.adst,0)); }
     if(S.zmode){ glEnable(GL_DEPTH_TEST); glDepthFunc(GL_NEVER+(S.zfunc&7)); glDepthMask(S.zmask!=0); } else glDisable(GL_DEPTH_TEST);
     glEnableVertexAttribArray(0); glEnableVertexAttribArray(1); glEnableVertexAttribArray(2);
     glVertexAttribPointer(0,4,GL_FLOAT,0,sizeof(V),&vb[0].x); glVertexAttribPointer(1,4,GL_FLOAT,0,sizeof(V),&vb[0].r); glVertexAttribPointer(2,2,GL_FLOAT,0,sizeof(V),&vb[0].s);
@@ -287,7 +289,7 @@ int API grSstWinOpen(void *hwnd,int res,int refresh,int format,int origin,int nc
 }
 void API grSstWinClose(void)
 {
-    if(!opened) return; opened=0; nv=0; while(texs){ Tex *t=texs; texs=t->next; free(t); } cur=0;
+    if(!opened) return; vr_stop(); opened=0; nv=0; while(texs){ Tex *t=texs; texs=t->next; free(t); } cur=0;
 #ifdef _WIN32
     ShowCursor(1); wglMakeCurrent(0,0); wglDeleteContext(rc); ReleaseDC(wnd,dc); rc=0;
 #else
@@ -349,6 +351,9 @@ int API grLfbUnlock(int type,int buffer)
         glBlitFramebuffer(0,0,W,H,0,0,W*scale,H*scale,GL_COLOR_BUFFER_BIT,GL_NEAREST); glDeleteFramebuffers(1,&f2); target(); }
     lfbwrite=0; return 1;
 }
+/* ------------------------------------------------------------------ the headset */
+#include "../vr/vr.c"
+static int vr_bind(void){ if(vr_target<0) return 0; glBindFramebuffer(GL_FRAMEBUFFER,vr_surf[vr_target].fbo); glViewport(0,0,vr_surf[vr_target].w,vr_surf[vr_target].h_); return 1; }
 /* ------------------------------------------------------------------ the "card" */
 int API grSstQueryBoards(int *hw){ hw[0]=1; return 1; }
 int API grSstQueryHardware(int *hw){ memset(hw,0,9*4); hw[0]=1; hw[1]=0; hw[2]=8; hw[3]=2; hw[4]=1; hw[5]=0; hw[6]=1; hw[7]=TMU_BYTES>>20; return 1; }     /* one Voodoo: 8 MB for pictures, one texture unit */

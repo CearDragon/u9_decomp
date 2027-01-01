@@ -7,6 +7,7 @@ Where the work stands: [STATE.md](STATE.md).
 | Folder, file | What |
 |---|---|
 | `build.py`, `link.py`, `u9clang.py` | the clang build: clang's code beside the original `u9.exe` |
+| `own/` | the standalone program: all code from this repository, only the data from the player's `u9.exe` |
 | `linux/` | loader that runs `u9.exe` or the clang build on Linux without Wine |
 | `glide/` | OpenGL renderer behind the functions of Glide 3Dfx 2.x; on Windows a `glide2x.dll` |
 | `mods/` | tables, texts and conversations from text files. [Guide for makers of mods](mods/README.md) |
@@ -21,6 +22,29 @@ Where the work stands: [STATE.md](STATE.md).
     port/out/bin/linux/u9linux u9.exe     # in the folder of the game
 
 Needed: clang 21, gcc with 32-bit support, mingw-w64, 32-bit SDL2.
+
+## The standalone program
+
+    python port/own/own.py game/u9.exe    # after build.py: port/out/u9_own.exe and .map
+
+`u9_own.exe` contains no code of the original, only its tables, texts and resources, read once from the player's own copy. So it is content of the game too and belongs in no repository. The C library is the `msvcrt.dll` of Windows; `own/runtime.cpp` has the start and what VC5's compiler wrote by itself. Layout: top of `own/own.py`. It goes into the folder of the game, beside `u9.exe`; the name must contain "u9", otherwise the game starts as its editor. Test scripts take it as `X=port/out/u9_own.exe`.
+
+Where VC5's library decides something the game depends on, `runtime.cpp` does the same: `qsort` keeps its order of equal elements. Runs on Windows 11 (2027-01-01: start, introduction, walking). Checked on Linux, 2027-01-01: two minutes of walking at 15 places give the same picture, sound and random numbers in every frame as `u9_clang.exe`; its saved games differ only in addresses of memory (`savetest.sh` reports these as OTHER, because it knows only the address range of VC5's heap).
+
+## The headset
+
+    python port/own/own.py game/u9.exe --out port/out/u9_vr.exe       # the same program: "vr" in its name switches the headset on
+    make -C port windows                                              # u9glide.dll; needs the headers of libopenxr-dev
+
+Both go into the folder of the game; `glide2x.dll` there can stay. `u9vr.log` tells what was found. Without a headset the game runs on the screen.
+
+| File | What |
+|---|---|
+| `own/vr.cpp` | in the program: first person, where the head looks the Avatar looks, the world drawn once for each eye, windows and text apart. Takes the place of `Camera::DrawFrame`, `Camera::CreateRenderer` and `AvatarView_Update` |
+| `vr/vr.c` | in the renderer: OpenXR without its loader library, the pictures for the eyes and the panel. `U9VR_SCALE=0.2..3`: points of the eyes |
+| `linux/fakexr.c` | a simulated headset for tests: `FAKEXR="0 0 0 0 0 0" FAKEXR_SHOT=300 u9linux u9_vr.exe` |
+
+Films of the camera, the journal and sailing are shown as on a screen. The films of `Movies` are only on the real screen. The runtime must offer 32-bit OpenXR and OpenGL. Not yet tried with a real headset.
 
 ## Which functions the tests use
 
