@@ -11,6 +11,7 @@ void *__cdecl own_lib__onexit(void *);
 void __cdecl own_lib_exit(int);
 int __stdcall own_entry_4DEEC0(void *, void *, char *, int);      // WinMain
 extern void (*const own_init[])();                                // the constructors of global objects, in the original's order; 0 ends the list
+void __cdecl vr_start();                                           // vr.cpp
 extern const u32 *const own_values;                                // address, place in the file, bytes, ..., 0
 
 void *__cdecl own_7108F0(u32 n) { return own_lib_malloc(n ? n : 1); }          // operator new: 0 if there is no memory, as in VC5
@@ -47,6 +48,7 @@ void __stdcall own_start()
     static u32 info[17];
     __asm { fninit } __asm { fldcw cw }
     for (const u32 *v = own_values; *v; v += 3) for (u32 i = 0; i < v[2]; i++) ((char *)v[0])[i] = ((const char *)v[1])[i];
+    vr_start();
     for (void (*const *f)() = own_init; *f; f++) (*f)();
     info[0] = sizeof info;
     GetStartupInfoA(info);

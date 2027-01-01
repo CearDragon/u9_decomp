@@ -18,8 +18,8 @@ def table(name): return [l.rstrip('\n').split('\t') for l in open(H + '/' + name
 def objects(O):
     """our runtime and the assembly, beside the other objects"""
     import asmobj, importlib.util as U; x = U.spec_from_file_location('port_build', P + '/build.py'); B = U.module_from_spec(x); x.loader.exec_module(B)
-    s, o = H + '/runtime.cpp', O + '/_own.obj'
-    if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(s):
+    for s, o in ((H + '/runtime.cpp', O + '/_own.obj'), (H + '/vr.cpp', O + '/_vr.obj')):
+        if os.path.exists(o) and os.path.getmtime(o) >= max(os.path.getmtime(x) for x in (s, P + '/vr/vr.h')): continue
         r = subprocess.run([x for x in B.FLAGS if not x.startswith('/FI')] + ['/Fo' + o, s], cwd=M, capture_output=True, text=True)
         if r.returncode: sys.exit(r.stdout + r.stderr)
     for a in asmobj.build():
@@ -44,8 +44,10 @@ def main():
         for n, q in lib.get(b).by.items():
             r = ctx.find(n)
             if q['sec'] > 0 and r and lo <= r['va'] < hi: F.setdefault(r['va'], n); lib.defs[n] = (b, False)
-    for n in lib.get('_own').by:
-        if m := re.match(r'[_@]own_([0-9A-F]{6})(@|$)', n): F[int(m[1], 16)] = n
+    old = {}                                                             # own_XXXXXX takes the place of a function of the source; own_old_XXXXXX is that function
+    for b in ('_own', '_vr'):
+        for n in lib.get(b).by:
+            if m := re.match(r'[_@]own_([0-9A-F]{6})(@|$)', n): v = int(m[1], 16); old[v] = F.get(v); F[v] = n
     for v, n in table('bodies.tsv'): F[int(v, 16)] = n
     jumps = {int(v, 16): int(t, 16) for v, t in table('joined.tsv')}; L.libs = {}; thunks = {}
     def lib_thunk(n):                                                    # jmp [place in the import table]; the place is filled in below
@@ -76,6 +78,7 @@ def main():
         n = q['name']
         if m := re.match(r'_own_lib_(\w+?)$', n): return lib_thunk(m[1])
         if m := re.match(r'[_@]own_entry_([0-9A-F]{6})(@\d+)?$', n): v = int(m[1], 16)
+        elif m := re.match(r'[_@]own_old_([0-9A-F]{6})(@\d+)?$', n): return L.func(old[int(m[1], 16)])
         elif n == '_own_init': return L.init
         elif n == '_own_values': return L.vp
         elif re.match(r'[_@]own_', n): return None
