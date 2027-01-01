@@ -44,6 +44,15 @@ static const char *vr_name(XrResult r){ static char b[XR_MAX_RESULT_STRING_SIZE]
 static int vr_ok(XrResult r,const char *what){ if(r>=0) return 1; vr_say("%s: %s",what,vr_name(r)); return 0; }
 #ifdef _WIN32
 static u32 vr_ms(void){ return GetTickCount(); }
+/* faults of the whole program, for u9vr.log: where, and what stands on the stack */
+static void vr_where(u32 a,char *o){ MEMORY_BASIC_INFORMATION m; char n[300]="",*p; if(VirtualQuery((void*)a,&m,sizeof m)&&m.AllocationBase&&GetModuleFileNameA(m.AllocationBase,n,299)){ p=strrchr(n,'\\'); sprintf(o,"%s+%x",p?p+1:n,a-(u32)m.AllocationBase); } else *o=0; }
+static LONG CALLBACK vr_fault(EXCEPTION_POINTERS *e)
+{
+    static int n; const EXCEPTION_RECORD *r=e->ExceptionRecord; const CONTEXT *c=e->ContextRecord; char b[330]; u32 *s=(u32*)c->Esp; int i,k=0; DWORD q=r->ExceptionCode; if((q>>28)!=0xC||n>=6) return EXCEPTION_CONTINUE_SEARCH; n++;
+    vr_where((u32)r->ExceptionAddress,b); vr_say("fault %lx at %p %s (%lx %lx)",q,r->ExceptionAddress,b,r->NumberParameters>0?r->ExceptionInformation[0]:0,r->NumberParameters>1?r->ExceptionInformation[1]:0);
+    vr_say("  eax %lx ebx %lx ecx %lx edx %lx esi %lx edi %lx ebp %lx esp %lx",c->Eax,c->Ebx,c->Ecx,c->Edx,c->Esi,c->Edi,c->Ebp,c->Esp);
+    for(i=0;i<600&&k<30&&!IsBadReadPtr(s+i,4);i++){ MEMORY_BASIC_INFORMATION m; if(s[i]>0x10000&&VirtualQuery((void*)s[i],&m,sizeof m)&&m.State==MEM_COMMIT&&(m.Protect&0xf0)){ vr_where(s[i],b); if(*b){ vr_say("  %s",b); k++; } } } return EXCEPTION_CONTINUE_SEARCH;
+}
 /* the library of the runtime that a JSON file names; relative to the file */
 static int vr_library(const char *json,char *out,int n)
 {
@@ -114,10 +123,10 @@ static void vr_connect(void)
 #endif
     if(vr_ses||vr_on<0||vr_retry&&(int)(vr_ms()-vr_retry)<0) return; vr_retry=(vr_ms()+4000)|1; if(!vr_inst&&!vr_instance()){ vr_on=-1; vr_say("the game goes on without the headset"); return; }
     g.formFactor=XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY; e=xrGetSystem_(vr_inst,&g,&vr_sys); if(e<0){ if(e!=said) vr_say("no headset yet: %s",vr_name(e)); said=e; return; } said=0;
-    xrGetSystemProperties_(vr_inst,vr_sys,&p); vr_say("headset: %s",p.systemName); if(!vr_ok(vr_gl_req(vr_inst,vr_sys,&q),"OpenGL")) goto fail;
+    xrGetSystemProperties_(vr_inst,vr_sys,&p); vr_say("headset: %s",p.systemName); vr_say("picture: %s, %s, %s",glGetString(GL_VENDOR),glGetString(GL_RENDERER),glGetString(GL_VERSION)); if(!vr_ok(vr_gl_req(vr_inst,vr_sys,&q),"OpenGL")) goto fail;
     vr_conf[0].type=vr_conf[1].type=XR_TYPE_VIEW_CONFIGURATION_VIEW; if(!vr_ok(xrEnumerateViewConfigurationViews_(vr_inst,vr_sys,XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO,2,&n,vr_conf),"views")) goto fail;
-    s.next=&b; s.systemId=vr_sys; if(!vr_ok(xrCreateSession_(vr_inst,&s,&vr_ses),"xrCreateSession")){ vr_ses=0; goto fail; }
-    r.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_LOCAL; r.poseInReferenceSpace.orientation.w=1; if(!vr_ok(xrCreateReferenceSpace_(vr_ses,&r,&vr_space),"space")) goto fail;
+    s.next=&b; s.systemId=vr_sys; vr_say("needs OpenGL %d.%d; views %u",(int)XR_VERSION_MAJOR(q.minApiVersionSupported),(int)XR_VERSION_MINOR(q.minApiVersionSupported),n); if(!vr_ok(xrCreateSession_(vr_inst,&s,&vr_ses),"xrCreateSession")){ vr_ses=0; goto fail; }
+    vr_say("session"); r.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_LOCAL; r.poseInReferenceSpace.orientation.w=1; if(!vr_ok(xrCreateReferenceSpace_(vr_ses,&r,&vr_space),"space")) goto fail;
     if(!vr_ok(xrEnumerateSwapchainFormats_(vr_ses,64,&n,f),"formats")) goto fail; for(i=0;i<n;i++) if(f[i]==GL_SRGB8_ALPHA8) want=f[i]; if(!want) for(i=0;i<n;i++) if(f[i]==GL_RGBA8) want=f[i]; if(!want){ vr_say("no usable picture format"); goto fail; }
     if(o&&atof(o)>0.2f&&atof(o)<3) k=atof(o); vr_say("eyes %u x %u, format %x",vr_conf[0].recommendedImageRectWidth,vr_conf[0].recommendedImageRectHeight,(int)want);
     for(i=0;i<2;i++){ float w=vr_conf[i].recommendedImageRectWidth*k*1.2f,h=vr_conf[i].recommendedImageRectHeight*k*1.1f; if(w>vr_conf[i].maxImageRectWidth) w=vr_conf[i].maxImageRectWidth; if(h>vr_conf[i].maxImageRectHeight) h=vr_conf[i].maxImageRectHeight; if(!vr_make(vr_surf+i,w,h,1,want)) goto fail; }      /* larger: the field of view is the same to both sides, a part of the picture is not seen */
@@ -193,5 +202,9 @@ static void vr_end(int stereo)
 }
 int API u9vr(int what,void *arg)
 {
-    switch(what){ case VR_START: if(!vr_on) vr_on=1; return 1; case VR_BEGIN: return vr_begin(arg); case VR_TARGET: vr_settarget((int)arg); return 1; case VR_END: vr_end((int)arg); return 1; } return 0;
+    switch(what){ case VR_START: if(!vr_on) vr_on=1;
+#ifdef _WIN32
+        AddVectoredExceptionHandler(1,vr_fault);
+#endif
+        return 1; case VR_BEGIN: return vr_begin(arg); case VR_TARGET: vr_settarget((int)arg); return 1; case VR_END: vr_end((int)arg); return 1; } return 0;
 }

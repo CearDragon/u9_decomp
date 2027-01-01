@@ -127,7 +127,8 @@ def main():
     S = [(b'.entry', lo, bytes(ent), hi - lo, 0x60000020)]
     for s in g.secs[1:]: S.append((s['name'].encode(), s['va'], g.read(s['va'], s['rsize']), s['vsize'], 0x40000040 if s['name'] == '.rsrc' else 0xC0000040))   # .rdata too: Windows writes the addresses of the imports into it
     S += [(b'.own', cb, bytes(L.code), db - cb, 0x60000020), (b'.owndata', db, bytes(L.data), len(L.data), 0xC0000040)]
-    oh, = struct.unpack_from('<H', d, pe + 20); h = bytearray(b'MZ' + b'\0' * 58 + struct.pack('<I', 64) + b'PE\0\0' + struct.pack('<HHIIIHH', 0x14c, len(S), 0, 0, 0, oh, 0x10f) + d[pe+24:pe+24+oh]); op = 88
+    oh, = struct.unpack_from('<H', d, pe + 20); h = bytearray(b'MZ' + b'\0' * 58 + struct.pack('<I', 64) + b'PE\0\0' + struct.pack('<HHIIIHH', 0x14c, len(S), 0, 0, 0, oh, 0x12f) + d[pe+24:pe+24+oh]); op = 88
+    # 0x12f: may use addresses above 2 GB (the runtime of a headset needs room; the game's pointers were tried there under u9linux)
     struct.pack_into('<BBIII', h, op + 2, 14, 0, hi - lo + len(L.code), 0, 0); struct.pack_into('<I', h, op + 16, rva(go)); struct.pack_into('<II', h, op + 32, 0x1000, 0x200)
     struct.pack_into('<HHHHHH', h, op + 40, 4, 0, 0, 0, 4, 0); struct.pack_into('<II', h, op + 56, al(db + len(L.data)) - g.base, 0x1000); struct.pack_into('<IHH', h, op + 64, 0, 2, 0)
     struct.pack_into('<II', h, op + 72, 0x400000, 0x10000); struct.pack_into('<II', h, op + 104, where, len(dirs))
