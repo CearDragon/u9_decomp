@@ -34,17 +34,20 @@ Where VC5's library decides something the game depends on, `runtime.cpp` does th
 ## The headset
 
     python port/own/own.py game/u9.exe --out port/out/u9_vr.exe       # the same program: "vr" in its name switches the headset on
-    make -C port windows                                              # u9glide.dll; needs the headers of libopenxr-dev
+    make -C port windows                                              # u9glide.dll, u9vrhost.exe; needs the headers of libopenxr-dev
 
-Both go into the folder of the game; `glide2x.dll` there can stay. `u9vr.log` tells what was found. Without a headset the game runs on the screen.
+All three go into the folder of the game; `glide2x.dll` there can stay. `u9vr.log` and `u9vrhost.log` tell what was found. Without a headset the game runs on the screen.
 
 | File | What |
 |---|---|
 | `own/vr.cpp` | in the program: first person, where the head looks the Avatar looks, the world drawn once for each eye, windows and text apart. Takes the place of `Camera::DrawFrame`, `Camera::CreateRenderer` and `AvatarView_Update` |
-| `vr/vr.c` | in the renderer: OpenXR without its loader library, the pictures for the eyes and the panel. `U9VR_SCALE=0.2..3`: points of the eyes |
+| `vr/vr.c` | in the renderer: the pictures for the eyes and the panel, and the way to `u9vrhost.exe`. `U9VR_SCALE=0.2..3`: points of the eyes. `U9VR_MEMORY=1`: pictures through memory, not as shared textures |
+| `vr/vrhost.c`, `vr/ipc.h` | `u9vrhost.exe`, 64 bits, started by the game: holds the headset (OpenXR with Direct3D 11). Needed because Meta's runtime for 32-bit programs (1.210) crashes in its own `RuntimeIPCServiceClient_32.dll` when a session is created, with any program |
+| `vr/xr.c` | OpenXR without its loader library, for `u9vrhost.exe` and for the simulated headset |
+| `vr/test/` | `vrtest.c`: the same way without the game; `wine.sh DIR`: that and `u9vrhost.exe` under Wine with the simulated headset |
 | `linux/fakexr.c` | a simulated headset for tests: `FAKEXR="0 0 0 0 0 0" FAKEXR_SHOT=300 u9linux u9_vr.exe` |
 
-Films of the camera, the journal and sailing are shown as on a screen. The films of `Movies` are only on the real screen. The runtime must offer 32-bit OpenXR and OpenGL. Not yet tried with a real headset.
+Films of the camera, the journal and sailing are shown as on a screen. The films of `Movies` are only on the real screen. The runtime must offer 64-bit OpenXR with Direct3D 11. Not yet tried with a real headset, and the shared textures (`WGL_NV_DX_interop`) not at all: Wine has none.
 
 ## Which functions the tests use
 

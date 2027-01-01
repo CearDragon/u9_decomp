@@ -15,7 +15,7 @@ MO = $(patsubst mods/%.c,out/o/m_%.o,$(MODS))
 
 all: linux windows
 linux: $(B)/linux/u9linux $(B)/linux/u9mods
-windows: $(B)/windows/glide2x.dll $(B)/windows/u9glide.dll $(B)/windows/u9mods.exe $(B)/windows/u9patch.exe
+windows: $(B)/windows/glide2x.dll $(B)/windows/u9glide.dll $(B)/windows/u9vrhost.exe $(B)/windows/u9mods.exe $(B)/windows/u9patch.exe
 $(B)/windows/u9patch.exe: patch/u9patch.c patch/apply.h | dirs
 	i686-w64-mingw32-gcc -Os -s -Wall -static-libgcc -Wl,--no-insert-timestamp -mwindows -o $@ $<
 out/o/main.o: patch/apply.h
@@ -27,6 +27,8 @@ $(B)/windows/glide2x.dll: glide/u9glide.c $(wildcard glide/*.h vr/*) glide/u9gli
 	$(WC) -Iout/inc/xr -DU9_WITH_MODS -shared -o $@ glide/u9glide.c glide/u9glide.def $(MODS) $(filter %.o,$^) -lopengl32 -lgdi32 -ladvapi32
 $(B)/windows/u9glide.dll: $(B)/windows/glide2x.dll                        # the same under the name that u9_vr.exe looks for: another glide2x.dll can stay
 	cp $< $@
+$(B)/windows/u9vrhost.exe: vr/vrhost.c vr/xr.c vr/ipc.h | dirs                # 64 bits: holds the headset for the game
+	x86_64-w64-mingw32-gcc -O2 -s -Wall -Wno-misleading-indentation -static-libgcc -Wl,--no-insert-timestamp -mwindows -Iout/inc/xr -o $@ vr/vrhost.c -ld3d11 -ldxgi -ladvapi32
 out/o/overlay.o out/o/settings.o: out/o/%.o: glide/%.cpp glide/overlay.h glide/settings.h glide/menufont.inc fixes.h Makefile | dirs
 	clang++ $(filter-out -std=gnu11,$(LF)) $(CF) -nostdinc++ -c -o $@ $<
 out/o/w_overlay.o out/o/w_settings.o: out/o/w_%.o: glide/%.cpp glide/overlay.h glide/settings.h glide/menufont.inc fixes.h Makefile | dirs
